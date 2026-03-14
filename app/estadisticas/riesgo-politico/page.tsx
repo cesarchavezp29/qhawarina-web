@@ -63,6 +63,7 @@ interface PoliticalData {
     provisional?: boolean;
   }>;
   monthly_series?: Array<{ month: string; political_avg: number }>;
+  peak_events?: Array<{ date: string; dimension: string; value: number; label: string }>;
 }
 
 // ─── RISK LEVEL SYSTEM (6 levels) ────────────────────────────────────────────
@@ -370,10 +371,15 @@ export default function RiesgoPoliticoPage() {
   // Keep backward-compat alias used by MultiplierScale
   const dailyTrend = chartData;
 
+  // Political peak events
+  const polPeaks = (data.peak_events ?? []).filter(
+    (e) => e.dimension === 'political' && e.label
+  );
+
   // Y-axis ticks in PRR, formatted as multipliers
   const maxPrr = Math.max(
     ...chartData.map((d) =>
-      Math.max(d.political_7d ?? 0, d.political_raw ?? 0, d.economic_7d ?? 0, d.economic_raw ?? 0)
+      Math.max(d.political_7d ?? 0, d.political_raw ?? 0)
     ),
     200
   );
@@ -436,7 +442,7 @@ export default function RiesgoPoliticoPage() {
           </div>
         </div>
 
-        {/* ══ SECTION 2: FOUR READING CARDS (2×2) ═════════════════════════ */}
+        {/* ══ SECTION 2: POLITICAL READING CARDS ══════════════════════════ */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
           {/* Political today */}
           <ReadingCard
@@ -458,26 +464,30 @@ export default function RiesgoPoliticoPage() {
             isEn={isEn}
             indexLabel="IRP"
           />
-          {/* Economic today */}
-          <ReadingCard
-            title={isEn ? 'ECONOMIC RISK · TODAY' : 'RIESGO ECONÓMICO · HOY'}
-            subtitle={isEn ? `${ecoMult.toFixed(1)}× the average` : `${ecoMult.toFixed(1)}× el promedio`}
-            prr={ecoRaw}
-            level={ecoLevel}
-            accentColor="#2A9D8F"
-            isEn={isEn}
-            indexLabel="IRE"
-          />
-          {/* Economic 7d */}
-          <ReadingCard
-            title={isEn ? 'ECONOMIC RISK · 7 DAYS' : 'RIESGO ECONÓMICO · 7 DÍAS'}
-            subtitle={isEn ? 'Rolling average' : 'Promedio móvil'}
-            prr={eco7d}
-            level={ecoLevel}
-            accentColor="#2A9D8F"
-            isEn={isEn}
-            indexLabel="IRE"
-          />
+        </div>
+
+        {/* ── Link to economic risk page ──────────────────────────────────── */}
+        <div className="mb-5">
+          <Link href="/estadisticas/riesgo-economico">
+            <div className="bg-white rounded-lg border border-gray-200 p-4 hover:border-teal-400 hover:shadow-sm transition-all flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="text-base flex-shrink-0">📈</span>
+                <div>
+                  <p className="font-semibold text-gray-900 text-sm">
+                    {isEn ? 'Economic Risk Index (IRE)' : 'Índice de Riesgo Económico (IRE)'}
+                  </p>
+                  <p className="text-xs text-gray-500">
+                    {isEn
+                      ? `Today: ${toMult(ecoRaw)} · 7d: ${toMult(eco7d)}`
+                      : `Hoy: ${toMult(ecoRaw)} · 7d: ${toMult(eco7d)}`}
+                  </p>
+                </div>
+              </div>
+              <span className="text-gray-400 text-sm flex-shrink-0">
+                {isEn ? 'See economic risk →' : 'Ver riesgo económico →'}
+              </span>
+            </div>
+          </Link>
         </div>
 
         {/* ══ SECTION 3: MULTIPLIER SCALE ═════════════════════════════════ */}
@@ -508,8 +518,8 @@ export default function RiesgoPoliticoPage() {
                 </h3>
                 <p className="text-xs text-gray-500 mt-0.5 max-w-lg">
                   {isEn
-                    ? 'Each point is one day. Bold lines show weekly trends. Terracotta = political risk, teal = economic risk.'
-                    : 'Cada punto es un día. Las líneas gruesas muestran tendencias semanales. Terracota = riesgo político, verde = riesgo económico.'
+                    ? 'Each point is one day. Bold line shows weekly trend. Terracotta = political risk.'
+                    : 'Cada punto es un día. La línea gruesa muestra tendencia semanal. Terracota = riesgo político.'
                   }
                 </p>
               </div>
@@ -532,14 +542,6 @@ export default function RiesgoPoliticoPage() {
               <div className="flex items-center gap-1.5">
                 <svg width="24" height="10"><line x1="0" y1="5" x2="24" y2="5" stroke="#C65D3E" strokeWidth="1" strokeOpacity="0.5" strokeDasharray="4 2" /></svg>
                 <span>{isEn ? 'Political daily' : 'Político diario'}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <svg width="24" height="10"><line x1="0" y1="5" x2="24" y2="5" stroke="#2A9D8F" strokeWidth="2" /></svg>
-                <span>{isEn ? 'Economic 7d' : 'Económico 7d'}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <svg width="24" height="10"><line x1="0" y1="5" x2="24" y2="5" stroke="#2A9D8F" strokeWidth="1" strokeOpacity="0.5" strokeDasharray="4 2" /></svg>
-                <span>{isEn ? 'Economic daily' : 'Económico diario'}</span>
               </div>
             </div>
 
@@ -585,10 +587,8 @@ export default function RiesgoPoliticoPage() {
                   contentStyle={tooltipContentStyle}
                   formatter={((v: number | undefined, name?: string) => {
                     const labels: Record<string, string> = {
-                      political_7d:  isEn ? 'Political 7d'    : 'Político 7d',
-                      political_raw: isEn ? 'Political daily'  : 'Político diario',
-                      economic_7d:   isEn ? 'Economic 7d'     : 'Económico 7d',
-                      economic_raw:  isEn ? 'Economic daily'   : 'Económico diario',
+                      political_7d:  isEn ? 'Political 7d'   : 'Político 7d',
+                      political_raw: isEn ? 'Political daily' : 'Político diario',
                     };
                     return [
                       `${Math.round(v ?? 0)} (${toMult(v ?? 0)})`,
@@ -608,6 +608,23 @@ export default function RiesgoPoliticoPage() {
                     style: { fontSize: 9, fill: CHART_COLORS.ink3 },
                   }}
                 />
+
+                {/* Political peak event reference lines */}
+                {polPeaks.map((peak) => (
+                  <ReferenceLine
+                    key={peak.date}
+                    x={peak.date}
+                    stroke="#666"
+                    strokeDasharray="3 3"
+                    label={{
+                      value: peak.label,
+                      angle: -45,
+                      position: 'top',
+                      offset: 10,
+                      style: { fontSize: 11, fill: '#C65D3E', fontWeight: 600 },
+                    }}
+                  />
+                ))}
 
                 {/* Political: Raw daily — thin, muted */}
                 <Area
@@ -629,27 +646,6 @@ export default function RiesgoPoliticoPage() {
                   fillOpacity={0.08}
                   dot={false}
                   strokeWidth={2.5}
-                />
-                {/* Economic: Raw daily — thin, muted */}
-                <Area
-                  type="monotone"
-                  dataKey="economic_raw"
-                  stroke="#2A9D8F"
-                  fill="none"
-                  dot={false}
-                  strokeWidth={1}
-                  strokeOpacity={0.4}
-                  strokeDasharray="4 2"
-                />
-                {/* Economic: 7-day trend — bold line */}
-                <Area
-                  type="monotone"
-                  dataKey="economic_7d"
-                  stroke="#2A9D8F"
-                  fill="#2A9D8F"
-                  fillOpacity={0.06}
-                  dot={false}
-                  strokeWidth={2}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -688,11 +684,8 @@ export default function RiesgoPoliticoPage() {
                   <th className="text-left py-2 pr-3 text-xs font-semibold text-gray-400 uppercase tracking-wide w-20">
                     {isEn ? 'Multiplier' : 'Múltiplo'}
                   </th>
-                  <th className="text-left py-2 pr-3 text-xs font-semibold text-gray-400 uppercase tracking-wide" style={{ color: '#C65D3E' }}>
+                  <th className="text-left py-2 text-xs font-semibold text-gray-400 uppercase tracking-wide" style={{ color: '#C65D3E' }}>
                     {isEn ? 'Political' : 'Político'}
-                  </th>
-                  <th className="text-left py-2 text-xs font-semibold text-gray-400 uppercase tracking-wide" style={{ color: '#2A9D8F' }}>
-                    {isEn ? 'Economic' : 'Económico'}
                   </th>
                 </tr>
               </thead>
@@ -708,11 +701,8 @@ export default function RiesgoPoliticoPage() {
                       </span>
                     </td>
                     <td className="py-3 pr-3 text-gray-500 text-xs font-medium">{cfg.mult}</td>
-                    <td className="py-3 pr-3 text-gray-600 text-xs">
-                      {isEn ? cfg.desc_pol_en : cfg.desc_pol_es}
-                    </td>
                     <td className="py-3 text-gray-600 text-xs">
-                      {isEn ? cfg.desc_eco_en : cfg.desc_eco_es}
+                      {isEn ? cfg.desc_pol_en : cfg.desc_pol_es}
                     </td>
                   </tr>
                 ))}
@@ -765,44 +755,15 @@ export default function RiesgoPoliticoPage() {
               </div>
             )}
 
-            {/* Economic justification */}
-            {data.current.economic_justification && (
-              <div className="mb-6 rounded-lg p-4" style={{ background: '#FAF8F4', border: '1px solid #E8E4DC' }}>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-bold uppercase tracking-wide" style={{ color: '#2A9D8F' }}>
-                    {isEn ? 'Economic Risk' : 'Riesgo Económico'} · {ecoMult.toFixed(1)}×
-                  </span>
-                </div>
-                <p className="text-sm leading-relaxed mb-3" style={{ color: '#2D3142' }}>
-                  &quot;{data.current.economic_justification}&quot;
-                </p>
-                {data.current.top_economic_drivers && (
-                  <ul className="space-y-1">
-                    {data.current.top_economic_drivers.slice(0, 5).map((d, i) => {
-                      const dotColor = d.score >= 70 ? '#0e7490' : d.score >= 40 ? '#2A9D8F' : '#6ee7b7';
-                      return (
-                        <li key={i} className="flex items-center gap-2 text-xs" style={{ color: '#2D3142' }}>
-                          <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: dotColor }} />
-                          <span className="font-mono w-7 flex-shrink-0" style={{ color: dotColor }}>{d.score}</span>
-                          <span className="truncate">{d.title}</span>
-                          <span className="flex-shrink-0" style={{ color: '#8D99AE' }}>({d.source})</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </div>
-            )}
           </div>
         )}
 
         {/* ══ SECTION 6: DATA BOXES ═══════════════════════════════════════ */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-3">
           {[
-            { label: isEn ? 'Articles today'  : 'Artículos hoy',   value: data.current.articles_total                                                                                                            },
-            { label: isEn ? 'Political'        : 'Políticos',       value: data.current.articles_political_relevant ?? (data.current as any).articles_political ?? '—' },
-            { label: isEn ? 'Economic'         : 'Económicos',      value: data.current.articles_economic_relevant  ?? (data.current as any).articles_economic  ?? '—' },
-            { label: isEn ? 'RSS feeds'        : 'Feeds RSS',       value: data.metadata.rss_feeds                                                                                                                },
+            { label: isEn ? 'Articles today' : 'Artículos hoy',  value: data.current.articles_total },
+            { label: isEn ? 'Political'      : 'Políticos',       value: data.current.articles_political_relevant ?? (data.current as any).articles_political ?? '—' },
+            { label: isEn ? 'RSS feeds'      : 'Feeds RSS',       value: data.metadata.rss_feeds },
           ].map(({ label, value }) => (
             <div key={label} className="bg-white rounded-lg border border-gray-200 p-4">
               <p className="text-xs text-gray-500">{label}</p>
