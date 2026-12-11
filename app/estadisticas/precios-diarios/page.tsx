@@ -1,563 +1,258 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useMemo } from "react";
-import Link from "next/link";
-import { useLocale } from "next-intl";
-import ShareButton from "../../components/ShareButton";
-import CiteButton from "../../components/CiteButton";
-import ChartShareButton from "../../components/ChartShareButton";
-import EmbedWidget from "../../components/EmbedWidget";
-import PageSkeleton from "../../components/PageSkeleton";
-import {
-  LineChart, Line, BarChart, Bar, Cell,
-  XAxis, YAxis, CartesianGrid, Tooltip,
-  ResponsiveContainer, ReferenceLine,
-} from 'recharts';
-import {
-  CHART_COLORS, CHART_DEFAULTS, tooltipContentStyle, axisTickStyle,
-} from '../../lib/chartTheme';
+import { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
+import { useLocale } from 'next-intl';
+import { motion, MotionConfig } from 'framer-motion';
+import PageSkeleton from '../../components/PageSkeleton';
 
-const WATERMARK = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ctext transform='rotate(-45 150 150)' x='20' y='160' font-family='sans-serif' font-size='28' font-weight='700' letter-spacing='4' fill='%232D3142' opacity='0.018'%3EQHAWARINA%3C/text%3E%3C/svg%3E")`;
-
-// Qhawarina category colors for the ~8 sub-categories
-const CAT_COLORS = ['#C65D3E','#2A9D8F','#8B7355','#C4A35A','#7FBFB5','#5B8C5A','#4A7C8C','#D4956A','#9B2226'];
-
-interface DayRecord {
-  date: string;
-  index_all: number;
-  index_food: number;
-  index_nonfood: number;
-  var_all: number;
-  var_food: number;
-  cum_pct: number;
-  [key: string]: number | string;
-}
-
-interface CategoryMeta {
-  label_es: string;
-  label_en: string;
-  color: string;
-  cpi_weight: number;
-}
-
-interface PriceIndexData {
-  metadata: {
-    methodology: string;
-    base_date: string;
-    last_date: string;
-    n_days: number;
-    stores: string[];
-    n_products_approx: number;
-    reference: string;
-    updated: string;
-  };
+type Day = { date: string; index_all: number; index_food: number; index_nonfood: number; n_matched?: number | null } & Record<string, any>;
+interface CategoryMeta { label_es: string; label_en: string; cpi_weight: number }
+interface Data {
+  metadata: { base_date: string; last_date: string; stores: string[] };
   categories: Record<string, CategoryMeta>;
-  series: DayRecord[];
-  latest: {
-    date: string;
-    index_all: number;
-    index_food: number;
-    cum_pct: number;
-    var_all: number;
-    top_movers?: Array<{ category: string; label_es: string; label_en: string; var: number }>;
+  series: Day[];
+  latest: { date: string; n_products_today?: number };
+}
+
+const INK = '#2D3142', TERRA = '#C65D3E', TEAL = '#2A9D8F', TEAL_TEXT = '#1F776C', RULE = '#E8E4DF', MUTED = '#6B665D', PAPER = '#FFFCF7';
+const SERIF = 'var(--font-serif, Georgia, serif)';
+const MONO = 'var(--font-mono, ui-monospace, monospace)';
+const EASE = [0.22, 1, 0.36, 1] as const;
+type Range = '7' | '30' | '90' | 'all';
+
+/* % change since the start of the window, for one or more series on a shared scale */
+function ChangeChart({ lines, loc }: { lines: { name: string; color: string; bold?: boolean; points: { date: string; v: number }[] }[]; loc: string }) {
+  const W = 760, H = 280, L = 46, R = 110, T = 12, B = 26;
+  const [hover, setHover] = useState<number | null>(null);
+  const n = lines[0].points.length;
+  const vals = lines.flatMap(l => l.points.map(p => p.v));
+  const rawLo = Math.min(0, ...vals), rawHi = Math.max(0, ...vals);
+  const step = [0.5, 1, 2, 5, 10].find(s => (rawHi - rawLo) / s <= 6) ?? 10;
+  const lo = Math.floor(rawLo / step) * step, hi = Math.ceil(rawHi / step) * step || step;
+  const x = (i: number) => L + (i / Math.max(n - 1, 1)) * (W - L - R);
+  const y = (v: number) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const ticks: number[] = []; for (let t = lo; t <= hi + 1e-9; t += step) ticks.push(Math.round(t * 10) / 10);
+  const pts = lines[0].points;
+  const firsts = pts.map((p, i) => ({ p, i })).filter(({ p }) => p.date.endsWith('-01'));
+  const marks = firsts.length >= 2 ? firsts.filter((_, k) => k % Math.max(1, Math.ceil(firsts.length / 9)) === 0)
+    : pts.map((p, i) => ({ p, i })).filter((_, k) => k % Math.max(1, Math.ceil(n / 6)) === 0);
+  const sign = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString(loc.startsWith('es') ? 'es' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+  const ends = lines.map(l => ({ l, y: y(l.points[n - 1].v) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+  const pick = (cx: number, el: SVGSVGElement) => {
+    const b = el.getBoundingClientRect();
+    setHover(Math.max(0, Math.min(n - 1, Math.round((((cx - b.left) / b.width) * W - L) / (W - L - R) * (n - 1)))));
   };
-}
-
-type ViewMode = "index" | "daily_change" | "cumulative";
-
-function fmtDate(d: string) {
-  // "2026-03-01" → "01 Mar"
-  const [, m, day] = d.split('-');
-  const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-  return `${day} ${months[parseInt(m, 10) - 1]}`;
-}
-
-export default function PreciosDiariosPage() {
-  const isEn = useLocale() === 'en';
-  const [data, setData]                   = useState<PriceIndexData | null>(null);
-  const [loading, setLoading]             = useState(true);
-  const [error, setError]                 = useState(false);
-  const [viewMode, setViewMode]           = useState<ViewMode>("index");
-  const [showCategories, setShowCategories] = useState(false);
-
-  useEffect(() => {
-    fetch(`/assets/data/daily_price_index.json?v=${new Date().toISOString().slice(0, 13)}`)
-      .then(r => r.json())
-      .then(d => { setData(d); setLoading(false); })
-      .catch(() => { setError(true); setLoading(false); });
-  }, []);
-
-  const catIds = useMemo(() => data ? Object.keys(data.categories) : [], [data]);
-
-  const chartData = useMemo(() => {
-    if (!data) return [];
-    const series = data.series;
-    if (viewMode === 'index') {
-      return series.map(r => ({
-        date: fmtDate(r.date),
-        all: r.index_all,
-        food: r.index_food,
-        nonfood: r.index_nonfood,
-        ...catIds.reduce((acc, id) => ({ ...acc, [id]: r[`index_${id}`] ?? null }), {}),
-      }));
-    }
-    if (viewMode === 'daily_change') {
-      return series.map((r, i) => {
-        if (i === 0) return { date: fmtDate(r.date), all: 0, food: 0, nonfood: 0 };
-        const p = series[i - 1];
-        return {
-          date: fmtDate(r.date),
-          all:     p.index_all    ? ((r.index_all    / p.index_all)    - 1) * 100 : 0,
-          food:    p.index_food   ? ((r.index_food   / p.index_food)   - 1) * 100 : 0,
-          nonfood: p.index_nonfood? ((r.index_nonfood/ p.index_nonfood)- 1) * 100 : 0,
-          ...catIds.reduce((acc, id) => {
-            const curr = r[`index_${id}`] as number;
-            const prev = p[`index_${id}`] as number;
-            return { ...acc, [id]: prev ? ((curr / prev) - 1) * 100 : null };
-          }, {}),
-        };
-      });
-    }
-    // cumulative
-    const b = series[0];
-    return series.map(r => ({
-      date: fmtDate(r.date),
-      all:     b.index_all    ? ((r.index_all    / b.index_all)    - 1) * 100 : 0,
-      food:    b.index_food   ? ((r.index_food   / b.index_food)   - 1) * 100 : 0,
-      nonfood: b.index_nonfood? ((r.index_nonfood/ b.index_nonfood)- 1) * 100 : 0,
-      ...catIds.reduce((acc, id) => {
-        const curr = r[`index_${id}`] as number;
-        const base = b[`index_${id}`] as number;
-        return { ...acc, [id]: base ? ((curr / base) - 1) * 100 : null };
-      }, {}),
-    }));
-  }, [data, viewMode, catIds]);
-
-  if (loading) return <PageSkeleton cards={2} />;
-
-  if (error) return (
-    <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: '#FAF8F4' }}>
-      <div className="max-w-md text-center">
-        <p className="text-red-500 font-medium mb-2">{isEn ? 'Error loading data.' : 'Error cargando datos.'}</p>
-        <p className="text-sm text-gray-500 mb-4">{isEn ? 'Data is updated daily. Try again later.' : 'Los datos se actualizan diariamente. Intenta de nuevo más tarde.'}</p>
-        <button onClick={() => window.location.reload()} className="px-4 py-2 rounded-lg border text-sm font-medium" style={{ borderColor: '#C65D3E', color: '#C65D3E' }}>
-          {isEn ? 'Retry' : 'Reintentar'}
-        </button>
-      </div>
-    </div>
-  );
-
-  if (!data || !data.series?.length) {
-    return (
-      <div className="min-h-screen py-10" style={{ backgroundColor: '#FAF8F4', backgroundImage: WATERMARK }}>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <nav className="text-sm text-gray-500 mb-6">
-            <Link href="/estadisticas" className="hover:underline">{isEn ? 'Statistics' : 'Estadísticas'}</Link>
-            {' / '}
-            <span className="text-gray-900 font-medium">{isEn ? 'Daily Prices' : 'Precios Diarios'}</span>
-          </nav>
-          <h1 className="text-3xl font-bold mb-6" style={{ color: '#1a1a1a' }}>
-            {isEn ? 'Daily Price Index' : 'Índice de Precios Diario'}
-          </h1>
-          <MethodologyBanner isEn={isEn} baseDateFallback={data?.metadata?.base_date ?? '2026-02-10'} />
-          <MethodologySection isEn={isEn} />
-        </div>
-      </div>
-    );
-  }
-
-  const n = data.series.length;
-  const cumPct = ((data.series[n - 1].index_all / 100) - 1) * 100;
-  const dailyAvgPct = (Math.pow(data.series[n - 1].index_all / 100, 1 / Math.max(n - 1, 1)) - 1) * 100;
-  const annualizedPct = dailyAvgPct * 365;
-
-  const viewModeLabels: Record<ViewMode, string> = isEn
-    ? { index: 'Index', daily_change: 'Daily var.', cumulative: 'Cumulative' }
-    : { index: 'Índice', daily_change: 'Var. diaria', cumulative: 'Acumulado' };
-
-  const yLabel = isEn
-    ? viewMode === 'index' ? `Index (${data.metadata.base_date} = 100)` : viewMode === 'daily_change' ? 'Daily change (%)' : 'Cumulative (%)'
-    : viewMode === 'index' ? `Índice (${data.metadata.base_date} = 100)` : viewMode === 'daily_change' ? 'Variación diaria (%)' : 'Variación acumulada (%)';
-
   return (
-    <div className="min-h-screen py-10" style={{ backgroundColor: '#FAF8F4', backgroundImage: WATERMARK }}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Breadcrumb */}
-        <nav className="text-sm text-gray-500 mb-6">
-          <Link href="/estadisticas" className="hover:underline">{isEn ? 'Statistics' : 'Estadísticas'}</Link>
-          {' / '}
-          <span className="text-gray-900 font-medium">{isEn ? 'Daily Prices' : 'Precios Diarios'}</span>
-        </nav>
-
-        {/* Header */}
-        <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-          <div>
-            <div className="flex items-center gap-3 mb-1">
-              <h1 className="text-3xl font-bold" style={{ color: '#1a1a1a' }}>
-                {isEn ? 'Daily Price Index' : 'Índice de Precios Diario'}
-              </h1>
-              <span className="px-3 py-1 rounded-full text-xs font-bold text-white" style={{ background: '#C65D3E' }}>
-                QHAWARINA BPP
-              </span>
-            </div>
-            <p className="text-sm text-gray-600">
-              {isEn ? 'Cavallo (MIT) method' : 'Metodología Cavallo (MIT)'} · {data.metadata.stores.join(', ')} · {data.metadata.n_products_approx.toLocaleString()}+ {isEn ? 'products' : 'productos'}
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="text-right mr-1">
-              <p className="text-xs text-gray-500">{isEn ? 'Updated' : 'Actualizado'}</p>
-              <p className="text-sm font-semibold text-gray-900">{data.latest.date}</p>
-            </div>
-            <CiteButton indicator={isEn ? 'Daily Price Index' : 'Índice de Precios Diario'} isEn={isEn} />
-            <ShareButton
-              title={isEn ? 'Daily Prices BPP — Qhawarina' : 'Precios Diarios BPP — Qhawarina'}
-              text={isEn
-                ? `Supermarket prices Peru: ${cumPct >= 0 ? '+' : ''}${cumPct.toFixed(2)}% cumulative | Qhawarina\nhttps://qhawarina.pe/estadisticas/precios-diarios`
-                : `Precios supermercados Perú: ${cumPct >= 0 ? '+' : ''}${cumPct.toFixed(2)}% acumulado | Qhawarina\nhttps://qhawarina.pe/estadisticas/precios-diarios`}
-            />
-            <EmbedWidget
-              path="/estadisticas/precios-diarios"
-              title={isEn ? 'Daily Prices BPP — Qhawarina' : 'Precios Diarios BPP — Qhawarina'}
-              height={700}
-            />
-          </div>
-        </div>
-
-        {/* Low data warning */}
-        {n < 30 && (
-          <div className="rounded-xl p-4 mb-6" style={{ background: '#FEF3C7', border: '1px solid #F59E0B' }}>
-            <p className="text-sm text-amber-800">
-              <strong>{n} {isEn ? 'days of data' : 'días de datos'}</strong>{' '}
-              {isEn
-                ? 'available. The series becomes statistically robust after 30 days. Data accumulates automatically each day.'
-                : 'disponibles. La serie se vuelve estadísticamente robusta a partir de 30 días. Los datos se acumulan automáticamente cada día.'}
-            </p>
-          </div>
+    <div className="relative">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" onMouseLeave={() => setHover(null)}
+        onMouseMove={e => pick(e.clientX, e.currentTarget)} onTouchStart={e => pick(e.touches[0].clientX, e.currentTarget)} onTouchMove={e => pick(e.touches[0].clientX, e.currentTarget)}>
+        {ticks.map(t => (
+          <g key={t}>
+            <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={t === 0 ? INK : '#DDD7CD'} strokeOpacity={t === 0 ? 0.55 : 1} />
+            <text x={L - 7} y={y(t) + 4} textAnchor="end" fontSize="11" fill={MUTED}>{sign(t)}</text>
+          </g>
+        ))}
+        {marks.map(({ p, i }) => (
+          <text key={p.date} x={x(i)} y={H - 6} textAnchor="middle" fontSize="11" fill={MUTED}>
+            {new Date(`${p.date}T12:00:00`).toLocaleDateString(loc, firsts.length >= 2 ? { month: 'short' } : { day: 'numeric', month: 'short' }).replace('.', '')}
+          </text>
+        ))}
+        {[...lines].sort((a, b) => Number(!!a.bold) - Number(!!b.bold)).map(l => (
+          <path key={l.name} d={l.points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ')} fill="none"
+            stroke={l.color} strokeWidth={l.bold ? 3 : 1.75} opacity={l.bold ? 1 : 0.75} strokeLinejoin="round" strokeLinecap="round" />
+        ))}
+        {ends.map(e => (
+          <text key={e.l.name} x={W - R + 8} y={e.y + 4} fontSize="11.5" fontWeight={e.l.bold ? 700 : 500} fill={e.l.color}>
+            {e.l.name} {sign(e.l.points[n - 1].v)}
+          </text>
+        ))}
+        {hover != null && (
+          <g pointerEvents="none">
+            <line x1={x(hover)} x2={x(hover)} y1={T} y2={H - B} stroke={INK} opacity="0.3" />
+            {lines.map(l => <circle key={l.name} cx={x(hover)} cy={y(l.points[hover].v)} r={l.bold ? 5 : 3.5} fill={PAPER} stroke={l.color} strokeWidth="2" />)}
+          </g>
         )}
-
-        {/* Hero chart */}
-        <div className="rounded-xl border p-6 mb-6" style={{ background: '#FFFCF7', borderColor: '#E8E4DF' }}>
-          {/* Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div className="flex gap-1">
-              {(['index', 'daily_change', 'cumulative'] as ViewMode[]).map(mode => (
-                <button
-                  key={mode}
-                  onClick={() => setViewMode(mode)}
-                  className="px-3 py-1.5 rounded-full text-xs font-semibold transition-all"
-                  style={{
-                    background: viewMode === mode ? '#C65D3E' : 'transparent',
-                    color: viewMode === mode ? 'white' : '#6b7280',
-                    border: `2px solid ${viewMode === mode ? '#C65D3E' : '#d6d3d1'}`,
-                  }}
-                >
-                  {viewModeLabels[mode]}
-                </button>
-              ))}
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setShowCategories(!showCategories)}
-                className="px-3 py-1.5 rounded-full text-xs font-semibold transition-all"
-                style={{
-                  background: showCategories ? '#2A9D8F' : 'transparent',
-                  color: showCategories ? 'white' : '#6b7280',
-                  border: `2px solid ${showCategories ? '#2A9D8F' : '#d6d3d1'}`,
-                }}
-              >
-                {showCategories
-                  ? (isEn ? 'Hide categories' : 'Ocultar categorías')
-                  : (isEn ? 'Show by category' : 'Ver por categoría')}
-              </button>
-              <ChartShareButton
-                url="https://qhawarina.pe/estadisticas/precios-diarios"
-                shareText={isEn
-                  ? `Supermarket prices Peru: ${cumPct >= 0 ? '+' : ''}${cumPct.toFixed(2)}% since ${data.metadata.base_date} — Qhawarina`
-                  : `Precios supermercados Perú: ${cumPct >= 0 ? '+' : ''}${cumPct.toFixed(2)}% desde ${data.metadata.base_date} — Qhawarina`}
-              />
-            </div>
-          </div>
-
-          <ResponsiveContainer width="100%" height={360}>
-            <LineChart data={chartData} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke={CHART_DEFAULTS.gridStroke} strokeWidth={CHART_DEFAULTS.gridStrokeWidth} />
-              <XAxis
-                dataKey="date"
-                tick={axisTickStyle}
-                stroke={CHART_DEFAULTS.axisStroke}
-                interval={Math.max(0, Math.floor(chartData.length / 8) - 1)}
-              />
-              <YAxis
-                tick={axisTickStyle}
-                stroke={CHART_DEFAULTS.axisStroke}
-                tickFormatter={v => viewMode === 'index' ? v.toFixed(1) : `${v.toFixed(2)}%`}
-                label={{ value: yLabel, angle: -90, position: 'insideLeft', style: { fontSize: 9, fill: CHART_DEFAULTS.axisStroke }, offset: 8 }}
-                width={55}
-                domain={['auto', 'auto']}
-              />
-              <Tooltip
-                contentStyle={tooltipContentStyle}
-                formatter={(v: any) => [
-                  viewMode === 'index' ? Number(v).toFixed(2) : `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(3)}%`,
-                ]}
-              />
-              {viewMode !== 'index' && <ReferenceLine y={0} stroke={CHART_DEFAULTS.axisStroke} strokeDasharray="4 2" />}
-              {/* Main 3 lines */}
-              <Line type="monotone" dataKey="all"     name={isEn ? 'All products' : 'Todos los productos'} stroke="#C65D3E" strokeWidth={2.5} dot={false} />
-              <Line type="monotone" dataKey="food"    name={isEn ? 'Food & beverages' : 'Alimentos y bebidas'} stroke="#2A9D8F" strokeWidth={2} dot={false} />
-              <Line type="monotone" dataKey="nonfood" name={isEn ? 'Non-food' : 'No alimentario'} stroke="#8B7355" strokeWidth={1.5} strokeDasharray="4 2" dot={false} />
-              {/* Category lines when toggled */}
-              {showCategories && catIds.map((id, i) => (
-                <Line
-                  key={id}
-                  type="monotone"
-                  dataKey={id}
-                  name={isEn ? data.categories[id].label_en : data.categories[id].label_es}
-                  stroke={CAT_COLORS[i % CAT_COLORS.length]}
-                  strokeWidth={1}
-                  strokeDasharray="3 2"
-                  dot={false}
-                  opacity={0.65}
-                />
-              ))}
-            </LineChart>
-          </ResponsiveContainer>
-          <p className="text-xs mt-2" style={{ color: CHART_DEFAULTS.axisStroke }}>
-            {isEn
-              ? `Source: Qhawarina / ${data.metadata.stores.join(' / ')} — Bilateral chain-linked Jevons index, base ${data.metadata.base_date} = 100.`
-              : `Fuente: Qhawarina / ${data.metadata.stores.join(' / ')} — Índice Jevons bilateral chain-linked, base ${data.metadata.base_date} = 100.`}
-          </p>
-        </div>
-
-        {/* KPI cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-          {[
-            {
-              label: isEn ? 'Current index' : 'Índice actual',
-              value: data.latest.index_all?.toFixed(2),
-              sub: `base ${data.metadata.base_date} = 100`,
-              color: '#C65D3E',
-            },
-            {
-              label: isEn ? 'Last session' : 'Última sesión',
-              value: `${(data.latest.var_all ?? 0) >= 0 ? '+' : ''}${(data.latest.var_all ?? 0).toFixed(3)}%`,
-              sub: isEn ? 'daily change' : 'variación diaria',
-              color: (data.latest.var_all ?? 0) >= 0 ? '#9B2226' : '#2A9D8F',
-            },
-            {
-              label: isEn ? 'Cumulative' : 'Acumulado',
-              value: `${cumPct >= 0 ? '+' : ''}${cumPct.toFixed(2)}%`,
-              sub: isEn ? `since ${data.metadata.base_date}` : `desde ${data.metadata.base_date}`,
-              color: cumPct >= 0 ? '#9B2226' : '#2A9D8F',
-            },
-            {
-              label: isEn ? 'Annualized pace' : 'Ritmo anualizado',
-              value: `${annualizedPct >= 0 ? '+' : ''}${annualizedPct.toFixed(1)}%`,
-              sub: isEn ? 'if current pace continues' : 'si ritmo actual continúa',
-              color: annualizedPct >= 0 ? '#D4956A' : '#2A9D8F',
-            },
-          ].map((card, i) => (
-            <div key={i} className="rounded-xl border p-4" style={{ background: '#FFFCF7', borderColor: '#E8E4DF' }}>
-              <p className="text-xs text-gray-500 mb-1">{card.label}</p>
-              <p className="text-2xl font-bold" style={{ color: card.color }}>{card.value}</p>
-              <p className="text-xs text-gray-400 mt-0.5">{card.sub}</p>
+      </svg>
+      {hover != null && (
+        <div className="absolute pointer-events-none rounded-lg px-3 py-2 text-xs shadow-md"
+          style={{ left: `${(x(hover) / W) * 100}%`, top: 6, transform: `translateX(${x(hover) > W * 0.5 ? '-108%' : '12px'})`, background: PAPER, border: `1px solid ${RULE}`, color: INK }}>
+          <div className="mb-1" style={{ color: MUTED }}>{new Date(`${pts[hover].date}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'long' })}</div>
+          {lines.map(l => (
+            <div key={l.name} className="flex justify-between gap-4">
+              <span style={{ color: l.color, fontWeight: l.bold ? 700 : 500 }}>{l.name}</span>
+              <span className="tabular-nums font-semibold">{sign(l.points[hover].v)}</span>
             </div>
           ))}
         </div>
-
-        {/* Category movers bar chart */}
-        {data.latest.top_movers && data.latest.top_movers.length > 0 && (
-          <div className="rounded-xl border p-6 mb-6" style={{ background: '#FFFCF7', borderColor: '#E8E4DF' }}>
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-semibold" style={{ color: '#1a1a1a' }}>
-                {isEn ? 'Daily change by category' : 'Variación diaria por categoría'}
-              </h3>
-              <ChartShareButton
-                url="https://qhawarina.pe/estadisticas/precios-diarios"
-                shareText={(() => {
-                  const top = data.latest.top_movers?.[0];
-                  return isEn
-                    ? `Supermarket prices Peru (today): ${top ? `${top.label_en} ${top.var >= 0 ? '+' : ''}${top.var.toFixed(2)}%` : cumPct.toFixed(2) + '% cumulative'} — Qhawarina`
-                    : `Precios supermercados Perú (hoy): ${top ? `${top.label_es} ${top.var >= 0 ? '+' : ''}${top.var.toFixed(2)}%` : cumPct.toFixed(2) + '% acumulado'} — Qhawarina`;
-                })()}
-              />
-            </div>
-            <ResponsiveContainer width="100%" height={220}>
-              <BarChart
-                layout="vertical"
-                data={[...data.latest.top_movers]
-                  .sort((a, b) => b.var - a.var)
-                  .map(m => ({ name: isEn ? m.label_en : m.label_es, var: m.var }))}
-                margin={{ top: 4, right: 50, left: 110, bottom: 4 }}
-              >
-                <CartesianGrid strokeDasharray="3 3" stroke={CHART_DEFAULTS.gridStroke} strokeWidth={CHART_DEFAULTS.gridStrokeWidth} horizontal={false} />
-                <XAxis
-                  type="number"
-                  tick={axisTickStyle}
-                  stroke={CHART_DEFAULTS.axisStroke}
-                  tickFormatter={v => `${v > 0 ? '+' : ''}${v.toFixed(2)}%`}
-                />
-                <YAxis type="category" dataKey="name" tick={axisTickStyle} stroke={CHART_DEFAULTS.axisStroke} width={105} />
-                <Tooltip
-                  contentStyle={tooltipContentStyle}
-                  formatter={(v: any) => [`${Number(v) > 0 ? '+' : ''}${Number(v).toFixed(3)}%`, isEn ? 'Daily change' : 'Variación diaria']}
-                />
-                <ReferenceLine x={0} stroke={CHART_DEFAULTS.axisStroke} />
-                <Bar dataKey="var" radius={[0, 3, 3, 0]}>
-                  {[...data.latest.top_movers]
-                    .sort((a, b) => b.var - a.var)
-                    .map((entry, i) => (
-                      <Cell key={i} fill={entry.var >= 0 ? '#C65D3E' : '#2A9D8F'} />
-                    ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-            <p className="text-xs mt-1" style={{ color: CHART_DEFAULTS.axisStroke }}>
-              {isEn ? 'Terracotta = price increase · Teal = price decrease' : 'Terra = alza de precio · Verde azulado = baja de precio'}
-            </p>
-          </div>
-        )}
-
-        {/* Category breakdown cards */}
-        {data.categories && Object.keys(data.categories).length > 0 && (
-          <div className="rounded-xl border p-5 mb-6" style={{ background: '#FFFCF7', borderColor: '#E8E4DF' }}>
-            <h3 className="text-base font-semibold mb-4" style={{ color: '#1a1a1a' }}>
-              {isEn ? 'Index by Category (latest day)' : 'Índice por Categoría (último día)'}
-            </h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              {Object.entries(data.categories).map(([catId, meta]) => {
-                const latestRecord = data.series[data.series.length - 1];
-                const idx = latestRecord[`index_${catId}`] as number;
-                const change = idx - 100;
-                // Terracotta border for inflation, teal for deflation
-                const borderColor = change >= 0 ? '#C65D3E' : '#2A9D8F';
-                return (
-                  <div
-                    key={catId}
-                    className="flex items-center gap-2 p-3 rounded-lg"
-                    style={{ background: '#FAF8F4', borderLeft: `3px solid ${borderColor}`, border: `1px solid #E8E4DF`, borderLeftWidth: 3, borderLeftColor: borderColor }}
-                  >
-                    <div className="flex-1 min-w-0">
-                      <p className="text-xs font-medium text-gray-700 truncate">
-                        {isEn ? meta.label_en : meta.label_es}
-                      </p>
-                      <p className="text-sm font-bold" style={{ color: change >= 0 ? '#C65D3E' : '#2A9D8F' }}>
-                        {idx?.toFixed(2)}
-                        <span className="ml-1 text-xs font-normal">
-                          ({change >= 0 ? '+' : ''}{change?.toFixed(2)}%)
-                        </span>
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        <MethodologySection isEn={isEn} />
-      </div>
+      )}
     </div>
   );
 }
 
-function MethodologyBanner({ isEn, baseDateFallback }: { isEn: boolean; baseDateFallback: string }) {
-  return (
-    <div className="rounded-xl p-6 mb-6" style={{ background: '#FFFCF7', borderLeft: '4px solid #C65D3E', border: '1px solid #E8E4DF' }}>
-      <h2 className="text-lg font-bold mb-2" style={{ color: '#C65D3E' }}>
-        Qhawarina BPP — Billion Prices Project para Perú
-      </h2>
-      <p className="text-sm text-gray-700 mb-4">
-        {isEn
-          ? <>First daily price index for Peru, based on the methodology of <strong>Alberto Cavallo (MIT)</strong>. We collect prices of 42,000+ products at Plaza Vea, Metro and Wong every day and build a bilateral chain-linked Jevons index.</>
-          : <>Primer índice de precios diario para Perú, basado en la metodología de <strong>Alberto Cavallo (MIT)</strong>. Recopilamos precios de 42,000+ productos en Plaza Vea, Metro y Wong cada día y construimos un índice Jevons bilateral chain-linked.</>}
-      </p>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        {[
-          { label: isEn ? 'Products' : 'Productos', value: '42,000+' },
-          { label: isEn ? 'Stores' : 'Tiendas', value: isEn ? '3 chains' : '3 cadenas' },
-          { label: isEn ? 'Method' : 'Método', value: 'Jevons BPP' },
-          { label: isEn ? 'Frequency' : 'Frecuencia', value: isEn ? 'Daily' : 'Diaria' },
-        ].map(item => (
-          <div key={item.label} className="rounded-lg p-3 text-center" style={{ background: '#FAF8F4', border: '1px solid #E8E4DF' }}>
-            <p className="text-xl font-bold" style={{ color: '#C65D3E' }}>{item.value}</p>
-            <p className="text-xs text-gray-500">{item.label}</p>
-          </div>
-        ))}
-      </div>
-      <div className="mt-4 rounded-lg px-4 py-3" style={{ background: '#FEF3C7', border: '1px solid #F59E0B' }}>
-        <p className="text-sm text-amber-800">
-          {isEn
-            ? <>The index started on <strong>{baseDateFallback}</strong>. Needs at least 30 days of data to be statistically significant. Scraper runs daily at 07:00 AM.</>
-            : <>El índice comenzó el <strong>{baseDateFallback}</strong>. Necesitamos al menos 30 días para que la serie sea estadísticamente significativa. El scraper corre diariamente a las 07:00 AM.</>}
-        </p>
-      </div>
+export default function PreciosSupermercadosPage() {
+  const isEn = useLocale() === 'en';
+  const loc = isEn ? 'en-US' : 'es-PE';
+  const [data, setData] = useState<Data | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [range, setRange] = useState<Range>('90');
+  const [catRange, setCatRange] = useState<Range>('30');
+
+  useEffect(() => {
+    fetch(`/assets/data/daily_price_index.json?v=${new Date().toISOString().slice(0, 13)}`)
+      .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((d: Data) => { if (!d?.series?.length) throw new Error('shape'); setData(d); })
+      .catch(() => setFailed(true));
+  }, []);
+
+  const nf = useMemo(() => new Intl.NumberFormat(isEn ? 'en-US' : 'es', { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'exceptZero' }), [isEn]);
+  const pct = (v: number | null) => (v == null || !Number.isFinite(v) ? '—' : `${nf.format(v).replace('-', '−')}%`);
+
+  if (failed) return (
+    <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: '#FAF8F4' }}>
+      <p className="text-red-500 font-medium">{isEn ? 'Error loading data.' : 'Error cargando datos.'}</p>
     </div>
   );
-}
+  if (!data) return <PageSkeleton cards={2} />;
 
-function MethodologySection({ isEn }: { isEn: boolean }) {
+  const s = data.series;
+  const last = s[s.length - 1];
+  const back = (days: Range) => (days === 'all' ? s[0] : s[Math.max(0, s.length - 1 - Number(days))]);
+  const chg = (key: string, days: Range) => {
+    const a = back(days)[key], b = last[key];
+    return typeof a === 'number' && typeof b === 'number' && a > 0 ? 100 * (b / a - 1) : null;
+  };
+  const cut = range === 'all' ? s : s.slice(-(Number(range) + 1));
+  const line = (key: string) => cut.map(p => ({ date: p.date, v: 100 * (p[key] / cut[0][key] - 1) }));
+  const asOf = new Date(`${last.date}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+  const m30 = chg('index_all', '30') ?? 0;
+  const rangeLabel = (r: Range) => r === 'all' ? (isEn ? 'Since February' : 'Desde febrero') : (isEn ? `${r} days` : `${r} días`);
+  const cats = Object.entries(data.categories)
+    .map(([k, c]) => ({ key: k, name: isEn ? c.label_en : c.label_es, v: chg(`index_${k}`, catRange) }))
+    .filter(c => c.v != null)
+    .sort((a, b) => (b.v as number) - (a.v as number));
+  const catMax = Math.max(...cats.map(c => Math.abs(c.v as number)), 0.5);
+  const nProducts = data.latest.n_products_today ?? last.n_matched ?? null;
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div className="rounded-xl p-5" style={{ background: '#FFFCF7', borderLeft: '3px solid #C65D3E', border: '1px solid #E8E4DF' }}>
-        <h3 className="text-sm font-semibold mb-3" style={{ color: '#C65D3E' }}>
-          {isEn ? 'Methodology' : 'Metodología'}
-        </h3>
-        <div className="space-y-3 text-xs text-gray-700">
-          <div>
-            <p className="font-semibold">{isEn ? '1. Price collection' : '1. Recopilación de precios'}</p>
-            <p className="text-gray-500">{isEn ? '42,000+ products from Plaza Vea, Metro and Wong scraped via the VTEX API each business day.' : '42,000+ productos de Plaza Vea, Metro y Wong scrapeados via API VTEX cada día hábil.'}</p>
-          </div>
-          <div>
-            <p className="font-semibold">{isEn ? '2. Bilateral Jevons index' : '2. Índice Jevons bilateral'}</p>
-            <p className="text-gray-500">
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen pb-14" style={{ backgroundColor: '#FAF8F4', color: INK }}>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+          <nav className="text-sm mb-8" style={{ color: MUTED }}>
+            <Link href="/estadisticas" className="hover:underline">{isEn ? 'Statistics' : 'Estadísticas'}</Link>
+          </nav>
+
+          <motion.header initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE }} className="mb-10">
+            <span className="text-xs tracking-[0.18em] uppercase font-semibold" style={{ color: TERRA, fontFamily: MONO }}>
+              {isEn ? 'Qhawarina · Supermarket prices' : 'Qhawarina · Precios en supermercados'}
+            </span>
+            <h1 className="text-3xl sm:text-4xl mt-3 mb-2 text-balance" style={{ fontFamily: SERIF }}>
+              {isEn ? 'How are shelf prices moving?' : '¿Cómo se mueven los precios de góndola?'}
+            </h1>
+            <div className="leading-none my-3" style={{ fontFamily: SERIF, fontSize: 'clamp(4rem, 13vw, 7.5rem)', color: m30 >= 0 ? TERRA : TEAL_TEXT, letterSpacing: '-0.02em' }}>
+              {pct(chg('index_all', '30'))}
+            </div>
+            <p className="text-base max-w-2xl" style={{ color: '#4A4E5C' }}>
               {isEn
-                ? <>Geometric mean of price ratios per consecutive day pair: <code className="bg-gray-100 px-1 rounded">exp(mean(log(p_t/p_t-1)))</code></>
-                : <>Media geométrica de ratios de precio entre pares de días consecutivos: <code className="bg-gray-100 px-1 rounded">exp(mean(log(p_t/p_t-1)))</code></>}
+                ? `Change in the last 30 days of the prices of the same products at ${data.metadata.stores.join(', ')}, as of ${asOf}.`
+                : `Variación en los últimos 30 días de los precios de los mismos productos en ${data.metadata.stores.join(', ')}, al ${asOf}.`}
+              {nProducts ? (isEn ? ` ${nProducts.toLocaleString('en-US')} products compared today.` : ` ${nProducts.toLocaleString('es-PE')} productos comparados hoy.`) : ''}
             </p>
-          </div>
-          <div>
-            <p className="font-semibold">{isEn ? '3. Outlier filter' : '3. Filtro de outliers'}</p>
-            <p className="text-gray-500">{isEn ? 'Ratios outside [0.5, 2.0] excluded to remove errors and extreme promotions.' : 'Ratios fuera de [0.5, 2.0] excluidos para eliminar errores y promociones extremas.'}</p>
-          </div>
-          <div>
-            <p className="font-semibold">{isEn ? '4. Chain-linking' : '4. Chain-linking'}</p>
-            <p className="text-gray-500">{isEn ? <>Daily indices chained multiplicatively: Index_t = Index_t-1 × Jevons_t</> : <>Índices diarios encadenados multiplicativamente: Index_t = Index_t-1 × Jevons_t</>}</p>
-          </div>
-        </div>
-      </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-px mt-6 rounded-2xl overflow-hidden" style={{ background: RULE, border: `1px solid ${RULE}` }}>
+              {[
+                { k: isEn ? 'Last 7 days' : 'Últimos 7 días', v: chg('index_all', '7') },
+                { k: isEn ? 'Food, 30 days' : 'Alimentos, 30 días', v: chg('index_food', '30') },
+                { k: isEn ? 'Non-food, 30 days' : 'No alimentos, 30 días', v: chg('index_nonfood', '30') },
+                { k: isEn ? 'Since February' : 'Desde febrero', v: chg('index_all', 'all') },
+              ].map(c => (
+                <div key={c.k} className="px-4 py-3" style={{ background: PAPER }}>
+                  <div className="text-[11px] uppercase tracking-wide mb-1" style={{ color: MUTED }}>{c.k}</div>
+                  <div className="text-xl font-bold tabular-nums" style={{ color: (c.v ?? 0) >= 0 ? TERRA : TEAL_TEXT }}>{pct(c.v)}</div>
+                </div>
+              ))}
+            </div>
+          </motion.header>
 
-      <div className="rounded-xl p-5" style={{ background: '#FFFCF7', border: '1px solid #E8E4DF', borderLeft: '3px solid #E8E4DF' }}>
-        <h3 className="text-sm font-semibold text-gray-700 mb-3">
-          {isEn ? 'Academic reference' : 'Referencia académica'}
-        </h3>
-        <div className="rounded-lg p-3 mb-3" style={{ background: '#FAF8F4', border: '1px solid #E8E4DF' }}>
-          <p className="text-sm font-semibold" style={{ color: '#1a1a1a' }}>Billion Prices Project (BPP)</p>
-          <p className="text-xs text-gray-600">Alberto Cavallo &amp; Roberto Rigobon (MIT)</p>
-          <p className="text-xs text-gray-500 mt-1">
-            &ldquo;The Billion Prices Project: Using Online Prices for Measurement and Research&rdquo;
-            <br />Journal of Economic Perspectives, 2016.
-          </p>
-        </div>
-        <p className="text-xs text-gray-600 mb-3">
-          {isEn
-            ? <>The BPP covers 22 countries and has shown that online prices lead the official CPI by <strong>2–4 weeks</strong>. Qhawarina applies this methodology to the Peruvian market for the first time.</>
-            : <>El BPP cubre 22 países y ha demostrado que los precios online adelantan al IPC oficial por <strong>2-4 semanas</strong>. Qhawarina aplica esta metodología al mercado peruano por primera vez.</>}
-        </p>
-        <div className="flex gap-3 text-xs flex-wrap">
-          <Link href="/estadisticas/inflacion" className="font-medium hover:underline" style={{ color: '#C65D3E' }}>
-            {isEn ? 'Inflation nowcast →' : 'Nowcast inflación →'}
-          </Link>
-          <Link href="/estadisticas/inflacion/categorias" className="font-medium hover:underline" style={{ color: '#C65D3E' }}>
-            {isEn ? 'Official CPI →' : 'IPC oficial →'}
-          </Link>
-          <Link href="/datos" className="font-medium hover:underline" style={{ color: '#C65D3E' }}>
-            {isEn ? 'Download data →' : 'Descargar datos →'}
-          </Link>
+          <section className="mb-10">
+            <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+              <div>
+                <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'Food and everything else' : 'Alimentos y todo lo demás'}</h2>
+                <p className="text-sm" style={{ color: MUTED }}>{isEn ? 'Cumulative change of shelf prices in the window chosen.' : 'Variación acumulada de los precios de góndola en el periodo elegido.'}</p>
+              </div>
+              <div className="flex gap-1.5">
+                {(['30', '90', 'all'] as Range[]).map(k => (
+                  <button key={k} onClick={() => setRange(k)} className="px-3 py-1.5 rounded-full text-xs font-semibold transition-all"
+                    style={{ background: range === k ? INK : 'transparent', color: range === k ? 'white' : INK, border: `1px solid ${range === k ? INK : RULE}` }}>{rangeLabel(k)}</button>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-3xl p-5 sm:p-7" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+              <ChangeChart loc={loc} lines={[
+                { name: isEn ? 'All' : 'Total', color: TERRA, bold: true, points: line('index_all') },
+                { name: isEn ? 'Food' : 'Alimentos', color: '#C9922E', points: line('index_food') },
+                { name: isEn ? 'Non-food' : 'No alimentos', color: '#4A7C8C', points: line('index_nonfood') },
+              ]} />
+            </div>
+          </section>
+
+          <section className="mb-10">
+            <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+              <div>
+                <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'By category' : 'Por categoría'}</h2>
+                <p className="text-sm" style={{ color: MUTED }}>{isEn ? 'Which shelves got more expensive and which got cheaper.' : 'Qué góndolas se encarecieron y cuáles se abarataron.'}</p>
+              </div>
+              <div className="flex gap-1.5">
+                {(['7', '30', 'all'] as Range[]).map(k => (
+                  <button key={k} onClick={() => setCatRange(k)} className="px-3 py-1.5 rounded-full text-xs font-semibold transition-all"
+                    style={{ background: catRange === k ? INK : 'transparent', color: catRange === k ? 'white' : INK, border: `1px solid ${catRange === k ? INK : RULE}` }}>{rangeLabel(k)}</button>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-3xl overflow-hidden" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+              {cats.map((c, i) => (
+                <motion.div key={c.key} layout transition={{ duration: 0.3 }}
+                  className="grid grid-cols-[1fr,4.5rem] sm:grid-cols-[14rem,1fr,4.5rem] items-center gap-3 px-5 sm:px-7 py-2.5" style={{ borderTop: i ? `1px solid ${RULE}` : undefined }}>
+                  <span className="font-semibold">{c.name}</span>
+                  <div className="hidden sm:block relative h-5">
+                    <div className="absolute inset-y-0 left-1/2 w-px" style={{ background: INK, opacity: 0.5 }} />
+                    <div className="absolute inset-y-1 rounded" style={{ background: (c.v as number) >= 0 ? TERRA : TEAL, width: `${(Math.abs(c.v as number) / catMax) * 50}%`, ...((c.v as number) >= 0 ? { left: '50%' } : { right: '50%' }) }} />
+                  </div>
+                  <span className="text-right tabular-nums font-bold" style={{ color: (c.v as number) >= 0 ? TERRA : TEAL_TEXT }}>{pct(c.v)}</span>
+                </motion.div>
+              ))}
+            </div>
+          </section>
+
+          <section className="pt-8" style={{ borderTop: `1px solid ${RULE}` }}>
+            <h2 className="text-2xl mb-3" style={{ fontFamily: SERIF }}>{isEn ? 'What this index is, and what it is not' : 'Qué es este índice, y qué no es'}</h2>
+            <p className="leading-relaxed max-w-2xl mb-3" style={{ color: '#4A4E5C' }}>
+              {isEn
+                ? 'Every day we record the online price of the products sold by three supermarket chains and compare each product with itself from one day to the next. Categories are combined with the weight they have in the consumer price index. Promotions are included, so the index moves with discount campaigns.'
+                : 'Cada día registramos el precio en línea de los productos de tres cadenas de supermercados y comparamos cada producto consigo mismo de un día al siguiente. Las categorías se combinan con el peso que tienen en el índice de precios al consumidor. Las promociones están incluidas, así que el índice se mueve con las campañas de descuento.'}
+            </p>
+            <p className="leading-relaxed max-w-2xl mb-5" style={{ color: '#4A4E5C' }}>
+              {isEn
+                ? 'It is not a measure of inflation. Supermarkets are a small part of what Lima households buy, and in our own comparison this index has not followed the official CPI. For inflation, see the real-time CPI.'
+                : 'No es una medida de inflación. Los supermercados son una parte pequeña de lo que compran los hogares de Lima, y en nuestra propia comparación este índice no ha seguido al IPC oficial. Para la inflación, mira el IPC en tiempo real.'}
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link href="/estadisticas/inflacion/tiempo-real" className="text-sm px-4 py-2 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
+                {isEn ? 'Real-time CPI' : 'IPC en tiempo real'}
+              </Link>
+              <Link href="/estadisticas/precios-diarios/mayoristas" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
+                {isEn ? 'Wholesale prices' : 'Precios mayoristas'}
+              </Link>
+              <a href="/assets/data/daily_price_index.json" download className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
+                {isEn ? 'Download the data' : 'Descargar los datos'}
+              </a>
+              <Link href="/precios" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
+                {isEn ? 'Compare products' : 'Comparar productos'}
+              </Link>
+            </div>
+          </section>
         </div>
       </div>
-    </div>
+    </MotionConfig>
   );
 }

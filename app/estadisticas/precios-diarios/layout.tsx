@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 export const metadata: Metadata = {
-  title: 'Daily Prices / Precios Diarios BPP | Qhawarina',
-  description: 'Daily Jevons price index from Peruvian supermarkets (Plaza Vea, Metro, Wong). 42,000+ products. / Índice Jevons diario de supermercados peruanos. Más de 42,000 productos.',
+  title: 'Supermarket prices / Precios en supermercados | Qhawarina',
+  description: 'Daily index of shelf prices at Peruvian supermarkets (Plaza Vea, Metro, Wong), by category. / Índice diario de precios de góndola en supermercados peruanos, por categoría.',
   openGraph: {
     images: [{ url: '/og-default.png', width: 1200, height: 630 }],
   },
