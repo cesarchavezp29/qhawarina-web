@@ -247,7 +247,7 @@ export default function PreciosSupermercadosPage() {
                 {isEn ? 'Download the data' : 'Descargar los datos'}
               </a>
               <Link href="/precios" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
-                {isEn ? 'Compare products' : 'Comparar productos'}
+                {isEn ? 'Every product' : 'Todos los productos'}
               </Link>
             </div>
           </section>

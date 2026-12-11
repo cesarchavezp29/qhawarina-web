@@ -1,405 +1,329 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import Link from 'next/link';
 import { useLocale } from 'next-intl';
-import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
-  ResponsiveContainer, ReferenceLine, Legend,
-} from 'recharts';
+import PageSkeleton from '../components/PageSkeleton';
 
-// ── Design tokens ──────────────────────────────────────────────────────────
-const TERRA    = '#C65D3E';
-const TEAL     = '#2A9D8F';
-const CARD_BG  = '#FFFCF7';
-const BORDER   = 'rgba(120,113,108,0.18)';
-const INK      = '#2D3142';
-const INK3     = '#78716c';
-
-const COLORS = ['#C65D3E', '#2A9D8F', '#6366f1', '#d97706', '#0891b2', '#65a30d'];
-
-const STORE_LABELS: Record<string, string> = {
-  plazavea: 'Plaza Vea',
-  metro:    'Metro',
-  wong:     'Wong',
-};
-
-const CATEGORIES_ES: Record<string, string> = {
-  carnes:          '🥩 Carnes',
-  frutas:          '🍎 Frutas',
-  verduras:        '🥦 Verduras',
-  lacteos:         '🥛 Lácteos',
-  huevos:          '🥚 Huevos',
-  pan_harinas:     '🍞 Pan y Harinas',
-  arroz_cereales:  '🌾 Arroz y Cereales',
-  bebidas:         '🥤 Bebidas',
-  aceites_grasas:  '🫙 Aceites',
-  pescados_mariscos:'🐟 Pescados',
-  azucar_dulces:   '🍬 Azúcar y Dulces',
-  limpieza:        '🧹 Limpieza',
-  cuidado_personal:'🧴 Cuidado Personal',
-  other:           '📦 Otros',
-};
-const CATEGORIES_EN: Record<string, string> = {
-  carnes:          '🥩 Meats',
-  frutas:          '🍎 Fruits',
-  verduras:        '🥦 Vegetables',
-  lacteos:         '🥛 Dairy',
-  huevos:          '🥚 Eggs',
-  pan_harinas:     '🍞 Bread & Flour',
-  arroz_cereales:  '🌾 Rice & Grains',
-  bebidas:         '🥤 Beverages',
-  aceites_grasas:  '🫙 Oils & Fats',
-  pescados_mariscos:'🐟 Fish & Seafood',
-  azucar_dulces:   '🍬 Sugar & Sweets',
-  limpieza:        '🧹 Cleaning',
-  cuidado_personal:'🧴 Personal Care',
-  other:           '📦 Other',
-};
-
-interface Product {
-  id: string;
-  sku: string;
-  store: string;
-  name: string;
-  brand: string;
-  category: string;
-  price: number;
-  change: number | null;
+/* Catalogue row, as written by build_supermarket_products.py */
+type Row = [id: string, store: number, name: string, brand: string, category: number, price: number,
+  c7: number | null, c30: number | null, cAll: number | null, firstSeen: number];
+interface Data {
+  metadata: { first_date: string; last_date: string; n_products: number; shards: number };
+  stores: string[]; categories: string[]; dates: string[]; rows: Row[];
 }
+type Run = [number, number | null];
+type SortKey = 'name' | 'price' | 'c7' | 'c30';
 
-interface PricePoint { date: string; price: number }
+const INK = '#2D3142', TERRA = '#C65D3E', TEAL_TEXT = '#1F776C', RULE = '#E8E4DF', MUTED = '#6B665D', PAPER = '#FFFCF7';
+const SERIF = 'var(--font-serif, Georgia, serif)';
+const MONO = 'var(--font-mono, ui-monospace, monospace)';
+const PAGE = 100;
+const STORES: Record<string, { label: string; color: string }> = {
+  plazavea: { label: 'Plaza Vea', color: '#C65D3E' },
+  metro: { label: 'Metro', color: '#C9922E' },
+  wong: { label: 'Wong', color: '#2A9D8F' },
+};
+const CATS: Record<string, { es: string; en: string }> = {
+  aceites_grasas: { es: 'Aceites y grasas', en: 'Oils and fats' },
+  arroz_cereales: { es: 'Arroz y cereales', en: 'Rice and cereals' },
+  azucar_dulces: { es: 'Azúcar y dulces', en: 'Sugar and sweets' },
+  bebidas: { es: 'Bebidas', en: 'Beverages' },
+  carnes: { es: 'Carnes', en: 'Meat' },
+  cuidado_personal: { es: 'Cuidado personal', en: 'Personal care' },
+  frutas: { es: 'Frutas', en: 'Fruit' },
+  huevos: { es: 'Huevos', en: 'Eggs' },
+  lacteos: { es: 'Lácteos', en: 'Dairy' },
+  limpieza: { es: 'Limpieza', en: 'Cleaning' },
+  pan_harinas: { es: 'Pan y harinas', en: 'Bread and flour' },
+  pescados_mariscos: { es: 'Pescados y mariscos', en: 'Fish and seafood' },
+  verduras: { es: 'Verduras', en: 'Vegetables' },
+  other: { es: 'Otros', en: 'Other' },
+};
+const plain = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const shardOf = (id: string, n: number) => { let t = 0; for (let i = 0; i < id.length; i++) t += id.charCodeAt(i); return t % n; };
 
-// ── Debounce hook ─────────────────────────────────────────────────────────
-function useDebounce<T>(value: T, delay: number): T {
-  const [debouncedValue, setDebouncedValue] = useState(value);
-  useEffect(() => {
-    const handler = setTimeout(() => setDebouncedValue(value), delay);
-    return () => clearTimeout(handler);
-  }, [value, delay]);
-  return debouncedValue;
-}
-
-// ── Custom tooltip ─────────────────────────────────────────────────────────
-function PriceTooltip({ active, payload, label }: any) {
-  if (!active || !payload?.length) return null;
+/* Shelf price over time. Prices move in steps, so the line is drawn as steps; gaps are days off the shelf. */
+function StepChart({ runs, dates, loc, color }: { runs: Run[]; dates: string[]; loc: string; color: string }) {
+  const [hover, setHover] = useState<number | null>(null);
+  const W = 760, H = 230, L = 46, R = 74, T = 12, B = 24;
+  const i0 = runs[0][0], i1 = dates.length - 1;
+  const priced = runs.filter(r => r[1] != null) as [number, number][];
+  const hiRaw = Math.max(...priced.map(r => r[1]));
+  const stepSize = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(st => hiRaw / st <= 5) ?? 2000;
+  const hi = Math.ceil(hiRaw / stepSize) * stepSize;
+  const t0 = Date.parse(dates[i0]), t1 = Date.parse(dates[i1]);
+  const xi = (i: number) => L + ((Date.parse(dates[i]) - t0) / Math.max(t1 - t0, 1)) * (W - L - R);
+  const y = (v: number) => T + (1 - v / hi) * (H - T - B);
+  let d = '';
+  runs.forEach((r, k) => {
+    if (r[1] == null) return;
+    const end = k + 1 < runs.length ? runs[k + 1][0] : i1;
+    const joined = k > 0 && runs[k - 1][1] != null;
+    d += `${joined ? 'L' : 'M'}${xi(r[0]).toFixed(1)},${y(r[1]).toFixed(1)} L${xi(end).toFixed(1)},${y(r[1]).toFixed(1)} `;
+  });
+  const priceAt = (i: number) => { let v: number | null = null; for (const r of runs) { if (r[0] <= i) v = r[1]; else break; } return v; };
+  const last = priced[priced.length - 1][1];
+  const ticks: number[] = []; for (let t = 0; t <= hi + 1e-9; t += stepSize) ticks.push(t);
+  const months: number[] = [];
+  for (let i = i0 + 1; i <= i1; i++) if (dates[i].slice(0, 7) !== dates[i - 1].slice(0, 7)) months.push(i);
+  const marks = months.filter((_, k) => k % Math.max(1, Math.ceil(months.length / 10)) === 0);
+  const money = (v: number) => v.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pick = (cx: number, el: SVGSVGElement) => {
+    const bx = el.getBoundingClientRect();
+    const px = ((cx - bx.left) / bx.width) * W;
+    let best = i0, gap = Infinity;
+    for (let i = i0; i <= i1; i++) { const g = Math.abs(xi(i) - px); if (g < gap) { gap = g; best = i; } }
+    setHover(best);
+  };
+  const hv = hover != null ? priceAt(hover) : null;
   return (
-    <div style={{
-      background: CARD_BG, border: `1px solid ${BORDER}`,
-      borderRadius: 10, padding: '10px 14px', fontSize: 13,
-    }}>
-      <div style={{ color: INK3, marginBottom: 4, fontSize: 11 }}>{label}</div>
-      {payload.map((p: any) => (
-        <div key={p.dataKey} style={{ color: p.stroke, fontWeight: 600 }}>
-          {p.name}: S/ {p.value?.toFixed(2)}
+    <div className="relative">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" onMouseLeave={() => setHover(null)}
+        onMouseMove={e => pick(e.clientX, e.currentTarget)} onTouchStart={e => pick(e.touches[0].clientX, e.currentTarget)} onTouchMove={e => pick(e.touches[0].clientX, e.currentTarget)}>
+        {ticks.map(t => (
+          <g key={t}>
+            <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={t === 0 ? INK : '#DDD7CD'} strokeOpacity={t === 0 ? 0.55 : 1} />
+            <text x={L - 7} y={y(t) + 4} textAnchor="end" fontSize="11" fill={MUTED}>{t}</text>
+          </g>
+        ))}
+        {marks.map(i => (
+          <text key={i} x={xi(i)} y={H - 6} textAnchor="middle" fontSize="11" fill={MUTED}>
+            {new Date(`${dates[i]}T12:00:00`).toLocaleDateString(loc, { month: 'short' }).replace('.', '')}
+          </text>
+        ))}
+        <path d={d} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+        <circle cx={xi(i1)} cy={y(last)} r="4.5" fill={color} stroke={PAPER} strokeWidth="2" />
+        {hover == null && <text x={xi(i1) + 9} y={y(last) + 4} fontSize="13" fontWeight="700" fill={INK}>S/ {money(last)}</text>}
+        {hover != null && <g pointerEvents="none"><line x1={xi(hover)} x2={xi(hover)} y1={T} y2={H - B} stroke={INK} opacity="0.3" />
+          {hv != null && <circle cx={xi(hover)} cy={y(hv)} r="5" fill={PAPER} stroke={color} strokeWidth="2.5" />}</g>}
+      </svg>
+      {hover != null && (
+        <div className="absolute pointer-events-none rounded-lg px-3 py-2 text-xs shadow-md"
+          style={{ left: `${(xi(hover) / W) * 100}%`, top: 4, transform: `translateX(${xi(hover) > W * 0.55 ? '-108%' : '12px'})`, background: PAPER, border: `1px solid ${RULE}`, color: INK }}>
+          <div style={{ color: MUTED }}>{new Date(`${dates[hover]}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' })}</div>
+          <div className="text-base font-bold">{hv != null ? `S/ ${money(hv)}` : (loc.startsWith('en') ? 'Not on the shelf' : 'Sin precio ese día')}</div>
         </div>
-      ))}
+      )}
     </div>
   );
 }
 
-// ── Main component ─────────────────────────────────────────────────────────
 export default function PreciosPage() {
   const isEn = useLocale() === 'en';
-  const CATS = isEn ? CATEGORIES_EN : CATEGORIES_ES;
+  const loc = isEn ? 'en-US' : 'es-PE';
+  const [data, setData] = useState<Data | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [query, setQuery] = useState('');
+  const [store, setStore] = useState(-1);
+  const [cat, setCat] = useState(-1);
+  const [sort, setSort] = useState<SortKey>('name');
+  const [desc, setDesc] = useState(false);
+  const [shown, setShown] = useState(PAGE);
+  const [open, setOpen] = useState<string | null>(null);
+  const [hist, setHist] = useState<Record<string, Run[]>>({});
+  const shards = useRef<Record<number, Promise<Record<string, Run[]>>>>({});
 
-  const [query, setQuery]               = useState('');
-  const [storeFilter, setStoreFilter]   = useState('');
-  const [catFilter, setCatFilter]       = useState('');
-  const [results, setResults]           = useState<Product[]>([]);
-  const [selected, setSelected]         = useState<Product[]>([]);
-  const [history, setHistory]           = useState<Record<string, PricePoint[]>>({});
-  const [loading, setLoading]           = useState(false);
-  const [histLoading, setHistLoading]   = useState(false);
-  const [meta, setMeta]                 = useState<{ base_date: string; latest_date: string } | null>(null);
-  const [showAbsolute, setShowAbsolute] = useState(true);
-
-  const debouncedQuery = useDebounce(query, 300);
-
-  // ── Search ──────────────────────────────────────────────────────────────
   useEffect(() => {
-    if (!debouncedQuery && !storeFilter && !catFilter) {
-      setResults([]);
-      return;
-    }
-    setLoading(true);
-    const params = new URLSearchParams();
-    if (debouncedQuery) params.set('q', debouncedQuery);
-    if (storeFilter)    params.set('store', storeFilter);
-    if (catFilter)      params.set('category', catFilter);
-    params.set('limit', '60');
+    fetch(`/assets/data/supermarket_products.json?v=${new Date().toISOString().slice(0, 13)}`)
+      .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((d: Data) => { if (!d?.rows?.length) throw new Error('shape'); setData(d); })
+      .catch(() => setFailed(true));
+  }, []);
 
-    fetch(`/api/prices/search?${params}`)
-      .then(r => r.json())
-      .then(data => {
-        setResults(data.products || []);
-        if (data.base_date) setMeta({ base_date: data.base_date, latest_date: data.latest_date });
-      })
-      .finally(() => setLoading(false));
-  }, [debouncedQuery, storeFilter, catFilter]);
+  const searchText = useMemo(() => data ? data.rows.map(r => plain(`${r[2]} ${r[3]}`)) : [], [data]);
 
-  // ── Load history when selection changes ────────────────────────────────
-  useEffect(() => {
-    if (!selected.length) { setHistory({}); return; }
-    setHistLoading(true);
-    const ids = selected.map(p => p.id).join(',');
-    fetch(`/api/prices/history?ids=${ids}`)
-      .then(r => r.json())
-      .then(data => setHistory(data.series || {}))
-      .finally(() => setHistLoading(false));
-  }, [selected]);
-
-  // ── Chart data ─────────────────────────────────────────────────────────
-  const chartData = (() => {
-    if (!selected.length) return [];
-    const allDates = new Set<string>();
-    selected.forEach(p => (history[p.id] || []).forEach(d => allDates.add(d.date)));
-    return Array.from(allDates).sort().map(date => {
-      const row: any = { date: date.slice(5) }; // MM-DD
-      selected.forEach((p, i) => {
-        const point = (history[p.id] || []).find(d => d.date === date);
-        if (point) {
-          if (showAbsolute) {
-            row[`p${i}`] = point.price;
-          } else {
-            // Get base price (first available price for this product)
-            const series = history[p.id] || [];
-            const base = series[0]?.price;
-            row[`p${i}`] = base ? +((point.price / base - 1) * 100).toFixed(2) : null;
-          }
-        }
-      });
-      return row;
+  const rows = useMemo(() => {
+    if (!data) return [];
+    const words = plain(query).split(/\s+/).filter(Boolean);
+    const col = { name: 2, price: 5, c7: 6, c30: 7 }[sort];
+    const dir = desc ? -1 : 1;
+    const list: Row[] = [];
+    data.rows.forEach((r, i) => {
+      if (store >= 0 && r[1] !== store) return;
+      if (cat >= 0 && r[4] !== cat) return;
+      if (words.length && !words.every(w => searchText[i].includes(w))) return;
+      list.push(r);
     });
-  })();
-
-  const toggleProduct = (p: Product) => {
-    setSelected(prev => {
-      const exists = prev.find(x => x.id === p.id);
-      if (exists) return prev.filter(x => x.id !== p.id);
-      if (prev.length >= 6) return prev;
-      return [...prev, p];
+    return list.sort((a, b) => {
+      if (sort === 'name') return dir * a[2].localeCompare(b[2], 'es');
+      const va = a[col] as number | null, vb = b[col] as number | null;
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      return dir * (va - vb) || a[2].localeCompare(b[2], 'es');
     });
+  }, [data, searchText, query, store, cat, sort, desc]);
+
+  useEffect(() => { setShown(PAGE); }, [query, store, cat, sort, desc]);
+
+  const toggle = (id: string) => {
+    if (open === id) { setOpen(null); return; }
+    setOpen(id);
+    if (!data || hist[id]) return;
+    const k = shardOf(id, data.metadata.shards);
+    shards.current[k] ??= fetch(`/assets/data/supermarket_history_${String(k).padStart(2, '0')}.json?v=${data.metadata.last_date}`).then(r => r.json());
+    shards.current[k].then(s => setHist(h => ({ ...h, [id]: s[id] ?? [] }))).catch(() => setHist(h => ({ ...h, [id]: [] })));
   };
 
+  if (failed) return (
+    <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: '#FAF8F4' }}>
+      <p className="text-red-500 font-medium">{isEn ? 'Error loading data.' : 'Error cargando datos.'}</p>
+    </div>
+  );
+  if (!data) return <PageSkeleton cards={2} />;
+
+  const money = (v: number) => v.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pct = (v: number | null) => v == null ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+  const tone = (v: number | null) => v == null || v === 0 ? MUTED : v > 0 ? TERRA : TEAL_TEXT;
+  const day = (s: string) => new Date(`${s}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+  const storeInfo = (i: number) => STORES[data.stores[i]] ?? { label: data.stores[i], color: MUTED };
+  const catLabel = (i: number) => { const c = CATS[data.categories[i]]; return c ? (isEn ? c.en : c.es) : data.categories[i]; };
+  const pickSort = (k: SortKey) => { if (sort === k) setDesc(!desc); else { setSort(k); setDesc(k !== 'name'); } };
+  const arrow = (k: SortKey) => sort === k ? (desc ? ' ↓' : ' ↑') : '';
+  const nf = (n: number) => n.toLocaleString(loc);
+  const chip = (on: boolean) => ({ background: on ? INK : 'transparent', color: on ? 'white' : INK, border: `1px solid ${on ? INK : RULE}` });
+
+  const downloadCsv = () => {
+    const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
+    const lines = ['id,tienda,producto,marca,categoria,precio_soles,var_7d_pct,var_30d_pct,var_desde_primera_lectura_pct,primera_lectura'];
+    for (const r of rows) lines.push([r[0], data.stores[r[1]], q(r[2]), q(r[3]), data.categories[r[4]], r[5], r[6] ?? '', r[7] ?? '', r[8] ?? '', data.dates[r[9]]].join(','));
+    const url = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = `qhawarina_precios_supermercados_${data.metadata.last_date}.csv`; a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const grid = 'grid grid-cols-[1fr,5.5rem,4.5rem] sm:grid-cols-[1fr,6rem,4.5rem,4.5rem] items-center gap-3 px-5 sm:px-7';
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+    <div className="min-h-screen pb-14" style={{ backgroundColor: '#FAF8F4', color: INK }}>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <nav className="text-sm mb-8" style={{ color: MUTED }}>
+          <Link href="/estadisticas" className="hover:underline">{isEn ? 'Statistics' : 'Estadísticas'}</Link>
+          {' / '}
+          <Link href="/estadisticas/precios-diarios" className="hover:underline">{isEn ? 'Daily prices' : 'Precios diarios'}</Link>
+        </nav>
 
-      {/* ── Header ──────────────────────────────────────────────────── */}
-      <div className="space-y-3">
-        <h1 className="text-3xl sm:text-4xl font-black text-stone-900">
-          {isEn ? 'Supermarket Price Tracker' : 'Seguimiento de Precios de Supermercado'}
-        </h1>
-        <p className="text-stone-500 max-w-2xl">
-          {isEn
-            ? 'Track and compare prices for 42,000+ products from Plaza Vea, Metro and Wong. Data scraped daily.'
-            : 'Sigue y compara precios de más de 42,000 productos de Plaza Vea, Metro y Wong. Datos actualizados a diario.'}
-        </p>
-        {meta && (
-          <div className="text-xs text-stone-400">
-            {isEn ? 'Base' : 'Base'}: {meta.base_date} · {isEn ? 'Latest' : 'Última actualización'}: {meta.latest_date}
+        <header className="mb-8">
+          <span className="text-xs tracking-[0.18em] uppercase font-semibold" style={{ color: TERRA, fontFamily: MONO }}>
+            {isEn ? 'Qhawarina · Supermarkets' : 'Qhawarina · Supermercados'}
+          </span>
+          <h1 className="text-3xl sm:text-4xl mt-3 mb-3 text-balance" style={{ fontFamily: SERIF }}>
+            {isEn ? 'Every supermarket price, product by product' : 'Todos los precios de supermercado, producto por producto'}
+          </h1>
+          <p className="text-base max-w-2xl" style={{ color: '#4A4E5C' }}>
+            {isEn
+              ? `The shelf price of ${nf(data.metadata.n_products)} products at Plaza Vea, Metro and Wong, read every day from their websites. Prices as of ${day(data.metadata.last_date)}.`
+              : `El precio de góndola de ${nf(data.metadata.n_products)} productos en Plaza Vea, Metro y Wong, leído cada día de sus sitios web. Precios al ${day(data.metadata.last_date)}.`}
+          </p>
+        </header>
+
+        <div className="flex flex-wrap items-center gap-2 mb-3">
+          <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={isEn ? 'Search by product or brand: rice, milk, Gloria…' : 'Busca por producto o marca: arroz, leche, Gloria…'}
+            aria-label={isEn ? 'Search a product' : 'Buscar un producto'}
+            className="flex-1 min-w-[14rem] px-4 py-2.5 rounded-full text-sm outline-none focus:ring-2"
+            style={{ background: PAPER, border: `1px solid ${RULE}`, color: INK }} />
+          <button onClick={downloadCsv} className="text-sm px-4 py-2.5 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
+            {isEn ? `Download these ${nf(rows.length)} (CSV)` : `Descargar estos ${nf(rows.length)} (CSV)`}
+          </button>
+        </div>
+        <div className="flex flex-wrap gap-1.5 mb-2">
+          <button onClick={() => setStore(-1)} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(store === -1)}>{isEn ? 'All stores' : 'Todas las tiendas'}</button>
+          {data.stores.map((s, i) => (
+            <button key={s} onClick={() => setStore(i)} className="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5" style={chip(store === i)}>
+              <span className="inline-block w-2 h-2 rounded-full" style={{ background: storeInfo(i).color }} />{storeInfo(i).label}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-1.5 mb-5">
+          <button onClick={() => setCat(-1)} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(cat === -1)}>{isEn ? 'All categories' : 'Todas las categorías'}</button>
+          {data.categories.map((c, i) => (
+            <button key={c} onClick={() => setCat(i)} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(cat === i)}>{catLabel(i)}</button>
+          ))}
+        </div>
+
+        <div className="rounded-3xl overflow-hidden" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+          <div className={`${grid} py-2.5 text-[11px] uppercase tracking-wide`} style={{ color: MUTED, borderBottom: `1px solid ${RULE}` }}>
+            <button className="text-left uppercase tracking-wide" onClick={() => pickSort('name')}>{isEn ? 'Product' : 'Producto'}{arrow('name')}</button>
+            <button className="text-right uppercase tracking-wide" onClick={() => pickSort('price')}>{isEn ? 'Price S/' : 'Precio S/'}{arrow('price')}</button>
+            <button className="hidden sm:block text-right uppercase tracking-wide" onClick={() => pickSort('c7')}>{isEn ? '7 days' : '7 días'}{arrow('c7')}</button>
+            <button className="text-right uppercase tracking-wide" onClick={() => pickSort('c30')}>{isEn ? '30 days' : '30 días'}{arrow('c30')}</button>
           </div>
-        )}
-      </div>
-
-      {/* ── Compare chart ───────────────────────────────────────────── */}
-      {selected.length > 0 && (
-        <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 16, padding: '20px 24px' }}>
-          <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-            <h2 className="font-bold text-stone-800">
-              {isEn ? 'Price comparison' : 'Comparación de precios'}
-            </h2>
-            <div className="flex gap-2 text-xs">
-              <button
-                onClick={() => setShowAbsolute(true)}
-                style={{
-                  padding: '4px 10px', borderRadius: 20, border: `1px solid ${BORDER}`,
-                  background: showAbsolute ? TERRA : 'transparent',
-                  color: showAbsolute ? '#fff' : INK3, cursor: 'pointer',
-                }}
-              >
-                {isEn ? 'S/ price' : 'Precio S/'}
-              </button>
-              <button
-                onClick={() => setShowAbsolute(false)}
-                style={{
-                  padding: '4px 10px', borderRadius: 20, border: `1px solid ${BORDER}`,
-                  background: !showAbsolute ? TERRA : 'transparent',
-                  color: !showAbsolute ? '#fff' : INK3, cursor: 'pointer',
-                }}
-              >
-                {isEn ? '% change' : '% cambio'}
-              </button>
-            </div>
-          </div>
-
-          {/* Selected chips */}
-          <div className="flex flex-wrap gap-2 mb-4">
-            {selected.map((p, i) => (
-              <div key={p.id} style={{
-                display: 'flex', alignItems: 'center', gap: 6,
-                background: COLORS[i] + '18', border: `1px solid ${COLORS[i]}50`,
-                borderRadius: 20, padding: '3px 10px', fontSize: 12,
-              }}>
-                <span style={{ width: 8, height: 8, borderRadius: '50%', background: COLORS[i], display: 'inline-block' }} />
-                <span className="font-medium" style={{ color: INK }}>
-                  {p.name.length > 35 ? p.name.slice(0, 35) + '…' : p.name}
-                </span>
-                <span style={{ color: INK3 }}>· {STORE_LABELS[p.store]}</span>
-                <button
-                  onClick={() => toggleProduct(p)}
-                  style={{ marginLeft: 2, color: INK3, cursor: 'pointer', border: 'none', background: 'none', fontSize: 14, lineHeight: 1 }}
-                >×</button>
+          {rows.length === 0 && <p className="px-7 py-8 text-sm" style={{ color: MUTED }}>{isEn ? 'No product matches that search.' : 'Ningún producto coincide con esa búsqueda.'}</p>}
+          {rows.slice(0, shown).map((r, i) => {
+            const isOpen = open === r[0];
+            const st = storeInfo(r[1]);
+            const runs = hist[r[0]];
+            const priced = runs?.filter(x => x[1] != null) as [number, number][] | undefined;
+            return (
+              <div key={r[0]} style={{ borderTop: i ? `1px solid ${RULE}` : undefined, background: isOpen ? '#FBF6EE' : undefined }}>
+                <button onClick={() => toggle(r[0])} aria-expanded={isOpen} className={`${grid} w-full py-2.5 text-left hover:bg-[#FBF6EE] transition-colors`}>
+                  <span className="flex items-center gap-2 min-w-0">
+                    <span className="inline-block w-2 h-2 rounded-full flex-shrink-0" style={{ background: st.color }} />
+                    <span className="min-w-0">
+                      <span className="block font-semibold truncate">{r[2]}</span>
+                      <span className="block text-xs truncate" style={{ color: MUTED }}>{st.label} · {catLabel(r[4])}{r[3] ? ` · ${r[3]}` : ''}</span>
+                    </span>
+                  </span>
+                  <span className="text-right tabular-nums font-semibold">{money(r[5])}</span>
+                  <span className="hidden sm:block text-right tabular-nums" style={{ color: tone(r[6]) }}>{pct(r[6])}</span>
+                  <span className="text-right tabular-nums font-bold" style={{ color: tone(r[7]) }}>{pct(r[7])}</span>
+                </button>
+                {isOpen && (
+                  <div className="px-5 sm:px-7 pb-5">
+                    {!runs && <p className="text-sm py-6" style={{ color: MUTED }}>{isEn ? 'Loading the history…' : 'Cargando la historia…'}</p>}
+                    {runs && (!priced || priced.length === 0) && <p className="text-sm py-6" style={{ color: MUTED }}>{isEn ? 'No history for this product yet.' : 'Todavía no hay historia para este producto.'}</p>}
+                    {runs && priced && priced.length > 0 && (
+                      <>
+                        <StepChart runs={runs} dates={data.dates} loc={loc} color={st.color} />
+                        <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs mt-2" style={{ color: MUTED }}>
+                          <span>{isEn ? 'Lowest' : 'Mínimo'}: <b style={{ color: INK }}>S/ {money(Math.min(...priced.map(x => x[1])))}</b></span>
+                          <span>{isEn ? 'Highest' : 'Máximo'}: <b style={{ color: INK }}>S/ {money(Math.max(...priced.map(x => x[1])))}</b></span>
+                          <span>{isEn ? 'Since first reading' : 'Desde la primera lectura'} ({day(data.dates[r[9]])}): <b style={{ color: tone(r[8]) }}>{pct(r[8])}</b></span>
+                          <span>{priced.length - 1} {isEn ? 'price changes' : 'cambios de precio'}</span>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
               </div>
-            ))}
-          </div>
-
-          {histLoading ? (
-            <div className="flex items-center justify-center h-48 text-stone-400 text-sm">
-              {isEn ? 'Loading…' : 'Cargando…'}
-            </div>
-          ) : (
-            <ResponsiveContainer width="100%" height={280}>
-              <LineChart data={chartData} margin={{ top: 4, right: 16, bottom: 0, left: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.05)" />
-                <XAxis dataKey="date" tick={{ fontSize: 11, fill: INK3 }} />
-                <YAxis
-                  tick={{ fontSize: 11, fill: INK3 }}
-                  tickFormatter={v => showAbsolute ? `S/${v}` : `${v}%`}
-                  width={52}
-                />
-                {!showAbsolute && <ReferenceLine y={0} stroke="rgba(0,0,0,0.15)" strokeDasharray="4 2" />}
-                <Tooltip content={<PriceTooltip />} />
-                {selected.map((p, i) => (
-                  <Line
-                    key={p.id}
-                    type="monotone"
-                    dataKey={`p${i}`}
-                    name={`${p.name.slice(0, 25)} (${STORE_LABELS[p.store]})`}
-                    stroke={COLORS[i]}
-                    strokeWidth={2}
-                    dot={false}
-                    connectNulls
-                  />
-                ))}
-              </LineChart>
-            </ResponsiveContainer>
+            );
+          })}
+        </div>
+        <div className="flex flex-wrap items-center gap-3 mt-3">
+          <p className="text-xs" style={{ color: MUTED }}>
+            {isEn
+              ? `Showing ${nf(Math.min(shown, rows.length))} of ${nf(rows.length)} products. Click a row to see its price history.`
+              : `Se muestran ${nf(Math.min(shown, rows.length))} de ${nf(rows.length)} productos. Haz clic en una fila para ver la historia de su precio.`}
+          </p>
+          {shown < rows.length && (
+            <button onClick={() => setShown(shown + PAGE)} className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
+              {isEn ? 'Show 100 more' : 'Ver 100 más'}
+            </button>
           )}
         </div>
-      )}
 
-      {/* ── Search & filters ─────────────────────────────────────────── */}
-      <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 16, padding: '20px 24px' }} className="space-y-4">
-        <div className="flex flex-col sm:flex-row gap-3">
-          <input
-            type="text"
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-            placeholder={isEn ? 'Search products…' : 'Buscar productos…'}
-            style={{
-              flex: 1, padding: '10px 14px', borderRadius: 10,
-              border: `1px solid ${BORDER}`, fontSize: 14,
-              background: '#fff', outline: 'none',
-            }}
-          />
-          <select
-            value={storeFilter}
-            onChange={e => setStoreFilter(e.target.value)}
-            style={{
-              padding: '10px 14px', borderRadius: 10, border: `1px solid ${BORDER}`,
-              fontSize: 13, background: '#fff', color: INK,
-            }}
-          >
-            <option value="">{isEn ? 'All stores' : 'Todas las tiendas'}</option>
-            <option value="plazavea">Plaza Vea</option>
-            <option value="metro">Metro</option>
-            <option value="wong">Wong</option>
-          </select>
-          <select
-            value={catFilter}
-            onChange={e => setCatFilter(e.target.value)}
-            style={{
-              padding: '10px 14px', borderRadius: 10, border: `1px solid ${BORDER}`,
-              fontSize: 13, background: '#fff', color: INK,
-            }}
-          >
-            <option value="">{isEn ? 'All categories' : 'Todas las categorías'}</option>
-            {Object.entries(CATS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-        </div>
-
-        {/* Results */}
-        {loading && (
-          <div className="text-center py-6 text-stone-400 text-sm">{isEn ? 'Searching…' : 'Buscando…'}</div>
-        )}
-
-        {!loading && results.length > 0 && (
-          <div>
-            <div className="text-xs text-stone-400 mb-2">
-              {results.length} {isEn ? 'results' : 'resultados'} · {isEn ? 'Select up to 6 to compare' : 'Selecciona hasta 6 para comparar'}
-            </div>
-            <div className="space-y-1 max-h-96 overflow-y-auto pr-1">
-              {results.map(p => {
-                const isSelected = !!selected.find(x => x.id === p.id);
-                const selIdx = selected.findIndex(x => x.id === p.id);
-                const color = selIdx >= 0 ? COLORS[selIdx] : undefined;
-                return (
-                  <button
-                    key={p.id}
-                    onClick={() => toggleProduct(p)}
-                    disabled={!isSelected && selected.length >= 6}
-                    style={{
-                      width: '100%', display: 'flex', alignItems: 'center',
-                      justifyContent: 'space-between', padding: '8px 12px',
-                      borderRadius: 8, cursor: 'pointer', textAlign: 'left',
-                      border: isSelected ? `1px solid ${color}` : `1px solid transparent`,
-                      background: isSelected ? (color + '12') : 'transparent',
-                      opacity: !isSelected && selected.length >= 6 ? 0.4 : 1,
-                      transition: 'all 0.15s',
-                    }}
-                  >
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: 13, fontWeight: 600, color: isSelected ? color : INK, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        {p.name}
-                      </div>
-                      <div style={{ fontSize: 11, color: INK3 }}>
-                        {p.brand && `${p.brand} · `}{STORE_LABELS[p.store]} · {CATS[p.category] || p.category}
-                      </div>
-                    </div>
-                    <div style={{ textAlign: 'right', flexShrink: 0, marginLeft: 12 }}>
-                      <div style={{ fontSize: 14, fontWeight: 700, color: INK }}>S/ {p.price.toFixed(2)}</div>
-                      {p.change !== null && (
-                        <div style={{ fontSize: 11, fontWeight: 600, color: p.change > 0 ? '#dc2626' : p.change < 0 ? '#16a34a' : INK3 }}>
-                          {p.change > 0 ? '+' : ''}{p.change?.toFixed(1)}%
-                        </div>
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+        <section className="pt-8 mt-10" style={{ borderTop: `1px solid ${RULE}` }}>
+          <h2 className="text-2xl mb-3" style={{ fontFamily: SERIF }}>{isEn ? 'Where these prices come from' : 'De dónde salen estos precios'}</h2>
+          <p className="leading-relaxed max-w-2xl mb-3" style={{ color: '#4A4E5C' }}>
+            {isEn
+              ? `Qhawarina reads the online catalogue of the three chains every day since ${day(data.metadata.first_date)} and keeps the price published for each product. It is the regular shelf price shown on the website: it can differ from the price in a given store and it does not include card or loyalty discounts.`
+              : `Qhawarina lee cada día el catálogo en línea de las tres cadenas desde el ${day(data.metadata.first_date)} y guarda el precio publicado de cada producto. Es el precio de góndola que muestra el sitio web: puede diferir del de una tienda en particular y no incluye descuentos con tarjeta ni de programas de puntos.`}
+          </p>
+          <p className="leading-relaxed max-w-2xl mb-5" style={{ color: '#4A4E5C' }}>
+            {isEn
+              ? 'The list has the products on sale today, whether or not they enter our price index. The variation compares today with the price 7 or 30 days ago. A promotion that ends shows up as an increase.'
+              : 'La lista tiene los productos en venta hoy, entren o no en nuestro índice de precios. La variación compara el precio de hoy con el de hace 7 o 30 días. Una promoción que termina aparece como un aumento.'}
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/estadisticas/precios-diarios" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
+              {isEn ? 'Supermarket price index' : 'Índice de precios de supermercados'}
+            </Link>
+            <Link href="/estadisticas/precios-diarios/mayoristas/productos" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
+              {isEn ? 'Wholesale prices by product' : 'Precios mayoristas por producto'}
+            </Link>
+            <a href="/assets/data/supermarket_products.json" download className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>JSON</a>
           </div>
-        )}
-
-        {!loading && !results.length && (query || storeFilter || catFilter) && (
-          <div className="text-center py-6 text-stone-400 text-sm">
-            {isEn ? 'No products found.' : 'No se encontraron productos.'}
-          </div>
-        )}
-
-        {!query && !storeFilter && !catFilter && (
-          <div className="text-center py-4 text-stone-400 text-sm">
-            {isEn ? 'Search for a product or filter by store / category.' : 'Busca un producto o filtra por tienda o categoría.'}
-          </div>
-        )}
-      </div>
-
-      {/* ── Coverage note ─────────────────────────────────────────────── */}
-      <div style={{ background: '#fffbeb', border: '1px solid #fcd34d', borderRadius: 12, padding: '12px 16px' }}>
-        <p className="text-xs text-amber-800">
-          {isEn
-            ? `Prices scraped daily from Plaza Vea, Metro and Wong (~42,000 products). Base date: ${meta?.base_date || '2026-02-10'}. Days with no scrape are linearly interpolated and flagged. Missing days cannot be recovered retroactively.`
-            : `Precios raspados diariamente de Plaza Vea, Metro y Wong (~42,000 productos). Fecha base: ${meta?.base_date || '2026-02-10'}. Los días sin raspado se interpolan linealmente y se marcan. Los días faltantes no se pueden recuperar retroactivamente.`}
-        </p>
+        </section>
       </div>
     </div>
   );
