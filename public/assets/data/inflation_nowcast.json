@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-10T19:43:33.436218",
+    "generated_at": "2026-12-10T20:02:20.275920",
     "model": "BottomUpInflationNowcaster+Ensemble",
     "model_params": {
       "primary": "BottomUpInflationNowcaster (Ridge, block-structured features)",
