@@ -7,6 +7,16 @@ const withNextIntl = require('next-intl/plugin')(
 const nextConfig = {
   reactStrictMode: true,
   transpilePackages: ['plotly.js'],
+  async redirects() {
+    // IRP/IRE publication suspended 2026-12-10
+    return [
+      { source: '/estadisticas/inflacion/precios-alta-frecuencia', destination: '/estadisticas/precios-diarios', permanent: true },
+      { source: '/estadisticas/riesgo-politico', destination: '/estadisticas', permanent: false },
+      { source: '/estadisticas/riesgo-politico/:path*', destination: '/estadisticas', permanent: false },
+      { source: '/estadisticas/riesgo-economico', destination: '/estadisticas', permanent: false },
+      { source: '/estadisticas/riesgo-economico/:path*', destination: '/estadisticas', permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

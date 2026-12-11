@@ -63,10 +63,11 @@ export default function InflacionPage() {
   }));
 
   const navCards = [
+    { href: '/estadisticas/inflacion/tiempo-real',            labelEs: 'IPC en tiempo real',         labelEn: 'Real-time CPI',             descEs: 'Estimación diaria de la inflación del mes',   descEn: 'Daily estimate of the month\'s inflation',   borderColor: '#C65D3E' },
     { href: '/estadisticas/inflacion/graficos',               labelEs: 'Evolución Temporal',         labelEn: 'Time Series',               descEs: 'Serie histórica mensual de inflación',        descEn: 'Monthly inflation historical series',        borderColor: '#C65D3E' },
     { href: '/estadisticas/inflacion/categorias',             labelEs: 'Categorías',                  labelEn: 'Categories',                descEs: 'Core, alimentos, transables y más',           descEn: 'Core, food, tradables and more',             borderColor: '#2A9D8F' },
     { href: '/estadisticas/inflacion/mapas',                  labelEs: 'Distribución Regional',       labelEn: 'Regional Distribution',     descEs: 'IPC estimado por ciudades',                   descEn: 'Estimated CPI by cities',                   borderColor: '#8B7355' },
-    { href: '/estadisticas/inflacion/precios-alta-frecuencia', labelEs: 'Precios Alta Frecuencia',   labelEn: 'High-Frequency Prices',     descEs: 'Índice diario de supermercados',              descEn: 'Daily supermarket price index',              borderColor: '#4A7C8C' },
+    { href: '/estadisticas/precios-diarios/mayoristas',        labelEs: 'Precios mayoristas',         labelEn: 'Wholesale prices',          descEs: 'Índice diario de alimentos frescos',          descEn: 'Daily index of fresh food',                  borderColor: '#4A7C8C' },
   ];
 
   return (

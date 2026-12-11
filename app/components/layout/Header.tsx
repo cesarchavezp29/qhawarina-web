@@ -21,103 +21,66 @@ const dropdownStyle = {
   border: "1px solid #E8E4DC",
 };
 
+type Item = { href: string; es: string; en: string };
+type Menu = { key: string; es: string; en: string; items: Item[] };
+
+// Site architecture: content first. Routes are unchanged; only the navigation is organised here.
+const MENUS: Menu[] = [
+  { key: "economia", es: "Economía", en: "Economy", items: [
+    { href: "/estadisticas/pbi",               es: "PBI",                         en: "GDP" },
+    { href: "/estadisticas/pobreza",           es: "Pobreza",                     en: "Poverty" },
+    { href: "/estadisticas/pobreza/distritos", es: "Pobreza distrital",           en: "District poverty" },
+    { href: "/estadisticas/intervenciones",    es: "Mercado cambiario (BCRP)",    en: "FX market (BCRP)" },
+    { href: "/estadisticas/calendario",        es: "Calendario económico",        en: "Economic calendar" },
+  ] },
+  { key: "precios", es: "Precios e inflación", en: "Prices and inflation", items: [
+    { href: "/estadisticas/inflacion/tiempo-real",      es: "IPC en tiempo real",        en: "Real-time CPI" },
+    { href: "/estadisticas/inflacion",                  es: "Inflación oficial",         en: "Official inflation" },
+    { href: "/estadisticas/precios-diarios/mayoristas", es: "Precios mayoristas",        en: "Wholesale prices" },
+    { href: "/estadisticas/precios-diarios",            es: "Precios en supermercados",  en: "Supermarket prices" },
+    { href: "/precios",                                 es: "Comparador de precios",     en: "Price comparison" },
+  ] },
+  { key: "observatorio", es: "Observatorio", en: "Observatory", items: [
+    { href: "/estadisticas/el-nino",          es: "El Niño y temperatura del mar", en: "El Niño and sea temperature" },
+    { href: "/observatorio/luces-nocturnas",  es: "Luces nocturnas",               en: "Nighttime lights" },
+  ] },
+  { key: "publicaciones", es: "Publicaciones", en: "Publications", items: [
+    { href: "/reportes",      es: "Reportes",       en: "Reports" },
+    { href: "/columnas",      es: "Columnas",       en: "Columns" },
+    { href: "/publicaciones", es: "Investigaciones", en: "Research" },
+  ] },
+  { key: "datos", es: "Datos", en: "Data", items: [
+    { href: "/datos",       es: "Datos abiertos", en: "Open data" },
+    { href: "/api/docs",    es: "API",            en: "API" },
+    { href: "/simuladores", es: "Simuladores",    en: "Simulators" },
+    { href: "/metodologia", es: "Metodologías",   en: "Methodology" },
+  ] },
+  { key: "nosotros", es: "Nosotros", en: "About", items: [
+    { href: "/sobre-nosotros", es: "Sobre Qhawarina",     en: "About Qhawarina" },
+    { href: "/prensa",         es: "Prensa",              en: "Press" },
+    { href: "/institucional",  es: "Para instituciones",  en: "For institutions" },
+    { href: "/pricing",        es: "Planes",              en: "Plans" },
+  ] },
+];
+
 export default function Header() {
   const isEn = useLocale() === "en";
   const pathname = usePathname();
-  const [isResearchOpen, setIsResearchOpen] = useState(false);
-  const [isPubsOpen, setIsPubsOpen]         = useState(false);
-  const [isDataOpen, setIsDataOpen]         = useState(false);
-  const [isAboutOpen, setIsAboutOpen]       = useState(false);
-  const [isMobileOpen, setIsMobileOpen]     = useState(false);
-  const [mobileResearch, setMobileResearch] = useState(false);
-  const [mobilePubs, setMobilePubs]         = useState(false);
-  const [mobileData, setMobileData]         = useState(false);
-  const [mobileAbout, setMobileAbout]       = useState(false);
+  const [open, setOpen] = useState<string | null>(null);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState<string | null>(null);
 
-  const closeMobile = () => {
-    setIsMobileOpen(false);
-    setMobileResearch(false);
-    setMobilePubs(false);
-    setMobileData(false);
-    setMobileAbout(false);
-  };
+  const closeMobile = () => { setIsMobileOpen(false); setMobileOpen(null); setOpen(null); };
 
   const navBtn =
     "text-sm font-medium transition-colors px-3 py-2 rounded-sm hover:bg-[#fdf3f0] flex items-center gap-1";
-  const navLink =
-    "text-sm font-medium transition-colors px-3 py-2 rounded-sm hover:bg-[#fdf3f0]";
   const ink = { color: "#2D3142" };
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/');
+  const active = { color: "#C65D3E", fontWeight: 600 };
 
-  // ── dropdown item lists ──────────────────────────────────────────────────
-
-  const researchItems = isEn ? [
-    ["/estadisticas/pbi",            "GDP Nowcast"],
-    ["/estadisticas/inflacion",      "Inflation"],
-    ["/estadisticas/precios-diarios","Daily Prices (BPP)"],
-    ["/precios",                     "Product Price Tracker"],
-    ["/estadisticas/pobreza",        "Poverty"],
-    ["/estadisticas/riesgo-politico","Political Risk"],
-    ["/estadisticas/riesgo-economico","Economic Risk"],
-    ["/estadisticas/intervenciones", "FX Market"],
-    ["/estadisticas/pobreza/distritos", "District Poverty"],
-    ["/observatorio/luces-nocturnas","Nighttime Lights"],
-  ] : [
-    ["/estadisticas/pbi",            "PBI Nowcast"],
-    ["/estadisticas/inflacion",      "Inflación"],
-    ["/estadisticas/precios-diarios","Precios Diarios (BPP)"],
-    ["/precios",                     "Comparador de Precios"],
-    ["/estadisticas/pobreza",        "Pobreza"],
-    ["/estadisticas/riesgo-politico","Riesgo Político"],
-    ["/estadisticas/riesgo-economico","Riesgo Económico"],
-    ["/estadisticas/intervenciones", "Mercado Cambiario"],
-    ["/estadisticas/pobreza/distritos", "Pobreza Distrital"],
-    ["/observatorio/luces-nocturnas","Luminosidad Nocturna"],
-  ];
-
-  const pubsItems = isEn ? [
-    ["/columnas",               "Columns"],
-    ["/reportes",               "Reports"],
-    ["/publicaciones",          "Publications"],
-    ["/estadisticas/calendario","Economic Calendar"],
-    ["/metodologia",            "Methodology"],
-  ] : [
-    ["/columnas",               "Columnas"],
-    ["/reportes",               "Reportes"],
-    ["/publicaciones",          "Publicaciones"],
-    ["/estadisticas/calendario","Calendario Económico"],
-    ["/metodologia",            "Metodología"],
-  ];
-
-  const dataItems = isEn ? [
-    ["/datos",                        "Open Data"],
-    ["/api/docs",                     "API"],
-    ["/simuladores",                  "Simulators"],
-    ["/simuladores/salario-minimo",   "Min. Wage Simulator"],
-    ["/escenarios",                   "Scenarios"],
-  ] : [
-    ["/datos",                        "Datos Abiertos"],
-    ["/api/docs",                     "API"],
-    ["/simuladores",                  "Simuladores"],
-    ["/simuladores/salario-minimo",   "Simulador Salario Mínimo"],
-    ["/escenarios",                   "Escenarios"],
-  ];
-
-  const aboutItems = isEn ? [
-    ["/sobre-nosotros", "About Qhawarina"],
-    ["/prensa",         "Press"],
-    ["/institucional",  "For Institutions"],
-  ] : [
-    ["/sobre-nosotros", "Sobre Qhawarina"],
-    ["/prensa",         "Prensa"],
-    ["/institucional",  "Para Instituciones"],
-  ];
-
-  const researchLabel = isEn ? "Research"     : "Investigación";
-  const pubsLabel     = isEn ? "Publications" : "Publicaciones";
-  const dataLabel     = isEn ? "Data"         : "Datos";
-  const planesLabel   = isEn ? "Plans"        : "Planes";
-  const aboutLabel    = isEn ? "About"        : "Nosotros";
+  // The current page belongs to the item with the longest matching route.
+  const matches = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const current = MENUS.flatMap(m => m.items).filter(i => matches(i.href)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const label = (x: { es: string; en: string }) => (isEn ? x.en : x.es);
 
   return (
     <header style={{ background: "#ffffff", borderBottom: "1px solid #E8E4DC", position: "sticky", top: 0, zIndex: 50 }}>
@@ -127,13 +90,7 @@ export default function Header() {
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link href="/" onClick={closeMobile} className="flex items-center gap-2">
-              <Image
-                src="/logo-q-64.png"
-                alt="Q"
-                width={32}
-                height={32}
-                className="flex-shrink-0"
-              />
+              <Image src="/logo-q-64.png" alt="Q" width={32} height={32} className="flex-shrink-0" />
               <span
                 className="hidden sm:inline text-xl font-bold tracking-wide"
                 style={{ color: "#C65D3E", fontFamily: "var(--font-outfit, sans-serif)" }}
@@ -143,148 +100,37 @@ export default function Header() {
             </Link>
           </div>
 
-          {/* Desktop Nav — 4 items */}
-          <nav className="hidden md:flex items-center space-x-1">
-
-            {/* 1. INVESTIGACIÓN */}
-            <div
-              className="relative"
-              onMouseEnter={() => setIsResearchOpen(true)}
-              onMouseLeave={() => setIsResearchOpen(false)}
-            >
-              <button
-                onClick={() => setIsResearchOpen(!isResearchOpen)}
-                className={navBtn}
-                style={researchItems.some(([href]) => isActive(href)) ? { color: "#C65D3E", fontWeight: 600 } : ink}
-              >
-                {researchLabel}
-                {chevron(isResearchOpen)}
-              </button>
-              {isResearchOpen && (
-                <div className="absolute left-0 mt-0 w-56 rounded-md shadow-lg z-50 py-1" style={dropdownStyle}>
-                  {researchItems.map(([href, label]) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      className="block px-4 py-2 text-sm transition-colors hover:bg-[#fdf3f0]"
-                      style={isActive(href) ? { color: "#C65D3E", fontWeight: 600, background: "#fdf3f0" } : ink}
-                      onClick={closeMobile}
-                    >
-                      {label}
-                    </Link>
-                  ))}
+          {/* Desktop nav */}
+          <nav className="hidden lg:flex items-center space-x-1">
+            {MENUS.map(menu => {
+              const isOpen = open === menu.key;
+              const inMenu = menu.items.some(i => i.href === current);
+              return (
+                <div key={menu.key} className="relative" onMouseEnter={() => setOpen(menu.key)} onMouseLeave={() => setOpen(null)}>
+                  <button onClick={() => setOpen(isOpen ? null : menu.key)} className={navBtn} style={inMenu ? active : ink}
+                    aria-expanded={isOpen} aria-haspopup="true">
+                    {label(menu)}
+                    {chevron(isOpen)}
+                  </button>
+                  {isOpen && (
+                    <div className="absolute left-0 mt-0 w-64 rounded-md shadow-lg z-50 py-1" style={dropdownStyle}>
+                      {menu.items.map(item => (
+                        <Link key={item.href} href={item.href} onClick={closeMobile}
+                          className="block px-4 py-2 text-sm transition-colors hover:bg-[#fdf3f0]"
+                          style={item.href === current ? { ...active, background: "#fdf3f0" } : ink}>
+                          {label(item)}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-
-            {/* 2. PUBLICACIONES */}
-            <div
-              className="relative"
-              onMouseEnter={() => setIsPubsOpen(true)}
-              onMouseLeave={() => setIsPubsOpen(false)}
-            >
-              <button
-                onClick={() => setIsPubsOpen(!isPubsOpen)}
-                className={navBtn}
-                style={pubsItems.some(([href]) => isActive(href)) ? { color: "#C65D3E", fontWeight: 600 } : ink}
-              >
-                {pubsLabel}
-                {chevron(isPubsOpen)}
-              </button>
-              {isPubsOpen && (
-                <div className="absolute left-0 mt-0 w-52 rounded-md shadow-lg z-50 py-1" style={dropdownStyle}>
-                  {pubsItems.map(([href, label]) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      className="block px-4 py-2 text-sm transition-colors hover:bg-[#fdf3f0]"
-                      style={isActive(href) ? { color: "#C65D3E", fontWeight: 600, background: "#fdf3f0" } : ink}
-                      onClick={closeMobile}
-                    >
-                      {label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* 3. DATOS */}
-            <div
-              className="relative"
-              onMouseEnter={() => setIsDataOpen(true)}
-              onMouseLeave={() => setIsDataOpen(false)}
-            >
-              <button
-                onClick={() => setIsDataOpen(!isDataOpen)}
-                className={navBtn}
-                style={dataItems.some(([href]) => isActive(href)) ? { color: "#C65D3E", fontWeight: 600 } : ink}
-              >
-                {dataLabel}
-                {chevron(isDataOpen)}
-              </button>
-              {isDataOpen && (
-                <div className="absolute left-0 mt-0 w-44 rounded-md shadow-lg z-50 py-1" style={dropdownStyle}>
-                  {dataItems.map(([href, label]) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      className="block px-4 py-2 text-sm transition-colors hover:bg-[#fdf3f0]"
-                      style={isActive(href) ? { color: "#C65D3E", fontWeight: 600, background: "#fdf3f0" } : ink}
-                      onClick={closeMobile}
-                    >
-                      {label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* 4. PLANES */}
-            <Link
-              href="/pricing"
-              className={navBtn}
-              style={isActive('/pricing') ? { color: "#C65D3E", fontWeight: 600 } : ink}
-              onClick={closeMobile}
-            >
-              {planesLabel}
-            </Link>
-
-            {/* 5. NOSOTROS */}
-            <div
-              className="relative"
-              onMouseEnter={() => setIsAboutOpen(true)}
-              onMouseLeave={() => setIsAboutOpen(false)}
-            >
-              <button
-                onClick={() => setIsAboutOpen(!isAboutOpen)}
-                className={navBtn}
-                style={aboutItems.some(([href]) => isActive(href)) ? { color: "#C65D3E", fontWeight: 600 } : ink}
-              >
-                {aboutLabel}
-                {chevron(isAboutOpen)}
-              </button>
-              {isAboutOpen && (
-                <div className="absolute right-0 mt-0 w-48 rounded-md shadow-lg z-50 py-1" style={dropdownStyle}>
-                  {aboutItems.map(([href, label]) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      className="block px-4 py-2 text-sm transition-colors hover:bg-[#fdf3f0]"
-                      style={isActive(href) ? { color: "#C65D3E", fontWeight: 600, background: "#fdf3f0" } : ink}
-                      onClick={closeMobile}
-                    >
-                      {label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
+              );
+            })}
             <LanguageSwitcher />
           </nav>
 
-          {/* Mobile: Language + hamburger */}
-          <div className="flex items-center gap-2 md:hidden">
+          {/* Mobile: language + hamburger */}
+          <div className="flex items-center gap-2 lg:hidden">
             <LanguageSwitcher />
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}
@@ -306,129 +152,36 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile menu */}
       {isMobileOpen && (
         <div style={{ borderTop: "1px solid #E8E4DC", background: "#fff" }}>
           <div className="px-4 py-3 space-y-1">
-
-            {/* Mobile: Investigación accordion */}
-            <div>
-              <button
-                onClick={() => setMobileResearch(!mobileResearch)}
-                className="w-full flex items-center justify-between px-3 py-2 text-sm font-medium rounded-sm hover:bg-[#fdf3f0] transition-colors"
-                style={ink}
-              >
-                {researchLabel}
-                {chevron(mobileResearch)}
-              </button>
-              {mobileResearch && (
-                <div className="pl-4 mt-1 space-y-0.5">
-                  {researchItems.map(([href, label]) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      onClick={closeMobile}
-                      className="block px-3 py-1.5 text-sm rounded-sm hover:bg-[#fdf3f0] transition-colors"
-                      style={ink}
-                    >
-                      {label}
-                    </Link>
-                  ))}
+            {MENUS.map(menu => {
+              const isOpen = mobileOpen === menu.key;
+              return (
+                <div key={menu.key}>
+                  <button
+                    onClick={() => setMobileOpen(isOpen ? null : menu.key)}
+                    className="w-full flex items-center justify-between px-3 py-2 text-sm font-medium rounded-sm hover:bg-[#fdf3f0] transition-colors"
+                    style={menu.items.some(i => i.href === current) ? active : ink}
+                  >
+                    {label(menu)}
+                    {chevron(isOpen)}
+                  </button>
+                  {isOpen && (
+                    <div className="pl-4 mt-1 space-y-0.5">
+                      {menu.items.map(item => (
+                        <Link key={item.href} href={item.href} onClick={closeMobile}
+                          className="block px-3 py-1.5 text-sm rounded-sm hover:bg-[#fdf3f0] transition-colors"
+                          style={item.href === current ? active : ink}>
+                          {label(item)}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-
-            {/* Mobile: Publicaciones accordion */}
-            <div>
-              <button
-                onClick={() => setMobilePubs(!mobilePubs)}
-                className="w-full flex items-center justify-between px-3 py-2 text-sm font-medium rounded-sm hover:bg-[#fdf3f0] transition-colors"
-                style={ink}
-              >
-                {pubsLabel}
-                {chevron(mobilePubs)}
-              </button>
-              {mobilePubs && (
-                <div className="pl-4 mt-1 space-y-0.5">
-                  {pubsItems.map(([href, label]) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      onClick={closeMobile}
-                      className="block px-3 py-1.5 text-sm rounded-sm hover:bg-[#fdf3f0] transition-colors"
-                      style={ink}
-                    >
-                      {label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Mobile: Datos accordion */}
-            <div>
-              <button
-                onClick={() => setMobileData(!mobileData)}
-                className="w-full flex items-center justify-between px-3 py-2 text-sm font-medium rounded-sm hover:bg-[#fdf3f0] transition-colors"
-                style={ink}
-              >
-                {dataLabel}
-                {chevron(mobileData)}
-              </button>
-              {mobileData && (
-                <div className="pl-4 mt-1 space-y-0.5">
-                  {dataItems.map(([href, label]) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      onClick={closeMobile}
-                      className="block px-3 py-1.5 text-sm rounded-sm hover:bg-[#fdf3f0] transition-colors"
-                      style={ink}
-                    >
-                      {label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Mobile: Planes */}
-            <Link
-              href="/pricing"
-              onClick={closeMobile}
-              className="block px-3 py-2 text-sm font-medium rounded-sm hover:bg-[#fdf3f0] transition-colors"
-              style={isActive('/pricing') ? { color: "#C65D3E", fontWeight: 600 } : ink}
-            >
-              {planesLabel}
-            </Link>
-
-            {/* Mobile: Nosotros accordion */}
-            <div>
-              <button
-                onClick={() => setMobileAbout(!mobileAbout)}
-                className="w-full flex items-center justify-between px-3 py-2 text-sm font-medium rounded-sm hover:bg-[#fdf3f0] transition-colors"
-                style={ink}
-              >
-                {aboutLabel}
-                {chevron(mobileAbout)}
-              </button>
-              {mobileAbout && (
-                <div className="pl-4 mt-1 space-y-0.5">
-                  {aboutItems.map(([href, label]) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      onClick={closeMobile}
-                      className="block px-3 py-1.5 text-sm rounded-sm hover:bg-[#fdf3f0] transition-colors"
-                      style={ink}
-                    >
-                      {label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
+              );
+            })}
           </div>
         </div>
       )}

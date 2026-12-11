@@ -8,10 +8,10 @@ const TERRA = '#C65D3E';
 
 const LINKS = [
   { href: BASE,                                    label: 'Resumen',      exact: true  },
+  { href: `${BASE}/tiempo-real`,                   label: 'Tiempo real',  exact: false },
   { href: `${BASE}/graficos`,                      label: 'Evolución',    exact: false },
   { href: `${BASE}/categorias`,                    label: 'Categorías',   exact: false },
   { href: `${BASE}/mapas`,                         label: 'Regional',     exact: false },
-  { href: `${BASE}/precios-alta-frecuencia`,       label: 'Alta Frec.',   exact: false },
   { href: `${BASE}/metodologia`,                   label: 'Metodología',  exact: false },
 ];
 
@@ -19,12 +19,8 @@ export default function InflacionSectionNav() {
   const pathname = usePathname();
   return (
     <nav style={{
-      position: 'sticky', bottom: 0, zIndex: 50,
-      background: 'rgba(250,248,244,0.96)',
-      borderTop: '1px solid #E8E4DF',
-      backdropFilter: 'blur(8px)',
-      WebkitBackdropFilter: 'blur(8px)',
-      boxShadow: '0 -2px 12px rgba(0,0,0,0.06)',
+      background: '#FAF8F4',
+      borderBottom: '1px solid #E8E4DF',
     }}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 overflow-x-auto">
         <div className="flex gap-1.5 py-2.5 min-w-max">
