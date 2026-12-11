@@ -26,17 +26,19 @@ const STORES: Record<string, { label: string; color: string }> = {
 };
 const CATS: Record<string, { es: string; en: string }> = {
   aceites_grasas: { es: 'Aceites y grasas', en: 'Oils and fats' },
+  alcohol_tabaco: { es: 'Licores y tabaco', en: 'Alcohol and tobacco' },
   arroz_cereales: { es: 'Arroz y cereales', en: 'Rice and cereals' },
   azucar_dulces: { es: 'Azúcar y dulces', en: 'Sugar and sweets' },
-  bebidas: { es: 'Bebidas', en: 'Beverages' },
-  carnes: { es: 'Carnes', en: 'Meat' },
+  bebidas: { es: 'Bebidas, café e infusiones', en: 'Beverages, coffee and tea' },
+  carnes: { es: 'Carnes y embutidos', en: 'Meat and cold cuts' },
+  comidas_preparadas: { es: 'Comidas preparadas', en: 'Prepared food' },
   cuidado_personal: { es: 'Cuidado personal', en: 'Personal care' },
   frutas: { es: 'Frutas', en: 'Fruit' },
-  huevos: { es: 'Huevos', en: 'Eggs' },
-  lacteos: { es: 'Lácteos', en: 'Dairy' },
+  lacteos: { es: 'Lácteos y huevos', en: 'Dairy and eggs' },
   limpieza: { es: 'Limpieza', en: 'Cleaning' },
-  pan_harinas: { es: 'Pan y harinas', en: 'Bread and flour' },
+  pan_harinas: { es: 'Pan, pastas y harinas', en: 'Bread, pasta and flour' },
   pescados_mariscos: { es: 'Pescados y mariscos', en: 'Fish and seafood' },
+  salud_vitaminas: { es: 'Salud y vitaminas', en: 'Health and vitamins' },
   verduras: { es: 'Verduras', en: 'Vegetables' },
   other: { es: 'Otros', en: 'Other' },
 };
@@ -311,8 +313,8 @@ export default function PreciosPage() {
           </p>
           <p className="leading-relaxed max-w-2xl mb-5" style={{ color: '#4A4E5C' }}>
             {isEn
-              ? 'The list has the products on sale today, whether or not they enter our price index. The variation compares today with the price 7 or 30 days ago. A promotion that ends shows up as an increase.'
-              : 'La lista tiene los productos en venta hoy, entren o no en nuestro índice de precios. La variación compara el precio de hoy con el de hace 7 o 30 días. Una promoción que termina aparece como un aumento.'}
+              ? 'The list has the products on sale today, whether or not they enter our price index, grouped by the section where each store sells them. The variation compares today with the price 7 or 30 days ago. A promotion that ends shows up as an increase.'
+              : 'La lista tiene los productos en venta hoy, entren o no en nuestro índice de precios, agrupados según la sección en que cada tienda los vende. La variación compara el precio de hoy con el de hace 7 o 30 días. Una promoción que termina aparece como un aumento.'}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Link href="/estadisticas/precios-diarios" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
