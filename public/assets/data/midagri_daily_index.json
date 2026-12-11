@@ -3,13 +3,13 @@
   "title": "Precios mayoristas de alimentos frescos en Lima",
   "source": "MIDAGRI, boletín diario de abastecimiento y precios: Gran Mercado Mayorista de Lima y Mercado Mayorista de Frutas",
   "method": "Índice Jevons encadenado diario. Pesos de hortalizas según subclases oficiales del IPC (INEI, base dic-2021)",
-  "base_date": "2026-02-02",
+  "base_date": "2024-01-25",
   "base_value": 100,
   "unit": "S/ por kg",
   "last_date": "2026-12-10",
   "n_products": 47,
   "n_displayed_products": 50,
-  "generated_at": "2026-12-10T23:00:39"
+  "generated_at": "2026-12-11T06:31:12"
  },
  "groups": {
   "tuberculos": "Tubérculos",
@@ -19,2210 +19,7383 @@
  "latest": {
   "date": "2026-12-10",
   "total": {
-   "index": 153.82,
+   "index": 169.88,
    "change_7d": 3.94,
    "change_30d": 9.61
   },
   "tuberculos": {
-   "index": 240.81,
+   "index": 267.34,
    "change_7d": 21.38,
    "change_30d": 49.26
   },
   "hortalizas": {
-   "index": 183.77,
+   "index": 211.22,
    "change_7d": -2.92,
    "change_30d": 2.41
   },
   "frutas": {
-   "index": 115.83,
+   "index": 124.52,
    "change_7d": 2.15,
    "change_30d": 1.5
   }
  },
  "series": [
   {
-   "date": "2026-02-02",
+   "date": "2024-01-25",
    "total": 100.0,
    "tuberculos": 100.0,
    "hortalizas": 100.0,
    "frutas": 100.0
   },
   {
-   "date": "2026-02-03",
-   "total": 100.12,
-   "tuberculos": 100.95,
-   "hortalizas": 99.66,
-   "frutas": 100.08
+   "date": "2024-01-26",
+   "total": 98.33,
+   "tuberculos": 95.98,
+   "hortalizas": 97.11,
+   "frutas": 100.03
   },
   {
-   "date": "2026-02-04",
-   "total": 100.11,
-   "tuberculos": 101.09,
-   "hortalizas": 99.88,
-   "frutas": 99.89
+   "date": "2024-01-27",
+   "total": 98.73,
+   "tuberculos": 96.44,
+   "hortalizas": 98.15,
+   "frutas": 100.0
   },
   {
-   "date": "2026-02-05",
-   "total": 100.45,
-   "tuberculos": 101.14,
-   "hortalizas": 101.6,
-   "frutas": 99.48
+   "date": "2024-01-28",
+   "total": 98.77,
+   "tuberculos": 96.44,
+   "hortalizas": 98.15,
+   "frutas": 100.07
   },
   {
-   "date": "2026-02-06",
-   "total": 100.78,
-   "tuberculos": 103.38,
-   "hortalizas": 100.07,
-   "frutas": 100.24
+   "date": "2024-01-29",
+   "total": 100.13,
+   "tuberculos": 92.47,
+   "hortalizas": 104.63,
+   "frutas": 100.47
   },
   {
-   "date": "2026-02-07",
-   "total": 101.15,
-   "tuberculos": 102.14,
-   "hortalizas": 100.83,
-   "frutas": 100.98
+   "date": "2024-01-30",
+   "total": 99.82,
+   "tuberculos": 89.56,
+   "hortalizas": 104.56,
+   "frutas": 101.12
   },
   {
-   "date": "2026-02-08",
-   "total": 101.2,
-   "tuberculos": 102.14,
-   "hortalizas": 100.83,
-   "frutas": 101.06
-  },
-  {
-   "date": "2026-02-09",
-   "total": 101.43,
-   "tuberculos": 103.43,
-   "hortalizas": 102.31,
-   "frutas": 100.13
-  },
-  {
-   "date": "2026-02-10",
-   "total": 100.64,
-   "tuberculos": 103.28,
-   "hortalizas": 100.1,
-   "frutas": 99.97
-  },
-  {
-   "date": "2026-02-11",
-   "total": 100.31,
-   "tuberculos": 102.83,
-   "hortalizas": 100.45,
-   "frutas": 99.27
-  },
-  {
-   "date": "2026-02-12",
-   "total": 99.67,
-   "tuberculos": 101.84,
-   "hortalizas": 100.25,
-   "frutas": 98.49
-  },
-  {
-   "date": "2026-02-13",
-   "total": 98.85,
-   "tuberculos": 100.2,
-   "hortalizas": 98.22,
-   "frutas": 98.73
-  },
-  {
-   "date": "2026-02-14",
-   "total": 98.92,
-   "tuberculos": 100.49,
-   "hortalizas": 98.59,
-   "frutas": 98.53
-  },
-  {
-   "date": "2026-02-15",
-   "total": 99.07,
-   "tuberculos": 100.49,
-   "hortalizas": 98.59,
-   "frutas": 98.83
-  },
-  {
-   "date": "2026-02-16",
-   "total": 99.96,
-   "tuberculos": 101.1,
-   "hortalizas": 101.09,
-   "frutas": 98.84
-  },
-  {
-   "date": "2026-02-17",
-   "total": 99.3,
-   "tuberculos": 99.69,
-   "hortalizas": 100.25,
-   "frutas": 98.56
-  },
-  {
-   "date": "2026-02-18",
-   "total": 100.16,
-   "tuberculos": 102.34,
-   "hortalizas": 101.25,
-   "frutas": 98.67
-  },
-  {
-   "date": "2026-02-19",
-   "total": 102.01,
-   "tuberculos": 103.52,
-   "hortalizas": 104.67,
-   "frutas": 99.81
-  },
-  {
-   "date": "2026-02-20",
-   "total": 103.65,
-   "tuberculos": 105.21,
-   "hortalizas": 105.46,
-   "frutas": 101.95
-  },
-  {
-   "date": "2026-02-21",
-   "total": 103.65,
-   "tuberculos": 105.21,
-   "hortalizas": 105.46,
-   "frutas": 101.95
-  },
-  {
-   "date": "2026-02-22",
-   "total": 103.65,
-   "tuberculos": 105.21,
-   "hortalizas": 105.46,
-   "frutas": 101.95
-  },
-  {
-   "date": "2026-02-23",
-   "total": 103.65,
-   "tuberculos": 105.21,
-   "hortalizas": 105.46,
-   "frutas": 101.95
-  },
-  {
-   "date": "2026-02-24",
-   "total": 103.65,
-   "tuberculos": 105.21,
-   "hortalizas": 105.46,
-   "frutas": 101.95
-  },
-  {
-   "date": "2026-02-25",
-   "total": 103.65,
-   "tuberculos": 105.21,
-   "hortalizas": 105.46,
-   "frutas": 101.95
-  },
-  {
-   "date": "2026-02-26",
-   "total": 112.53,
-   "tuberculos": 127.91,
-   "hortalizas": 118.51,
-   "frutas": 103.71
-  },
-  {
-   "date": "2026-02-27",
-   "total": 112.25,
-   "tuberculos": 126.55,
-   "hortalizas": 118.59,
-   "frutas": 103.57
-  },
-  {
-   "date": "2026-02-28",
-   "total": 112.33,
-   "tuberculos": 126.6,
-   "hortalizas": 119.24,
-   "frutas": 103.36
-  },
-  {
-   "date": "2026-03-01",
-   "total": 112.36,
-   "tuberculos": 126.6,
-   "hortalizas": 119.24,
-   "frutas": 103.4
-  },
-  {
-   "date": "2026-03-02",
-   "total": 109.64,
-   "tuberculos": 123.48,
-   "hortalizas": 113.77,
-   "frutas": 102.34
-  },
-  {
-   "date": "2026-03-03",
-   "total": 108.81,
-   "tuberculos": 122.03,
-   "hortalizas": 112.07,
-   "frutas": 102.2
-  },
-  {
-   "date": "2026-03-04",
-   "total": 108.4,
-   "tuberculos": 118.35,
-   "hortalizas": 112.78,
-   "frutas": 102.23
-  },
-  {
-   "date": "2026-03-05",
-   "total": 109.26,
-   "tuberculos": 123.68,
-   "hortalizas": 112.89,
-   "frutas": 102.05
-  },
-  {
-   "date": "2026-03-06",
-   "total": 109.13,
-   "tuberculos": 121.94,
-   "hortalizas": 113.75,
-   "frutas": 101.9
-  },
-  {
-   "date": "2026-03-07",
-   "total": 109.28,
-   "tuberculos": 120.59,
-   "hortalizas": 114.39,
-   "frutas": 102.26
-  },
-  {
-   "date": "2026-03-08",
-   "total": 109.26,
-   "tuberculos": 120.59,
-   "hortalizas": 114.22,
-   "frutas": 102.31
-  },
-  {
-   "date": "2026-03-09",
-   "total": 114.24,
-   "tuberculos": 128.68,
-   "hortalizas": 125.87,
-   "frutas": 102.73
-  },
-  {
-   "date": "2026-03-10",
-   "total": 116.02,
-   "tuberculos": 139.24,
-   "hortalizas": 125.56,
-   "frutas": 102.94
-  },
-  {
-   "date": "2026-03-11",
-   "total": 116.02,
-   "tuberculos": 140.96,
-   "hortalizas": 125.82,
-   "frutas": 102.32
-  },
-  {
-   "date": "2026-03-12",
-   "total": 115.94,
-   "tuberculos": 141.57,
-   "hortalizas": 125.65,
-   "frutas": 102.09
-  },
-  {
-   "date": "2026-03-13",
-   "total": 115.46,
-   "tuberculos": 139.81,
-   "hortalizas": 125.29,
-   "frutas": 101.92
-  },
-  {
-   "date": "2026-03-14",
-   "total": 114.01,
-   "tuberculos": 140.19,
-   "hortalizas": 120.67,
-   "frutas": 101.62
-  },
-  {
-   "date": "2026-03-15",
-   "total": 114.07,
-   "tuberculos": 140.19,
-   "hortalizas": 120.67,
-   "frutas": 101.72
-  },
-  {
-   "date": "2026-03-16",
-   "total": 113.22,
-   "tuberculos": 133.67,
-   "hortalizas": 122.29,
+   "date": "2024-01-31",
+   "total": 100.54,
+   "tuberculos": 91.8,
+   "hortalizas": 105.24,
    "frutas": 101.21
   },
   {
-   "date": "2026-03-17",
-   "total": 112.43,
-   "tuberculos": 133.98,
-   "hortalizas": 118.86,
-   "frutas": 101.49
+   "date": "2024-02-01",
+   "total": 98.95,
+   "tuberculos": 87.36,
+   "hortalizas": 102.43,
+   "frutas": 101.62
   },
   {
-   "date": "2026-03-18",
-   "total": 111.46,
-   "tuberculos": 133.98,
-   "hortalizas": 115.88,
-   "frutas": 101.34
+   "date": "2024-02-02",
+   "total": 98.69,
+   "tuberculos": 87.59,
+   "hortalizas": 102.77,
+   "frutas": 100.77
   },
   {
-   "date": "2026-03-19",
-   "total": 111.35,
-   "tuberculos": 133.38,
-   "hortalizas": 117.33,
-   "frutas": 100.53
+   "date": "2024-02-03",
+   "total": 98.68,
+   "tuberculos": 85.85,
+   "hortalizas": 104.19,
+   "frutas": 100.67
   },
   {
-   "date": "2026-03-20",
-   "total": 114.15,
-   "tuberculos": 137.44,
-   "hortalizas": 123.1,
-   "frutas": 101.38
+   "date": "2024-02-04",
+   "total": 98.72,
+   "tuberculos": 85.85,
+   "hortalizas": 104.19,
+   "frutas": 100.76
   },
   {
-   "date": "2026-03-21",
-   "total": 114.56,
-   "tuberculos": 137.71,
-   "hortalizas": 123.08,
+   "date": "2024-02-05",
+   "total": 100.66,
+   "tuberculos": 91.45,
+   "hortalizas": 106.93,
+   "frutas": 100.61
+  },
+  {
+   "date": "2024-02-06",
+   "total": 99.83,
+   "tuberculos": 90.02,
+   "hortalizas": 106.34,
+   "frutas": 99.88
+  },
+  {
+   "date": "2024-02-07",
+   "total": 99.59,
+   "tuberculos": 89.49,
+   "hortalizas": 106.08,
+   "frutas": 99.79
+  },
+  {
+   "date": "2024-02-08",
+   "total": 98.44,
+   "tuberculos": 87.48,
+   "hortalizas": 104.56,
+   "frutas": 99.23
+  },
+  {
+   "date": "2024-02-09",
+   "total": 97.62,
+   "tuberculos": 85.82,
+   "hortalizas": 103.76,
+   "frutas": 98.78
+  },
+  {
+   "date": "2024-02-10",
+   "total": 97.77,
+   "tuberculos": 80.24,
+   "hortalizas": 107.53,
+   "frutas": 99.46
+  },
+  {
+   "date": "2024-02-11",
+   "total": 97.87,
+   "tuberculos": 80.24,
+   "hortalizas": 107.53,
+   "frutas": 99.65
+  },
+  {
+   "date": "2024-02-12",
+   "total": 97.57,
+   "tuberculos": 80.47,
+   "hortalizas": 107.59,
+   "frutas": 98.9
+  },
+  {
+   "date": "2024-02-13",
+   "total": 98.55,
+   "tuberculos": 80.1,
+   "hortalizas": 112.45,
+   "frutas": 98.34
+  },
+  {
+   "date": "2024-02-14",
+   "total": 97.95,
+   "tuberculos": 80.65,
+   "hortalizas": 111.22,
+   "frutas": 97.54
+  },
+  {
+   "date": "2024-02-15",
+   "total": 97.7,
+   "tuberculos": 80.95,
+   "hortalizas": 111.81,
+   "frutas": 96.59
+  },
+  {
+   "date": "2024-02-16",
+   "total": 99.21,
+   "tuberculos": 83.56,
+   "hortalizas": 114.49,
+   "frutas": 96.97
+  },
+  {
+   "date": "2024-02-17",
+   "total": 102.2,
+   "tuberculos": 91.06,
+   "hortalizas": 118.7,
+   "frutas": 97.35
+  },
+  {
+   "date": "2024-02-18",
+   "total": 102.27,
+   "tuberculos": 91.06,
+   "hortalizas": 118.7,
+   "frutas": 97.49
+  },
+  {
+   "date": "2024-02-19",
+   "total": 102.44,
+   "tuberculos": 87.95,
+   "hortalizas": 120.39,
+   "frutas": 98.26
+  },
+  {
+   "date": "2024-02-20",
+   "total": 103.73,
+   "tuberculos": 87.39,
+   "hortalizas": 126.21,
+   "frutas": 98.09
+  },
+  {
+   "date": "2024-02-21",
+   "total": 103.07,
+   "tuberculos": 86.21,
+   "hortalizas": 122.92,
+   "frutas": 98.97
+  },
+  {
+   "date": "2024-02-22",
+   "total": 103.34,
+   "tuberculos": 85.57,
+   "hortalizas": 126.12,
+   "frutas": 98.18
+  },
+  {
+   "date": "2024-02-23",
+   "total": 103.13,
+   "tuberculos": 85.96,
+   "hortalizas": 124.5,
+   "frutas": 98.4
+  },
+  {
+   "date": "2024-02-24",
+   "total": 102.91,
+   "tuberculos": 84.55,
+   "hortalizas": 126.8,
+   "frutas": 97.5
+  },
+  {
+   "date": "2024-02-25",
+   "total": 103.14,
+   "tuberculos": 84.55,
+   "hortalizas": 126.8,
+   "frutas": 97.92
+  },
+  {
+   "date": "2024-02-26",
+   "total": 104.4,
+   "tuberculos": 82.2,
+   "hortalizas": 133.73,
+   "frutas": 98.14
+  },
+  {
+   "date": "2024-02-27",
+   "total": 105.43,
+   "tuberculos": 80.22,
+   "hortalizas": 138.74,
+   "frutas": 98.75
+  },
+  {
+   "date": "2024-02-28",
+   "total": 104.13,
+   "tuberculos": 80.57,
+   "hortalizas": 131.33,
+   "frutas": 99.5
+  },
+  {
+   "date": "2024-02-29",
+   "total": 104.77,
+   "tuberculos": 80.99,
+   "hortalizas": 135.17,
+   "frutas": 98.75
+  },
+  {
+   "date": "2024-03-01",
+   "total": 104.36,
+   "tuberculos": 82.79,
+   "hortalizas": 132.95,
+   "frutas": 98.15
+  },
+  {
+   "date": "2024-03-02",
+   "total": 106.25,
+   "tuberculos": 87.94,
+   "hortalizas": 135.36,
+   "frutas": 98.31
+  },
+  {
+   "date": "2024-03-03",
+   "total": 106.37,
+   "tuberculos": 87.94,
+   "hortalizas": 135.36,
+   "frutas": 98.53
+  },
+  {
+   "date": "2024-03-04",
+   "total": 107.68,
+   "tuberculos": 89.45,
+   "hortalizas": 138.6,
+   "frutas": 98.87
+  },
+  {
+   "date": "2024-03-05",
+   "total": 108.46,
+   "tuberculos": 89.38,
+   "hortalizas": 141.42,
+   "frutas": 99.08
+  },
+  {
+   "date": "2024-03-06",
+   "total": 107.93,
+   "tuberculos": 88.83,
+   "hortalizas": 139.65,
+   "frutas": 99.12
+  },
+  {
+   "date": "2024-03-07",
+   "total": 110.05,
+   "tuberculos": 91.52,
+   "hortalizas": 144.49,
+   "frutas": 99.74
+  },
+  {
+   "date": "2024-03-08",
+   "total": 108.99,
+   "tuberculos": 89.38,
+   "hortalizas": 139.41,
+   "frutas": 100.94
+  },
+  {
+   "date": "2024-03-09",
+   "total": 108.91,
+   "tuberculos": 87.93,
+   "hortalizas": 140.47,
+   "frutas": 100.97
+  },
+  {
+   "date": "2024-03-10",
+   "total": 109.12,
+   "tuberculos": 87.93,
+   "hortalizas": 140.47,
+   "frutas": 101.36
+  },
+  {
+   "date": "2024-03-11",
+   "total": 108.48,
+   "tuberculos": 87.48,
+   "hortalizas": 138.74,
+   "frutas": 101.14
+  },
+  {
+   "date": "2024-03-12",
+   "total": 109.21,
+   "tuberculos": 84.17,
+   "hortalizas": 142.6,
+   "frutas": 102.28
+  },
+  {
+   "date": "2024-03-13",
+   "total": 109.53,
+   "tuberculos": 85.43,
+   "hortalizas": 143.57,
+   "frutas": 101.86
+  },
+  {
+   "date": "2024-03-14",
+   "total": 110.19,
+   "tuberculos": 84.23,
+   "hortalizas": 146.61,
+   "frutas": 102.33
+  },
+  {
+   "date": "2024-03-15",
+   "total": 108.73,
+   "tuberculos": 82.34,
+   "hortalizas": 140.84,
+   "frutas": 103.04
+  },
+  {
+   "date": "2024-03-16",
+   "total": 110.02,
+   "tuberculos": 82.73,
+   "hortalizas": 145.13,
+   "frutas": 103.37
+  },
+  {
+   "date": "2024-03-17",
+   "total": 109.95,
+   "tuberculos": 82.73,
+   "hortalizas": 145.13,
+   "frutas": 103.24
+  },
+  {
+   "date": "2024-03-18",
+   "total": 110.03,
+   "tuberculos": 86.62,
+   "hortalizas": 143.45,
+   "frutas": 102.31
+  },
+  {
+   "date": "2024-03-19",
+   "total": 109.15,
+   "tuberculos": 87.43,
+   "hortalizas": 139.58,
    "frutas": 102.05
   },
   {
-   "date": "2026-03-22",
-   "total": 114.56,
-   "tuberculos": 137.71,
-   "hortalizas": 123.08,
-   "frutas": 102.04
+   "date": "2024-03-20",
+   "total": 109.61,
+   "tuberculos": 88.61,
+   "hortalizas": 140.26,
+   "frutas": 102.07
   },
   {
-   "date": "2026-03-23",
-   "total": 117.85,
-   "tuberculos": 141.92,
-   "hortalizas": 130.37,
-   "frutas": 103.02
+   "date": "2024-03-21",
+   "total": 108.43,
+   "tuberculos": 84.16,
+   "hortalizas": 140.22,
+   "frutas": 101.89
   },
   {
-   "date": "2026-03-24",
-   "total": 115.42,
-   "tuberculos": 138.69,
-   "hortalizas": 124.04,
-   "frutas": 102.82
+   "date": "2024-03-22",
+   "total": 108.29,
+   "tuberculos": 85.01,
+   "hortalizas": 138.74,
+   "frutas": 101.9
   },
   {
-   "date": "2026-03-25",
-   "total": 118.34,
-   "tuberculos": 141.52,
-   "hortalizas": 131.96,
+   "date": "2024-03-23",
+   "total": 108.8,
+   "tuberculos": 85.69,
+   "hortalizas": 139.71,
+   "frutas": 102.12
+  },
+  {
+   "date": "2024-03-24",
+   "total": 108.71,
+   "tuberculos": 85.69,
+   "hortalizas": 139.71,
+   "frutas": 101.94
+  },
+  {
+   "date": "2024-03-25",
+   "total": 109.23,
+   "tuberculos": 87.36,
+   "hortalizas": 139.51,
+   "frutas": 102.26
+  },
+  {
+   "date": "2024-03-26",
+   "total": 109.52,
+   "tuberculos": 82.75,
+   "hortalizas": 149.52,
+   "frutas": 100.55
+  },
+  {
+   "date": "2024-03-27",
+   "total": 111.11,
+   "tuberculos": 84.34,
+   "hortalizas": 151.22,
+   "frutas": 102.01
+  },
+  {
+   "date": "2024-03-28",
+   "total": 111.37,
+   "tuberculos": 86.1,
+   "hortalizas": 147.55,
+   "frutas": 103.25
+  },
+  {
+   "date": "2024-03-29",
+   "total": 111.54,
+   "tuberculos": 86.1,
+   "hortalizas": 147.55,
+   "frutas": 103.56
+  },
+  {
+   "date": "2024-03-30",
+   "total": 109.04,
+   "tuberculos": 86.01,
+   "hortalizas": 139.77,
+   "frutas": 102.38
+  },
+  {
+   "date": "2024-03-31",
+   "total": 108.26,
+   "tuberculos": 85.29,
+   "hortalizas": 139.7,
+   "frutas": 101.28
+  },
+  {
+   "date": "2024-04-01",
+   "total": 109.5,
+   "tuberculos": 86.25,
+   "hortalizas": 142.3,
+   "frutas": 102.0
+  },
+  {
+   "date": "2024-04-02",
+   "total": 114.39,
+   "tuberculos": 89.82,
+   "hortalizas": 151.37,
+   "frutas": 105.49
+  },
+  {
+   "date": "2024-04-03",
+   "total": 114.14,
+   "tuberculos": 90.52,
+   "hortalizas": 149.24,
+   "frutas": 105.65
+  },
+  {
+   "date": "2024-04-04",
+   "total": 114.16,
+   "tuberculos": 90.72,
+   "hortalizas": 149.24,
+   "frutas": 105.58
+  },
+  {
+   "date": "2024-04-05",
+   "total": 112.33,
+   "tuberculos": 88.11,
+   "hortalizas": 146.17,
+   "frutas": 104.72
+  },
+  {
+   "date": "2024-04-06",
+   "total": 112.14,
+   "tuberculos": 87.6,
+   "hortalizas": 146.64,
+   "frutas": 104.4
+  },
+  {
+   "date": "2024-04-07",
+   "total": 112.42,
+   "tuberculos": 87.6,
+   "hortalizas": 146.64,
+   "frutas": 104.92
+  },
+  {
+   "date": "2024-04-08",
+   "total": 112.21,
+   "tuberculos": 85.59,
+   "hortalizas": 149.52,
+   "frutas": 104.2
+  },
+  {
+   "date": "2024-04-09",
+   "total": 112.26,
+   "tuberculos": 82.31,
+   "hortalizas": 155.77,
    "frutas": 103.2
   },
   {
-   "date": "2026-03-26",
-   "total": 119.41,
-   "tuberculos": 143.04,
-   "hortalizas": 134.28,
-   "frutas": 103.53
+   "date": "2024-04-10",
+   "total": 110.63,
+   "tuberculos": 82.57,
+   "hortalizas": 148.66,
+   "frutas": 103.06
   },
   {
-   "date": "2026-03-27",
-   "total": 121.57,
-   "tuberculos": 144.65,
-   "hortalizas": 141.73,
-   "frutas": 103.32
+   "date": "2024-04-11",
+   "total": 108.5,
+   "tuberculos": 79.47,
+   "hortalizas": 144.84,
+   "frutas": 102.23
   },
   {
-   "date": "2026-03-28",
-   "total": 122.64,
-   "tuberculos": 144.47,
-   "hortalizas": 144.36,
-   "frutas": 104.01
+   "date": "2024-04-12",
+   "total": 108.34,
+   "tuberculos": 78.8,
+   "hortalizas": 144.46,
+   "frutas": 102.43
   },
   {
-   "date": "2026-03-29",
-   "total": 122.63,
-   "tuberculos": 144.47,
-   "hortalizas": 144.36,
-   "frutas": 104.0
+   "date": "2024-04-13",
+   "total": 108.21,
+   "tuberculos": 79.58,
+   "hortalizas": 144.71,
+   "frutas": 101.68
   },
   {
-   "date": "2026-03-30",
-   "total": 124.49,
-   "tuberculos": 143.71,
-   "hortalizas": 146.14,
-   "frutas": 106.59
+   "date": "2024-04-14",
+   "total": 108.18,
+   "tuberculos": 79.58,
+   "hortalizas": 144.71,
+   "frutas": 101.62
   },
   {
-   "date": "2026-03-31",
-   "total": 124.37,
-   "tuberculos": 143.63,
-   "hortalizas": 146.56,
-   "frutas": 106.23
+   "date": "2024-04-15",
+   "total": 110.08,
+   "tuberculos": 80.59,
+   "hortalizas": 152.2,
+   "frutas": 101.49
   },
   {
-   "date": "2026-04-01",
-   "total": 124.34,
-   "tuberculos": 143.27,
-   "hortalizas": 146.33,
+   "date": "2024-04-16",
+   "total": 108.95,
+   "tuberculos": 78.58,
+   "hortalizas": 150.37,
+   "frutas": 101.14
+  },
+  {
+   "date": "2024-04-17",
+   "total": 107.3,
+   "tuberculos": 78.28,
+   "hortalizas": 144.92,
+   "frutas": 100.51
+  },
+  {
+   "date": "2024-04-18",
+   "total": 106.79,
+   "tuberculos": 78.59,
+   "hortalizas": 142.91,
+   "frutas": 100.27
+  },
+  {
+   "date": "2024-04-19",
+   "total": 106.95,
+   "tuberculos": 79.1,
+   "hortalizas": 144.26,
+   "frutas": 99.74
+  },
+  {
+   "date": "2024-04-20",
+   "total": 107.26,
+   "tuberculos": 79.75,
+   "hortalizas": 145.52,
+   "frutas": 99.45
+  },
+  {
+   "date": "2024-04-21",
+   "total": 107.32,
+   "tuberculos": 79.75,
+   "hortalizas": 145.52,
+   "frutas": 99.57
+  },
+  {
+   "date": "2024-04-22",
+   "total": 108.95,
+   "tuberculos": 81.49,
+   "hortalizas": 149.35,
+   "frutas": 100.15
+  },
+  {
+   "date": "2024-04-23",
+   "total": 108.58,
+   "tuberculos": 82.88,
+   "hortalizas": 148.01,
+   "frutas": 99.39
+  },
+  {
+   "date": "2024-04-24",
+   "total": 109.48,
+   "tuberculos": 85.61,
+   "hortalizas": 148.39,
+   "frutas": 99.63
+  },
+  {
+   "date": "2024-04-25",
+   "total": 107.84,
+   "tuberculos": 81.7,
+   "hortalizas": 146.77,
+   "frutas": 99.08
+  },
+  {
+   "date": "2024-04-26",
+   "total": 109.58,
+   "tuberculos": 84.0,
+   "hortalizas": 150.76,
+   "frutas": 99.56
+  },
+  {
+   "date": "2024-04-27",
+   "total": 108.88,
+   "tuberculos": 81.6,
+   "hortalizas": 150.19,
+   "frutas": 99.62
+  },
+  {
+   "date": "2024-04-28",
+   "total": 108.89,
+   "tuberculos": 81.6,
+   "hortalizas": 150.19,
+   "frutas": 99.64
+  },
+  {
+   "date": "2024-04-29",
+   "total": 107.82,
+   "tuberculos": 86.01,
+   "hortalizas": 139.01,
+   "frutas": 100.45
+  },
+  {
+   "date": "2024-04-30",
+   "total": 107.02,
+   "tuberculos": 85.29,
+   "hortalizas": 139.01,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-05-01",
+   "total": 107.02,
+   "tuberculos": 85.29,
+   "hortalizas": 139.01,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-05-02",
+   "total": 107.02,
+   "tuberculos": 85.29,
+   "hortalizas": 139.01,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-05-03",
+   "total": 107.02,
+   "tuberculos": 85.29,
+   "hortalizas": 139.01,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-05-04",
+   "total": 107.02,
+   "tuberculos": 85.29,
+   "hortalizas": 139.01,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-05-05",
+   "total": 107.02,
+   "tuberculos": 85.29,
+   "hortalizas": 139.01,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-05-06",
+   "total": 107.02,
+   "tuberculos": 85.29,
+   "hortalizas": 139.01,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-05-07",
+   "total": 107.02,
+   "tuberculos": 85.29,
+   "hortalizas": 139.01,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-05-08",
+   "total": 107.02,
+   "tuberculos": 85.29,
+   "hortalizas": 139.01,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-05-09",
+   "total": 107.02,
+   "tuberculos": 85.29,
+   "hortalizas": 139.01,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-05-10",
+   "total": 107.02,
+   "tuberculos": 85.29,
+   "hortalizas": 139.01,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-05-11",
+   "total": 107.02,
+   "tuberculos": 85.29,
+   "hortalizas": 139.01,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-05-12",
+   "total": 107.02,
+   "tuberculos": 85.29,
+   "hortalizas": 139.01,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-05-13",
+   "total": 107.02,
+   "tuberculos": 85.29,
+   "hortalizas": 139.01,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-05-14",
+   "total": 105.18,
+   "tuberculos": 82.67,
+   "hortalizas": 139.42,
+   "frutas": 96.85
+  },
+  {
+   "date": "2024-05-15",
+   "total": 104.59,
+   "tuberculos": 81.32,
+   "hortalizas": 139.3,
+   "frutas": 96.43
+  },
+  {
+   "date": "2024-05-16",
+   "total": 103.55,
+   "tuberculos": 79.36,
+   "hortalizas": 140.06,
+   "frutas": 95.08
+  },
+  {
+   "date": "2024-05-17",
+   "total": 102.98,
+   "tuberculos": 78.4,
+   "hortalizas": 140.31,
+   "frutas": 94.38
+  },
+  {
+   "date": "2024-05-18",
+   "total": 104.28,
+   "tuberculos": 86.4,
+   "hortalizas": 139.49,
+   "frutas": 93.57
+  },
+  {
+   "date": "2024-05-19",
+   "total": 104.28,
+   "tuberculos": 86.4,
+   "hortalizas": 139.49,
+   "frutas": 93.56
+  },
+  {
+   "date": "2024-05-20",
+   "total": 104.92,
+   "tuberculos": 85.45,
+   "hortalizas": 141.26,
+   "frutas": 94.38
+  },
+  {
+   "date": "2024-05-21",
+   "total": 105.05,
+   "tuberculos": 84.08,
+   "hortalizas": 143.72,
+   "frutas": 94.19
+  },
+  {
+   "date": "2024-05-22",
+   "total": 106.26,
+   "tuberculos": 87.08,
+   "hortalizas": 143.43,
+   "frutas": 95.2
+  },
+  {
+   "date": "2024-05-23",
+   "total": 106.26,
+   "tuberculos": 87.15,
+   "hortalizas": 143.08,
+   "frutas": 95.33
+  },
+  {
+   "date": "2024-05-24",
+   "total": 106.75,
+   "tuberculos": 86.56,
+   "hortalizas": 146.82,
+   "frutas": 94.93
+  },
+  {
+   "date": "2024-05-25",
+   "total": 106.16,
+   "tuberculos": 86.52,
+   "hortalizas": 147.1,
+   "frutas": 93.78
+  },
+  {
+   "date": "2024-05-26",
+   "total": 106.2,
+   "tuberculos": 86.52,
+   "hortalizas": 147.1,
+   "frutas": 93.85
+  },
+  {
+   "date": "2024-05-27",
+   "total": 106.23,
+   "tuberculos": 86.87,
+   "hortalizas": 148.53,
+   "frutas": 93.2
+  },
+  {
+   "date": "2024-05-28",
+   "total": 105.55,
+   "tuberculos": 88.93,
+   "hortalizas": 145.86,
+   "frutas": 92.22
+  },
+  {
+   "date": "2024-05-29",
+   "total": 103.44,
+   "tuberculos": 88.33,
+   "hortalizas": 137.81,
+   "frutas": 91.96
+  },
+  {
+   "date": "2024-05-30",
+   "total": 103.76,
+   "tuberculos": 90.2,
+   "hortalizas": 139.33,
+   "frutas": 91.16
+  },
+  {
+   "date": "2024-05-31",
+   "total": 104.89,
+   "tuberculos": 92.26,
+   "hortalizas": 141.28,
+   "frutas": 91.56
+  },
+  {
+   "date": "2024-06-01",
+   "total": 103.71,
+   "tuberculos": 90.5,
+   "hortalizas": 139.42,
+   "frutas": 90.94
+  },
+  {
+   "date": "2024-06-02",
+   "total": 103.78,
+   "tuberculos": 90.5,
+   "hortalizas": 139.42,
+   "frutas": 91.06
+  },
+  {
+   "date": "2024-06-03",
+   "total": 106.46,
+   "tuberculos": 94.63,
+   "hortalizas": 146.09,
+   "frutas": 91.5
+  },
+  {
+   "date": "2024-06-04",
+   "total": 107.02,
+   "tuberculos": 93.61,
+   "hortalizas": 150.75,
+   "frutas": 91.06
+  },
+  {
+   "date": "2024-06-05",
+   "total": 106.1,
+   "tuberculos": 94.09,
+   "hortalizas": 147.1,
+   "frutas": 90.68
+  },
+  {
+   "date": "2024-06-06",
+   "total": 107.02,
+   "tuberculos": 94.31,
+   "hortalizas": 151.06,
+   "frutas": 90.68
+  },
+  {
+   "date": "2024-06-07",
+   "total": 107.46,
+   "tuberculos": 93.25,
+   "hortalizas": 150.98,
+   "frutas": 91.86
+  },
+  {
+   "date": "2024-06-08",
+   "total": 107.53,
+   "tuberculos": 92.63,
+   "hortalizas": 150.37,
+   "frutas": 92.45
+  },
+  {
+   "date": "2024-06-09",
+   "total": 107.71,
+   "tuberculos": 92.63,
+   "hortalizas": 150.37,
+   "frutas": 92.76
+  },
+  {
+   "date": "2024-06-10",
+   "total": 108.71,
+   "tuberculos": 93.41,
+   "hortalizas": 152.71,
+   "frutas": 93.29
+  },
+  {
+   "date": "2024-06-11",
+   "total": 109.81,
+   "tuberculos": 95.68,
+   "hortalizas": 154.46,
+   "frutas": 93.65
+  },
+  {
+   "date": "2024-06-12",
+   "total": 109.79,
+   "tuberculos": 95.12,
+   "hortalizas": 155.48,
+   "frutas": 93.45
+  },
+  {
+   "date": "2024-06-13",
+   "total": 110.68,
+   "tuberculos": 96.28,
+   "hortalizas": 157.37,
+   "frutas": 93.83
+  },
+  {
+   "date": "2024-06-14",
+   "total": 109.94,
+   "tuberculos": 95.84,
+   "hortalizas": 154.81,
+   "frutas": 93.68
+  },
+  {
+   "date": "2024-06-15",
+   "total": 110.87,
+   "tuberculos": 95.24,
+   "hortalizas": 154.62,
+   "frutas": 95.59
+  },
+  {
+   "date": "2024-06-16",
+   "total": 111.02,
+   "tuberculos": 95.24,
+   "hortalizas": 154.62,
+   "frutas": 95.84
+  },
+  {
+   "date": "2024-06-17",
+   "total": 110.71,
+   "tuberculos": 97.12,
+   "hortalizas": 151.57,
+   "frutas": 95.77
+  },
+  {
+   "date": "2024-06-18",
+   "total": 112.01,
+   "tuberculos": 97.34,
+   "hortalizas": 157.29,
+   "frutas": 95.73
+  },
+  {
+   "date": "2024-06-19",
+   "total": 112.74,
+   "tuberculos": 102.49,
+   "hortalizas": 153.49,
+   "frutas": 96.53
+  },
+  {
+   "date": "2024-06-20",
+   "total": 113.07,
+   "tuberculos": 103.54,
+   "hortalizas": 152.85,
+   "frutas": 96.96
+  },
+  {
+   "date": "2024-06-21",
+   "total": 113.26,
+   "tuberculos": 103.19,
+   "hortalizas": 152.52,
+   "frutas": 97.56
+  },
+  {
+   "date": "2024-06-22",
+   "total": 114.6,
+   "tuberculos": 105.69,
+   "hortalizas": 156.73,
+   "frutas": 97.3
+  },
+  {
+   "date": "2024-06-23",
+   "total": 114.68,
+   "tuberculos": 105.69,
+   "hortalizas": 156.73,
+   "frutas": 97.44
+  },
+  {
+   "date": "2024-06-24",
+   "total": 114.54,
+   "tuberculos": 107.7,
+   "hortalizas": 153.87,
+   "frutas": 97.61
+  },
+  {
+   "date": "2024-06-25",
+   "total": 112.13,
+   "tuberculos": 107.95,
+   "hortalizas": 143.58,
+   "frutas": 97.57
+  },
+  {
+   "date": "2024-06-26",
+   "total": 111.57,
+   "tuberculos": 108.93,
+   "hortalizas": 140.03,
+   "frutas": 97.77
+  },
+  {
+   "date": "2024-06-27",
+   "total": 109.68,
+   "tuberculos": 109.33,
+   "hortalizas": 132.86,
+   "frutas": 97.47
+  },
+  {
+   "date": "2024-06-28",
+   "total": 109.09,
+   "tuberculos": 110.85,
+   "hortalizas": 129.26,
+   "frutas": 97.56
+  },
+  {
+   "date": "2024-06-29",
+   "total": 109.04,
+   "tuberculos": 110.87,
+   "hortalizas": 129.67,
+   "frutas": 97.27
+  },
+  {
+   "date": "2024-06-30",
+   "total": 109.02,
+   "tuberculos": 110.87,
+   "hortalizas": 129.67,
+   "frutas": 97.23
+  },
+  {
+   "date": "2024-07-01",
+   "total": 110.45,
+   "tuberculos": 115.06,
+   "hortalizas": 131.35,
+   "frutas": 97.61
+  },
+  {
+   "date": "2024-07-02",
+   "total": 111.96,
+   "tuberculos": 116.42,
+   "hortalizas": 135.36,
+   "frutas": 98.01
+  },
+  {
+   "date": "2024-07-03",
+   "total": 112.48,
+   "tuberculos": 118.63,
+   "hortalizas": 135.93,
+   "frutas": 97.95
+  },
+  {
+   "date": "2024-07-04",
+   "total": 111.18,
+   "tuberculos": 116.55,
+   "hortalizas": 134.39,
+   "frutas": 97.02
+  },
+  {
+   "date": "2024-07-05",
+   "total": 109.59,
+   "tuberculos": 115.1,
+   "hortalizas": 128.32,
+   "frutas": 97.47
+  },
+  {
+   "date": "2024-07-06",
+   "total": 110.12,
+   "tuberculos": 114.16,
+   "hortalizas": 131.55,
+   "frutas": 97.22
+  },
+  {
+   "date": "2024-07-07",
+   "total": 110.2,
+   "tuberculos": 114.16,
+   "hortalizas": 131.76,
+   "frutas": 97.26
+  },
+  {
+   "date": "2024-07-08",
+   "total": 109.47,
+   "tuberculos": 111.82,
+   "hortalizas": 130.1,
+   "frutas": 97.52
+  },
+  {
+   "date": "2024-07-09",
+   "total": 109.74,
+   "tuberculos": 111.2,
+   "hortalizas": 132.12,
+   "frutas": 97.27
+  },
+  {
+   "date": "2024-07-10",
+   "total": 108.81,
+   "tuberculos": 111.85,
+   "hortalizas": 127.33,
+   "frutas": 97.63
+  },
+  {
+   "date": "2024-07-11",
+   "total": 109.46,
+   "tuberculos": 110.4,
+   "hortalizas": 128.25,
+   "frutas": 98.86
+  },
+  {
+   "date": "2024-07-12",
+   "total": 109.75,
+   "tuberculos": 110.75,
+   "hortalizas": 128.79,
+   "frutas": 99.0
+  },
+  {
+   "date": "2024-07-13",
+   "total": 109.72,
+   "tuberculos": 111.85,
+   "hortalizas": 128.46,
+   "frutas": 98.73
+  },
+  {
+   "date": "2024-07-14",
+   "total": 109.83,
+   "tuberculos": 111.85,
+   "hortalizas": 128.46,
+   "frutas": 98.93
+  },
+  {
+   "date": "2024-07-15",
+   "total": 111.07,
+   "tuberculos": 112.22,
+   "hortalizas": 131.43,
+   "frutas": 99.62
+  },
+  {
+   "date": "2024-07-16",
+   "total": 111.38,
+   "tuberculos": 112.29,
+   "hortalizas": 131.77,
+   "frutas": 100.0
+  },
+  {
+   "date": "2024-07-17",
+   "total": 111.25,
+   "tuberculos": 113.09,
+   "hortalizas": 129.63,
+   "frutas": 100.52
+  },
+  {
+   "date": "2024-07-18",
+   "total": 110.28,
+   "tuberculos": 111.66,
+   "hortalizas": 129.54,
+   "frutas": 99.3
+  },
+  {
+   "date": "2024-07-19",
+   "total": 109.75,
+   "tuberculos": 110.73,
+   "hortalizas": 127.85,
+   "frutas": 99.46
+  },
+  {
+   "date": "2024-07-20",
+   "total": 109.33,
+   "tuberculos": 109.71,
+   "hortalizas": 125.62,
+   "frutas": 100.15
+  },
+  {
+   "date": "2024-07-21",
+   "total": 109.46,
+   "tuberculos": 109.71,
+   "hortalizas": 125.62,
+   "frutas": 100.38
+  },
+  {
+   "date": "2024-07-22",
+   "total": 110.53,
+   "tuberculos": 114.72,
+   "hortalizas": 125.78,
+   "frutas": 100.54
+  },
+  {
+   "date": "2024-07-23",
+   "total": 111.31,
+   "tuberculos": 115.72,
+   "hortalizas": 127.3,
+   "frutas": 100.86
+  },
+  {
+   "date": "2024-07-24",
+   "total": 111.07,
+   "tuberculos": 116.18,
+   "hortalizas": 125.2,
+   "frutas": 101.32
+  },
+  {
+   "date": "2024-07-25",
+   "total": 111.07,
+   "tuberculos": 116.18,
+   "hortalizas": 125.2,
+   "frutas": 101.32
+  },
+  {
+   "date": "2024-07-26",
+   "total": 111.07,
+   "tuberculos": 116.18,
+   "hortalizas": 125.2,
+   "frutas": 101.32
+  },
+  {
+   "date": "2024-07-27",
+   "total": 111.07,
+   "tuberculos": 116.18,
+   "hortalizas": 125.2,
+   "frutas": 101.32
+  },
+  {
+   "date": "2024-07-28",
+   "total": 111.07,
+   "tuberculos": 116.18,
+   "hortalizas": 125.2,
+   "frutas": 101.32
+  },
+  {
+   "date": "2024-07-29",
+   "total": 111.07,
+   "tuberculos": 116.18,
+   "hortalizas": 125.2,
+   "frutas": 101.32
+  },
+  {
+   "date": "2024-07-30",
+   "total": 111.07,
+   "tuberculos": 116.18,
+   "hortalizas": 125.2,
+   "frutas": 101.32
+  },
+  {
+   "date": "2024-07-31",
+   "total": 110.78,
+   "tuberculos": 129.53,
+   "hortalizas": 120.59,
+   "frutas": 98.92
+  },
+  {
+   "date": "2024-08-01",
+   "total": 111.16,
+   "tuberculos": 130.82,
+   "hortalizas": 121.18,
+   "frutas": 98.92
+  },
+  {
+   "date": "2024-08-02",
+   "total": 110.37,
+   "tuberculos": 128.73,
+   "hortalizas": 120.21,
+   "frutas": 98.63
+  },
+  {
+   "date": "2024-08-03",
+   "total": 110.56,
+   "tuberculos": 128.82,
+   "hortalizas": 119.4,
+   "frutas": 99.35
+  },
+  {
+   "date": "2024-08-04",
+   "total": 110.62,
+   "tuberculos": 128.82,
+   "hortalizas": 119.4,
+   "frutas": 99.46
+  },
+  {
+   "date": "2024-08-05",
+   "total": 113.44,
+   "tuberculos": 130.15,
+   "hortalizas": 126.35,
+   "frutas": 100.6
+  },
+  {
+   "date": "2024-08-06",
+   "total": 112.84,
+   "tuberculos": 129.36,
+   "hortalizas": 124.78,
+   "frutas": 100.55
+  },
+  {
+   "date": "2024-08-07",
+   "total": 113.91,
+   "tuberculos": 135.9,
+   "hortalizas": 121.82,
+   "frutas": 102.06
+  },
+  {
+   "date": "2024-08-08",
+   "total": 115.1,
+   "tuberculos": 135.68,
+   "hortalizas": 125.75,
+   "frutas": 102.22
+  },
+  {
+   "date": "2024-08-09",
+   "total": 115.02,
+   "tuberculos": 137.35,
+   "hortalizas": 124.43,
+   "frutas": 102.28
+  },
+  {
+   "date": "2024-08-10",
+   "total": 115.34,
+   "tuberculos": 138.23,
+   "hortalizas": 125.29,
+   "frutas": 102.15
+  },
+  {
+   "date": "2024-08-11",
+   "total": 115.42,
+   "tuberculos": 138.23,
+   "hortalizas": 125.29,
+   "frutas": 102.29
+  },
+  {
+   "date": "2024-08-12",
+   "total": 115.08,
+   "tuberculos": 141.76,
+   "hortalizas": 122.93,
+   "frutas": 101.91
+  },
+  {
+   "date": "2024-08-13",
+   "total": 114.66,
+   "tuberculos": 146.78,
+   "hortalizas": 120.93,
+   "frutas": 100.84
+  },
+  {
+   "date": "2024-08-14",
+   "total": 114.13,
+   "tuberculos": 146.06,
+   "hortalizas": 120.72,
+   "frutas": 100.2
+  },
+  {
+   "date": "2024-08-15",
+   "total": 112.38,
+   "tuberculos": 143.78,
+   "hortalizas": 115.98,
+   "frutas": 100.2
+  },
+  {
+   "date": "2024-08-16",
+   "total": 111.69,
+   "tuberculos": 143.92,
+   "hortalizas": 114.2,
+   "frutas": 99.89
+  },
+  {
+   "date": "2024-08-17",
+   "total": 111.38,
+   "tuberculos": 145.15,
+   "hortalizas": 113.38,
+   "frutas": 99.45
+  },
+  {
+   "date": "2024-08-18",
+   "total": 111.37,
+   "tuberculos": 145.15,
+   "hortalizas": 113.38,
+   "frutas": 99.43
+  },
+  {
+   "date": "2024-08-19",
+   "total": 111.6,
+   "tuberculos": 142.95,
+   "hortalizas": 115.41,
+   "frutas": 99.34
+  },
+  {
+   "date": "2024-08-20",
+   "total": 110.79,
+   "tuberculos": 140.9,
+   "hortalizas": 114.47,
+   "frutas": 98.94
+  },
+  {
+   "date": "2024-08-21",
+   "total": 110.77,
+   "tuberculos": 144.76,
+   "hortalizas": 112.64,
+   "frutas": 98.86
+  },
+  {
+   "date": "2024-08-22",
+   "total": 108.93,
+   "tuberculos": 140.83,
+   "hortalizas": 110.53,
+   "frutas": 97.75
+  },
+  {
+   "date": "2024-08-23",
+   "total": 110.21,
+   "tuberculos": 142.22,
+   "hortalizas": 111.85,
+   "frutas": 98.96
+  },
+  {
+   "date": "2024-08-24",
+   "total": 111.12,
+   "tuberculos": 142.3,
+   "hortalizas": 113.22,
+   "frutas": 99.83
+  },
+  {
+   "date": "2024-08-25",
+   "total": 111.19,
+   "tuberculos": 142.3,
+   "hortalizas": 113.22,
+   "frutas": 99.96
+  },
+  {
+   "date": "2024-08-26",
+   "total": 110.32,
+   "tuberculos": 136.25,
+   "hortalizas": 113.85,
+   "frutas": 99.72
+  },
+  {
+   "date": "2024-08-27",
+   "total": 108.73,
+   "tuberculos": 134.41,
+   "hortalizas": 108.3,
+   "frutas": 100.44
+  },
+  {
+   "date": "2024-08-28",
+   "total": 108.05,
+   "tuberculos": 134.67,
+   "hortalizas": 106.65,
+   "frutas": 100.06
+  },
+  {
+   "date": "2024-08-29",
+   "total": 105.49,
+   "tuberculos": 128.16,
+   "hortalizas": 103.04,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-08-30",
+   "total": 105.93,
+   "tuberculos": 129.52,
+   "hortalizas": 102.34,
+   "frutas": 100.16
+  },
+  {
+   "date": "2024-08-31",
+   "total": 105.72,
+   "tuberculos": 128.28,
+   "hortalizas": 102.54,
+   "frutas": 100.0
+  },
+  {
+   "date": "2024-09-01",
+   "total": 106.1,
+   "tuberculos": 128.28,
+   "hortalizas": 103.74,
+   "frutas": 100.0
+  },
+  {
+   "date": "2024-09-02",
+   "total": 107.23,
+   "tuberculos": 125.14,
+   "hortalizas": 107.9,
+   "frutas": 100.64
+  },
+  {
+   "date": "2024-09-03",
+   "total": 107.59,
+   "tuberculos": 125.65,
+   "hortalizas": 107.62,
+   "frutas": 101.32
+  },
+  {
+   "date": "2024-09-04",
+   "total": 108.32,
+   "tuberculos": 127.86,
+   "hortalizas": 106.59,
+   "frutas": 102.62
+  },
+  {
+   "date": "2024-09-05",
+   "total": 107.64,
+   "tuberculos": 126.54,
+   "hortalizas": 106.66,
+   "frutas": 101.7
+  },
+  {
+   "date": "2024-09-06",
+   "total": 107.78,
+   "tuberculos": 126.67,
+   "hortalizas": 106.16,
+   "frutas": 102.23
+  },
+  {
+   "date": "2024-09-07",
+   "total": 108.04,
+   "tuberculos": 127.38,
+   "hortalizas": 106.45,
+   "frutas": 102.33
+  },
+  {
+   "date": "2024-09-08",
+   "total": 108.05,
+   "tuberculos": 127.38,
+   "hortalizas": 106.45,
+   "frutas": 102.35
+  },
+  {
+   "date": "2024-09-09",
+   "total": 106.5,
+   "tuberculos": 122.14,
+   "hortalizas": 104.65,
+   "frutas": 102.11
+  },
+  {
+   "date": "2024-09-10",
+   "total": 107.23,
+   "tuberculos": 126.99,
+   "hortalizas": 102.82,
+   "frutas": 103.11
+  },
+  {
+   "date": "2024-09-11",
+   "total": 107.73,
+   "tuberculos": 130.3,
+   "hortalizas": 103.21,
+   "frutas": 102.82
+  },
+  {
+   "date": "2024-09-12",
+   "total": 107.23,
+   "tuberculos": 129.33,
+   "hortalizas": 102.78,
+   "frutas": 102.41
+  },
+  {
+   "date": "2024-09-13",
+   "total": 106.6,
+   "tuberculos": 126.47,
+   "hortalizas": 102.32,
+   "frutas": 102.36
+  },
+  {
+   "date": "2024-09-14",
+   "total": 107.07,
+   "tuberculos": 127.41,
+   "hortalizas": 103.0,
+   "frutas": 102.57
+  },
+  {
+   "date": "2024-09-15",
+   "total": 107.16,
+   "tuberculos": 127.41,
+   "hortalizas": 103.0,
+   "frutas": 102.73
+  },
+  {
+   "date": "2024-09-16",
+   "total": 107.67,
+   "tuberculos": 128.88,
+   "hortalizas": 103.7,
+   "frutas": 102.82
+  },
+  {
+   "date": "2024-09-17",
+   "total": 107.58,
+   "tuberculos": 130.11,
+   "hortalizas": 102.92,
+   "frutas": 102.76
+  },
+  {
+   "date": "2024-09-18",
+   "total": 107.47,
+   "tuberculos": 131.58,
+   "hortalizas": 101.06,
+   "frutas": 103.28
+  },
+  {
+   "date": "2024-09-19",
+   "total": 106.23,
+   "tuberculos": 125.94,
+   "hortalizas": 97.77,
+   "frutas": 104.76
+  },
+  {
+   "date": "2024-09-20",
+   "total": 106.78,
+   "tuberculos": 124.85,
+   "hortalizas": 98.78,
+   "frutas": 105.53
+  },
+  {
+   "date": "2024-09-21",
+   "total": 106.71,
+   "tuberculos": 126.19,
+   "hortalizas": 96.63,
    "frutas": 106.38
   },
   {
-   "date": "2026-04-02",
-   "total": 124.61,
-   "tuberculos": 141.54,
-   "hortalizas": 147.47,
-   "frutas": 106.83
+   "date": "2024-09-22",
+   "total": 106.83,
+   "tuberculos": 126.19,
+   "hortalizas": 96.63,
+   "frutas": 106.64
   },
   {
-   "date": "2026-04-03",
-   "total": 122.52,
-   "tuberculos": 142.56,
-   "hortalizas": 138.77,
-   "frutas": 106.94
+   "date": "2024-09-23",
+   "total": 108.45,
+   "tuberculos": 127.99,
+   "hortalizas": 100.12,
+   "frutas": 106.91
   },
   {
-   "date": "2026-04-04",
-   "total": 122.96,
-   "tuberculos": 141.59,
-   "hortalizas": 141.2,
-   "frutas": 106.83
+   "date": "2024-09-24",
+   "total": 106.88,
+   "tuberculos": 120.67,
+   "hortalizas": 99.16,
+   "frutas": 106.86
   },
   {
-   "date": "2026-04-05",
-   "total": 122.99,
-   "tuberculos": 141.59,
-   "hortalizas": 141.2,
-   "frutas": 106.89
+   "date": "2024-09-25",
+   "total": 106.79,
+   "tuberculos": 123.56,
+   "hortalizas": 97.96,
+   "frutas": 106.5
   },
   {
-   "date": "2026-04-06",
-   "total": 123.57,
-   "tuberculos": 135.61,
-   "hortalizas": 146.74,
-   "frutas": 107.13
+   "date": "2024-09-26",
+   "total": 106.73,
+   "tuberculos": 120.73,
+   "hortalizas": 98.88,
+   "frutas": 106.72
   },
   {
-   "date": "2026-04-07",
-   "total": 122.84,
-   "tuberculos": 137.88,
-   "hortalizas": 144.36,
-   "frutas": 106.26
-  },
-  {
-   "date": "2026-04-08",
-   "total": 120.64,
-   "tuberculos": 139.04,
-   "hortalizas": 135.24,
-   "frutas": 106.36
-  },
-  {
-   "date": "2026-04-09",
-   "total": 119.87,
-   "tuberculos": 137.0,
-   "hortalizas": 133.59,
-   "frutas": 106.41
-  },
-  {
-   "date": "2026-04-10",
-   "total": 118.55,
-   "tuberculos": 132.93,
-   "hortalizas": 130.53,
-   "frutas": 106.83
-  },
-  {
-   "date": "2026-04-11",
-   "total": 119.36,
-   "tuberculos": 132.43,
-   "hortalizas": 133.64,
-   "frutas": 106.87
-  },
-  {
-   "date": "2026-04-12",
-   "total": 119.54,
-   "tuberculos": 132.43,
-   "hortalizas": 133.64,
-   "frutas": 107.21
-  },
-  {
-   "date": "2026-04-13",
-   "total": 118.9,
-   "tuberculos": 124.06,
-   "hortalizas": 135.01,
-   "frutas": 108.08
-  },
-  {
-   "date": "2026-04-14",
-   "total": 116.42,
-   "tuberculos": 120.09,
-   "hortalizas": 128.83,
-   "frutas": 108.01
-  },
-  {
-   "date": "2026-04-15",
-   "total": 112.89,
-   "tuberculos": 113.73,
-   "hortalizas": 122.46,
-   "frutas": 107.01
-  },
-  {
-   "date": "2026-04-16",
-   "total": 114.08,
-   "tuberculos": 114.28,
-   "hortalizas": 127.38,
-   "frutas": 106.44
-  },
-  {
-   "date": "2026-04-17",
-   "total": 113.79,
-   "tuberculos": 110.6,
-   "hortalizas": 129.31,
-   "frutas": 106.25
-  },
-  {
-   "date": "2026-04-18",
-   "total": 113.81,
-   "tuberculos": 110.53,
-   "hortalizas": 129.33,
-   "frutas": 106.31
-  },
-  {
-   "date": "2026-04-19",
-   "total": 113.89,
-   "tuberculos": 110.53,
-   "hortalizas": 129.33,
-   "frutas": 106.45
-  },
-  {
-   "date": "2026-04-20",
-   "total": 116.29,
-   "tuberculos": 120.69,
-   "hortalizas": 130.24,
-   "frutas": 106.84
-  },
-  {
-   "date": "2026-04-21",
-   "total": 116.83,
-   "tuberculos": 124.12,
-   "hortalizas": 130.19,
-   "frutas": 106.7
-  },
-  {
-   "date": "2026-04-22",
-   "total": 116.68,
-   "tuberculos": 122.98,
-   "hortalizas": 129.2,
+   "date": "2024-09-27",
+   "total": 106.21,
+   "tuberculos": 118.6,
+   "hortalizas": 97.54,
    "frutas": 107.32
   },
   {
-   "date": "2026-04-23",
-   "total": 114.98,
-   "tuberculos": 113.34,
-   "hortalizas": 128.23,
-   "frutas": 108.02
+   "date": "2024-09-28",
+   "total": 105.59,
+   "tuberculos": 117.22,
+   "hortalizas": 96.58,
+   "frutas": 107.2
   },
   {
-   "date": "2026-04-24",
-   "total": 113.79,
-   "tuberculos": 115.28,
-   "hortalizas": 123.93,
-   "frutas": 107.37
+   "date": "2024-09-29",
+   "total": 105.72,
+   "tuberculos": 117.22,
+   "hortalizas": 96.58,
+   "frutas": 107.47
   },
   {
-   "date": "2026-04-25",
-   "total": 113.75,
-   "tuberculos": 114.72,
-   "hortalizas": 123.7,
-   "frutas": 107.61
+   "date": "2024-09-30",
+   "total": 107.04,
+   "tuberculos": 117.04,
+   "hortalizas": 100.1,
+   "frutas": 107.82
   },
   {
-   "date": "2026-04-26",
-   "total": 113.83,
-   "tuberculos": 114.72,
-   "hortalizas": 123.7,
-   "frutas": 107.76
+   "date": "2024-10-01",
+   "total": 107.17,
+   "tuberculos": 115.15,
+   "hortalizas": 100.25,
+   "frutas": 108.67
   },
   {
-   "date": "2026-04-27",
-   "total": 116.55,
-   "tuberculos": 118.26,
-   "hortalizas": 128.91,
-   "frutas": 108.85
+   "date": "2024-10-02",
+   "total": 106.79,
+   "tuberculos": 115.49,
+   "hortalizas": 99.34,
+   "frutas": 108.38
   },
   {
-   "date": "2026-04-28",
-   "total": 116.2,
-   "tuberculos": 116.37,
-   "hortalizas": 128.28,
-   "frutas": 109.21
+   "date": "2024-10-03",
+   "total": 106.46,
+   "tuberculos": 113.65,
+   "hortalizas": 99.71,
+   "frutas": 108.14
   },
   {
-   "date": "2026-04-29",
-   "total": 115.02,
-   "tuberculos": 114.44,
-   "hortalizas": 125.72,
-   "frutas": 109.05
+   "date": "2024-10-04",
+   "total": 105.75,
+   "tuberculos": 113.54,
+   "hortalizas": 98.9,
+   "frutas": 107.28
   },
   {
-   "date": "2026-04-30",
-   "total": 114.36,
-   "tuberculos": 113.47,
-   "hortalizas": 124.72,
-   "frutas": 108.68
+   "date": "2024-10-05",
+   "total": 105.75,
+   "tuberculos": 113.54,
+   "hortalizas": 98.9,
+   "frutas": 107.28
   },
   {
-   "date": "2026-05-01",
-   "total": 114.18,
-   "tuberculos": 114.62,
-   "hortalizas": 124.49,
-   "frutas": 108.04
+   "date": "2024-10-06",
+   "total": 105.75,
+   "tuberculos": 113.54,
+   "hortalizas": 98.9,
+   "frutas": 107.28
   },
   {
-   "date": "2026-05-02",
-   "total": 114.0,
-   "tuberculos": 113.91,
-   "hortalizas": 124.43,
-   "frutas": 107.99
+   "date": "2024-10-07",
+   "total": 107.39,
+   "tuberculos": 114.24,
+   "hortalizas": 101.61,
+   "frutas": 108.53
   },
   {
-   "date": "2026-05-03",
-   "total": 114.06,
-   "tuberculos": 113.91,
-   "hortalizas": 124.43,
-   "frutas": 108.1
-  },
-  {
-   "date": "2026-05-04",
-   "total": 113.69,
-   "tuberculos": 114.03,
-   "hortalizas": 123.38,
-   "frutas": 107.92
-  },
-  {
-   "date": "2026-05-05",
-   "total": 114.48,
-   "tuberculos": 115.27,
-   "hortalizas": 125.41,
-   "frutas": 107.88
-  },
-  {
-   "date": "2026-05-06",
-   "total": 114.45,
-   "tuberculos": 116.23,
-   "hortalizas": 123.81,
-   "frutas": 108.34
-  },
-  {
-   "date": "2026-05-07",
-   "total": 113.98,
-   "tuberculos": 114.71,
-   "hortalizas": 122.52,
-   "frutas": 108.69
-  },
-  {
-   "date": "2026-05-08",
-   "total": 113.39,
-   "tuberculos": 112.81,
-   "hortalizas": 121.42,
-   "frutas": 108.89
-  },
-  {
-   "date": "2026-05-09",
-   "total": 113.65,
-   "tuberculos": 111.55,
-   "hortalizas": 121.49,
-   "frutas": 109.83
-  },
-  {
-   "date": "2026-05-10",
-   "total": 113.67,
-   "tuberculos": 111.55,
-   "hortalizas": 121.49,
-   "frutas": 109.85
-  },
-  {
-   "date": "2026-05-11",
-   "total": 115.77,
-   "tuberculos": 113.49,
-   "hortalizas": 125.12,
-   "frutas": 111.15
-  },
-  {
-   "date": "2026-05-12",
-   "total": 114.38,
-   "tuberculos": 109.83,
-   "hortalizas": 125.18,
-   "frutas": 109.84
-  },
-  {
-   "date": "2026-05-13",
-   "total": 114.67,
-   "tuberculos": 110.98,
-   "hortalizas": 125.0,
-   "frutas": 110.06
-  },
-  {
-   "date": "2026-05-14",
-   "total": 114.21,
-   "tuberculos": 108.96,
-   "hortalizas": 125.27,
-   "frutas": 109.8
-  },
-  {
-   "date": "2026-05-15",
-   "total": 113.15,
-   "tuberculos": 108.88,
-   "hortalizas": 122.7,
+   "date": "2024-10-08",
+   "total": 107.75,
+   "tuberculos": 115.0,
+   "hortalizas": 101.29,
    "frutas": 109.2
   },
   {
-   "date": "2026-05-16",
-   "total": 113.78,
-   "tuberculos": 109.35,
-   "hortalizas": 125.61,
-   "frutas": 108.64
-  },
-  {
-   "date": "2026-05-17",
-   "total": 113.8,
-   "tuberculos": 109.35,
-   "hortalizas": 125.61,
-   "frutas": 108.68
-  },
-  {
-   "date": "2026-05-18",
-   "total": 114.28,
-   "tuberculos": 108.08,
-   "hortalizas": 126.34,
-   "frutas": 109.69
-  },
-  {
-   "date": "2026-05-19",
-   "total": 114.53,
-   "tuberculos": 109.86,
-   "hortalizas": 125.01,
-   "frutas": 110.22
-  },
-  {
-   "date": "2026-05-20",
-   "total": 113.71,
-   "tuberculos": 110.0,
-   "hortalizas": 120.76,
-   "frutas": 110.95
-  },
-  {
-   "date": "2026-05-21",
-   "total": 113.25,
-   "tuberculos": 108.98,
-   "hortalizas": 120.01,
-   "frutas": 110.88
-  },
-  {
-   "date": "2026-05-22",
-   "total": 112.41,
-   "tuberculos": 104.83,
-   "hortalizas": 120.29,
-   "frutas": 110.71
-  },
-  {
-   "date": "2026-05-23",
-   "total": 111.39,
-   "tuberculos": 102.86,
-   "hortalizas": 116.83,
-   "frutas": 111.51
-  },
-  {
-   "date": "2026-05-24",
-   "total": 111.17,
-   "tuberculos": 102.86,
-   "hortalizas": 116.83,
-   "frutas": 111.08
-  },
-  {
-   "date": "2026-05-25",
-   "total": 112.06,
-   "tuberculos": 102.35,
-   "hortalizas": 118.48,
-   "frutas": 112.09
-  },
-  {
-   "date": "2026-05-26",
-   "total": 111.0,
-   "tuberculos": 101.5,
-   "hortalizas": 115.33,
-   "frutas": 112.2
-  },
-  {
-   "date": "2026-05-27",
-   "total": 111.16,
-   "tuberculos": 99.67,
-   "hortalizas": 114.49,
-   "frutas": 113.82
-  },
-  {
-   "date": "2026-05-28",
-   "total": 109.27,
-   "tuberculos": 91.94,
-   "hortalizas": 111.38,
-   "frutas": 115.43
-  },
-  {
-   "date": "2026-05-29",
-   "total": 107.76,
-   "tuberculos": 91.31,
-   "hortalizas": 110.26,
-   "frutas": 113.25
-  },
-  {
-   "date": "2026-05-30",
-   "total": 107.49,
-   "tuberculos": 90.88,
-   "hortalizas": 111.32,
-   "frutas": 112.21
-  },
-  {
-   "date": "2026-05-31",
-   "total": 107.53,
-   "tuberculos": 90.88,
-   "hortalizas": 111.32,
-   "frutas": 112.3
-  },
-  {
-   "date": "2026-06-01",
-   "total": 107.03,
-   "tuberculos": 92.12,
-   "hortalizas": 107.96,
-   "frutas": 112.81
-  },
-  {
-   "date": "2026-06-02",
-   "total": 107.24,
-   "tuberculos": 90.97,
-   "hortalizas": 109.94,
-   "frutas": 112.51
-  },
-  {
-   "date": "2026-06-03",
-   "total": 108.68,
-   "tuberculos": 96.78,
-   "hortalizas": 110.43,
-   "frutas": 112.53
-  },
-  {
-   "date": "2026-06-04",
-   "total": 111.51,
-   "tuberculos": 100.17,
-   "hortalizas": 117.09,
-   "frutas": 112.74
-  },
-  {
-   "date": "2026-06-05",
-   "total": 109.62,
-   "tuberculos": 99.49,
-   "hortalizas": 110.59,
-   "frutas": 113.17
-  },
-  {
-   "date": "2026-06-06",
-   "total": 109.04,
-   "tuberculos": 100.45,
-   "hortalizas": 107.77,
-   "frutas": 113.37
-  },
-  {
-   "date": "2026-06-07",
-   "total": 109.03,
-   "tuberculos": 100.45,
-   "hortalizas": 107.77,
-   "frutas": 113.35
-  },
-  {
-   "date": "2026-06-08",
-   "total": 111.65,
-   "tuberculos": 101.64,
-   "hortalizas": 112.48,
-   "frutas": 115.23
-  },
-  {
-   "date": "2026-06-09",
-   "total": 112.4,
-   "tuberculos": 103.63,
-   "hortalizas": 112.24,
-   "frutas": 116.09
-  },
-  {
-   "date": "2026-06-10",
-   "total": 112.88,
-   "tuberculos": 100.77,
-   "hortalizas": 114.62,
-   "frutas": 116.83
-  },
-  {
-   "date": "2026-06-11",
-   "total": 113.23,
-   "tuberculos": 99.58,
-   "hortalizas": 116.48,
-   "frutas": 116.92
-  },
-  {
-   "date": "2026-06-12",
-   "total": 113.41,
-   "tuberculos": 101.48,
-   "hortalizas": 115.41,
-   "frutas": 117.09
-  },
-  {
-   "date": "2026-06-13",
-   "total": 113.42,
-   "tuberculos": 102.46,
-   "hortalizas": 115.06,
-   "frutas": 116.91
-  },
-  {
-   "date": "2026-06-14",
-   "total": 113.45,
-   "tuberculos": 102.46,
-   "hortalizas": 115.06,
-   "frutas": 116.98
-  },
-  {
-   "date": "2026-06-15",
-   "total": 114.89,
-   "tuberculos": 100.58,
-   "hortalizas": 120.99,
-   "frutas": 117.1
-  },
-  {
-   "date": "2026-06-16",
-   "total": 114.72,
-   "tuberculos": 98.44,
-   "hortalizas": 122.52,
-   "frutas": 116.83
-  },
-  {
-   "date": "2026-06-17",
-   "total": 113.7,
-   "tuberculos": 98.9,
-   "hortalizas": 117.63,
-   "frutas": 117.48
-  },
-  {
-   "date": "2026-06-18",
-   "total": 113.6,
-   "tuberculos": 96.34,
-   "hortalizas": 119.04,
-   "frutas": 117.59
-  },
-  {
-   "date": "2026-06-19",
-   "total": 113.05,
-   "tuberculos": 94.66,
-   "hortalizas": 118.17,
-   "frutas": 117.77
-  },
-  {
-   "date": "2026-06-20",
-   "total": 113.16,
-   "tuberculos": 97.58,
-   "hortalizas": 115.64,
-   "frutas": 118.21
-  },
-  {
-   "date": "2026-06-21",
-   "total": 113.21,
-   "tuberculos": 97.58,
-   "hortalizas": 115.64,
-   "frutas": 118.31
-  },
-  {
-   "date": "2026-06-22",
-   "total": 113.23,
-   "tuberculos": 99.05,
-   "hortalizas": 114.87,
-   "frutas": 118.17
-  },
-  {
-   "date": "2026-06-23",
-   "total": 114.55,
-   "tuberculos": 97.22,
-   "hortalizas": 120.5,
-   "frutas": 118.25
-  },
-  {
-   "date": "2026-06-24",
-   "total": 115.33,
-   "tuberculos": 96.22,
-   "hortalizas": 122.98,
-   "frutas": 118.85
-  },
-  {
-   "date": "2026-06-25",
-   "total": 114.57,
-   "tuberculos": 95.28,
-   "hortalizas": 121.71,
-   "frutas": 118.48
-  },
-  {
-   "date": "2026-06-26",
-   "total": 112.85,
-   "tuberculos": 88.89,
-   "hortalizas": 121.82,
-   "frutas": 117.99
-  },
-  {
-   "date": "2026-06-27",
-   "total": 112.45,
-   "tuberculos": 88.64,
-   "hortalizas": 120.45,
-   "frutas": 118.11
-  },
-  {
-   "date": "2026-06-28",
-   "total": 112.46,
-   "tuberculos": 88.64,
-   "hortalizas": 120.45,
-   "frutas": 118.12
-  },
-  {
-   "date": "2026-06-29",
-   "total": 114.74,
-   "tuberculos": 88.76,
-   "hortalizas": 128.09,
-   "frutas": 118.3
-  },
-  {
-   "date": "2026-06-30",
-   "total": 113.58,
-   "tuberculos": 86.03,
-   "hortalizas": 128.16,
-   "frutas": 117.29
-  },
-  {
-   "date": "2026-07-01",
-   "total": 112.66,
-   "tuberculos": 87.17,
-   "hortalizas": 124.21,
-   "frutas": 117.07
-  },
-  {
-   "date": "2026-07-02",
-   "total": 111.76,
-   "tuberculos": 85.28,
-   "hortalizas": 123.14,
-   "frutas": 116.79
-  },
-  {
-   "date": "2026-07-03",
-   "total": 111.24,
-   "tuberculos": 84.6,
-   "hortalizas": 121.66,
-   "frutas": 116.93
-  },
-  {
-   "date": "2026-07-04",
-   "total": 112.03,
-   "tuberculos": 86.52,
-   "hortalizas": 122.44,
-   "frutas": 117.11
-  },
-  {
-   "date": "2026-07-05",
-   "total": 112.12,
-   "tuberculos": 86.52,
-   "hortalizas": 122.44,
-   "frutas": 117.32
-  },
-  {
-   "date": "2026-07-06",
-   "total": 112.06,
-   "tuberculos": 83.76,
-   "hortalizas": 122.67,
-   "frutas": 118.52
-  },
-  {
-   "date": "2026-07-07",
-   "total": 111.48,
-   "tuberculos": 82.11,
-   "hortalizas": 121.3,
-   "frutas": 119.03
-  },
-  {
-   "date": "2026-07-08",
-   "total": 110.59,
-   "tuberculos": 84.54,
-   "hortalizas": 115.7,
-   "frutas": 119.27
-  },
-  {
-   "date": "2026-07-09",
-   "total": 110.3,
-   "tuberculos": 83.47,
-   "hortalizas": 116.9,
-   "frutas": 118.47
-  },
-  {
-   "date": "2026-07-10",
-   "total": 109.52,
-   "tuberculos": 82.98,
-   "hortalizas": 115.08,
-   "frutas": 118.2
-  },
-  {
-   "date": "2026-07-11",
-   "total": 109.54,
-   "tuberculos": 83.63,
-   "hortalizas": 114.98,
-   "frutas": 117.96
-  },
-  {
-   "date": "2026-07-12",
-   "total": 109.56,
-   "tuberculos": 83.63,
-   "hortalizas": 114.98,
-   "frutas": 118.0
-  },
-  {
-   "date": "2026-07-13",
-   "total": 109.01,
-   "tuberculos": 82.12,
-   "hortalizas": 114.74,
-   "frutas": 117.8
-  },
-  {
-   "date": "2026-07-14",
-   "total": 109.18,
-   "tuberculos": 81.53,
-   "hortalizas": 116.54,
-   "frutas": 117.34
-  },
-  {
-   "date": "2026-07-15",
-   "total": 109.55,
-   "tuberculos": 81.65,
-   "hortalizas": 117.7,
-   "frutas": 117.35
-  },
-  {
-   "date": "2026-07-16",
-   "total": 109.38,
-   "tuberculos": 81.76,
-   "hortalizas": 117.32,
-   "frutas": 117.17
-  },
-  {
-   "date": "2026-07-17",
-   "total": 109.7,
-   "tuberculos": 82.75,
-   "hortalizas": 118.77,
-   "frutas": 116.42
-  },
-  {
-   "date": "2026-07-18",
-   "total": 110.09,
-   "tuberculos": 83.49,
-   "hortalizas": 118.17,
-   "frutas": 117.21
-  },
-  {
-   "date": "2026-07-19",
-   "total": 110.17,
-   "tuberculos": 83.49,
-   "hortalizas": 118.17,
-   "frutas": 117.37
-  },
-  {
-   "date": "2026-07-20",
-   "total": 111.77,
-   "tuberculos": 87.43,
-   "hortalizas": 119.51,
-   "frutas": 117.87
-  },
-  {
-   "date": "2026-07-21",
-   "total": 112.5,
-   "tuberculos": 87.59,
-   "hortalizas": 121.19,
-   "frutas": 118.3
-  },
-  {
-   "date": "2026-07-22",
-   "total": 111.56,
-   "tuberculos": 86.68,
-   "hortalizas": 117.68,
-   "frutas": 118.95
-  },
-  {
-   "date": "2026-07-23",
-   "total": 112.31,
-   "tuberculos": 86.6,
-   "hortalizas": 118.59,
-   "frutas": 120.04
-  },
-  {
-   "date": "2026-07-24",
-   "total": 111.6,
-   "tuberculos": 88.02,
-   "hortalizas": 116.01,
-   "frutas": 119.39
-  },
-  {
-   "date": "2026-07-25",
-   "total": 111.6,
-   "tuberculos": 88.02,
-   "hortalizas": 116.01,
-   "frutas": 119.39
-  },
-  {
-   "date": "2026-07-26",
-   "total": 111.6,
-   "tuberculos": 88.02,
-   "hortalizas": 116.01,
-   "frutas": 119.39
-  },
-  {
-   "date": "2026-07-27",
-   "total": 111.6,
-   "tuberculos": 88.02,
-   "hortalizas": 116.01,
-   "frutas": 119.39
-  },
-  {
-   "date": "2026-07-28",
-   "total": 111.6,
-   "tuberculos": 88.02,
-   "hortalizas": 116.01,
-   "frutas": 119.39
-  },
-  {
-   "date": "2026-07-29",
-   "total": 111.6,
-   "tuberculos": 88.02,
-   "hortalizas": 116.01,
-   "frutas": 119.39
-  },
-  {
-   "date": "2026-07-30",
-   "total": 111.6,
-   "tuberculos": 88.02,
-   "hortalizas": 116.01,
-   "frutas": 119.39
-  },
-  {
-   "date": "2026-07-31",
-   "total": 113.24,
-   "tuberculos": 89.02,
-   "hortalizas": 116.41,
-   "frutas": 122.14
-  },
-  {
-   "date": "2026-08-01",
-   "total": 113.19,
-   "tuberculos": 89.45,
-   "hortalizas": 116.88,
-   "frutas": 121.51
-  },
-  {
-   "date": "2026-08-02",
-   "total": 113.24,
-   "tuberculos": 89.45,
-   "hortalizas": 116.88,
-   "frutas": 121.62
-  },
-  {
-   "date": "2026-08-03",
-   "total": 113.62,
-   "tuberculos": 89.46,
-   "hortalizas": 117.9,
-   "frutas": 121.77
-  },
-  {
-   "date": "2026-08-04",
-   "total": 112.68,
-   "tuberculos": 90.12,
-   "hortalizas": 118.54,
-   "frutas": 119.02
-  },
-  {
-   "date": "2026-08-05",
-   "total": 113.12,
-   "tuberculos": 89.43,
-   "hortalizas": 120.81,
-   "frutas": 118.89
-  },
-  {
-   "date": "2026-08-06",
-   "total": 111.98,
-   "tuberculos": 87.45,
-   "hortalizas": 118.38,
-   "frutas": 119.0
-  },
-  {
-   "date": "2026-08-07",
-   "total": 111.93,
-   "tuberculos": 87.85,
-   "hortalizas": 118.91,
-   "frutas": 118.35
-  },
-  {
-   "date": "2026-08-08",
-   "total": 111.68,
-   "tuberculos": 86.73,
-   "hortalizas": 119.25,
-   "frutas": 118.22
-  },
-  {
-   "date": "2026-08-09",
-   "total": 111.74,
-   "tuberculos": 86.73,
-   "hortalizas": 119.25,
-   "frutas": 118.34
-  },
-  {
-   "date": "2026-08-10",
-   "total": 113.5,
-   "tuberculos": 87.88,
-   "hortalizas": 123.4,
-   "frutas": 118.93
-  },
-  {
-   "date": "2026-08-11",
-   "total": 114.14,
-   "tuberculos": 90.27,
-   "hortalizas": 124.53,
-   "frutas": 118.37
-  },
-  {
-   "date": "2026-08-12",
-   "total": 114.29,
-   "tuberculos": 91.88,
-   "hortalizas": 122.88,
-   "frutas": 118.85
-  },
-  {
-   "date": "2026-08-13",
-   "total": 115.13,
-   "tuberculos": 93.5,
-   "hortalizas": 125.1,
-   "frutas": 118.47
-  },
-  {
-   "date": "2026-08-14",
-   "total": 116.09,
-   "tuberculos": 94.12,
-   "hortalizas": 125.92,
-   "frutas": 119.68
-  },
-  {
-   "date": "2026-08-15",
-   "total": 115.99,
-   "tuberculos": 94.47,
-   "hortalizas": 126.86,
-   "frutas": 118.74
-  },
-  {
-   "date": "2026-08-16",
-   "total": 116.02,
-   "tuberculos": 94.47,
-   "hortalizas": 126.86,
-   "frutas": 118.81
-  },
-  {
-   "date": "2026-08-17",
-   "total": 118.11,
-   "tuberculos": 99.02,
-   "hortalizas": 129.26,
-   "frutas": 119.53
-  },
-  {
-   "date": "2026-08-18",
-   "total": 120.31,
-   "tuberculos": 101.16,
-   "hortalizas": 136.64,
-   "frutas": 118.85
-  },
-  {
-   "date": "2026-08-19",
-   "total": 118.98,
-   "tuberculos": 96.61,
-   "hortalizas": 136.86,
-   "frutas": 118.17
-  },
-  {
-   "date": "2026-08-20",
-   "total": 118.55,
-   "tuberculos": 96.34,
-   "hortalizas": 137.3,
-   "frutas": 117.22
-  },
-  {
-   "date": "2026-08-21",
-   "total": 120.36,
-   "tuberculos": 96.62,
-   "hortalizas": 144.32,
-   "frutas": 117.02
-  },
-  {
-   "date": "2026-08-22",
-   "total": 120.32,
-   "tuberculos": 94.81,
-   "hortalizas": 145.31,
-   "frutas": 117.29
-  },
-  {
-   "date": "2026-08-23",
-   "total": 120.29,
-   "tuberculos": 94.81,
-   "hortalizas": 145.31,
-   "frutas": 117.23
-  },
-  {
-   "date": "2026-08-24",
-   "total": 119.81,
-   "tuberculos": 96.18,
-   "hortalizas": 142.53,
-   "frutas": 117.07
-  },
-  {
-   "date": "2026-08-25",
-   "total": 120.82,
-   "tuberculos": 101.07,
-   "hortalizas": 143.41,
-   "frutas": 116.34
-  },
-  {
-   "date": "2026-08-26",
-   "total": 120.68,
-   "tuberculos": 104.67,
-   "hortalizas": 139.69,
-   "frutas": 116.41
-  },
-  {
-   "date": "2026-08-27",
-   "total": 120.19,
-   "tuberculos": 105.21,
-   "hortalizas": 139.05,
-   "frutas": 115.55
-  },
-  {
-   "date": "2026-08-28",
-   "total": 119.79,
-   "tuberculos": 106.07,
-   "hortalizas": 136.77,
-   "frutas": 115.61
-  },
-  {
-   "date": "2026-08-29",
-   "total": 119.97,
-   "tuberculos": 106.51,
-   "hortalizas": 136.12,
-   "frutas": 116.11
-  },
-  {
-   "date": "2026-08-30",
-   "total": 119.99,
-   "tuberculos": 106.51,
-   "hortalizas": 136.12,
-   "frutas": 116.16
-  },
-  {
-   "date": "2026-08-31",
-   "total": 120.8,
-   "tuberculos": 107.92,
-   "hortalizas": 138.94,
-   "frutas": 115.65
-  },
-  {
-   "date": "2026-09-01",
-   "total": 121.32,
-   "tuberculos": 102.66,
-   "hortalizas": 144.34,
-   "frutas": 116.14
-  },
-  {
-   "date": "2026-09-02",
-   "total": 122.98,
-   "tuberculos": 102.02,
-   "hortalizas": 151.05,
-   "frutas": 116.3
-  },
-  {
-   "date": "2026-09-03",
-   "total": 121.59,
-   "tuberculos": 101.25,
-   "hortalizas": 146.67,
-   "frutas": 116.12
-  },
-  {
-   "date": "2026-09-04",
-   "total": 121.42,
-   "tuberculos": 103.9,
-   "hortalizas": 142.71,
-   "frutas": 116.62
-  },
-  {
-   "date": "2026-09-05",
-   "total": 121.76,
-   "tuberculos": 103.94,
-   "hortalizas": 143.18,
-   "frutas": 117.02
-  },
-  {
-   "date": "2026-09-06",
-   "total": 121.78,
-   "tuberculos": 103.94,
-   "hortalizas": 143.18,
-   "frutas": 117.06
-  },
-  {
-   "date": "2026-09-07",
-   "total": 120.91,
-   "tuberculos": 103.81,
-   "hortalizas": 138.73,
-   "frutas": 117.72
-  },
-  {
-   "date": "2026-09-08",
-   "total": 120.71,
-   "tuberculos": 102.73,
-   "hortalizas": 139.8,
-   "frutas": 117.25
-  },
-  {
-   "date": "2026-09-09",
-   "total": 122.81,
-   "tuberculos": 103.17,
-   "hortalizas": 147.05,
-   "frutas": 117.43
-  },
-  {
-   "date": "2026-09-10",
-   "total": 122.69,
-   "tuberculos": 103.98,
-   "hortalizas": 144.95,
-   "frutas": 117.89
-  },
-  {
-   "date": "2026-09-11",
-   "total": 121.14,
-   "tuberculos": 104.78,
-   "hortalizas": 140.02,
-   "frutas": 117.07
-  },
-  {
-   "date": "2026-09-12",
-   "total": 120.41,
-   "tuberculos": 104.14,
-   "hortalizas": 137.66,
-   "frutas": 117.18
-  },
-  {
-   "date": "2026-09-13",
-   "total": 120.46,
-   "tuberculos": 104.14,
-   "hortalizas": 137.66,
-   "frutas": 117.26
-  },
-  {
-   "date": "2026-09-14",
-   "total": 122.48,
-   "tuberculos": 105.37,
-   "hortalizas": 142.44,
-   "frutas": 118.17
-  },
-  {
-   "date": "2026-09-15",
-   "total": 121.86,
-   "tuberculos": 103.93,
-   "hortalizas": 143.11,
-   "frutas": 117.24
-  },
-  {
-   "date": "2026-09-16",
-   "total": 121.39,
-   "tuberculos": 105.77,
-   "hortalizas": 139.67,
-   "frutas": 117.32
-  },
-  {
-   "date": "2026-09-17",
-   "total": 122.03,
-   "tuberculos": 107.75,
-   "hortalizas": 140.8,
-   "frutas": 117.14
-  },
-  {
-   "date": "2026-09-18",
-   "total": 122.73,
-   "tuberculos": 114.69,
-   "hortalizas": 138.3,
-   "frutas": 116.96
-  },
-  {
-   "date": "2026-09-19",
-   "total": 122.38,
-   "tuberculos": 114.71,
-   "hortalizas": 137.39,
-   "frutas": 116.76
-  },
-  {
-   "date": "2026-09-20",
-   "total": 122.39,
-   "tuberculos": 114.71,
-   "hortalizas": 137.39,
-   "frutas": 116.78
-  },
-  {
-   "date": "2026-09-21",
-   "total": 124.53,
-   "tuberculos": 118.05,
-   "hortalizas": 141.02,
-   "frutas": 117.67
-  },
-  {
-   "date": "2026-09-22",
-   "total": 125.89,
-   "tuberculos": 120.79,
-   "hortalizas": 144.24,
-   "frutas": 117.53
-  },
-  {
-   "date": "2026-09-23",
-   "total": 124.99,
-   "tuberculos": 119.15,
-   "hortalizas": 142.19,
-   "frutas": 117.5
-  },
-  {
-   "date": "2026-09-24",
-   "total": 124.61,
-   "tuberculos": 120.31,
-   "hortalizas": 142.09,
-   "frutas": 116.4
-  },
-  {
-   "date": "2026-09-25",
-   "total": 123.92,
-   "tuberculos": 121.82,
-   "hortalizas": 139.72,
-   "frutas": 115.77
-  },
-  {
-   "date": "2026-09-26",
-   "total": 124.39,
-   "tuberculos": 123.88,
-   "hortalizas": 139.6,
-   "frutas": 115.95
-  },
-  {
-   "date": "2026-09-27",
-   "total": 124.4,
-   "tuberculos": 123.88,
-   "hortalizas": 139.6,
-   "frutas": 115.98
-  },
-  {
-   "date": "2026-09-28",
-   "total": 125.85,
-   "tuberculos": 125.04,
-   "hortalizas": 142.27,
-   "frutas": 116.9
-  },
-  {
-   "date": "2026-09-29",
-   "total": 125.6,
-   "tuberculos": 121.99,
-   "hortalizas": 145.53,
-   "frutas": 115.89
-  },
-  {
-   "date": "2026-09-30",
-   "total": 125.34,
-   "tuberculos": 121.42,
-   "hortalizas": 146.27,
-   "frutas": 115.26
-  },
-  {
-   "date": "2026-10-01",
-   "total": 125.76,
-   "tuberculos": 121.93,
-   "hortalizas": 150.48,
-   "frutas": 113.82
-  },
-  {
-   "date": "2026-10-02",
-   "total": 124.81,
-   "tuberculos": 122.15,
-   "hortalizas": 148.99,
-   "frutas": 112.72
-  },
-  {
-   "date": "2026-10-03",
-   "total": 123.84,
-   "tuberculos": 124.71,
-   "hortalizas": 147.84,
-   "frutas": 110.62
-  },
-  {
-   "date": "2026-10-04",
-   "total": 123.88,
-   "tuberculos": 124.71,
-   "hortalizas": 147.84,
-   "frutas": 110.7
-  },
-  {
-   "date": "2026-10-05",
-   "total": 127.79,
-   "tuberculos": 130.29,
-   "hortalizas": 160.19,
-   "frutas": 110.19
-  },
-  {
-   "date": "2026-10-06",
-   "total": 127.16,
-   "tuberculos": 126.61,
-   "hortalizas": 161.53,
-   "frutas": 109.76
-  },
-  {
-   "date": "2026-10-07",
-   "total": 126.34,
-   "tuberculos": 127.87,
-   "hortalizas": 158.04,
-   "frutas": 109.4
-  },
-  {
-   "date": "2026-10-08",
-   "total": 125.71,
-   "tuberculos": 124.45,
-   "hortalizas": 158.95,
-   "frutas": 109.06
-  },
-  {
-   "date": "2026-10-09",
-   "total": 124.34,
-   "tuberculos": 124.37,
-   "hortalizas": 154.52,
-   "frutas": 108.6
-  },
-  {
-   "date": "2026-10-10",
-   "total": 125.55,
-   "tuberculos": 124.76,
-   "hortalizas": 158.58,
-   "frutas": 108.83
-  },
-  {
-   "date": "2026-10-11",
-   "total": 125.36,
-   "tuberculos": 124.76,
-   "hortalizas": 158.58,
-   "frutas": 108.49
-  },
-  {
-   "date": "2026-10-12",
-   "total": 124.82,
-   "tuberculos": 123.27,
-   "hortalizas": 156.14,
-   "frutas": 109.11
-  },
-  {
-   "date": "2026-10-13",
-   "total": 126.48,
-   "tuberculos": 123.47,
-   "hortalizas": 161.03,
-   "frutas": 109.84
-  },
-  {
-   "date": "2026-10-14",
-   "total": 125.72,
-   "tuberculos": 123.72,
-   "hortalizas": 156.31,
-   "frutas": 110.48
-  },
-  {
-   "date": "2026-10-15",
-   "total": 124.99,
-   "tuberculos": 123.1,
-   "hortalizas": 155.69,
-   "frutas": 109.67
-  },
-  {
-   "date": "2026-10-16",
-   "total": 125.37,
-   "tuberculos": 122.19,
-   "hortalizas": 157.43,
-   "frutas": 109.89
-  },
-  {
-   "date": "2026-10-17",
-   "total": 125.44,
-   "tuberculos": 121.46,
-   "hortalizas": 157.45,
-   "frutas": 110.26
-  },
-  {
-   "date": "2026-10-18",
-   "total": 125.42,
-   "tuberculos": 121.46,
-   "hortalizas": 157.45,
-   "frutas": 110.22
-  },
-  {
-   "date": "2026-10-19",
-   "total": 125.6,
-   "tuberculos": 117.38,
-   "hortalizas": 160.92,
-   "frutas": 110.51
-  },
-  {
-   "date": "2026-10-20",
-   "total": 125.24,
-   "tuberculos": 116.15,
-   "hortalizas": 161.95,
-   "frutas": 109.88
-  },
-  {
-   "date": "2026-10-21",
-   "total": 126.9,
-   "tuberculos": 119.56,
-   "hortalizas": 163.92,
-   "frutas": 110.73
-  },
-  {
-   "date": "2026-10-22",
-   "total": 125.74,
-   "tuberculos": 119.13,
-   "hortalizas": 156.29,
-   "frutas": 112.14
-  },
-  {
-   "date": "2026-10-23",
-   "total": 125.27,
-   "tuberculos": 120.07,
-   "hortalizas": 153.27,
-   "frutas": 112.32
-  },
-  {
-   "date": "2026-10-24",
-   "total": 126.23,
-   "tuberculos": 121.1,
-   "hortalizas": 154.77,
-   "frutas": 112.99
-  },
-  {
-   "date": "2026-10-25",
-   "total": 126.29,
-   "tuberculos": 121.1,
-   "hortalizas": 154.77,
-   "frutas": 113.1
-  },
-  {
-   "date": "2026-10-26",
-   "total": 129.56,
-   "tuberculos": 126.48,
-   "hortalizas": 160.57,
-   "frutas": 114.43
-  },
-  {
-   "date": "2026-10-27",
-   "total": 132.2,
-   "tuberculos": 130.17,
-   "hortalizas": 169.04,
-   "frutas": 114.13
-  },
-  {
-   "date": "2026-10-28",
-   "total": 132.16,
-   "tuberculos": 135.17,
-   "hortalizas": 164.64,
-   "frutas": 114.27
-  },
-  {
-   "date": "2026-10-29",
-   "total": 131.94,
-   "tuberculos": 137.55,
-   "hortalizas": 163.4,
-   "frutas": 113.66
-  },
-  {
-   "date": "2026-10-30",
-   "total": 132.11,
-   "tuberculos": 138.16,
-   "hortalizas": 163.92,
-   "frutas": 113.53
-  },
-  {
-   "date": "2026-10-31",
-   "total": 133.36,
-   "tuberculos": 136.25,
-   "hortalizas": 169.61,
-   "frutas": 113.88
-  },
-  {
-   "date": "2026-11-01",
-   "total": 133.4,
-   "tuberculos": 136.25,
-   "hortalizas": 169.61,
-   "frutas": 113.95
-  },
-  {
-   "date": "2026-11-02",
-   "total": 138.29,
-   "tuberculos": 137.98,
-   "hortalizas": 186.38,
-   "frutas": 114.96
-  },
-  {
-   "date": "2026-11-03",
-   "total": 139.7,
-   "tuberculos": 145.99,
-   "hortalizas": 187.93,
-   "frutas": 114.2
-  },
-  {
-   "date": "2026-11-04",
-   "total": 138.31,
-   "tuberculos": 151.69,
-   "hortalizas": 178.2,
-   "frutas": 114.0
-  },
-  {
-   "date": "2026-11-05",
-   "total": 131.94,
-   "tuberculos": 137.55,
-   "hortalizas": 163.4,
-   "frutas": 113.66
-  },
-  {
-   "date": "2026-11-06",
-   "total": 140.7,
-   "tuberculos": 160.61,
-   "hortalizas": 184.84,
-   "frutas": 112.81
-  },
-  {
-   "date": "2026-11-07",
-   "total": 140.67,
-   "tuberculos": 160.89,
-   "hortalizas": 183.15,
-   "frutas": 113.35
-  },
-  {
-   "date": "2026-11-08",
-   "total": 140.76,
-   "tuberculos": 160.89,
-   "hortalizas": 183.15,
-   "frutas": 113.48
-  },
-  {
-   "date": "2026-11-09",
-   "total": 140.48,
-   "tuberculos": 160.63,
-   "hortalizas": 180.66,
-   "frutas": 114.06
-  },
-  {
-   "date": "2026-11-10",
-   "total": 140.34,
-   "tuberculos": 161.34,
-   "hortalizas": 179.44,
-   "frutas": 114.12
-  },
-  {
-   "date": "2026-11-11",
-   "total": 141.1,
-   "tuberculos": 167.41,
-   "hortalizas": 179.43,
-   "frutas": 113.74
-  },
-  {
-   "date": "2026-11-12",
-   "total": 139.95,
-   "tuberculos": 168.46,
-   "hortalizas": 175.7,
-   "frutas": 113.09
-  },
-  {
-   "date": "2026-11-13",
-   "total": 139.75,
-   "tuberculos": 167.0,
-   "hortalizas": 175.48,
-   "frutas": 113.23
-  },
-  {
-   "date": "2026-11-14",
-   "total": 139.44,
-   "tuberculos": 165.99,
-   "hortalizas": 176.12,
-   "frutas": 112.74
-  },
-  {
-   "date": "2026-11-15",
-   "total": 139.52,
-   "tuberculos": 165.99,
-   "hortalizas": 176.12,
-   "frutas": 112.87
-  },
-  {
-   "date": "2026-11-16",
-   "total": 143.48,
-   "tuberculos": 168.16,
-   "hortalizas": 188.68,
-   "frutas": 113.81
-  },
-  {
-   "date": "2026-11-17",
-   "total": 141.75,
-   "tuberculos": 156.29,
-   "hortalizas": 190.23,
+   "date": "2024-10-09",
+   "total": 110.67,
+   "tuberculos": 114.52,
+   "hortalizas": 103.76,
    "frutas": 113.68
   },
   {
-   "date": "2026-11-18",
-   "total": 140.88,
-   "tuberculos": 157.21,
-   "hortalizas": 185.01,
-   "frutas": 113.98
+   "date": "2024-10-10",
+   "total": 109.89,
+   "tuberculos": 114.65,
+   "hortalizas": 102.05,
+   "frutas": 113.19
   },
   {
-   "date": "2026-11-19",
-   "total": 139.45,
-   "tuberculos": 158.85,
-   "hortalizas": 181.19,
-   "frutas": 112.67
+   "date": "2024-10-11",
+   "total": 109.71,
+   "tuberculos": 114.06,
+   "hortalizas": 102.92,
+   "frutas": 112.47
   },
   {
-   "date": "2026-11-20",
-   "total": 140.2,
-   "tuberculos": 163.13,
-   "hortalizas": 182.66,
-   "frutas": 112.16
+   "date": "2024-10-12",
+   "total": 109.73,
+   "tuberculos": 114.29,
+   "hortalizas": 103.85,
+   "frutas": 111.78
   },
   {
-   "date": "2026-11-21",
-   "total": 139.85,
-   "tuberculos": 163.49,
-   "hortalizas": 181.58,
-   "frutas": 111.92
+   "date": "2024-10-13",
+   "total": 109.81,
+   "tuberculos": 114.29,
+   "hortalizas": 103.78,
+   "frutas": 112.0
   },
   {
-   "date": "2026-11-22",
-   "total": 139.86,
-   "tuberculos": 163.49,
-   "hortalizas": 181.58,
-   "frutas": 111.94
+   "date": "2024-10-14",
+   "total": 109.19,
+   "tuberculos": 112.89,
+   "hortalizas": 103.22,
+   "frutas": 111.64
   },
   {
-   "date": "2026-11-23",
-   "total": 140.58,
-   "tuberculos": 159.14,
-   "hortalizas": 189.08,
-   "frutas": 111.44
+   "date": "2024-10-15",
+   "total": 109.49,
+   "tuberculos": 110.9,
+   "hortalizas": 104.9,
+   "frutas": 111.9
   },
   {
-   "date": "2026-11-24",
-   "total": 140.85,
-   "tuberculos": 161.96,
-   "hortalizas": 188.53,
+   "date": "2024-10-16",
+   "total": 109.04,
+   "tuberculos": 110.0,
+   "hortalizas": 103.79,
+   "frutas": 112.06
+  },
+  {
+   "date": "2024-10-17",
+   "total": 109.22,
+   "tuberculos": 107.34,
+   "hortalizas": 104.76,
+   "frutas": 112.85
+  },
+  {
+   "date": "2024-10-18",
+   "total": 107.93,
+   "tuberculos": 102.63,
+   "hortalizas": 103.85,
+   "frutas": 112.72
+  },
+  {
+   "date": "2024-10-19",
+   "total": 106.48,
+   "tuberculos": 100.4,
+   "hortalizas": 103.25,
+   "frutas": 111.04
+  },
+  {
+   "date": "2024-10-20",
+   "total": 106.57,
+   "tuberculos": 100.4,
+   "hortalizas": 103.25,
+   "frutas": 111.21
+  },
+  {
+   "date": "2024-10-21",
+   "total": 106.84,
+   "tuberculos": 100.24,
+   "hortalizas": 105.51,
+   "frutas": 110.37
+  },
+  {
+   "date": "2024-10-22",
+   "total": 105.02,
+   "tuberculos": 91.05,
+   "hortalizas": 106.64,
+   "frutas": 109.91
+  },
+  {
+   "date": "2024-10-23",
+   "total": 104.5,
+   "tuberculos": 88.53,
+   "hortalizas": 107.26,
+   "frutas": 109.62
+  },
+  {
+   "date": "2024-10-24",
+   "total": 105.9,
+   "tuberculos": 88.33,
+   "hortalizas": 110.7,
+   "frutas": 110.48
+  },
+  {
+   "date": "2024-10-25",
+   "total": 105.67,
+   "tuberculos": 88.56,
+   "hortalizas": 110.88,
+   "frutas": 109.79
+  },
+  {
+   "date": "2024-10-26",
+   "total": 105.51,
+   "tuberculos": 89.32,
+   "hortalizas": 109.43,
+   "frutas": 109.98
+  },
+  {
+   "date": "2024-10-27",
+   "total": 105.61,
+   "tuberculos": 89.32,
+   "hortalizas": 109.43,
+   "frutas": 110.2
+  },
+  {
+   "date": "2024-10-28",
+   "total": 106.76,
+   "tuberculos": 92.63,
+   "hortalizas": 109.52,
+   "frutas": 111.0
+  },
+  {
+   "date": "2024-10-29",
+   "total": 106.97,
+   "tuberculos": 96.69,
+   "hortalizas": 107.67,
+   "frutas": 110.77
+  },
+  {
+   "date": "2024-10-30",
+   "total": 106.6,
+   "tuberculos": 98.33,
+   "hortalizas": 104.66,
+   "frutas": 111.24
+  },
+  {
+   "date": "2024-10-31",
+   "total": 106.97,
+   "tuberculos": 101.58,
+   "hortalizas": 105.83,
+   "frutas": 109.85
+  },
+  {
+   "date": "2024-11-01",
+   "total": 108.06,
+   "tuberculos": 104.55,
+   "hortalizas": 107.23,
+   "frutas": 109.98
+  },
+  {
+   "date": "2024-11-02",
+   "total": 109.08,
+   "tuberculos": 106.55,
+   "hortalizas": 109.17,
+   "frutas": 110.02
+  },
+  {
+   "date": "2024-11-03",
+   "total": 109.06,
+   "tuberculos": 106.55,
+   "hortalizas": 109.17,
+   "frutas": 109.98
+  },
+  {
+   "date": "2024-11-04",
+   "total": 109.77,
+   "tuberculos": 106.5,
+   "hortalizas": 112.27,
+   "frutas": 109.51
+  },
+  {
+   "date": "2024-11-05",
+   "total": 107.51,
+   "tuberculos": 102.74,
+   "hortalizas": 108.94,
+   "frutas": 108.51
+  },
+  {
+   "date": "2024-11-06",
+   "total": 107.04,
+   "tuberculos": 103.29,
+   "hortalizas": 106.63,
+   "frutas": 108.78
+  },
+  {
+   "date": "2024-11-07",
+   "total": 105.62,
+   "tuberculos": 97.6,
+   "hortalizas": 105.5,
+   "frutas": 108.97
+  },
+  {
+   "date": "2024-11-08",
+   "total": 104.95,
+   "tuberculos": 96.62,
+   "hortalizas": 104.7,
+   "frutas": 108.5
+  },
+  {
+   "date": "2024-11-09",
+   "total": 103.67,
+   "tuberculos": 96.56,
+   "hortalizas": 100.6,
+   "frutas": 108.56
+  },
+  {
+   "date": "2024-11-10",
+   "total": 103.76,
+   "tuberculos": 96.56,
+   "hortalizas": 100.6,
+   "frutas": 108.75
+  },
+  {
+   "date": "2024-11-11",
+   "total": 104.15,
+   "tuberculos": 96.27,
+   "hortalizas": 103.65,
+   "frutas": 107.69
+  },
+  {
+   "date": "2024-11-12",
+   "total": 103.08,
+   "tuberculos": 96.08,
+   "hortalizas": 105.73,
+   "frutas": 104.25
+  },
+  {
+   "date": "2024-11-13",
+   "total": 101.76,
+   "tuberculos": 95.91,
+   "hortalizas": 103.48,
+   "frutas": 103.04
+  },
+  {
+   "date": "2024-11-14",
+   "total": 105.62,
+   "tuberculos": 97.6,
+   "hortalizas": 105.5,
+   "frutas": 108.97
+  },
+  {
+   "date": "2024-11-15",
+   "total": 104.95,
+   "tuberculos": 96.62,
+   "hortalizas": 104.7,
+   "frutas": 108.5
+  },
+  {
+   "date": "2024-11-16",
+   "total": 103.67,
+   "tuberculos": 96.56,
+   "hortalizas": 100.6,
+   "frutas": 108.56
+  },
+  {
+   "date": "2024-11-17",
+   "total": 103.76,
+   "tuberculos": 96.56,
+   "hortalizas": 100.6,
+   "frutas": 108.75
+  },
+  {
+   "date": "2024-11-18",
+   "total": 105.11,
+   "tuberculos": 98.46,
+   "hortalizas": 112.74,
+   "frutas": 103.19
+  },
+  {
+   "date": "2024-11-19",
+   "total": 104.73,
+   "tuberculos": 96.54,
+   "hortalizas": 113.12,
+   "frutas": 103.01
+  },
+  {
+   "date": "2024-11-20",
+   "total": 104.44,
+   "tuberculos": 95.19,
+   "hortalizas": 112.87,
+   "frutas": 103.14
+  },
+  {
+   "date": "2024-11-21",
+   "total": 103.91,
+   "tuberculos": 93.98,
+   "hortalizas": 112.85,
+   "frutas": 102.61
+  },
+  {
+   "date": "2024-11-22",
+   "total": 104.71,
+   "tuberculos": 95.08,
+   "hortalizas": 113.22,
+   "frutas": 103.53
+  },
+  {
+   "date": "2024-11-23",
+   "total": 103.68,
+   "tuberculos": 94.09,
+   "hortalizas": 111.24,
+   "frutas": 103.04
+  },
+  {
+   "date": "2024-11-24",
+   "total": 103.76,
+   "tuberculos": 94.09,
+   "hortalizas": 111.24,
+   "frutas": 103.19
+  },
+  {
+   "date": "2024-11-25",
+   "total": 104.38,
+   "tuberculos": 91.01,
+   "hortalizas": 115.49,
+   "frutas": 103.35
+  },
+  {
+   "date": "2024-11-26",
+   "total": 102.91,
+   "tuberculos": 85.46,
+   "hortalizas": 118.71,
+   "frutas": 101.17
+  },
+  {
+   "date": "2024-11-27",
+   "total": 102.19,
+   "tuberculos": 84.73,
+   "hortalizas": 117.64,
+   "frutas": 100.64
+  },
+  {
+   "date": "2024-11-28",
+   "total": 100.75,
+   "tuberculos": 80.59,
+   "hortalizas": 118.7,
+   "frutas": 99.16
+  },
+  {
+   "date": "2024-11-29",
+   "total": 100.49,
+   "tuberculos": 79.25,
+   "hortalizas": 118.01,
+   "frutas": 99.65
+  },
+  {
+   "date": "2024-11-30",
+   "total": 100.39,
+   "tuberculos": 79.58,
+   "hortalizas": 117.07,
+   "frutas": 99.79
+  },
+  {
+   "date": "2024-12-01",
+   "total": 99.56,
+   "tuberculos": 79.58,
+   "hortalizas": 113.69,
+   "frutas": 99.94
+  },
+  {
+   "date": "2024-12-02",
+   "total": 100.49,
+   "tuberculos": 79.12,
+   "hortalizas": 118.01,
+   "frutas": 99.73
+  },
+  {
+   "date": "2024-12-03",
+   "total": 100.42,
+   "tuberculos": 79.09,
+   "hortalizas": 116.68,
+   "frutas": 100.29
+  },
+  {
+   "date": "2024-12-04",
+   "total": 99.99,
+   "tuberculos": 80.4,
+   "hortalizas": 114.91,
+   "frutas": 99.75
+  },
+  {
+   "date": "2024-12-05",
+   "total": 99.3,
+   "tuberculos": 77.19,
+   "hortalizas": 114.69,
+   "frutas": 100.05
+  },
+  {
+   "date": "2024-12-06",
+   "total": 98.66,
+   "tuberculos": 74.75,
+   "hortalizas": 115.28,
+   "frutas": 99.68
+  },
+  {
+   "date": "2024-12-07",
+   "total": 98.07,
+   "tuberculos": 74.36,
+   "hortalizas": 114.68,
+   "frutas": 99.01
+  },
+  {
+   "date": "2024-12-08",
+   "total": 98.17,
+   "tuberculos": 74.36,
+   "hortalizas": 114.68,
+   "frutas": 99.22
+  },
+  {
+   "date": "2024-12-09",
+   "total": 100.28,
+   "tuberculos": 77.95,
+   "hortalizas": 119.0,
+   "frutas": 99.35
+  },
+  {
+   "date": "2024-12-10",
+   "total": 100.59,
+   "tuberculos": 77.87,
+   "hortalizas": 120.37,
+   "frutas": 99.3
+  },
+  {
+   "date": "2024-12-11",
+   "total": 100.24,
+   "tuberculos": 77.91,
+   "hortalizas": 118.58,
+   "frutas": 99.5
+  },
+  {
+   "date": "2024-12-12",
+   "total": 99.62,
+   "tuberculos": 77.03,
+   "hortalizas": 117.5,
+   "frutas": 99.28
+  },
+  {
+   "date": "2024-12-13",
+   "total": 100.55,
+   "tuberculos": 76.74,
+   "hortalizas": 121.85,
+   "frutas": 99.02
+  },
+  {
+   "date": "2024-12-14",
+   "total": 99.93,
+   "tuberculos": 76.86,
+   "hortalizas": 120.5,
+   "frutas": 98.42
+  },
+  {
+   "date": "2024-12-15",
+   "total": 99.98,
+   "tuberculos": 76.86,
+   "hortalizas": 120.5,
+   "frutas": 98.53
+  },
+  {
+   "date": "2024-12-16",
+   "total": 100.68,
+   "tuberculos": 74.61,
+   "hortalizas": 123.28,
+   "frutas": 99.65
+  },
+  {
+   "date": "2024-12-17",
+   "total": 101.84,
+   "tuberculos": 76.46,
+   "hortalizas": 127.12,
+   "frutas": 99.09
+  },
+  {
+   "date": "2024-12-18",
+   "total": 101.78,
+   "tuberculos": 78.01,
+   "hortalizas": 127.66,
+   "frutas": 97.96
+  },
+  {
+   "date": "2024-12-19",
+   "total": 97.78,
+   "tuberculos": 76.37,
+   "hortalizas": 115.23,
+   "frutas": 97.11
+  },
+  {
+   "date": "2024-12-20",
+   "total": 97.06,
+   "tuberculos": 73.81,
+   "hortalizas": 114.58,
+   "frutas": 97.29
+  },
+  {
+   "date": "2024-12-21",
+   "total": 97.2,
+   "tuberculos": 74.24,
+   "hortalizas": 114.52,
+   "frutas": 97.4
+  },
+  {
+   "date": "2024-12-22",
+   "total": 97.21,
+   "tuberculos": 74.24,
+   "hortalizas": 114.52,
+   "frutas": 97.42
+  },
+  {
+   "date": "2024-12-23",
+   "total": 101.56,
+   "tuberculos": 74.85,
+   "hortalizas": 122.89,
+   "frutas": 101.47
+  },
+  {
+   "date": "2024-12-24",
+   "total": 100.57,
+   "tuberculos": 76.36,
+   "hortalizas": 118.03,
+   "frutas": 101.24
+  },
+  {
+   "date": "2024-12-25",
+   "total": 100.62,
+   "tuberculos": 76.36,
+   "hortalizas": 118.03,
+   "frutas": 101.34
+  },
+  {
+   "date": "2024-12-26",
+   "total": 99.98,
+   "tuberculos": 73.41,
+   "hortalizas": 116.35,
+   "frutas": 102.5
+  },
+  {
+   "date": "2024-12-27",
+   "total": 100.07,
+   "tuberculos": 74.55,
+   "hortalizas": 115.85,
+   "frutas": 102.35
+  },
+  {
+   "date": "2024-12-28",
+   "total": 97.91,
+   "tuberculos": 72.56,
+   "hortalizas": 110.13,
+   "frutas": 102.15
+  },
+  {
+   "date": "2024-12-29",
+   "total": 97.87,
+   "tuberculos": 72.56,
+   "hortalizas": 109.75,
+   "frutas": 102.3
+  },
+  {
+   "date": "2024-12-30",
+   "total": 99.21,
+   "tuberculos": 73.71,
+   "hortalizas": 113.47,
+   "frutas": 102.34
+  },
+  {
+   "date": "2024-12-31",
+   "total": 98.95,
+   "tuberculos": 73.11,
+   "hortalizas": 112.74,
+   "frutas": 102.54
+  },
+  {
+   "date": "2025-01-01",
+   "total": 99.0,
+   "tuberculos": 73.11,
+   "hortalizas": 112.74,
+   "frutas": 102.65
+  },
+  {
+   "date": "2025-01-02",
+   "total": 99.88,
+   "tuberculos": 75.22,
+   "hortalizas": 118.97,
+   "frutas": 99.94
+  },
+  {
+   "date": "2025-01-03",
+   "total": 99.02,
+   "tuberculos": 76.22,
+   "hortalizas": 114.88,
+   "frutas": 99.87
+  },
+  {
+   "date": "2025-01-04",
+   "total": 99.04,
+   "tuberculos": 76.36,
+   "hortalizas": 114.59,
+   "frutas": 99.99
+  },
+  {
+   "date": "2025-01-05",
+   "total": 99.18,
+   "tuberculos": 76.36,
+   "hortalizas": 114.59,
+   "frutas": 100.28
+  },
+  {
+   "date": "2025-01-06",
+   "total": 101.63,
+   "tuberculos": 80.33,
+   "hortalizas": 115.84,
+   "frutas": 102.58
+  },
+  {
+   "date": "2025-01-07",
+   "total": 102.98,
+   "tuberculos": 85.27,
+   "hortalizas": 116.04,
+   "frutas": 102.84
+  },
+  {
+   "date": "2025-01-08",
+   "total": 102.31,
+   "tuberculos": 81.64,
+   "hortalizas": 112.48,
+   "frutas": 105.22
+  },
+  {
+   "date": "2025-01-09",
+   "total": 102.68,
+   "tuberculos": 82.13,
+   "hortalizas": 112.06,
+   "frutas": 106.0
+  },
+  {
+   "date": "2025-01-10",
+   "total": 101.74,
+   "tuberculos": 82.4,
+   "hortalizas": 106.91,
+   "frutas": 107.03
+  },
+  {
+   "date": "2025-01-11",
+   "total": 100.93,
+   "tuberculos": 82.3,
+   "hortalizas": 105.28,
+   "frutas": 106.36
+  },
+  {
+   "date": "2025-01-12",
+   "total": 101.08,
+   "tuberculos": 82.3,
+   "hortalizas": 105.28,
+   "frutas": 106.68
+  },
+  {
+   "date": "2025-01-13",
+   "total": 102.58,
+   "tuberculos": 84.28,
+   "hortalizas": 108.65,
+   "frutas": 106.78
+  },
+  {
+   "date": "2025-01-14",
+   "total": 103.94,
+   "tuberculos": 85.04,
+   "hortalizas": 114.44,
+   "frutas": 105.79
+  },
+  {
+   "date": "2025-01-15",
+   "total": 102.37,
+   "tuberculos": 82.62,
+   "hortalizas": 112.28,
+   "frutas": 104.98
+  },
+  {
+   "date": "2025-01-16",
+   "total": 100.94,
+   "tuberculos": 80.23,
+   "hortalizas": 111.59,
+   "frutas": 103.63
+  },
+  {
+   "date": "2025-01-17",
+   "total": 100.33,
+   "tuberculos": 78.51,
+   "hortalizas": 111.09,
+   "frutas": 103.51
+  },
+  {
+   "date": "2025-01-18",
+   "total": 100.33,
+   "tuberculos": 77.93,
+   "hortalizas": 113.03,
+   "frutas": 102.7
+  },
+  {
+   "date": "2025-01-19",
+   "total": 100.28,
+   "tuberculos": 77.93,
+   "hortalizas": 112.89,
+   "frutas": 102.68
+  },
+  {
+   "date": "2025-01-20",
+   "total": 100.41,
+   "tuberculos": 77.98,
+   "hortalizas": 114.62,
+   "frutas": 101.96
+  },
+  {
+   "date": "2025-01-21",
+   "total": 99.23,
+   "tuberculos": 75.88,
+   "hortalizas": 112.08,
+   "frutas": 102.03
+  },
+  {
+   "date": "2025-01-22",
+   "total": 99.19,
+   "tuberculos": 75.61,
+   "hortalizas": 112.22,
+   "frutas": 102.0
+  },
+  {
+   "date": "2025-01-23",
+   "total": 99.94,
+   "tuberculos": 79.39,
+   "hortalizas": 110.9,
+   "frutas": 102.37
+  },
+  {
+   "date": "2025-01-24",
+   "total": 99.84,
+   "tuberculos": 82.58,
+   "hortalizas": 109.59,
+   "frutas": 101.38
+  },
+  {
+   "date": "2025-01-25",
+   "total": 100.71,
+   "tuberculos": 83.18,
+   "hortalizas": 112.77,
+   "frutas": 101.05
+  },
+  {
+   "date": "2025-01-26",
+   "total": 100.84,
+   "tuberculos": 83.18,
+   "hortalizas": 112.77,
+   "frutas": 101.31
+  },
+  {
+   "date": "2025-01-27",
+   "total": 101.84,
+   "tuberculos": 90.02,
+   "hortalizas": 112.02,
+   "frutas": 100.67
+  },
+  {
+   "date": "2025-01-28",
+   "total": 100.81,
+   "tuberculos": 89.35,
+   "hortalizas": 110.64,
+   "frutas": 99.68
+  },
+  {
+   "date": "2025-01-29",
+   "total": 100.62,
+   "tuberculos": 87.89,
+   "hortalizas": 110.82,
+   "frutas": 99.84
+  },
+  {
+   "date": "2025-01-30",
+   "total": 99.11,
+   "tuberculos": 84.07,
+   "hortalizas": 114.25,
+   "frutas": 96.68
+  },
+  {
+   "date": "2025-01-31",
+   "total": 99.99,
+   "tuberculos": 85.02,
+   "hortalizas": 117.17,
+   "frutas": 96.45
+  },
+  {
+   "date": "2025-02-01",
+   "total": 100.13,
+   "tuberculos": 84.57,
+   "hortalizas": 118.02,
+   "frutas": 96.48
+  },
+  {
+   "date": "2025-02-02",
+   "total": 100.16,
+   "tuberculos": 84.57,
+   "hortalizas": 118.15,
+   "frutas": 96.47
+  },
+  {
+   "date": "2025-02-03",
+   "total": 101.59,
+   "tuberculos": 84.68,
+   "hortalizas": 122.11,
+   "frutas": 97.19
+  },
+  {
+   "date": "2025-02-04",
+   "total": 102.35,
+   "tuberculos": 86.5,
+   "hortalizas": 122.19,
+   "frutas": 97.81
+  },
+  {
+   "date": "2025-02-05",
+   "total": 101.46,
+   "tuberculos": 84.0,
+   "hortalizas": 121.44,
+   "frutas": 97.58
+  },
+  {
+   "date": "2025-02-06",
+   "total": 101.76,
+   "tuberculos": 86.57,
+   "hortalizas": 117.6,
+   "frutas": 98.99
+  },
+  {
+   "date": "2025-02-07",
+   "total": 101.33,
+   "tuberculos": 86.18,
+   "hortalizas": 116.86,
+   "frutas": 98.71
+  },
+  {
+   "date": "2025-02-08",
+   "total": 101.64,
+   "tuberculos": 87.66,
+   "hortalizas": 116.97,
+   "frutas": 98.6
+  },
+  {
+   "date": "2025-02-09",
+   "total": 101.68,
+   "tuberculos": 87.66,
+   "hortalizas": 117.1,
+   "frutas": 98.62
+  },
+  {
+   "date": "2025-02-10",
+   "total": 103.88,
+   "tuberculos": 88.44,
+   "hortalizas": 123.64,
+   "frutas": 99.17
+  },
+  {
+   "date": "2025-02-11",
+   "total": 103.66,
+   "tuberculos": 88.49,
+   "hortalizas": 122.63,
+   "frutas": 99.24
+  },
+  {
+   "date": "2025-02-12",
+   "total": 104.73,
+   "tuberculos": 90.61,
+   "hortalizas": 124.7,
+   "frutas": 99.35
+  },
+  {
+   "date": "2025-02-13",
+   "total": 106.24,
+   "tuberculos": 89.25,
+   "hortalizas": 130.01,
+   "frutas": 100.22
+  },
+  {
+   "date": "2025-02-14",
+   "total": 111.64,
+   "tuberculos": 97.89,
+   "hortalizas": 139.51,
+   "frutas": 102.23
+  },
+  {
+   "date": "2025-02-15",
+   "total": 111.64,
+   "tuberculos": 97.89,
+   "hortalizas": 139.51,
+   "frutas": 102.23
+  },
+  {
+   "date": "2025-02-16",
+   "total": 111.64,
+   "tuberculos": 97.89,
+   "hortalizas": 139.51,
+   "frutas": 102.23
+  },
+  {
+   "date": "2025-02-17",
+   "total": 111.64,
+   "tuberculos": 97.89,
+   "hortalizas": 139.51,
+   "frutas": 102.23
+  },
+  {
+   "date": "2025-02-18",
+   "total": 111.64,
+   "tuberculos": 97.89,
+   "hortalizas": 139.51,
+   "frutas": 102.23
+  },
+  {
+   "date": "2025-02-19",
+   "total": 111.64,
+   "tuberculos": 97.89,
+   "hortalizas": 139.51,
+   "frutas": 102.23
+  },
+  {
+   "date": "2025-02-20",
+   "total": 111.64,
+   "tuberculos": 97.89,
+   "hortalizas": 139.51,
+   "frutas": 102.23
+  },
+  {
+   "date": "2025-02-21",
+   "total": 111.64,
+   "tuberculos": 97.89,
+   "hortalizas": 139.51,
+   "frutas": 102.23
+  },
+  {
+   "date": "2025-02-22",
+   "total": 111.64,
+   "tuberculos": 97.89,
+   "hortalizas": 139.51,
+   "frutas": 102.23
+  },
+  {
+   "date": "2025-02-23",
+   "total": 111.64,
+   "tuberculos": 97.89,
+   "hortalizas": 139.51,
+   "frutas": 102.23
+  },
+  {
+   "date": "2025-02-24",
+   "total": 111.64,
+   "tuberculos": 97.89,
+   "hortalizas": 139.51,
+   "frutas": 102.23
+  },
+  {
+   "date": "2025-02-25",
+   "total": 111.64,
+   "tuberculos": 97.89,
+   "hortalizas": 139.51,
+   "frutas": 102.23
+  },
+  {
+   "date": "2025-02-26",
+   "total": 108.91,
+   "tuberculos": 94.36,
+   "hortalizas": 131.69,
+   "frutas": 102.28
+  },
+  {
+   "date": "2025-02-27",
+   "total": 109.09,
+   "tuberculos": 95.16,
+   "hortalizas": 131.18,
+   "frutas": 102.54
+  },
+  {
+   "date": "2025-02-28",
+   "total": 108.29,
+   "tuberculos": 94.68,
+   "hortalizas": 131.25,
+   "frutas": 101.19
+  },
+  {
+   "date": "2025-03-01",
+   "total": 107.41,
+   "tuberculos": 94.89,
+   "hortalizas": 128.83,
+   "frutas": 100.62
+  },
+  {
+   "date": "2025-03-02",
+   "total": 107.23,
+   "tuberculos": 94.89,
+   "hortalizas": 127.69,
+   "frutas": 100.84
+  },
+  {
+   "date": "2025-03-03",
+   "total": 108.04,
+   "tuberculos": 95.76,
+   "hortalizas": 130.27,
+   "frutas": 100.75
+  },
+  {
+   "date": "2025-03-04",
+   "total": 109.3,
+   "tuberculos": 92.84,
+   "hortalizas": 136.44,
+   "frutas": 101.41
+  },
+  {
+   "date": "2025-03-05",
+   "total": 108.59,
+   "tuberculos": 91.43,
+   "hortalizas": 133.2,
+   "frutas": 102.18
+  },
+  {
+   "date": "2025-03-06",
+   "total": 107.84,
+   "tuberculos": 89.14,
+   "hortalizas": 132.44,
+   "frutas": 102.13
+  },
+  {
+   "date": "2025-03-07",
+   "total": 111.59,
+   "tuberculos": 94.54,
+   "hortalizas": 141.79,
+   "frutas": 102.49
+  },
+  {
+   "date": "2025-03-08",
+   "total": 110.35,
+   "tuberculos": 91.97,
+   "hortalizas": 138.71,
+   "frutas": 102.68
+  },
+  {
+   "date": "2025-03-09",
+   "total": 110.42,
+   "tuberculos": 91.97,
+   "hortalizas": 138.71,
+   "frutas": 102.81
+  },
+  {
+   "date": "2025-03-10",
+   "total": 114.18,
+   "tuberculos": 99.72,
+   "hortalizas": 145.45,
+   "frutas": 103.48
+  },
+  {
+   "date": "2025-03-11",
+   "total": 113.73,
+   "tuberculos": 101.64,
+   "hortalizas": 143.64,
+   "frutas": 102.72
+  },
+  {
+   "date": "2025-03-12",
+   "total": 114.11,
+   "tuberculos": 104.77,
+   "hortalizas": 140.74,
+   "frutas": 103.51
+  },
+  {
+   "date": "2025-03-13",
+   "total": 114.39,
+   "tuberculos": 105.89,
+   "hortalizas": 139.61,
+   "frutas": 104.11
+  },
+  {
+   "date": "2025-03-14",
+   "total": 112.59,
+   "tuberculos": 102.77,
+   "hortalizas": 135.14,
+   "frutas": 104.1
+  },
+  {
+   "date": "2025-03-15",
+   "total": 112.53,
+   "tuberculos": 102.71,
+   "hortalizas": 134.56,
+   "frutas": 104.29
+  },
+  {
+   "date": "2025-03-16",
+   "total": 112.56,
+   "tuberculos": 102.71,
+   "hortalizas": 134.56,
+   "frutas": 104.34
+  },
+  {
+   "date": "2025-03-17",
+   "total": 114.18,
+   "tuberculos": 102.45,
+   "hortalizas": 142.04,
+   "frutas": 103.94
+  },
+  {
+   "date": "2025-03-18",
+   "total": 113.22,
+   "tuberculos": 101.25,
+   "hortalizas": 140.83,
+   "frutas": 103.2
+  },
+  {
+   "date": "2025-03-19",
+   "total": 112.17,
+   "tuberculos": 98.16,
+   "hortalizas": 139.91,
+   "frutas": 102.92
+  },
+  {
+   "date": "2025-03-20",
+   "total": 111.77,
+   "tuberculos": 97.43,
+   "hortalizas": 138.41,
+   "frutas": 103.18
+  },
+  {
+   "date": "2025-03-21",
+   "total": 112.56,
+   "tuberculos": 92.16,
+   "hortalizas": 143.23,
+   "frutas": 104.66
+  },
+  {
+   "date": "2025-03-22",
+   "total": 112.62,
+   "tuberculos": 92.25,
+   "hortalizas": 143.22,
+   "frutas": 104.74
+  },
+  {
+   "date": "2025-03-23",
+   "total": 112.92,
+   "tuberculos": 92.25,
+   "hortalizas": 143.78,
+   "frutas": 105.04
+  },
+  {
+   "date": "2025-03-24",
+   "total": 113.64,
+   "tuberculos": 95.53,
+   "hortalizas": 142.87,
+   "frutas": 105.38
+  },
+  {
+   "date": "2025-03-25",
+   "total": 112.59,
+   "tuberculos": 96.25,
+   "hortalizas": 139.63,
+   "frutas": 104.63
+  },
+  {
+   "date": "2025-03-26",
+   "total": 111.88,
+   "tuberculos": 95.46,
+   "hortalizas": 137.28,
+   "frutas": 104.74
+  },
+  {
+   "date": "2025-03-27",
+   "total": 112.7,
+   "tuberculos": 95.83,
+   "hortalizas": 138.57,
+   "frutas": 105.51
+  },
+  {
+   "date": "2025-03-28",
+   "total": 110.06,
+   "tuberculos": 93.45,
+   "hortalizas": 135.29,
+   "frutas": 103.1
+  },
+  {
+   "date": "2025-03-29",
+   "total": 109.29,
+   "tuberculos": 91.67,
+   "hortalizas": 135.09,
+   "frutas": 102.52
+  },
+  {
+   "date": "2025-03-30",
+   "total": 109.45,
+   "tuberculos": 91.67,
+   "hortalizas": 135.09,
+   "frutas": 102.82
+  },
+  {
+   "date": "2025-03-31",
+   "total": 111.61,
+   "tuberculos": 94.75,
+   "hortalizas": 141.16,
+   "frutas": 102.73
+  },
+  {
+   "date": "2025-04-01",
+   "total": 111.58,
+   "tuberculos": 96.11,
+   "hortalizas": 141.89,
+   "frutas": 101.79
+  },
+  {
+   "date": "2025-04-02",
+   "total": 110.67,
+   "tuberculos": 95.67,
+   "hortalizas": 139.07,
+   "frutas": 101.56
+  },
+  {
+   "date": "2025-04-03",
+   "total": 111.02,
+   "tuberculos": 96.23,
+   "hortalizas": 139.84,
+   "frutas": 101.62
+  },
+  {
+   "date": "2025-04-04",
+   "total": 111.69,
+   "tuberculos": 96.88,
+   "hortalizas": 142.49,
+   "frutas": 101.4
+  },
+  {
+   "date": "2025-04-05",
+   "total": 112.89,
+   "tuberculos": 100.01,
+   "hortalizas": 143.8,
+   "frutas": 101.76
+  },
+  {
+   "date": "2025-04-06",
+   "total": 113.04,
+   "tuberculos": 100.01,
+   "hortalizas": 143.8,
+   "frutas": 102.02
+  },
+  {
+   "date": "2025-04-07",
+   "total": 114.5,
+   "tuberculos": 105.06,
+   "hortalizas": 145.14,
+   "frutas": 102.13
+  },
+  {
+   "date": "2025-04-08",
+   "total": 115.57,
+   "tuberculos": 112.37,
+   "hortalizas": 143.36,
+   "frutas": 102.17
+  },
+  {
+   "date": "2025-04-09",
+   "total": 116.13,
+   "tuberculos": 113.66,
+   "hortalizas": 143.24,
+   "frutas": 102.76
+  },
+  {
+   "date": "2025-04-10",
+   "total": 115.5,
+   "tuberculos": 111.88,
+   "hortalizas": 141.86,
+   "frutas": 102.88
+  },
+  {
+   "date": "2025-04-11",
+   "total": 115.06,
+   "tuberculos": 111.67,
+   "hortalizas": 140.35,
+   "frutas": 102.86
+  },
+  {
+   "date": "2025-04-12",
+   "total": 115.29,
+   "tuberculos": 112.47,
+   "hortalizas": 139.79,
+   "frutas": 103.25
+  },
+  {
+   "date": "2025-04-13",
+   "total": 115.42,
+   "tuberculos": 112.47,
+   "hortalizas": 139.79,
+   "frutas": 103.48
+  },
+  {
+   "date": "2025-04-14",
+   "total": 113.62,
+   "tuberculos": 110.73,
+   "hortalizas": 133.56,
+   "frutas": 103.76
+  },
+  {
+   "date": "2025-04-15",
+   "total": 112.38,
+   "tuberculos": 110.47,
+   "hortalizas": 132.27,
+   "frutas": 102.22
+  },
+  {
+   "date": "2025-04-16",
+   "total": 111.63,
+   "tuberculos": 107.71,
+   "hortalizas": 131.98,
+   "frutas": 101.99
+  },
+  {
+   "date": "2025-04-17",
+   "total": 111.33,
+   "tuberculos": 106.49,
+   "hortalizas": 132.33,
+   "frutas": 101.7
+  },
+  {
+   "date": "2025-04-18",
+   "total": 112.12,
+   "tuberculos": 105.05,
+   "hortalizas": 134.39,
+   "frutas": 102.72
+  },
+  {
+   "date": "2025-04-19",
+   "total": 112.64,
+   "tuberculos": 104.93,
+   "hortalizas": 136.07,
+   "frutas": 102.92
+  },
+  {
+   "date": "2025-04-20",
+   "total": 112.73,
+   "tuberculos": 104.93,
+   "hortalizas": 136.07,
+   "frutas": 103.08
+  },
+  {
+   "date": "2025-04-21",
+   "total": 114.0,
+   "tuberculos": 105.88,
+   "hortalizas": 140.36,
+   "frutas": 103.05
+  },
+  {
+   "date": "2025-04-22",
+   "total": 113.04,
+   "tuberculos": 107.59,
+   "hortalizas": 137.26,
+   "frutas": 102.11
+  },
+  {
+   "date": "2025-04-23",
+   "total": 111.89,
+   "tuberculos": 107.12,
+   "hortalizas": 133.05,
+   "frutas": 102.15
+  },
+  {
+   "date": "2025-04-24",
+   "total": 110.83,
+   "tuberculos": 106.39,
+   "hortalizas": 131.31,
+   "frutas": 101.31
+  },
+  {
+   "date": "2025-04-25",
+   "total": 107.39,
+   "tuberculos": 105.23,
+   "hortalizas": 122.03,
+   "frutas": 99.96
+  },
+  {
+   "date": "2025-04-26",
+   "total": 106.73,
+   "tuberculos": 105.01,
+   "hortalizas": 119.96,
+   "frutas": 99.86
+  },
+  {
+   "date": "2025-04-27",
+   "total": 106.83,
+   "tuberculos": 105.01,
+   "hortalizas": 119.96,
+   "frutas": 100.06
+  },
+  {
+   "date": "2025-04-28",
+   "total": 107.63,
+   "tuberculos": 106.05,
+   "hortalizas": 121.77,
+   "frutas": 100.25
+  },
+  {
+   "date": "2025-04-29",
+   "total": 105.81,
+   "tuberculos": 100.29,
+   "hortalizas": 122.01,
+   "frutas": 98.86
+  },
+  {
+   "date": "2025-04-30",
+   "total": 105.63,
+   "tuberculos": 99.28,
+   "hortalizas": 122.11,
+   "frutas": 98.86
+  },
+  {
+   "date": "2025-05-01",
+   "total": 106.28,
+   "tuberculos": 100.98,
+   "hortalizas": 123.79,
+   "frutas": 98.59
+  },
+  {
+   "date": "2025-05-02",
+   "total": 106.0,
+   "tuberculos": 99.95,
+   "hortalizas": 123.43,
+   "frutas": 98.64
+  },
+  {
+   "date": "2025-05-03",
+   "total": 105.82,
+   "tuberculos": 97.84,
+   "hortalizas": 122.36,
+   "frutas": 99.64
+  },
+  {
+   "date": "2025-05-04",
+   "total": 105.89,
+   "tuberculos": 97.84,
+   "hortalizas": 122.36,
+   "frutas": 99.79
+  },
+  {
+   "date": "2025-05-05",
+   "total": 108.82,
+   "tuberculos": 103.36,
+   "hortalizas": 127.85,
+   "frutas": 100.42
+  },
+  {
+   "date": "2025-05-06",
+   "total": 107.74,
+   "tuberculos": 103.78,
+   "hortalizas": 125.41,
+   "frutas": 99.45
+  },
+  {
+   "date": "2025-05-07",
+   "total": 107.7,
+   "tuberculos": 105.55,
+   "hortalizas": 124.73,
+   "frutas": 99.07
+  },
+  {
+   "date": "2025-05-08",
+   "total": 106.48,
+   "tuberculos": 106.59,
+   "hortalizas": 119.82,
+   "frutas": 98.89
+  },
+  {
+   "date": "2025-05-09",
+   "total": 106.31,
+   "tuberculos": 106.92,
+   "hortalizas": 119.18,
+   "frutas": 98.79
+  },
+  {
+   "date": "2025-05-10",
+   "total": 105.51,
+   "tuberculos": 108.58,
+   "hortalizas": 116.57,
+   "frutas": 98.07
+  },
+  {
+   "date": "2025-05-11",
+   "total": 105.58,
+   "tuberculos": 108.58,
+   "hortalizas": 116.57,
+   "frutas": 98.2
+  },
+  {
+   "date": "2025-05-12",
+   "total": 107.62,
+   "tuberculos": 105.51,
+   "hortalizas": 123.33,
+   "frutas": 99.62
+  },
+  {
+   "date": "2025-05-13",
+   "total": 106.91,
+   "tuberculos": 104.74,
+   "hortalizas": 122.94,
+   "frutas": 98.78
+  },
+  {
+   "date": "2025-05-14",
+   "total": 106.03,
+   "tuberculos": 99.94,
+   "hortalizas": 122.56,
+   "frutas": 99.12
+  },
+  {
+   "date": "2025-05-15",
+   "total": 105.19,
+   "tuberculos": 98.28,
+   "hortalizas": 121.77,
+   "frutas": 98.59
+  },
+  {
+   "date": "2025-05-16",
+   "total": 105.4,
+   "tuberculos": 97.56,
+   "hortalizas": 121.31,
+   "frutas": 99.5
+  },
+  {
+   "date": "2025-05-17",
+   "total": 105.34,
+   "tuberculos": 99.18,
+   "hortalizas": 120.28,
+   "frutas": 99.28
+  },
+  {
+   "date": "2025-05-18",
+   "total": 105.46,
+   "tuberculos": 99.18,
+   "hortalizas": 120.28,
+   "frutas": 99.51
+  },
+  {
+   "date": "2025-05-19",
+   "total": 107.67,
+   "tuberculos": 99.47,
+   "hortalizas": 125.44,
+   "frutas": 100.94
+  },
+  {
+   "date": "2025-05-20",
+   "total": 106.35,
+   "tuberculos": 99.11,
+   "hortalizas": 121.81,
+   "frutas": 100.42
+  },
+  {
+   "date": "2025-05-21",
+   "total": 107.47,
+   "tuberculos": 102.72,
+   "hortalizas": 122.04,
+   "frutas": 101.03
+  },
+  {
+   "date": "2025-05-22",
+   "total": 107.52,
+   "tuberculos": 103.38,
+   "hortalizas": 121.82,
+   "frutas": 101.01
+  },
+  {
+   "date": "2025-05-23",
+   "total": 106.43,
+   "tuberculos": 102.68,
+   "hortalizas": 119.11,
+   "frutas": 100.62
+  },
+  {
+   "date": "2025-05-24",
+   "total": 106.02,
+   "tuberculos": 102.49,
+   "hortalizas": 116.7,
+   "frutas": 101.19
+  },
+  {
+   "date": "2025-05-25",
+   "total": 106.03,
+   "tuberculos": 102.49,
+   "hortalizas": 116.7,
+   "frutas": 101.2
+  },
+  {
+   "date": "2025-05-26",
+   "total": 107.73,
+   "tuberculos": 105.33,
+   "hortalizas": 118.56,
+   "frutas": 102.38
+  },
+  {
+   "date": "2025-05-27",
+   "total": 106.81,
+   "tuberculos": 106.23,
+   "hortalizas": 115.72,
+   "frutas": 101.84
+  },
+  {
+   "date": "2025-05-28",
+   "total": 106.2,
+   "tuberculos": 98.91,
+   "hortalizas": 117.88,
+   "frutas": 102.29
+  },
+  {
+   "date": "2025-05-29",
+   "total": 106.34,
+   "tuberculos": 97.09,
+   "hortalizas": 118.24,
+   "frutas": 103.1
+  },
+  {
+   "date": "2025-05-30",
+   "total": 107.0,
+   "tuberculos": 94.6,
+   "hortalizas": 122.45,
+   "frutas": 103.19
+  },
+  {
+   "date": "2025-05-31",
+   "total": 107.51,
+   "tuberculos": 94.68,
+   "hortalizas": 123.55,
+   "frutas": 103.56
+  },
+  {
+   "date": "2025-06-01",
+   "total": 107.6,
+   "tuberculos": 94.68,
+   "hortalizas": 123.55,
+   "frutas": 103.74
+  },
+  {
+   "date": "2025-06-02",
+   "total": 108.2,
+   "tuberculos": 96.07,
+   "hortalizas": 124.37,
+   "frutas": 103.88
+  },
+  {
+   "date": "2025-06-03",
+   "total": 107.75,
+   "tuberculos": 98.51,
+   "hortalizas": 120.42,
+   "frutas": 104.09
+  },
+  {
+   "date": "2025-06-04",
+   "total": 107.79,
+   "tuberculos": 99.07,
+   "hortalizas": 120.43,
+   "frutas": 103.93
+  },
+  {
+   "date": "2025-06-05",
+   "total": 106.7,
+   "tuberculos": 97.69,
+   "hortalizas": 116.98,
+   "frutas": 104.26
+  },
+  {
+   "date": "2025-06-06",
+   "total": 105.77,
+   "tuberculos": 96.86,
+   "hortalizas": 114.86,
+   "frutas": 103.96
+  },
+  {
+   "date": "2025-06-07",
+   "total": 105.24,
+   "tuberculos": 96.15,
+   "hortalizas": 114.9,
+   "frutas": 103.18
+  },
+  {
+   "date": "2025-06-08",
+   "total": 105.21,
+   "tuberculos": 96.15,
+   "hortalizas": 114.9,
+   "frutas": 103.11
+  },
+  {
+   "date": "2025-06-09",
+   "total": 107.94,
+   "tuberculos": 100.06,
+   "hortalizas": 119.75,
+   "frutas": 104.18
+  },
+  {
+   "date": "2025-06-10",
+   "total": 107.96,
+   "tuberculos": 99.27,
+   "hortalizas": 118.36,
+   "frutas": 105.32
+  },
+  {
+   "date": "2025-06-11",
+   "total": 109.2,
+   "tuberculos": 103.17,
+   "hortalizas": 118.89,
+   "frutas": 105.87
+  },
+  {
+   "date": "2025-06-12",
+   "total": 109.68,
+   "tuberculos": 102.67,
+   "hortalizas": 120.21,
+   "frutas": 106.27
+  },
+  {
+   "date": "2025-06-13",
+   "total": 108.21,
+   "tuberculos": 101.37,
+   "hortalizas": 117.5,
+   "frutas": 105.43
+  },
+  {
+   "date": "2025-06-14",
+   "total": 108.1,
+   "tuberculos": 99.83,
+   "hortalizas": 116.8,
+   "frutas": 106.24
+  },
+  {
+   "date": "2025-06-15",
+   "total": 108.18,
+   "tuberculos": 99.83,
+   "hortalizas": 116.8,
+   "frutas": 106.39
+  },
+  {
+   "date": "2025-06-16",
+   "total": 110.31,
+   "tuberculos": 105.16,
+   "hortalizas": 119.54,
+   "frutas": 106.89
+  },
+  {
+   "date": "2025-06-17",
+   "total": 110.06,
+   "tuberculos": 106.81,
+   "hortalizas": 118.4,
+   "frutas": 106.39
+  },
+  {
+   "date": "2025-06-18",
+   "total": 111.12,
+   "tuberculos": 105.35,
+   "hortalizas": 120.32,
+   "frutas": 107.95
+  },
+  {
+   "date": "2025-06-19",
+   "total": 112.19,
+   "tuberculos": 104.07,
+   "hortalizas": 119.96,
+   "frutas": 110.77
+  },
+  {
+   "date": "2025-06-20",
+   "total": 108.21,
+   "tuberculos": 101.37,
+   "hortalizas": 117.5,
+   "frutas": 105.43
+  },
+  {
+   "date": "2025-06-21",
+   "total": 108.1,
+   "tuberculos": 99.83,
+   "hortalizas": 116.8,
+   "frutas": 106.24
+  },
+  {
+   "date": "2025-06-22",
+   "total": 108.18,
+   "tuberculos": 99.83,
+   "hortalizas": 116.8,
+   "frutas": 106.39
+  },
+  {
+   "date": "2025-06-23",
+   "total": 114.89,
+   "tuberculos": 109.19,
+   "hortalizas": 120.84,
+   "frutas": 113.54
+  },
+  {
+   "date": "2025-06-24",
+   "total": 115.05,
+   "tuberculos": 106.91,
+   "hortalizas": 121.79,
+   "frutas": 114.24
+  },
+  {
+   "date": "2025-06-25",
+   "total": 116.43,
+   "tuberculos": 111.58,
+   "hortalizas": 121.46,
+   "frutas": 115.29
+  },
+  {
+   "date": "2025-06-26",
+   "total": 116.32,
+   "tuberculos": 112.13,
+   "hortalizas": 119.85,
+   "frutas": 115.81
+  },
+  {
+   "date": "2025-06-27",
+   "total": 115.74,
+   "tuberculos": 112.54,
+   "hortalizas": 116.61,
+   "frutas": 116.46
+  },
+  {
+   "date": "2025-06-28",
+   "total": 116.01,
+   "tuberculos": 111.46,
+   "hortalizas": 116.45,
+   "frutas": 117.52
+  },
+  {
+   "date": "2025-06-29",
+   "total": 116.11,
+   "tuberculos": 111.46,
+   "hortalizas": 116.45,
+   "frutas": 117.73
+  },
+  {
+   "date": "2025-06-30",
+   "total": 117.11,
+   "tuberculos": 111.6,
+   "hortalizas": 118.07,
+   "frutas": 118.71
+  },
+  {
+   "date": "2025-07-01",
+   "total": 118.37,
+   "tuberculos": 112.33,
+   "hortalizas": 121.75,
+   "frutas": 118.69
+  },
+  {
+   "date": "2025-07-02",
+   "total": 117.43,
+   "tuberculos": 111.9,
+   "hortalizas": 118.3,
+   "frutas": 119.1
+  },
+  {
+   "date": "2025-07-03",
+   "total": 117.77,
+   "tuberculos": 108.52,
+   "hortalizas": 121.0,
+   "frutas": 119.52
+  },
+  {
+   "date": "2025-07-04",
+   "total": 117.7,
+   "tuberculos": 107.53,
+   "hortalizas": 120.26,
+   "frutas": 120.26
+  },
+  {
+   "date": "2025-07-05",
+   "total": 117.85,
+   "tuberculos": 107.31,
+   "hortalizas": 121.34,
+   "frutas": 119.99
+  },
+  {
+   "date": "2025-07-06",
+   "total": 117.97,
+   "tuberculos": 107.54,
+   "hortalizas": 121.34,
+   "frutas": 120.15
+  },
+  {
+   "date": "2025-07-07",
+   "total": 117.59,
+   "tuberculos": 101.22,
+   "hortalizas": 120.89,
+   "frutas": 122.47
+  },
+  {
+   "date": "2025-07-08",
+   "total": 117.41,
+   "tuberculos": 99.93,
+   "hortalizas": 120.97,
+   "frutas": 122.64
+  },
+  {
+   "date": "2025-07-09",
+   "total": 117.29,
+   "tuberculos": 100.17,
+   "hortalizas": 120.54,
+   "frutas": 122.55
+  },
+  {
+   "date": "2025-07-10",
+   "total": 117.99,
+   "tuberculos": 96.24,
+   "hortalizas": 125.77,
+   "frutas": 122.66
+  },
+  {
+   "date": "2025-07-11",
+   "total": 119.73,
+   "tuberculos": 97.17,
+   "hortalizas": 130.99,
+   "frutas": 122.71
+  },
+  {
+   "date": "2025-07-12",
+   "total": 121.58,
+   "tuberculos": 98.64,
+   "hortalizas": 136.95,
+   "frutas": 122.39
+  },
+  {
+   "date": "2025-07-13",
+   "total": 121.69,
+   "tuberculos": 98.64,
+   "hortalizas": 136.95,
+   "frutas": 122.61
+  },
+  {
+   "date": "2025-07-14",
+   "total": 117.8,
+   "tuberculos": 95.83,
+   "hortalizas": 125.51,
+   "frutas": 122.63
+  },
+  {
+   "date": "2025-07-15",
+   "total": 116.63,
+   "tuberculos": 94.76,
+   "hortalizas": 123.3,
+   "frutas": 122.07
+  },
+  {
+   "date": "2025-07-16",
+   "total": 116.98,
+   "tuberculos": 95.3,
+   "hortalizas": 123.99,
+   "frutas": 122.1
+  },
+  {
+   "date": "2025-07-17",
+   "total": 116.66,
+   "tuberculos": 94.57,
+   "hortalizas": 124.08,
+   "frutas": 121.75
+  },
+  {
+   "date": "2025-07-18",
+   "total": 115.64,
+   "tuberculos": 92.79,
+   "hortalizas": 121.46,
+   "frutas": 122.1
+  },
+  {
+   "date": "2025-07-19",
+   "total": 116.33,
+   "tuberculos": 92.1,
+   "hortalizas": 123.85,
+   "frutas": 122.44
+  },
+  {
+   "date": "2025-07-20",
+   "total": 116.35,
+   "tuberculos": 92.1,
+   "hortalizas": 123.85,
+   "frutas": 122.49
+  },
+  {
+   "date": "2025-07-21",
+   "total": 117.14,
+   "tuberculos": 93.62,
+   "hortalizas": 125.26,
+   "frutas": 122.51
+  },
+  {
+   "date": "2025-07-22",
+   "total": 117.26,
+   "tuberculos": 94.26,
+   "hortalizas": 124.39,
+   "frutas": 122.97
+  },
+  {
+   "date": "2025-07-23",
+   "total": 118.64,
+   "tuberculos": 98.36,
+   "hortalizas": 125.32,
+   "frutas": 123.28
+  },
+  {
+   "date": "2025-07-24",
+   "total": 121.06,
+   "tuberculos": 100.41,
+   "hortalizas": 130.64,
+   "frutas": 124.09
+  },
+  {
+   "date": "2025-07-25",
+   "total": 122.09,
+   "tuberculos": 101.43,
+   "hortalizas": 133.54,
+   "frutas": 124.03
+  },
+  {
+   "date": "2025-07-26",
+   "total": 122.09,
+   "tuberculos": 101.43,
+   "hortalizas": 133.54,
+   "frutas": 124.03
+  },
+  {
+   "date": "2025-07-27",
+   "total": 122.09,
+   "tuberculos": 101.43,
+   "hortalizas": 133.54,
+   "frutas": 124.03
+  },
+  {
+   "date": "2025-07-28",
+   "total": 122.09,
+   "tuberculos": 101.43,
+   "hortalizas": 133.54,
+   "frutas": 124.03
+  },
+  {
+   "date": "2025-07-29",
+   "total": 122.09,
+   "tuberculos": 101.43,
+   "hortalizas": 133.54,
+   "frutas": 124.03
+  },
+  {
+   "date": "2025-07-30",
+   "total": 122.09,
+   "tuberculos": 101.43,
+   "hortalizas": 133.54,
+   "frutas": 124.03
+  },
+  {
+   "date": "2025-07-31",
+   "total": 122.44,
+   "tuberculos": 100.32,
+   "hortalizas": 136.02,
+   "frutas": 123.84
+  },
+  {
+   "date": "2025-08-01",
+   "total": 119.04,
+   "tuberculos": 96.63,
+   "hortalizas": 126.49,
+   "frutas": 124.25
+  },
+  {
+   "date": "2025-08-02",
+   "total": 117.5,
+   "tuberculos": 94.9,
+   "hortalizas": 122.69,
+   "frutas": 124.22
+  },
+  {
+   "date": "2025-08-03",
+   "total": 117.42,
+   "tuberculos": 94.9,
+   "hortalizas": 122.69,
+   "frutas": 124.05
+  },
+  {
+   "date": "2025-08-04",
+   "total": 119.16,
+   "tuberculos": 99.41,
+   "hortalizas": 123.77,
+   "frutas": 124.8
+  },
+  {
+   "date": "2025-08-05",
+   "total": 118.86,
+   "tuberculos": 98.27,
+   "hortalizas": 122.34,
+   "frutas": 125.63
+  },
+  {
+   "date": "2025-08-06",
+   "total": 121.58,
+   "tuberculos": 99.39,
+   "hortalizas": 130.13,
+   "frutas": 125.97
+  },
+  {
+   "date": "2025-08-07",
+   "total": 120.15,
+   "tuberculos": 99.32,
+   "hortalizas": 122.49,
+   "frutas": 127.76
+  },
+  {
+   "date": "2025-08-08",
+   "total": 119.84,
+   "tuberculos": 98.76,
+   "hortalizas": 121.27,
+   "frutas": 128.19
+  },
+  {
+   "date": "2025-08-09",
+   "total": 120.22,
+   "tuberculos": 99.71,
+   "hortalizas": 122.89,
+   "frutas": 127.48
+  },
+  {
+   "date": "2025-08-10",
+   "total": 120.31,
+   "tuberculos": 99.71,
+   "hortalizas": 122.89,
+   "frutas": 127.67
+  },
+  {
+   "date": "2025-08-11",
+   "total": 121.35,
+   "tuberculos": 99.62,
+   "hortalizas": 124.8,
+   "frutas": 128.69
+  },
+  {
+   "date": "2025-08-12",
+   "total": 120.41,
+   "tuberculos": 98.91,
+   "hortalizas": 123.56,
+   "frutas": 127.84
+  },
+  {
+   "date": "2025-08-13",
+   "total": 120.91,
+   "tuberculos": 101.23,
+   "hortalizas": 124.1,
+   "frutas": 127.41
+  },
+  {
+   "date": "2025-08-14",
+   "total": 120.76,
+   "tuberculos": 101.97,
+   "hortalizas": 123.99,
+   "frutas": 126.82
+  },
+  {
+   "date": "2025-08-15",
+   "total": 120.41,
+   "tuberculos": 102.47,
+   "hortalizas": 123.91,
+   "frutas": 125.87
+  },
+  {
+   "date": "2025-08-16",
+   "total": 121.66,
+   "tuberculos": 102.28,
+   "hortalizas": 128.21,
+   "frutas": 125.91
+  },
+  {
+   "date": "2025-08-17",
+   "total": 121.75,
+   "tuberculos": 102.28,
+   "hortalizas": 128.21,
+   "frutas": 126.1
+  },
+  {
+   "date": "2025-08-18",
+   "total": 120.92,
+   "tuberculos": 99.55,
+   "hortalizas": 129.02,
+   "frutas": 125.19
+  },
+  {
+   "date": "2025-08-19",
+   "total": 120.21,
+   "tuberculos": 98.58,
+   "hortalizas": 127.33,
+   "frutas": 125.21
+  },
+  {
+   "date": "2025-08-20",
+   "total": 121.97,
+   "tuberculos": 94.95,
+   "hortalizas": 127.19,
+   "frutas": 130.89
+  },
+  {
+   "date": "2025-08-21",
+   "total": 119.51,
+   "tuberculos": 93.2,
+   "hortalizas": 123.67,
+   "frutas": 128.78
+  },
+  {
+   "date": "2025-08-22",
+   "total": 119.18,
+   "tuberculos": 91.68,
+   "hortalizas": 122.98,
+   "frutas": 129.33
+  },
+  {
+   "date": "2025-08-23",
+   "total": 119.16,
+   "tuberculos": 92.05,
+   "hortalizas": 123.41,
+   "frutas": 128.8
+  },
+  {
+   "date": "2025-08-24",
+   "total": 119.18,
+   "tuberculos": 92.05,
+   "hortalizas": 123.41,
+   "frutas": 128.84
+  },
+  {
+   "date": "2025-08-25",
+   "total": 119.74,
+   "tuberculos": 92.65,
+   "hortalizas": 124.95,
+   "frutas": 128.74
+  },
+  {
+   "date": "2025-08-26",
+   "total": 120.78,
+   "tuberculos": 91.68,
+   "hortalizas": 131.76,
+   "frutas": 127.26
+  },
+  {
+   "date": "2025-08-27",
+   "total": 119.6,
+   "tuberculos": 90.97,
+   "hortalizas": 128.19,
+   "frutas": 127.32
+  },
+  {
+   "date": "2025-08-28",
+   "total": 119.51,
+   "tuberculos": 93.2,
+   "hortalizas": 123.67,
+   "frutas": 128.78
+  },
+  {
+   "date": "2025-08-29",
+   "total": 120.52,
+   "tuberculos": 91.35,
+   "hortalizas": 129.92,
+   "frutas": 128.0
+  },
+  {
+   "date": "2025-08-30",
+   "total": 120.85,
+   "tuberculos": 90.93,
+   "hortalizas": 130.57,
+   "frutas": 128.54
+  },
+  {
+   "date": "2025-08-31",
+   "total": 120.86,
+   "tuberculos": 90.93,
+   "hortalizas": 130.57,
+   "frutas": 128.56
+  },
+  {
+   "date": "2025-09-01",
+   "total": 121.65,
+   "tuberculos": 92.8,
+   "hortalizas": 133.78,
+   "frutas": 127.3
+  },
+  {
+   "date": "2025-09-02",
+   "total": 120.71,
+   "tuberculos": 91.01,
+   "hortalizas": 131.31,
+   "frutas": 127.74
+  },
+  {
+   "date": "2025-09-03",
+   "total": 120.98,
+   "tuberculos": 94.11,
+   "hortalizas": 129.0,
+   "frutas": 128.09
+  },
+  {
+   "date": "2025-09-04",
+   "total": 120.52,
+   "tuberculos": 94.16,
+   "hortalizas": 128.78,
+   "frutas": 127.2
+  },
+  {
+   "date": "2025-09-05",
+   "total": 122.12,
+   "tuberculos": 92.7,
+   "hortalizas": 134.99,
+   "frutas": 127.62
+  },
+  {
+   "date": "2025-09-06",
+   "total": 122.9,
+   "tuberculos": 93.64,
+   "hortalizas": 138.6,
+   "frutas": 126.66
+  },
+  {
+   "date": "2025-09-07",
+   "total": 122.94,
+   "tuberculos": 93.64,
+   "hortalizas": 138.6,
+   "frutas": 126.75
+  },
+  {
+   "date": "2025-09-08",
+   "total": 124.87,
+   "tuberculos": 97.6,
+   "hortalizas": 140.95,
+   "frutas": 127.35
+  },
+  {
+   "date": "2025-09-09",
+   "total": 125.07,
+   "tuberculos": 96.47,
+   "hortalizas": 142.14,
+   "frutas": 127.67
+  },
+  {
+   "date": "2025-09-10",
+   "total": 122.22,
+   "tuberculos": 89.81,
+   "hortalizas": 135.47,
+   "frutas": 129.11
+  },
+  {
+   "date": "2025-09-11",
+   "total": 121.56,
+   "tuberculos": 89.4,
+   "hortalizas": 133.31,
+   "frutas": 129.23
+  },
+  {
+   "date": "2025-09-12",
+   "total": 120.31,
+   "tuberculos": 89.38,
+   "hortalizas": 128.81,
+   "frutas": 129.33
+  },
+  {
+   "date": "2025-09-13",
+   "total": 120.19,
+   "tuberculos": 89.65,
+   "hortalizas": 126.64,
+   "frutas": 130.29
+  },
+  {
+   "date": "2025-09-14",
+   "total": 120.25,
+   "tuberculos": 89.65,
+   "hortalizas": 126.64,
+   "frutas": 130.41
+  },
+  {
+   "date": "2025-09-15",
+   "total": 121.74,
+   "tuberculos": 95.04,
+   "hortalizas": 128.83,
+   "frutas": 129.3
+  },
+  {
+   "date": "2025-09-16",
+   "total": 122.19,
+   "tuberculos": 92.55,
+   "hortalizas": 132.86,
+   "frutas": 129.12
+  },
+  {
+   "date": "2025-09-17",
+   "total": 121.99,
+   "tuberculos": 90.99,
+   "hortalizas": 133.79,
+   "frutas": 128.97
+  },
+  {
+   "date": "2025-09-18",
+   "total": 120.8,
+   "tuberculos": 88.31,
+   "hortalizas": 132.14,
+   "frutas": 128.92
+  },
+  {
+   "date": "2025-09-19",
+   "total": 120.28,
+   "tuberculos": 87.0,
+   "hortalizas": 132.93,
+   "frutas": 128.07
+  },
+  {
+   "date": "2025-09-20",
+   "total": 120.17,
+   "tuberculos": 87.43,
+   "hortalizas": 132.25,
+   "frutas": 128.0
+  },
+  {
+   "date": "2025-09-21",
+   "total": 120.28,
+   "tuberculos": 87.43,
+   "hortalizas": 132.25,
+   "frutas": 128.24
+  },
+  {
+   "date": "2025-09-22",
+   "total": 121.55,
+   "tuberculos": 89.65,
+   "hortalizas": 134.45,
+   "frutas": 128.39
+  },
+  {
+   "date": "2025-09-23",
+   "total": 122.94,
+   "tuberculos": 88.98,
+   "hortalizas": 139.07,
+   "frutas": 129.0
+  },
+  {
+   "date": "2025-09-24",
+   "total": 121.23,
+   "tuberculos": 86.14,
+   "hortalizas": 136.88,
+   "frutas": 128.25
+  },
+  {
+   "date": "2025-09-25",
+   "total": 120.23,
+   "tuberculos": 87.38,
+   "hortalizas": 134.81,
+   "frutas": 126.63
+  },
+  {
+   "date": "2025-09-26",
+   "total": 118.59,
+   "tuberculos": 86.21,
+   "hortalizas": 131.4,
+   "frutas": 125.82
+  },
+  {
+   "date": "2025-09-27",
+   "total": 118.82,
+   "tuberculos": 86.46,
+   "hortalizas": 131.08,
+   "frutas": 126.37
+  },
+  {
+   "date": "2025-09-28",
+   "total": 118.94,
+   "tuberculos": 86.46,
+   "hortalizas": 131.08,
+   "frutas": 126.62
+  },
+  {
+   "date": "2025-09-29",
+   "total": 120.27,
+   "tuberculos": 90.22,
+   "hortalizas": 131.72,
+   "frutas": 127.0
+  },
+  {
+   "date": "2025-09-30",
+   "total": 120.27,
+   "tuberculos": 92.0,
+   "hortalizas": 130.42,
+   "frutas": 126.81
+  },
+  {
+   "date": "2025-10-01",
+   "total": 120.0,
+   "tuberculos": 90.26,
+   "hortalizas": 130.88,
+   "frutas": 126.91
+  },
+  {
+   "date": "2025-10-02",
+   "total": 120.02,
+   "tuberculos": 90.27,
+   "hortalizas": 132.68,
+   "frutas": 125.87
+  },
+  {
+   "date": "2025-10-03",
+   "total": 120.02,
+   "tuberculos": 90.27,
+   "hortalizas": 132.68,
+   "frutas": 125.87
+  },
+  {
+   "date": "2025-10-04",
+   "total": 120.02,
+   "tuberculos": 90.27,
+   "hortalizas": 132.68,
+   "frutas": 125.87
+  },
+  {
+   "date": "2025-10-05",
+   "total": 120.02,
+   "tuberculos": 90.27,
+   "hortalizas": 132.68,
+   "frutas": 125.87
+  },
+  {
+   "date": "2025-10-06",
+   "total": 120.02,
+   "tuberculos": 90.27,
+   "hortalizas": 132.68,
+   "frutas": 125.87
+  },
+  {
+   "date": "2025-10-07",
+   "total": 121.08,
+   "tuberculos": 92.4,
+   "hortalizas": 133.76,
+   "frutas": 126.32
+  },
+  {
+   "date": "2025-10-08",
+   "total": 120.76,
+   "tuberculos": 91.68,
+   "hortalizas": 132.95,
+   "frutas": 126.51
+  },
+  {
+   "date": "2025-10-09",
+   "total": 120.36,
+   "tuberculos": 93.59,
+   "hortalizas": 130.86,
+   "frutas": 125.9
+  },
+  {
+   "date": "2025-10-10",
+   "total": 119.33,
+   "tuberculos": 92.17,
+   "hortalizas": 128.07,
+   "frutas": 126.17
+  },
+  {
+   "date": "2025-10-11",
+   "total": 119.49,
+   "tuberculos": 93.59,
+   "hortalizas": 128.23,
+   "frutas": 125.66
+  },
+  {
+   "date": "2025-10-12",
+   "total": 119.6,
+   "tuberculos": 93.59,
+   "hortalizas": 128.23,
+   "frutas": 125.9
+  },
+  {
+   "date": "2025-10-13",
+   "total": 119.17,
+   "tuberculos": 92.75,
+   "hortalizas": 127.89,
+   "frutas": 125.63
+  },
+  {
+   "date": "2025-10-14",
+   "total": 117.67,
+   "tuberculos": 89.95,
+   "hortalizas": 125.91,
+   "frutas": 125.13
+  },
+  {
+   "date": "2025-10-15",
+   "total": 116.76,
+   "tuberculos": 90.99,
+   "hortalizas": 122.48,
+   "frutas": 124.78
+  },
+  {
+   "date": "2025-10-16",
+   "total": 116.38,
+   "tuberculos": 89.47,
+   "hortalizas": 121.18,
+   "frutas": 125.61
+  },
+  {
+   "date": "2025-10-17",
+   "total": 116.06,
+   "tuberculos": 88.54,
+   "hortalizas": 121.03,
+   "frutas": 125.53
+  },
+  {
+   "date": "2025-10-18",
+   "total": 117.68,
+   "tuberculos": 91.71,
+   "hortalizas": 124.43,
+   "frutas": 125.15
+  },
+  {
+   "date": "2025-10-19",
+   "total": 117.7,
+   "tuberculos": 91.71,
+   "hortalizas": 124.43,
+   "frutas": 125.2
+  },
+  {
+   "date": "2025-10-20",
+   "total": 117.17,
+   "tuberculos": 85.87,
+   "hortalizas": 127.03,
+   "frutas": 125.61
+  },
+  {
+   "date": "2025-10-21",
+   "total": 116.44,
+   "tuberculos": 84.39,
+   "hortalizas": 125.9,
+   "frutas": 125.59
+  },
+  {
+   "date": "2025-10-22",
+   "total": 118.21,
+   "tuberculos": 86.87,
+   "hortalizas": 130.06,
+   "frutas": 125.44
+  },
+  {
+   "date": "2025-10-23",
+   "total": 117.73,
+   "tuberculos": 84.68,
+   "hortalizas": 131.5,
+   "frutas": 124.79
+  },
+  {
+   "date": "2025-10-24",
+   "total": 116.33,
+   "tuberculos": 84.56,
+   "hortalizas": 127.03,
+   "frutas": 124.55
+  },
+  {
+   "date": "2025-10-25",
+   "total": 115.65,
+   "tuberculos": 85.81,
+   "hortalizas": 123.59,
+   "frutas": 124.51
+  },
+  {
+   "date": "2025-10-26",
+   "total": 115.65,
+   "tuberculos": 85.81,
+   "hortalizas": 123.59,
+   "frutas": 124.52
+  },
+  {
+   "date": "2025-10-27",
+   "total": 115.52,
+   "tuberculos": 87.12,
+   "hortalizas": 124.71,
+   "frutas": 122.82
+  },
+  {
+   "date": "2025-10-28",
+   "total": 114.52,
+   "tuberculos": 85.55,
+   "hortalizas": 124.03,
+   "frutas": 121.95
+  },
+  {
+   "date": "2025-10-29",
+   "total": 114.6,
+   "tuberculos": 87.51,
+   "hortalizas": 123.16,
+   "frutas": 121.59
+  },
+  {
+   "date": "2025-10-30",
+   "total": 113.99,
+   "tuberculos": 86.65,
+   "hortalizas": 122.93,
+   "frutas": 120.89
+  },
+  {
+   "date": "2025-10-31",
+   "total": 112.38,
+   "tuberculos": 85.66,
+   "hortalizas": 122.21,
+   "frutas": 118.45
+  },
+  {
+   "date": "2025-11-01",
+   "total": 112.5,
+   "tuberculos": 86.74,
+   "hortalizas": 122.84,
+   "frutas": 117.75
+  },
+  {
+   "date": "2025-11-02",
+   "total": 112.66,
+   "tuberculos": 86.74,
+   "hortalizas": 122.84,
+   "frutas": 118.09
+  },
+  {
+   "date": "2025-11-03",
+   "total": 113.48,
+   "tuberculos": 86.75,
+   "hortalizas": 127.29,
+   "frutas": 117.2
+  },
+  {
+   "date": "2025-11-04",
+   "total": 113.53,
+   "tuberculos": 86.66,
+   "hortalizas": 129.14,
+   "frutas": 116.29
+  },
+  {
+   "date": "2025-11-05",
+   "total": 113.49,
+   "tuberculos": 87.15,
+   "hortalizas": 127.98,
+   "frutas": 116.61
+  },
+  {
+   "date": "2025-11-06",
+   "total": 113.64,
+   "tuberculos": 88.08,
+   "hortalizas": 126.89,
+   "frutas": 117.08
+  },
+  {
+   "date": "2025-11-07",
+   "total": 111.77,
+   "tuberculos": 83.83,
+   "hortalizas": 124.07,
+   "frutas": 117.05
+  },
+  {
+   "date": "2025-11-08",
+   "total": 111.62,
+   "tuberculos": 83.97,
+   "hortalizas": 121.93,
+   "frutas": 117.93
+  },
+  {
+   "date": "2025-11-09",
+   "total": 111.64,
+   "tuberculos": 83.97,
+   "hortalizas": 121.93,
+   "frutas": 117.97
+  },
+  {
+   "date": "2025-11-10",
+   "total": 109.15,
+   "tuberculos": 82.08,
+   "hortalizas": 114.77,
+   "frutas": 118.1
+  },
+  {
+   "date": "2025-11-11",
+   "total": 107.87,
+   "tuberculos": 80.95,
+   "hortalizas": 113.06,
+   "frutas": 117.04
+  },
+  {
+   "date": "2025-11-12",
+   "total": 107.06,
+   "tuberculos": 79.35,
+   "hortalizas": 112.8,
+   "frutas": 116.35
+  },
+  {
+   "date": "2025-11-13",
+   "total": 106.5,
+   "tuberculos": 78.05,
+   "hortalizas": 113.74,
+   "frutas": 115.26
+  },
+  {
+   "date": "2025-11-14",
+   "total": 105.73,
+   "tuberculos": 76.39,
+   "hortalizas": 113.89,
+   "frutas": 114.43
+  },
+  {
+   "date": "2025-11-15",
+   "total": 107.05,
+   "tuberculos": 77.29,
+   "hortalizas": 116.98,
+   "frutas": 114.87
+  },
+  {
+   "date": "2025-11-16",
+   "total": 107.03,
+   "tuberculos": 77.29,
+   "hortalizas": 116.98,
+   "frutas": 114.84
+  },
+  {
+   "date": "2025-11-17",
+   "total": 107.71,
+   "tuberculos": 83.15,
+   "hortalizas": 118.12,
+   "frutas": 112.39
+  },
+  {
+   "date": "2025-11-18",
+   "total": 107.24,
+   "tuberculos": 83.8,
+   "hortalizas": 117.0,
+   "frutas": 111.74
+  },
+  {
+   "date": "2025-11-19",
+   "total": 105.19,
+   "tuberculos": 80.07,
+   "hortalizas": 113.77,
    "frutas": 111.32
   },
   {
+   "date": "2025-11-20",
+   "total": 104.39,
+   "tuberculos": 78.98,
+   "hortalizas": 113.6,
+   "frutas": 110.31
+  },
+  {
+   "date": "2025-11-21",
+   "total": 105.09,
+   "tuberculos": 80.13,
+   "hortalizas": 113.98,
+   "frutas": 110.94
+  },
+  {
+   "date": "2025-11-22",
+   "total": 105.05,
+   "tuberculos": 80.33,
+   "hortalizas": 113.16,
+   "frutas": 111.25
+  },
+  {
+   "date": "2025-11-23",
+   "total": 105.08,
+   "tuberculos": 80.33,
+   "hortalizas": 113.16,
+   "frutas": 111.3
+  },
+  {
+   "date": "2025-11-24",
+   "total": 107.96,
+   "tuberculos": 84.46,
+   "hortalizas": 121.18,
+   "frutas": 110.47
+  },
+  {
+   "date": "2025-11-25",
+   "total": 108.04,
+   "tuberculos": 84.04,
+   "hortalizas": 122.01,
+   "frutas": 110.37
+  },
+  {
+   "date": "2025-11-26",
+   "total": 108.28,
+   "tuberculos": 85.58,
+   "hortalizas": 121.8,
+   "frutas": 110.2
+  },
+  {
+   "date": "2025-11-27",
+   "total": 108.59,
+   "tuberculos": 86.15,
+   "hortalizas": 122.43,
+   "frutas": 110.2
+  },
+  {
+   "date": "2025-11-28",
+   "total": 107.99,
+   "tuberculos": 86.36,
+   "hortalizas": 119.26,
+   "frutas": 110.67
+  },
+  {
+   "date": "2025-11-29",
+   "total": 106.91,
+   "tuberculos": 86.24,
+   "hortalizas": 116.17,
+   "frutas": 110.3
+  },
+  {
+   "date": "2025-11-30",
+   "total": 107.05,
+   "tuberculos": 86.24,
+   "hortalizas": 116.17,
+   "frutas": 110.59
+  },
+  {
+   "date": "2025-12-01",
+   "total": 108.22,
+   "tuberculos": 86.9,
+   "hortalizas": 118.91,
+   "frutas": 111.08
+  },
+  {
+   "date": "2025-12-02",
+   "total": 107.71,
+   "tuberculos": 85.78,
+   "hortalizas": 119.01,
+   "frutas": 110.54
+  },
+  {
+   "date": "2025-12-03",
+   "total": 108.08,
+   "tuberculos": 86.31,
+   "hortalizas": 120.52,
+   "frutas": 110.15
+  },
+  {
+   "date": "2025-12-04",
+   "total": 105.91,
+   "tuberculos": 84.39,
+   "hortalizas": 117.78,
+   "frutas": 108.21
+  },
+  {
+   "date": "2025-12-05",
+   "total": 106.12,
+   "tuberculos": 83.4,
+   "hortalizas": 119.52,
+   "frutas": 108.16
+  },
+  {
+   "date": "2025-12-06",
+   "total": 106.9,
+   "tuberculos": 83.84,
+   "hortalizas": 120.71,
+   "frutas": 108.86
+  },
+  {
+   "date": "2025-12-07",
+   "total": 107.14,
+   "tuberculos": 83.84,
+   "hortalizas": 121.65,
+   "frutas": 108.83
+  },
+  {
+   "date": "2025-12-08",
+   "total": 108.35,
+   "tuberculos": 87.72,
+   "hortalizas": 122.36,
+   "frutas": 108.99
+  },
+  {
+   "date": "2025-12-09",
+   "total": 108.21,
+   "tuberculos": 88.25,
+   "hortalizas": 122.32,
+   "frutas": 108.46
+  },
+  {
+   "date": "2025-12-10",
+   "total": 107.36,
+   "tuberculos": 94.1,
+   "hortalizas": 115.44,
+   "frutas": 107.98
+  },
+  {
+   "date": "2025-12-11",
+   "total": 107.31,
+   "tuberculos": 94.55,
+   "hortalizas": 115.59,
+   "frutas": 107.58
+  },
+  {
+   "date": "2025-12-12",
+   "total": 105.85,
+   "tuberculos": 88.73,
+   "hortalizas": 116.27,
+   "frutas": 106.88
+  },
+  {
+   "date": "2025-12-13",
+   "total": 106.03,
+   "tuberculos": 89.16,
+   "hortalizas": 117.32,
+   "frutas": 106.44
+  },
+  {
+   "date": "2025-12-14",
+   "total": 106.1,
+   "tuberculos": 89.05,
+   "hortalizas": 117.32,
+   "frutas": 106.65
+  },
+  {
+   "date": "2025-12-15",
+   "total": 109.34,
+   "tuberculos": 95.76,
+   "hortalizas": 123.54,
+   "frutas": 106.66
+  },
+  {
+   "date": "2025-12-16",
+   "total": 108.71,
+   "tuberculos": 95.49,
+   "hortalizas": 122.89,
+   "frutas": 105.9
+  },
+  {
+   "date": "2025-12-17",
+   "total": 109.04,
+   "tuberculos": 94.91,
+   "hortalizas": 124.92,
+   "frutas": 105.7
+  },
+  {
+   "date": "2025-12-18",
+   "total": 108.71,
+   "tuberculos": 94.32,
+   "hortalizas": 124.3,
+   "frutas": 105.65
+  },
+  {
+   "date": "2025-12-19",
+   "total": 109.56,
+   "tuberculos": 97.4,
+   "hortalizas": 123.05,
+   "frutas": 106.66
+  },
+  {
+   "date": "2025-12-20",
+   "total": 109.74,
+   "tuberculos": 97.39,
+   "hortalizas": 123.44,
+   "frutas": 106.8
+  },
+  {
+   "date": "2025-12-21",
+   "total": 109.86,
+   "tuberculos": 97.39,
+   "hortalizas": 123.44,
+   "frutas": 107.04
+  },
+  {
+   "date": "2025-12-22",
+   "total": 110.02,
+   "tuberculos": 97.86,
+   "hortalizas": 125.15,
+   "frutas": 106.25
+  },
+  {
+   "date": "2025-12-23",
+   "total": 109.63,
+   "tuberculos": 95.62,
+   "hortalizas": 127.37,
+   "frutas": 105.28
+  },
+  {
+   "date": "2025-12-24",
+   "total": 109.95,
+   "tuberculos": 96.67,
+   "hortalizas": 127.05,
+   "frutas": 105.61
+  },
+  {
+   "date": "2025-12-25",
+   "total": 110.29,
+   "tuberculos": 96.67,
+   "hortalizas": 128.03,
+   "frutas": 105.76
+  },
+  {
+   "date": "2025-12-26",
+   "total": 110.68,
+   "tuberculos": 97.49,
+   "hortalizas": 128.47,
+   "frutas": 105.95
+  },
+  {
+   "date": "2025-12-27",
+   "total": 111.49,
+   "tuberculos": 99.76,
+   "hortalizas": 128.24,
+   "frutas": 106.66
+  },
+  {
+   "date": "2025-12-28",
+   "total": 111.68,
+   "tuberculos": 99.76,
+   "hortalizas": 128.24,
+   "frutas": 107.04
+  },
+  {
+   "date": "2025-12-29",
+   "total": 112.61,
+   "tuberculos": 102.81,
+   "hortalizas": 128.58,
+   "frutas": 107.41
+  },
+  {
+   "date": "2025-12-30",
+   "total": 111.46,
+   "tuberculos": 103.87,
+   "hortalizas": 125.41,
+   "frutas": 106.44
+  },
+  {
+   "date": "2025-12-31",
+   "total": 110.94,
+   "tuberculos": 99.93,
+   "hortalizas": 125.24,
+   "frutas": 107.12
+  },
+  {
+   "date": "2026-01-01",
+   "total": 111.05,
+   "tuberculos": 99.93,
+   "hortalizas": 125.24,
+   "frutas": 107.32
+  },
+  {
+   "date": "2026-01-02",
+   "total": 113.79,
+   "tuberculos": 100.54,
+   "hortalizas": 132.37,
+   "frutas": 108.64
+  },
+  {
+   "date": "2026-01-03",
+   "total": 113.68,
+   "tuberculos": 100.57,
+   "hortalizas": 133.07,
+   "frutas": 108.06
+  },
+  {
+   "date": "2026-01-04",
+   "total": 113.72,
+   "tuberculos": 100.57,
+   "hortalizas": 133.07,
+   "frutas": 108.14
+  },
+  {
+   "date": "2026-01-05",
+   "total": 115.43,
+   "tuberculos": 105.54,
+   "hortalizas": 134.34,
+   "frutas": 108.72
+  },
+  {
+   "date": "2026-01-06",
+   "total": 115.01,
+   "tuberculos": 105.35,
+   "hortalizas": 133.07,
+   "frutas": 108.65
+  },
+  {
+   "date": "2026-01-07",
+   "total": 114.0,
+   "tuberculos": 110.09,
+   "hortalizas": 124.69,
+   "frutas": 109.29
+  },
+  {
+   "date": "2026-01-08",
+   "total": 113.33,
+   "tuberculos": 113.22,
+   "hortalizas": 121.03,
+   "frutas": 108.83
+  },
+  {
+   "date": "2026-01-09",
+   "total": 111.83,
+   "tuberculos": 114.27,
+   "hortalizas": 114.89,
+   "frutas": 109.07
+  },
+  {
+   "date": "2026-01-10",
+   "total": 112.43,
+   "tuberculos": 118.03,
+   "hortalizas": 114.0,
+   "frutas": 109.38
+  },
+  {
+   "date": "2026-01-11",
+   "total": 112.47,
+   "tuberculos": 118.03,
+   "hortalizas": 114.0,
+   "frutas": 109.47
+  },
+  {
+   "date": "2026-01-12",
+   "total": 113.67,
+   "tuberculos": 117.34,
+   "hortalizas": 116.75,
+   "frutas": 110.43
+  },
+  {
+   "date": "2026-01-13",
+   "total": 111.85,
+   "tuberculos": 116.33,
+   "hortalizas": 112.43,
+   "frutas": 109.81
+  },
+  {
+   "date": "2026-01-14",
+   "total": 111.9,
+   "tuberculos": 110.46,
+   "hortalizas": 113.51,
+   "frutas": 111.46
+  },
+  {
+   "date": "2026-01-15",
+   "total": 112.25,
+   "tuberculos": 110.24,
+   "hortalizas": 114.98,
+   "frutas": 111.36
+  },
+  {
+   "date": "2026-01-16",
+   "total": 112.59,
+   "tuberculos": 110.64,
+   "hortalizas": 117.92,
+   "frutas": 110.14
+  },
+  {
+   "date": "2026-01-17",
+   "total": 111.72,
+   "tuberculos": 109.58,
+   "hortalizas": 116.46,
+   "frutas": 109.68
+  },
+  {
+   "date": "2026-01-18",
+   "total": 111.95,
+   "tuberculos": 109.58,
+   "hortalizas": 116.46,
+   "frutas": 110.15
+  },
+  {
+   "date": "2026-01-19",
+   "total": 112.9,
+   "tuberculos": 117.53,
+   "hortalizas": 115.09,
+   "frutas": 109.85
+  },
+  {
+   "date": "2026-01-20",
+   "total": 112.07,
+   "tuberculos": 117.52,
+   "hortalizas": 113.33,
+   "frutas": 109.28
+  },
+  {
+   "date": "2026-01-21",
+   "total": 109.28,
+   "tuberculos": 107.78,
+   "hortalizas": 109.67,
+   "frutas": 109.61
+  },
+  {
+   "date": "2026-01-22",
+   "total": 108.37,
+   "tuberculos": 105.77,
+   "hortalizas": 108.68,
+   "frutas": 109.19
+  },
+  {
+   "date": "2026-01-23",
+   "total": 108.56,
+   "tuberculos": 107.97,
+   "hortalizas": 109.95,
+   "frutas": 107.93
+  },
+  {
+   "date": "2026-01-24",
+   "total": 108.26,
+   "tuberculos": 107.64,
+   "hortalizas": 109.78,
+   "frutas": 107.57
+  },
+  {
+   "date": "2026-01-25",
+   "total": 108.32,
+   "tuberculos": 107.64,
+   "hortalizas": 109.78,
+   "frutas": 107.68
+  },
+  {
+   "date": "2026-01-26",
+   "total": 108.63,
+   "tuberculos": 105.36,
+   "hortalizas": 112.18,
+   "frutas": 107.75
+  },
+  {
+   "date": "2026-01-27",
+   "total": 109.01,
+   "tuberculos": 105.47,
+   "hortalizas": 113.5,
+   "frutas": 107.66
+  },
+  {
+   "date": "2026-01-28",
+   "total": 108.56,
+   "tuberculos": 104.79,
+   "hortalizas": 112.6,
+   "frutas": 107.58
+  },
+  {
+   "date": "2026-01-29",
+   "total": 107.96,
+   "tuberculos": 103.14,
+   "hortalizas": 113.13,
+   "frutas": 106.73
+  },
+  {
+   "date": "2026-01-30",
+   "total": 108.42,
+   "tuberculos": 106.01,
+   "hortalizas": 112.44,
+   "frutas": 106.92
+  },
+  {
+   "date": "2026-01-31",
+   "total": 108.5,
+   "tuberculos": 106.25,
+   "hortalizas": 111.61,
+   "frutas": 107.48
+  },
+  {
+   "date": "2026-02-01",
+   "total": 108.54,
+   "tuberculos": 106.25,
+   "hortalizas": 111.61,
+   "frutas": 107.55
+  },
+  {
+   "date": "2026-02-02",
+   "total": 110.39,
+   "tuberculos": 111.01,
+   "hortalizas": 114.94,
+   "frutas": 107.42
+  },
+  {
+   "date": "2026-02-03",
+   "total": 110.53,
+   "tuberculos": 112.07,
+   "hortalizas": 114.55,
+   "frutas": 107.52
+  },
+  {
+   "date": "2026-02-04",
+   "total": 110.53,
+   "tuberculos": 112.23,
+   "hortalizas": 114.8,
+   "frutas": 107.31
+  },
+  {
+   "date": "2026-02-05",
+   "total": 110.92,
+   "tuberculos": 112.28,
+   "hortalizas": 116.78,
+   "frutas": 106.93
+  },
+  {
+   "date": "2026-02-06",
+   "total": 111.29,
+   "tuberculos": 114.76,
+   "hortalizas": 115.03,
+   "frutas": 107.74
+  },
+  {
+   "date": "2026-02-07",
+   "total": 111.7,
+   "tuberculos": 113.38,
+   "hortalizas": 115.89,
+   "frutas": 108.54
+  },
+  {
+   "date": "2026-02-08",
+   "total": 111.74,
+   "tuberculos": 113.38,
+   "hortalizas": 115.89,
+   "frutas": 108.62
+  },
+  {
+   "date": "2026-02-09",
+   "total": 112.01,
+   "tuberculos": 114.82,
+   "hortalizas": 117.6,
+   "frutas": 107.63
+  },
+  {
+   "date": "2026-02-10",
+   "total": 111.13,
+   "tuberculos": 114.65,
+   "hortalizas": 115.05,
+   "frutas": 107.46
+  },
+  {
+   "date": "2026-02-11",
+   "total": 110.76,
+   "tuberculos": 114.16,
+   "hortalizas": 115.45,
+   "frutas": 106.69
+  },
+  {
+   "date": "2026-02-12",
+   "total": 110.07,
+   "tuberculos": 113.06,
+   "hortalizas": 115.23,
+   "frutas": 105.88
+  },
+  {
+   "date": "2026-02-13",
+   "total": 109.17,
+   "tuberculos": 111.23,
+   "hortalizas": 112.89,
+   "frutas": 106.14
+  },
+  {
+   "date": "2026-02-14",
+   "total": 109.24,
+   "tuberculos": 111.56,
+   "hortalizas": 113.31,
+   "frutas": 105.93
+  },
+  {
+   "date": "2026-02-15",
+   "total": 109.41,
+   "tuberculos": 111.56,
+   "hortalizas": 113.31,
+   "frutas": 106.25
+  },
+  {
+   "date": "2026-02-16",
+   "total": 110.4,
+   "tuberculos": 112.23,
+   "hortalizas": 116.19,
+   "frutas": 106.26
+  },
+  {
+   "date": "2026-02-17",
+   "total": 109.66,
+   "tuberculos": 110.67,
+   "hortalizas": 115.23,
+   "frutas": 105.96
+  },
+  {
+   "date": "2026-02-18",
+   "total": 110.62,
+   "tuberculos": 113.61,
+   "hortalizas": 116.38,
+   "frutas": 106.08
+  },
+  {
+   "date": "2026-02-19",
+   "total": 112.65,
+   "tuberculos": 114.93,
+   "hortalizas": 120.31,
+   "frutas": 107.31
+  },
+  {
+   "date": "2026-02-20",
+   "total": 114.47,
+   "tuberculos": 116.8,
+   "hortalizas": 121.22,
+   "frutas": 109.6
+  },
+  {
+   "date": "2026-02-21",
+   "total": 114.47,
+   "tuberculos": 116.8,
+   "hortalizas": 121.22,
+   "frutas": 109.6
+  },
+  {
+   "date": "2026-02-22",
+   "total": 114.47,
+   "tuberculos": 116.8,
+   "hortalizas": 121.22,
+   "frutas": 109.6
+  },
+  {
+   "date": "2026-02-23",
+   "total": 114.47,
+   "tuberculos": 116.8,
+   "hortalizas": 121.22,
+   "frutas": 109.6
+  },
+  {
+   "date": "2026-02-24",
+   "total": 114.47,
+   "tuberculos": 116.8,
+   "hortalizas": 121.22,
+   "frutas": 109.6
+  },
+  {
+   "date": "2026-02-25",
+   "total": 114.47,
+   "tuberculos": 116.8,
+   "hortalizas": 121.22,
+   "frutas": 109.6
+  },
+  {
+   "date": "2026-02-26",
+   "total": 124.27,
+   "tuberculos": 141.99,
+   "hortalizas": 136.22,
+   "frutas": 111.49
+  },
+  {
+   "date": "2026-02-27",
+   "total": 123.97,
+   "tuberculos": 140.49,
+   "hortalizas": 136.31,
+   "frutas": 111.35
+  },
+  {
+   "date": "2026-02-28",
+   "total": 124.06,
+   "tuberculos": 140.55,
+   "hortalizas": 137.06,
+   "frutas": 111.12
+  },
+  {
+   "date": "2026-03-01",
+   "total": 124.08,
+   "tuberculos": 140.55,
+   "hortalizas": 137.06,
+   "frutas": 111.16
+  },
+  {
+   "date": "2026-03-02",
+   "total": 121.08,
+   "tuberculos": 137.08,
+   "hortalizas": 130.77,
+   "frutas": 110.02
+  },
+  {
+   "date": "2026-03-03",
+   "total": 120.17,
+   "tuberculos": 135.48,
+   "hortalizas": 128.82,
+   "frutas": 109.87
+  },
+  {
+   "date": "2026-03-04",
+   "total": 119.71,
+   "tuberculos": 131.38,
+   "hortalizas": 129.63,
+   "frutas": 109.91
+  },
+  {
+   "date": "2026-03-05",
+   "total": 120.66,
+   "tuberculos": 137.3,
+   "hortalizas": 129.76,
+   "frutas": 109.71
+  },
+  {
+   "date": "2026-03-06",
+   "total": 120.52,
+   "tuberculos": 135.37,
+   "hortalizas": 130.74,
+   "frutas": 109.55
+  },
+  {
+   "date": "2026-03-07",
+   "total": 120.69,
+   "tuberculos": 133.87,
+   "hortalizas": 131.48,
+   "frutas": 109.94
+  },
+  {
+   "date": "2026-03-08",
+   "total": 120.66,
+   "tuberculos": 133.87,
+   "hortalizas": 131.29,
+   "frutas": 109.99
+  },
+  {
+   "date": "2026-03-09",
+   "total": 126.17,
+   "tuberculos": 142.85,
+   "hortalizas": 144.67,
+   "frutas": 110.44
+  },
+  {
+   "date": "2026-03-10",
+   "total": 128.13,
+   "tuberculos": 154.58,
+   "hortalizas": 144.32,
+   "frutas": 110.67
+  },
+  {
+   "date": "2026-03-11",
+   "total": 128.13,
+   "tuberculos": 156.48,
+   "hortalizas": 144.62,
+   "frutas": 110.0
+  },
+  {
+   "date": "2026-03-12",
+   "total": 128.04,
+   "tuberculos": 157.17,
+   "hortalizas": 144.42,
+   "frutas": 109.76
+  },
+  {
+   "date": "2026-03-13",
+   "total": 127.51,
+   "tuberculos": 155.21,
+   "hortalizas": 144.01,
+   "frutas": 109.57
+  },
+  {
+   "date": "2026-03-14",
+   "total": 125.91,
+   "tuberculos": 155.63,
+   "hortalizas": 138.69,
+   "frutas": 109.25
+  },
+  {
+   "date": "2026-03-15",
+   "total": 125.97,
+   "tuberculos": 155.63,
+   "hortalizas": 138.69,
+   "frutas": 109.36
+  },
+  {
+   "date": "2026-03-16",
+   "total": 125.04,
+   "tuberculos": 148.4,
+   "hortalizas": 140.56,
+   "frutas": 108.81
+  },
+  {
+   "date": "2026-03-17",
+   "total": 124.16,
+   "tuberculos": 148.74,
+   "hortalizas": 136.62,
+   "frutas": 109.11
+  },
+  {
+   "date": "2026-03-18",
+   "total": 123.1,
+   "tuberculos": 148.74,
+   "hortalizas": 133.19,
+   "frutas": 108.95
+  },
+  {
+   "date": "2026-03-19",
+   "total": 122.97,
+   "tuberculos": 148.08,
+   "hortalizas": 134.86,
+   "frutas": 108.08
+  },
+  {
+   "date": "2026-03-20",
+   "total": 126.06,
+   "tuberculos": 152.58,
+   "hortalizas": 141.5,
+   "frutas": 108.99
+  },
+  {
+   "date": "2026-03-21",
+   "total": 126.52,
+   "tuberculos": 152.88,
+   "hortalizas": 141.47,
+   "frutas": 109.71
+  },
+  {
+   "date": "2026-03-22",
+   "total": 126.51,
+   "tuberculos": 152.88,
+   "hortalizas": 141.47,
+   "frutas": 109.7
+  },
+  {
+   "date": "2026-03-23",
+   "total": 130.15,
+   "tuberculos": 157.55,
+   "hortalizas": 149.85,
+   "frutas": 110.75
+  },
+  {
+   "date": "2026-03-24",
+   "total": 127.47,
+   "tuberculos": 153.96,
+   "hortalizas": 142.57,
+   "frutas": 110.54
+  },
+  {
+   "date": "2026-03-25",
+   "total": 130.69,
+   "tuberculos": 157.1,
+   "hortalizas": 151.67,
+   "frutas": 110.95
+  },
+  {
+   "date": "2026-03-26",
+   "total": 131.88,
+   "tuberculos": 158.8,
+   "hortalizas": 154.34,
+   "frutas": 111.31
+  },
+  {
+   "date": "2026-03-27",
+   "total": 134.25,
+   "tuberculos": 160.59,
+   "hortalizas": 162.91,
+   "frutas": 111.08
+  },
+  {
+   "date": "2026-03-28",
+   "total": 135.44,
+   "tuberculos": 160.39,
+   "hortalizas": 165.92,
+   "frutas": 111.82
+  },
+  {
+   "date": "2026-03-29",
+   "total": 135.43,
+   "tuberculos": 160.39,
+   "hortalizas": 165.92,
+   "frutas": 111.81
+  },
+  {
+   "date": "2026-03-30",
+   "total": 137.48,
+   "tuberculos": 159.54,
+   "hortalizas": 167.97,
+   "frutas": 114.59
+  },
+  {
+   "date": "2026-03-31",
+   "total": 137.36,
+   "tuberculos": 159.45,
+   "hortalizas": 168.45,
+   "frutas": 114.21
+  },
+  {
+   "date": "2026-04-01",
+   "total": 137.32,
+   "tuberculos": 159.05,
+   "hortalizas": 168.19,
+   "frutas": 114.36
+  },
+  {
+   "date": "2026-04-02",
+   "total": 137.62,
+   "tuberculos": 157.13,
+   "hortalizas": 169.5,
+   "frutas": 114.85
+  },
+  {
+   "date": "2026-04-03",
+   "total": 135.3,
+   "tuberculos": 158.26,
+   "hortalizas": 159.5,
+   "frutas": 114.97
+  },
+  {
+   "date": "2026-04-04",
+   "total": 135.79,
+   "tuberculos": 157.19,
+   "hortalizas": 162.29,
+   "frutas": 114.85
+  },
+  {
+   "date": "2026-04-05",
+   "total": 135.82,
+   "tuberculos": 157.19,
+   "hortalizas": 162.29,
+   "frutas": 114.91
+  },
+  {
+   "date": "2026-04-06",
+   "total": 136.47,
+   "tuberculos": 150.54,
+   "hortalizas": 168.67,
+   "frutas": 115.17
+  },
+  {
+   "date": "2026-04-07",
+   "total": 135.66,
+   "tuberculos": 153.07,
+   "hortalizas": 165.93,
+   "frutas": 114.24
+  },
+  {
+   "date": "2026-04-08",
+   "total": 133.23,
+   "tuberculos": 154.36,
+   "hortalizas": 155.45,
+   "frutas": 114.35
+  },
+  {
+   "date": "2026-04-09",
+   "total": 132.38,
+   "tuberculos": 152.09,
+   "hortalizas": 153.55,
+   "frutas": 114.4
+  },
+  {
+   "date": "2026-04-10",
+   "total": 130.92,
+   "tuberculos": 147.57,
+   "hortalizas": 150.03,
+   "frutas": 114.85
+  },
+  {
+   "date": "2026-04-11",
+   "total": 131.81,
+   "tuberculos": 147.02,
+   "hortalizas": 153.61,
+   "frutas": 114.89
+  },
+  {
+   "date": "2026-04-12",
+   "total": 132.02,
+   "tuberculos": 147.02,
+   "hortalizas": 153.61,
+   "frutas": 115.26
+  },
+  {
+   "date": "2026-04-13",
+   "total": 131.31,
+   "tuberculos": 137.73,
+   "hortalizas": 155.18,
+   "frutas": 116.2
+  },
+  {
+   "date": "2026-04-14",
+   "total": 128.57,
+   "tuberculos": 133.32,
+   "hortalizas": 148.08,
+   "frutas": 116.12
+  },
+  {
+   "date": "2026-04-15",
+   "total": 124.67,
+   "tuberculos": 126.26,
+   "hortalizas": 140.75,
+   "frutas": 115.04
+  },
+  {
+   "date": "2026-04-16",
+   "total": 125.98,
+   "tuberculos": 126.87,
+   "hortalizas": 146.4,
+   "frutas": 114.43
+  },
+  {
+   "date": "2026-04-17",
+   "total": 125.67,
+   "tuberculos": 122.78,
+   "hortalizas": 148.63,
+   "frutas": 114.23
+  },
+  {
+   "date": "2026-04-18",
+   "total": 125.69,
+   "tuberculos": 122.7,
+   "hortalizas": 148.65,
+   "frutas": 114.29
+  },
+  {
+   "date": "2026-04-19",
+   "total": 125.77,
+   "tuberculos": 122.7,
+   "hortalizas": 148.65,
+   "frutas": 114.44
+  },
+  {
+   "date": "2026-04-20",
+   "total": 128.43,
+   "tuberculos": 133.98,
+   "hortalizas": 149.69,
+   "frutas": 114.86
+  },
+  {
+   "date": "2026-04-21",
+   "total": 129.03,
+   "tuberculos": 137.79,
+   "hortalizas": 149.64,
+   "frutas": 114.71
+  },
+  {
+   "date": "2026-04-22",
+   "total": 128.86,
+   "tuberculos": 136.52,
+   "hortalizas": 148.5,
+   "frutas": 115.37
+  },
+  {
+   "date": "2026-04-23",
+   "total": 126.98,
+   "tuberculos": 125.83,
+   "hortalizas": 147.39,
+   "frutas": 116.13
+  },
+  {
+   "date": "2026-04-24",
+   "total": 125.67,
+   "tuberculos": 127.97,
+   "hortalizas": 142.45,
+   "frutas": 115.43
+  },
+  {
+   "date": "2026-04-25",
+   "total": 125.62,
+   "tuberculos": 127.36,
+   "hortalizas": 142.18,
+   "frutas": 115.69
+  },
+  {
+   "date": "2026-04-26",
+   "total": 125.71,
+   "tuberculos": 127.36,
+   "hortalizas": 142.18,
+   "frutas": 115.85
+  },
+  {
+   "date": "2026-04-27",
+   "total": 128.71,
+   "tuberculos": 131.29,
+   "hortalizas": 148.17,
+   "frutas": 117.02
+  },
+  {
+   "date": "2026-04-28",
+   "total": 128.33,
+   "tuberculos": 129.18,
+   "hortalizas": 147.44,
+   "frutas": 117.41
+  },
+  {
+   "date": "2026-04-29",
+   "total": 127.03,
+   "tuberculos": 127.04,
+   "hortalizas": 144.5,
+   "frutas": 117.24
+  },
+  {
+   "date": "2026-04-30",
+   "total": 126.3,
+   "tuberculos": 125.97,
+   "hortalizas": 143.35,
+   "frutas": 116.84
+  },
+  {
+   "date": "2026-05-01",
+   "total": 126.1,
+   "tuberculos": 127.24,
+   "hortalizas": 143.09,
+   "frutas": 116.15
+  },
+  {
+   "date": "2026-05-02",
+   "total": 125.9,
+   "tuberculos": 126.46,
+   "hortalizas": 143.02,
+   "frutas": 116.09
+  },
+  {
+   "date": "2026-05-03",
+   "total": 125.96,
+   "tuberculos": 126.46,
+   "hortalizas": 143.02,
+   "frutas": 116.21
+  },
+  {
+   "date": "2026-05-04",
+   "total": 125.55,
+   "tuberculos": 126.58,
+   "hortalizas": 141.82,
+   "frutas": 116.02
+  },
+  {
+   "date": "2026-05-05",
+   "total": 126.43,
+   "tuberculos": 127.97,
+   "hortalizas": 144.14,
+   "frutas": 115.98
+  },
+  {
+   "date": "2026-05-06",
+   "total": 126.4,
+   "tuberculos": 129.04,
+   "hortalizas": 142.31,
+   "frutas": 116.47
+  },
+  {
+   "date": "2026-05-07",
+   "total": 125.87,
+   "tuberculos": 127.35,
+   "hortalizas": 140.83,
+   "frutas": 116.86
+  },
+  {
+   "date": "2026-05-08",
+   "total": 125.23,
+   "tuberculos": 125.23,
+   "hortalizas": 139.56,
+   "frutas": 117.07
+  },
+  {
+   "date": "2026-05-09",
+   "total": 125.52,
+   "tuberculos": 123.83,
+   "hortalizas": 139.64,
+   "frutas": 118.07
+  },
+  {
+   "date": "2026-05-10",
+   "total": 125.53,
+   "tuberculos": 123.83,
+   "hortalizas": 139.64,
+   "frutas": 118.1
+  },
+  {
+   "date": "2026-05-11",
+   "total": 127.85,
+   "tuberculos": 125.99,
+   "hortalizas": 143.82,
+   "frutas": 119.5
+  },
+  {
+   "date": "2026-05-12",
+   "total": 126.31,
+   "tuberculos": 121.92,
+   "hortalizas": 143.88,
+   "frutas": 118.08
+  },
+  {
+   "date": "2026-05-13",
+   "total": 126.64,
+   "tuberculos": 123.2,
+   "hortalizas": 143.68,
+   "frutas": 118.33
+  },
+  {
+   "date": "2026-05-14",
+   "total": 126.13,
+   "tuberculos": 120.97,
+   "hortalizas": 143.99,
+   "frutas": 118.04
+  },
+  {
+   "date": "2026-05-15",
+   "total": 124.96,
+   "tuberculos": 120.88,
+   "hortalizas": 141.03,
+   "frutas": 117.39
+  },
+  {
+   "date": "2026-05-16",
+   "total": 125.65,
+   "tuberculos": 121.39,
+   "hortalizas": 144.38,
+   "frutas": 116.79
+  },
+  {
+   "date": "2026-05-17",
+   "total": 125.68,
+   "tuberculos": 121.39,
+   "hortalizas": 144.38,
+   "frutas": 116.84
+  },
+  {
+   "date": "2026-05-18",
+   "total": 126.2,
+   "tuberculos": 119.98,
+   "hortalizas": 145.22,
+   "frutas": 117.93
+  },
+  {
+   "date": "2026-05-19",
+   "total": 126.49,
+   "tuberculos": 121.96,
+   "hortalizas": 143.69,
+   "frutas": 118.49
+  },
+  {
+   "date": "2026-05-20",
+   "total": 125.58,
+   "tuberculos": 122.12,
+   "hortalizas": 138.8,
+   "frutas": 119.28
+  },
+  {
+   "date": "2026-05-21",
+   "total": 125.07,
+   "tuberculos": 120.99,
+   "hortalizas": 137.93,
+   "frutas": 119.2
+  },
+  {
+   "date": "2026-05-22",
+   "total": 124.14,
+   "tuberculos": 116.38,
+   "hortalizas": 138.26,
+   "frutas": 119.02
+  },
+  {
+   "date": "2026-05-23",
+   "total": 123.01,
+   "tuberculos": 114.18,
+   "hortalizas": 134.28,
+   "frutas": 119.88
+  },
+  {
+   "date": "2026-05-24",
+   "total": 122.78,
+   "tuberculos": 114.18,
+   "hortalizas": 134.28,
+   "frutas": 119.42
+  },
+  {
+   "date": "2026-05-25",
+   "total": 123.76,
+   "tuberculos": 113.62,
+   "hortalizas": 136.18,
+   "frutas": 120.51
+  },
+  {
+   "date": "2026-05-26",
+   "total": 122.59,
+   "tuberculos": 112.68,
+   "hortalizas": 132.56,
+   "frutas": 120.62
+  },
+  {
+   "date": "2026-05-27",
+   "total": 122.76,
+   "tuberculos": 110.65,
+   "hortalizas": 131.6,
+   "frutas": 122.37
+  },
+  {
+   "date": "2026-05-28",
+   "total": 120.68,
+   "tuberculos": 102.07,
+   "hortalizas": 128.02,
+   "frutas": 124.09
+  },
+  {
+   "date": "2026-05-29",
+   "total": 119.01,
+   "tuberculos": 101.36,
+   "hortalizas": 126.73,
+   "frutas": 121.75
+  },
+  {
+   "date": "2026-05-30",
+   "total": 118.71,
+   "tuberculos": 100.89,
+   "hortalizas": 127.95,
+   "frutas": 120.64
+  },
+  {
+   "date": "2026-05-31",
+   "total": 118.75,
+   "tuberculos": 100.89,
+   "hortalizas": 127.95,
+   "frutas": 120.73
+  },
+  {
+   "date": "2026-06-01",
+   "total": 118.21,
+   "tuberculos": 102.26,
+   "hortalizas": 124.09,
+   "frutas": 121.28
+  },
+  {
+   "date": "2026-06-02",
+   "total": 118.43,
+   "tuberculos": 100.99,
+   "hortalizas": 126.36,
+   "frutas": 120.96
+  },
+  {
+   "date": "2026-06-03",
+   "total": 120.02,
+   "tuberculos": 107.44,
+   "hortalizas": 126.92,
+   "frutas": 120.98
+  },
+  {
+   "date": "2026-06-04",
+   "total": 123.14,
+   "tuberculos": 111.21,
+   "hortalizas": 134.58,
+   "frutas": 121.2
+  },
+  {
+   "date": "2026-06-05",
+   "total": 121.06,
+   "tuberculos": 110.45,
+   "hortalizas": 127.11,
+   "frutas": 121.67
+  },
+  {
+   "date": "2026-06-06",
+   "total": 120.42,
+   "tuberculos": 111.51,
+   "hortalizas": 123.87,
+   "frutas": 121.88
+  },
+  {
+   "date": "2026-06-07",
+   "total": 120.41,
+   "tuberculos": 111.51,
+   "hortalizas": 123.87,
+   "frutas": 121.86
+  },
+  {
+   "date": "2026-06-08",
+   "total": 123.3,
+   "tuberculos": 112.84,
+   "hortalizas": 129.29,
+   "frutas": 123.89
+  },
+  {
+   "date": "2026-06-09",
+   "total": 124.14,
+   "tuberculos": 115.04,
+   "hortalizas": 129.01,
+   "frutas": 124.81
+  },
+  {
+   "date": "2026-06-10",
+   "total": 124.67,
+   "tuberculos": 111.87,
+   "hortalizas": 131.74,
+   "frutas": 125.6
+  },
+  {
+   "date": "2026-06-11",
+   "total": 125.05,
+   "tuberculos": 110.55,
+   "hortalizas": 133.88,
+   "frutas": 125.69
+  },
+  {
+   "date": "2026-06-12",
+   "total": 125.24,
+   "tuberculos": 112.66,
+   "hortalizas": 132.66,
+   "frutas": 125.88
+  },
+  {
+   "date": "2026-06-13",
+   "total": 125.26,
+   "tuberculos": 113.74,
+   "hortalizas": 132.25,
+   "frutas": 125.69
+  },
+  {
+   "date": "2026-06-14",
+   "total": 125.3,
+   "tuberculos": 113.74,
+   "hortalizas": 132.25,
+   "frutas": 125.76
+  },
+  {
+   "date": "2026-06-15",
+   "total": 126.88,
+   "tuberculos": 111.66,
+   "hortalizas": 139.07,
+   "frutas": 125.9
+  },
+  {
+   "date": "2026-06-16",
+   "total": 126.7,
+   "tuberculos": 109.28,
+   "hortalizas": 140.82,
+   "frutas": 125.6
+  },
+  {
+   "date": "2026-06-17",
+   "total": 125.57,
+   "tuberculos": 109.79,
+   "hortalizas": 135.2,
+   "frutas": 126.3
+  },
+  {
+   "date": "2026-06-18",
+   "total": 125.46,
+   "tuberculos": 106.95,
+   "hortalizas": 136.82,
+   "frutas": 126.42
+  },
+  {
+   "date": "2026-06-19",
+   "total": 124.85,
+   "tuberculos": 105.09,
+   "hortalizas": 135.82,
+   "frutas": 126.62
+  },
+  {
+   "date": "2026-06-20",
+   "total": 124.97,
+   "tuberculos": 108.33,
+   "hortalizas": 132.92,
+   "frutas": 127.09
+  },
+  {
+   "date": "2026-06-21",
+   "total": 125.02,
+   "tuberculos": 108.33,
+   "hortalizas": 132.92,
+   "frutas": 127.19
+  },
+  {
+   "date": "2026-06-22",
+   "total": 125.05,
+   "tuberculos": 109.96,
+   "hortalizas": 132.03,
+   "frutas": 127.04
+  },
+  {
+   "date": "2026-06-23",
+   "total": 126.97,
+   "tuberculos": 108.46,
+   "hortalizas": 138.51,
+   "frutas": 127.83
+  },
+  {
+   "date": "2026-06-24",
+   "total": 127.37,
+   "tuberculos": 106.82,
+   "hortalizas": 141.35,
+   "frutas": 127.77
+  },
+  {
+   "date": "2026-06-25",
+   "total": 126.53,
+   "tuberculos": 105.78,
+   "hortalizas": 139.89,
+   "frutas": 127.37
+  },
+  {
+   "date": "2026-06-26",
+   "total": 124.63,
+   "tuberculos": 98.68,
+   "hortalizas": 140.02,
+   "frutas": 126.85
+  },
+  {
+   "date": "2026-06-27",
+   "total": 124.19,
+   "tuberculos": 98.4,
+   "hortalizas": 138.45,
+   "frutas": 126.98
+  },
+  {
+   "date": "2026-06-28",
+   "total": 124.2,
+   "tuberculos": 98.4,
+   "hortalizas": 138.45,
+   "frutas": 126.99
+  },
+  {
+   "date": "2026-06-29",
+   "total": 126.71,
+   "tuberculos": 98.54,
+   "hortalizas": 147.22,
+   "frutas": 127.18
+  },
+  {
+   "date": "2026-06-30",
+   "total": 125.44,
+   "tuberculos": 95.5,
+   "hortalizas": 147.3,
+   "frutas": 126.09
+  },
+  {
+   "date": "2026-07-01",
+   "total": 124.42,
+   "tuberculos": 96.77,
+   "hortalizas": 142.77,
+   "frutas": 125.86
+  },
+  {
+   "date": "2026-07-02",
+   "total": 123.42,
+   "tuberculos": 94.67,
+   "hortalizas": 141.54,
+   "frutas": 125.56
+  },
+  {
+   "date": "2026-07-03",
+   "total": 122.85,
+   "tuberculos": 93.92,
+   "hortalizas": 139.84,
+   "frutas": 125.71
+  },
+  {
+   "date": "2026-07-04",
+   "total": 123.72,
+   "tuberculos": 96.05,
+   "hortalizas": 140.73,
+   "frutas": 125.9
+  },
+  {
+   "date": "2026-07-05",
+   "total": 123.83,
+   "tuberculos": 96.05,
+   "hortalizas": 140.73,
+   "frutas": 126.12
+  },
+  {
+   "date": "2026-07-06",
+   "total": 123.76,
+   "tuberculos": 92.99,
+   "hortalizas": 140.99,
+   "frutas": 127.42
+  },
+  {
+   "date": "2026-07-07",
+   "total": 123.12,
+   "tuberculos": 91.15,
+   "hortalizas": 139.43,
+   "frutas": 127.97
+  },
+  {
+   "date": "2026-07-08",
+   "total": 122.13,
+   "tuberculos": 93.85,
+   "hortalizas": 132.98,
+   "frutas": 128.23
+  },
+  {
+   "date": "2026-07-09",
+   "total": 121.82,
+   "tuberculos": 92.66,
+   "hortalizas": 134.36,
+   "frutas": 127.37
+  },
+  {
+   "date": "2026-07-10",
+   "total": 120.95,
+   "tuberculos": 92.12,
+   "hortalizas": 132.27,
+   "frutas": 127.07
+  },
+  {
+   "date": "2026-07-11",
+   "total": 120.98,
+   "tuberculos": 92.84,
+   "hortalizas": 132.16,
+   "frutas": 126.81
+  },
+  {
+   "date": "2026-07-12",
+   "total": 121.0,
+   "tuberculos": 92.84,
+   "hortalizas": 132.16,
+   "frutas": 126.86
+  },
+  {
+   "date": "2026-07-13",
+   "total": 120.39,
+   "tuberculos": 91.16,
+   "hortalizas": 131.88,
+   "frutas": 126.64
+  },
+  {
+   "date": "2026-07-14",
+   "total": 120.57,
+   "tuberculos": 90.51,
+   "hortalizas": 133.95,
+   "frutas": 126.15
+  },
+  {
+   "date": "2026-07-15",
+   "total": 120.98,
+   "tuberculos": 90.65,
+   "hortalizas": 135.28,
+   "frutas": 126.16
+  },
+  {
+   "date": "2026-07-16",
+   "total": 120.8,
+   "tuberculos": 90.76,
+   "hortalizas": 134.85,
+   "frutas": 125.97
+  },
+  {
+   "date": "2026-07-17",
+   "total": 121.15,
+   "tuberculos": 91.87,
+   "hortalizas": 136.52,
+   "frutas": 125.16
+  },
+  {
+   "date": "2026-07-18",
+   "total": 121.58,
+   "tuberculos": 92.68,
+   "hortalizas": 135.82,
+   "frutas": 126.01
+  },
+  {
+   "date": "2026-07-19",
+   "total": 121.66,
+   "tuberculos": 92.68,
+   "hortalizas": 135.82,
+   "frutas": 126.19
+  },
+  {
+   "date": "2026-07-20",
+   "total": 123.43,
+   "tuberculos": 97.06,
+   "hortalizas": 137.37,
+   "frutas": 126.72
+  },
+  {
+   "date": "2026-07-21",
+   "total": 124.24,
+   "tuberculos": 97.24,
+   "hortalizas": 139.29,
+   "frutas": 127.18
+  },
+  {
+   "date": "2026-07-22",
+   "total": 123.2,
+   "tuberculos": 96.23,
+   "hortalizas": 135.26,
+   "frutas": 127.88
+  },
+  {
+   "date": "2026-07-23",
+   "total": 124.04,
+   "tuberculos": 96.14,
+   "hortalizas": 136.31,
+   "frutas": 129.05
+  },
+  {
+   "date": "2026-07-24",
+   "total": 123.25,
+   "tuberculos": 97.72,
+   "hortalizas": 133.34,
+   "frutas": 128.36
+  },
+  {
+   "date": "2026-07-25",
+   "total": 123.25,
+   "tuberculos": 97.72,
+   "hortalizas": 133.34,
+   "frutas": 128.36
+  },
+  {
+   "date": "2026-07-26",
+   "total": 123.25,
+   "tuberculos": 97.72,
+   "hortalizas": 133.34,
+   "frutas": 128.36
+  },
+  {
+   "date": "2026-07-27",
+   "total": 123.25,
+   "tuberculos": 97.72,
+   "hortalizas": 133.34,
+   "frutas": 128.36
+  },
+  {
+   "date": "2026-07-28",
+   "total": 123.25,
+   "tuberculos": 97.72,
+   "hortalizas": 133.34,
+   "frutas": 128.36
+  },
+  {
+   "date": "2026-07-29",
+   "total": 123.25,
+   "tuberculos": 97.72,
+   "hortalizas": 133.34,
+   "frutas": 128.36
+  },
+  {
+   "date": "2026-07-30",
+   "total": 123.25,
+   "tuberculos": 97.72,
+   "hortalizas": 133.34,
+   "frutas": 128.36
+  },
+  {
+   "date": "2026-07-31",
+   "total": 125.06,
+   "tuberculos": 98.83,
+   "hortalizas": 133.8,
+   "frutas": 131.31
+  },
+  {
+   "date": "2026-08-01",
+   "total": 125.01,
+   "tuberculos": 99.31,
+   "hortalizas": 134.34,
+   "frutas": 130.63
+  },
+  {
+   "date": "2026-08-02",
+   "total": 125.06,
+   "tuberculos": 99.31,
+   "hortalizas": 134.34,
+   "frutas": 130.75
+  },
+  {
+   "date": "2026-08-03",
+   "total": 125.48,
+   "tuberculos": 99.31,
+   "hortalizas": 135.51,
+   "frutas": 130.91
+  },
+  {
+   "date": "2026-08-04",
+   "total": 124.44,
+   "tuberculos": 100.05,
+   "hortalizas": 136.25,
+   "frutas": 127.95
+  },
+  {
+   "date": "2026-08-05",
+   "total": 124.93,
+   "tuberculos": 99.28,
+   "hortalizas": 138.86,
+   "frutas": 127.82
+  },
+  {
+   "date": "2026-08-06",
+   "total": 123.66,
+   "tuberculos": 97.08,
+   "hortalizas": 136.06,
+   "frutas": 127.93
+  },
+  {
+   "date": "2026-08-07",
+   "total": 123.61,
+   "tuberculos": 97.53,
+   "hortalizas": 136.67,
+   "frutas": 127.24
+  },
+  {
+   "date": "2026-08-08",
+   "total": 123.34,
+   "tuberculos": 96.28,
+   "hortalizas": 137.06,
+   "frutas": 127.09
+  },
+  {
+   "date": "2026-08-09",
+   "total": 123.4,
+   "tuberculos": 96.28,
+   "hortalizas": 137.06,
+   "frutas": 127.22
+  },
+  {
+   "date": "2026-08-10",
+   "total": 125.35,
+   "tuberculos": 97.55,
+   "hortalizas": 141.84,
+   "frutas": 127.86
+  },
+  {
+   "date": "2026-08-11",
+   "total": 126.05,
+   "tuberculos": 100.22,
+   "hortalizas": 143.13,
+   "frutas": 127.25
+  },
+  {
+   "date": "2026-08-12",
+   "total": 126.22,
+   "tuberculos": 102.0,
+   "hortalizas": 141.24,
+   "frutas": 127.78
+  },
+  {
+   "date": "2026-08-13",
+   "total": 127.14,
+   "tuberculos": 103.8,
+   "hortalizas": 143.79,
+   "frutas": 127.36
+  },
+  {
+   "date": "2026-08-14",
+   "total": 128.21,
+   "tuberculos": 104.48,
+   "hortalizas": 144.73,
+   "frutas": 128.66
+  },
+  {
+   "date": "2026-08-15",
+   "total": 128.09,
+   "tuberculos": 104.87,
+   "hortalizas": 145.82,
+   "frutas": 127.66
+  },
+  {
+   "date": "2026-08-16",
+   "total": 128.13,
+   "tuberculos": 104.87,
+   "hortalizas": 145.82,
+   "frutas": 127.73
+  },
+  {
+   "date": "2026-08-17",
+   "total": 130.44,
+   "tuberculos": 109.92,
+   "hortalizas": 148.57,
+   "frutas": 128.5
+  },
+  {
+   "date": "2026-08-18",
+   "total": 132.87,
+   "tuberculos": 112.3,
+   "hortalizas": 157.06,
+   "frutas": 127.77
+  },
+  {
+   "date": "2026-08-19",
+   "total": 131.39,
+   "tuberculos": 107.25,
+   "hortalizas": 157.31,
+   "frutas": 127.05
+  },
+  {
+   "date": "2026-08-20",
+   "total": 130.93,
+   "tuberculos": 106.96,
+   "hortalizas": 157.82,
+   "frutas": 126.02
+  },
+  {
+   "date": "2026-08-21",
+   "total": 132.92,
+   "tuberculos": 107.26,
+   "hortalizas": 165.89,
+   "frutas": 125.8
+  },
+  {
+   "date": "2026-08-22",
+   "total": 132.87,
+   "tuberculos": 105.26,
+   "hortalizas": 167.02,
+   "frutas": 126.09
+  },
+  {
+   "date": "2026-08-23",
+   "total": 132.84,
+   "tuberculos": 105.26,
+   "hortalizas": 167.02,
+   "frutas": 126.04
+  },
+  {
+   "date": "2026-08-24",
+   "total": 132.32,
+   "tuberculos": 106.77,
+   "hortalizas": 163.82,
+   "frutas": 125.86
+  },
+  {
+   "date": "2026-08-25",
+   "total": 133.43,
+   "tuberculos": 112.2,
+   "hortalizas": 164.83,
+   "frutas": 125.07
+  },
+  {
+   "date": "2026-08-26",
+   "total": 133.28,
+   "tuberculos": 116.2,
+   "hortalizas": 160.56,
+   "frutas": 125.14
+  },
+  {
+   "date": "2026-08-27",
+   "total": 132.73,
+   "tuberculos": 116.8,
+   "hortalizas": 159.83,
+   "frutas": 124.22
+  },
+  {
+   "date": "2026-08-28",
+   "total": 132.3,
+   "tuberculos": 117.76,
+   "hortalizas": 157.21,
+   "frutas": 124.29
+  },
+  {
+   "date": "2026-08-29",
+   "total": 132.49,
+   "tuberculos": 118.24,
+   "hortalizas": 156.46,
+   "frutas": 124.82
+  },
+  {
+   "date": "2026-08-30",
+   "total": 132.52,
+   "tuberculos": 118.24,
+   "hortalizas": 156.46,
+   "frutas": 124.88
+  },
+  {
+   "date": "2026-08-31",
+   "total": 133.4,
+   "tuberculos": 119.81,
+   "hortalizas": 159.7,
+   "frutas": 124.33
+  },
+  {
+   "date": "2026-09-01",
+   "total": 133.98,
+   "tuberculos": 113.96,
+   "hortalizas": 165.91,
+   "frutas": 124.86
+  },
+  {
+   "date": "2026-09-02",
+   "total": 135.81,
+   "tuberculos": 113.26,
+   "hortalizas": 173.61,
+   "frutas": 125.03
+  },
+  {
+   "date": "2026-09-03",
+   "total": 134.28,
+   "tuberculos": 112.4,
+   "hortalizas": 168.59,
+   "frutas": 124.84
+  },
+  {
+   "date": "2026-09-04",
+   "total": 134.1,
+   "tuberculos": 115.34,
+   "hortalizas": 164.03,
+   "frutas": 125.38
+  },
+  {
+   "date": "2026-09-05",
+   "total": 134.47,
+   "tuberculos": 115.38,
+   "hortalizas": 164.57,
+   "frutas": 125.8
+  },
+  {
+   "date": "2026-09-06",
+   "total": 134.5,
+   "tuberculos": 115.38,
+   "hortalizas": 164.57,
+   "frutas": 125.85
+  },
+  {
+   "date": "2026-09-07",
+   "total": 133.53,
+   "tuberculos": 115.24,
+   "hortalizas": 159.45,
+   "frutas": 126.56
+  },
+  {
+   "date": "2026-09-08",
+   "total": 133.31,
+   "tuberculos": 114.05,
+   "hortalizas": 160.68,
+   "frutas": 126.05
+  },
+  {
+   "date": "2026-09-09",
+   "total": 135.63,
+   "tuberculos": 114.53,
+   "hortalizas": 169.02,
+   "frutas": 126.24
+  },
+  {
+   "date": "2026-09-10",
+   "total": 135.49,
+   "tuberculos": 115.43,
+   "hortalizas": 166.61,
+   "frutas": 126.74
+  },
+  {
+   "date": "2026-09-11",
+   "total": 133.78,
+   "tuberculos": 116.33,
+   "hortalizas": 160.94,
+   "frutas": 125.86
+  },
+  {
+   "date": "2026-09-12",
+   "total": 132.98,
+   "tuberculos": 115.61,
+   "hortalizas": 158.22,
+   "frutas": 125.97
+  },
+  {
+   "date": "2026-09-13",
+   "total": 133.03,
+   "tuberculos": 115.61,
+   "hortalizas": 158.22,
+   "frutas": 126.06
+  },
+  {
+   "date": "2026-09-14",
+   "total": 135.27,
+   "tuberculos": 116.97,
+   "hortalizas": 163.72,
+   "frutas": 127.04
+  },
+  {
+   "date": "2026-09-15",
+   "total": 134.57,
+   "tuberculos": 115.37,
+   "hortalizas": 164.49,
+   "frutas": 126.04
+  },
+  {
+   "date": "2026-09-16",
+   "total": 134.06,
+   "tuberculos": 117.42,
+   "hortalizas": 160.54,
+   "frutas": 126.13
+  },
+  {
+   "date": "2026-09-17",
+   "total": 134.77,
+   "tuberculos": 119.62,
+   "hortalizas": 161.83,
+   "frutas": 125.93
+  },
+  {
+   "date": "2026-09-18",
+   "total": 135.54,
+   "tuberculos": 127.32,
+   "hortalizas": 158.96,
+   "frutas": 125.74
+  },
+  {
+   "date": "2026-09-19",
+   "total": 135.15,
+   "tuberculos": 127.34,
+   "hortalizas": 157.92,
+   "frutas": 125.53
+  },
+  {
+   "date": "2026-09-20",
+   "total": 135.16,
+   "tuberculos": 127.34,
+   "hortalizas": 157.92,
+   "frutas": 125.54
+  },
+  {
+   "date": "2026-09-21",
+   "total": 137.53,
+   "tuberculos": 131.06,
+   "hortalizas": 162.08,
+   "frutas": 126.5
+  },
+  {
+   "date": "2026-09-22",
+   "total": 139.03,
+   "tuberculos": 134.09,
+   "hortalizas": 165.79,
+   "frutas": 126.36
+  },
+  {
+   "date": "2026-09-23",
+   "total": 138.03,
+   "tuberculos": 132.28,
+   "hortalizas": 163.43,
+   "frutas": 126.32
+  },
+  {
+   "date": "2026-09-24",
+   "total": 137.62,
+   "tuberculos": 133.56,
+   "hortalizas": 163.31,
+   "frutas": 125.14
+  },
+  {
+   "date": "2026-09-25",
+   "total": 136.86,
+   "tuberculos": 135.24,
+   "hortalizas": 160.6,
+   "frutas": 124.46
+  },
+  {
+   "date": "2026-09-26",
+   "total": 137.37,
+   "tuberculos": 137.53,
+   "hortalizas": 160.46,
+   "frutas": 124.66
+  },
+  {
+   "date": "2026-09-27",
+   "total": 137.39,
+   "tuberculos": 137.53,
+   "hortalizas": 160.46,
+   "frutas": 124.69
+  },
+  {
+   "date": "2026-09-28",
+   "total": 138.99,
+   "tuberculos": 138.82,
+   "hortalizas": 163.52,
+   "frutas": 125.68
+  },
+  {
+   "date": "2026-09-29",
+   "total": 138.71,
+   "tuberculos": 135.42,
+   "hortalizas": 167.27,
+   "frutas": 124.6
+  },
+  {
+   "date": "2026-09-30",
+   "total": 138.42,
+   "tuberculos": 134.79,
+   "hortalizas": 168.12,
+   "frutas": 123.91
+  },
+  {
+   "date": "2026-10-01",
+   "total": 138.88,
+   "tuberculos": 135.36,
+   "hortalizas": 172.96,
+   "frutas": 122.36
+  },
+  {
+   "date": "2026-10-02",
+   "total": 137.84,
+   "tuberculos": 135.6,
+   "hortalizas": 171.25,
+   "frutas": 121.18
+  },
+  {
+   "date": "2026-10-03",
+   "total": 136.77,
+   "tuberculos": 138.44,
+   "hortalizas": 169.93,
+   "frutas": 118.93
+  },
+  {
+   "date": "2026-10-04",
+   "total": 136.81,
+   "tuberculos": 138.44,
+   "hortalizas": 169.93,
+   "frutas": 119.01
+  },
+  {
+   "date": "2026-10-05",
+   "total": 141.12,
+   "tuberculos": 144.64,
+   "hortalizas": 184.12,
+   "frutas": 118.47
+  },
+  {
+   "date": "2026-10-06",
+   "total": 140.44,
+   "tuberculos": 140.55,
+   "hortalizas": 185.66,
+   "frutas": 118.0
+  },
+  {
+   "date": "2026-10-07",
+   "total": 139.52,
+   "tuberculos": 141.95,
+   "hortalizas": 181.65,
+   "frutas": 117.61
+  },
+  {
+   "date": "2026-10-08",
+   "total": 138.83,
+   "tuberculos": 138.15,
+   "hortalizas": 182.7,
+   "frutas": 117.25
+  },
+  {
+   "date": "2026-10-09",
+   "total": 137.32,
+   "tuberculos": 138.07,
+   "hortalizas": 177.61,
+   "frutas": 116.75
+  },
+  {
+   "date": "2026-10-10",
+   "total": 138.65,
+   "tuberculos": 138.5,
+   "hortalizas": 182.27,
+   "frutas": 117.0
+  },
+  {
+   "date": "2026-10-11",
+   "total": 138.44,
+   "tuberculos": 138.5,
+   "hortalizas": 182.27,
+   "frutas": 116.64
+  },
+  {
+   "date": "2026-10-12",
+   "total": 137.85,
+   "tuberculos": 136.85,
+   "hortalizas": 179.47,
+   "frutas": 117.3
+  },
+  {
+   "date": "2026-10-13",
+   "total": 139.68,
+   "tuberculos": 137.07,
+   "hortalizas": 185.09,
+   "frutas": 118.09
+  },
+  {
+   "date": "2026-10-14",
+   "total": 138.85,
+   "tuberculos": 137.34,
+   "hortalizas": 179.66,
+   "frutas": 118.77
+  },
+  {
+   "date": "2026-10-15",
+   "total": 138.04,
+   "tuberculos": 136.66,
+   "hortalizas": 178.95,
+   "frutas": 117.9
+  },
+  {
+   "date": "2026-10-16",
+   "total": 138.45,
+   "tuberculos": 135.65,
+   "hortalizas": 180.95,
+   "frutas": 118.14
+  },
+  {
+   "date": "2026-10-17",
+   "total": 138.53,
+   "tuberculos": 134.84,
+   "hortalizas": 180.97,
+   "frutas": 118.54
+  },
+  {
+   "date": "2026-10-18",
+   "total": 138.51,
+   "tuberculos": 134.84,
+   "hortalizas": 180.97,
+   "frutas": 118.49
+  },
+  {
+   "date": "2026-10-19",
+   "total": 138.71,
+   "tuberculos": 130.31,
+   "hortalizas": 184.96,
+   "frutas": 118.81
+  },
+  {
+   "date": "2026-10-20",
+   "total": 138.31,
+   "tuberculos": 128.94,
+   "hortalizas": 186.14,
+   "frutas": 118.13
+  },
+  {
+   "date": "2026-10-21",
+   "total": 140.14,
+   "tuberculos": 132.73,
+   "hortalizas": 188.41,
+   "frutas": 119.04
+  },
+  {
+   "date": "2026-10-22",
+   "total": 138.86,
+   "tuberculos": 132.25,
+   "hortalizas": 179.64,
+   "frutas": 120.56
+  },
+  {
+   "date": "2026-10-23",
+   "total": 138.35,
+   "tuberculos": 133.29,
+   "hortalizas": 176.17,
+   "frutas": 120.75
+  },
+  {
+   "date": "2026-10-24",
+   "total": 139.41,
+   "tuberculos": 134.44,
+   "hortalizas": 177.89,
+   "frutas": 121.48
+  },
+  {
+   "date": "2026-10-25",
+   "total": 139.47,
+   "tuberculos": 134.44,
+   "hortalizas": 177.89,
+   "frutas": 121.59
+  },
+  {
+   "date": "2026-10-26",
+   "total": 143.09,
+   "tuberculos": 140.41,
+   "hortalizas": 184.56,
+   "frutas": 123.02
+  },
+  {
+   "date": "2026-10-27",
+   "total": 146.0,
+   "tuberculos": 144.51,
+   "hortalizas": 194.29,
+   "frutas": 122.7
+  },
+  {
+   "date": "2026-10-28",
+   "total": 145.95,
+   "tuberculos": 150.06,
+   "hortalizas": 189.24,
+   "frutas": 122.85
+  },
+  {
+   "date": "2026-10-29",
+   "total": 145.71,
+   "tuberculos": 152.7,
+   "hortalizas": 187.81,
+   "frutas": 122.2
+  },
+  {
+   "date": "2026-10-30",
+   "total": 145.89,
+   "tuberculos": 153.38,
+   "hortalizas": 188.41,
+   "frutas": 122.05
+  },
+  {
+   "date": "2026-10-31",
+   "total": 147.28,
+   "tuberculos": 151.26,
+   "hortalizas": 194.95,
+   "frutas": 122.43
+  },
+  {
+   "date": "2026-11-01",
+   "total": 147.33,
+   "tuberculos": 151.26,
+   "hortalizas": 194.95,
+   "frutas": 122.51
+  },
+  {
+   "date": "2026-11-02",
+   "total": 152.73,
+   "tuberculos": 153.17,
+   "hortalizas": 214.23,
+   "frutas": 123.59
+  },
+  {
+   "date": "2026-11-03",
+   "total": 154.28,
+   "tuberculos": 162.07,
+   "hortalizas": 216.01,
+   "frutas": 122.77
+  },
+  {
+   "date": "2026-11-04",
+   "total": 152.75,
+   "tuberculos": 168.39,
+   "hortalizas": 204.82,
+   "frutas": 122.56
+  },
+  {
+   "date": "2026-11-05",
+   "total": 145.71,
+   "tuberculos": 152.7,
+   "hortalizas": 187.81,
+   "frutas": 122.2
+  },
+  {
+   "date": "2026-11-06",
+   "total": 155.38,
+   "tuberculos": 178.3,
+   "hortalizas": 212.46,
+   "frutas": 121.28
+  },
+  {
+   "date": "2026-11-07",
+   "total": 155.36,
+   "tuberculos": 178.61,
+   "hortalizas": 210.51,
+   "frutas": 121.86
+  },
+  {
+   "date": "2026-11-08",
+   "total": 155.45,
+   "tuberculos": 178.61,
+   "hortalizas": 210.51,
+   "frutas": 122.0
+  },
+  {
+   "date": "2026-11-09",
+   "total": 155.14,
+   "tuberculos": 178.33,
+   "hortalizas": 207.65,
+   "frutas": 122.63
+  },
+  {
+   "date": "2026-11-10",
+   "total": 154.98,
+   "tuberculos": 179.11,
+   "hortalizas": 206.25,
+   "frutas": 122.69
+  },
+  {
+   "date": "2026-11-11",
+   "total": 155.83,
+   "tuberculos": 185.85,
+   "hortalizas": 206.23,
+   "frutas": 122.28
+  },
+  {
+   "date": "2026-11-12",
+   "total": 154.56,
+   "tuberculos": 187.02,
+   "hortalizas": 201.95,
+   "frutas": 121.58
+  },
+  {
+   "date": "2026-11-13",
+   "total": 154.34,
+   "tuberculos": 185.4,
+   "hortalizas": 201.69,
+   "frutas": 121.73
+  },
+  {
+   "date": "2026-11-14",
+   "total": 154.0,
+   "tuberculos": 184.28,
+   "hortalizas": 202.43,
+   "frutas": 121.2
+  },
+  {
+   "date": "2026-11-15",
+   "total": 154.08,
+   "tuberculos": 184.28,
+   "hortalizas": 202.43,
+   "frutas": 121.34
+  },
+  {
+   "date": "2026-11-16",
+   "total": 158.46,
+   "tuberculos": 186.68,
+   "hortalizas": 216.87,
+   "frutas": 122.36
+  },
+  {
+   "date": "2026-11-17",
+   "total": 156.55,
+   "tuberculos": 173.51,
+   "hortalizas": 218.65,
+   "frutas": 122.21
+  },
+  {
+   "date": "2026-11-18",
+   "total": 155.59,
+   "tuberculos": 174.53,
+   "hortalizas": 212.65,
+   "frutas": 122.54
+  },
+  {
+   "date": "2026-11-19",
+   "total": 154.0,
+   "tuberculos": 176.35,
+   "hortalizas": 208.26,
+   "frutas": 121.12
+  },
+  {
+   "date": "2026-11-20",
+   "total": 154.83,
+   "tuberculos": 181.1,
+   "hortalizas": 209.95,
+   "frutas": 120.58
+  },
+  {
+   "date": "2026-11-21",
+   "total": 154.45,
+   "tuberculos": 181.49,
+   "hortalizas": 208.71,
+   "frutas": 120.33
+  },
+  {
+   "date": "2026-11-22",
+   "total": 154.46,
+   "tuberculos": 181.49,
+   "hortalizas": 208.71,
+   "frutas": 120.34
+  },
+  {
+   "date": "2026-11-23",
+   "total": 155.26,
+   "tuberculos": 176.67,
+   "hortalizas": 217.33,
+   "frutas": 119.81
+  },
+  {
+   "date": "2026-11-24",
+   "total": 155.55,
+   "tuberculos": 179.79,
+   "hortalizas": 216.7,
+   "frutas": 119.68
+  },
+  {
    "date": "2026-11-25",
-   "total": 140.43,
-   "tuberculos": 166.32,
-   "hortalizas": 184.83,
-   "frutas": 110.88
+   "total": 155.09,
+   "tuberculos": 184.63,
+   "hortalizas": 212.44,
+   "frutas": 119.21
   },
   {
    "date": "2026-11-26",
-   "total": 138.9,
-   "tuberculos": 166.03,
-   "hortalizas": 179.2,
-   "frutas": 110.65
+   "total": 153.39,
+   "tuberculos": 184.31,
+   "hortalizas": 205.97,
+   "frutas": 118.96
   },
   {
    "date": "2026-11-27",
-   "total": 137.27,
-   "tuberculos": 167.75,
-   "hortalizas": 175.64,
-   "frutas": 108.98
+   "total": 151.59,
+   "tuberculos": 186.23,
+   "hortalizas": 201.88,
+   "frutas": 117.16
   },
   {
    "date": "2026-11-28",
-   "total": 136.71,
-   "tuberculos": 166.35,
-   "hortalizas": 174.78,
-   "frutas": 108.77
+   "total": 150.98,
+   "tuberculos": 184.67,
+   "hortalizas": 200.89,
+   "frutas": 116.94
   },
   {
    "date": "2026-11-29",
-   "total": 136.8,
-   "tuberculos": 166.35,
-   "hortalizas": 174.78,
-   "frutas": 108.91
+   "total": 151.07,
+   "tuberculos": 184.67,
+   "hortalizas": 200.89,
+   "frutas": 117.09
   },
   {
    "date": "2026-11-30",
-   "total": 138.96,
-   "tuberculos": 169.51,
-   "hortalizas": 178.12,
-   "frutas": 110.28
+   "total": 153.47,
+   "tuberculos": 188.18,
+   "hortalizas": 204.73,
+   "frutas": 118.56
   },
   {
    "date": "2026-12-01",
-   "total": 145.13,
-   "tuberculos": 182.5,
-   "hortalizas": 186.69,
-   "frutas": 113.59
+   "total": 160.28,
+   "tuberculos": 202.6,
+   "hortalizas": 214.58,
+   "frutas": 122.11
   },
   {
    "date": "2026-12-02",
-   "total": 147.56,
-   "tuberculos": 192.13,
-   "hortalizas": 191.36,
-   "frutas": 113.37
+   "total": 162.96,
+   "tuberculos": 213.29,
+   "hortalizas": 219.95,
+   "frutas": 121.88
   },
   {
    "date": "2026-12-03",
-   "total": 147.99,
-   "tuberculos": 198.39,
-   "hortalizas": 189.29,
-   "frutas": 113.39
+   "total": 163.43,
+   "tuberculos": 220.24,
+   "hortalizas": 217.57,
+   "frutas": 121.9
   },
   {
    "date": "2026-12-04",
-   "total": 153.59,
-   "tuberculos": 230.89,
-   "hortalizas": 190.78,
-   "frutas": 114.67
+   "total": 169.63,
+   "tuberculos": 256.32,
+   "hortalizas": 219.28,
+   "frutas": 123.28
   },
   {
    "date": "2026-12-05",
-   "total": 152.83,
-   "tuberculos": 231.2,
-   "hortalizas": 186.73,
-   "frutas": 114.99
+   "total": 168.78,
+   "tuberculos": 256.66,
+   "hortalizas": 214.62,
+   "frutas": 123.62
   },
   {
    "date": "2026-12-06",
-   "total": 152.93,
-   "tuberculos": 231.2,
-   "hortalizas": 186.73,
-   "frutas": 115.15
+   "total": 168.9,
+   "tuberculos": 256.66,
+   "hortalizas": 214.62,
+   "frutas": 123.8
   },
   {
    "date": "2026-12-07",
-   "total": 154.21,
-   "tuberculos": 240.35,
-   "hortalizas": 189.53,
-   "frutas": 114.28
+   "total": 170.3,
+   "tuberculos": 266.82,
+   "hortalizas": 217.85,
+   "frutas": 122.86
   },
   {
    "date": "2026-12-08",
-   "total": 153.07,
-   "tuberculos": 241.19,
-   "hortalizas": 188.11,
-   "frutas": 112.96
+   "total": 169.04,
+   "tuberculos": 267.76,
+   "hortalizas": 216.22,
+   "frutas": 121.44
   },
   {
    "date": "2026-12-09",
-   "total": 152.35,
-   "tuberculos": 242.46,
-   "hortalizas": 183.07,
-   "frutas": 113.58
+   "total": 168.25,
+   "tuberculos": 269.17,
+   "hortalizas": 210.42,
+   "frutas": 122.11
   },
   {
    "date": "2026-12-10",
-   "total": 153.82,
-   "tuberculos": 240.81,
-   "hortalizas": 183.77,
-   "frutas": 115.83
+   "total": 169.88,
+   "tuberculos": 267.34,
+   "hortalizas": 211.22,
+   "frutas": 124.52
   }
  ],
  "products": [
