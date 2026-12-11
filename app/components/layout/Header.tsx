@@ -38,7 +38,8 @@ const MENUS: Menu[] = [
     { href: "/estadisticas/inflacion",                  es: "Inflación oficial",         en: "Official inflation" },
     { href: "/estadisticas/precios-diarios/mayoristas", es: "Precios mayoristas",        en: "Wholesale prices" },
     { href: "/estadisticas/precios-diarios",            es: "Precios en supermercados",  en: "Supermarket prices" },
-    { href: "/precios",                                 es: "Comparador de precios",     en: "Price comparison" },
+    { href: "/precios",                                 es: "Supermercados por producto", en: "Supermarkets by product" },
+    { href: "/estadisticas/precios-diarios/mayoristas/productos", es: "Mayoristas por producto", en: "Wholesale by product" },
   ] },
   { key: "observatorio", es: "Observatorio", en: "Observatory", items: [
     { href: "/estadisticas/el-nino",          es: "El Niño y temperatura del mar", en: "El Niño and sea temperature" },
