@@ -1,8 +1,53 @@
 {
   "metadata": {
-    "generated_at": "2026-12-10T20:02:18.445725",
-    "methodology": "Dynamic Factor Model with Ridge bridge equation (Baker 2023, Aruoba 2020)",
-    "model": "DynamicFactorModel",
+    "generated_at": "2026-12-10T23:10:01.829153",
+    "methodology": "Monthly bridge. Quarterly GDP growth is the mean of INEI monthly GDP growth; months not yet published are predicted from the released indicators: with none or one official month of the quarter, as the mean of the last three official months plus a predicted change; with two official months, by a regression in levels",
+    "model": "MonthlyGDPBridge",
+    "model_used": "monthly_bridge_plus_sectoral",
+    "official_months_in_quarter": 0,
+    "bridge_months": {
+      "2026-10": 3.076,
+      "2026-11": 3.134,
+      "2026-12": 3.134
+    },
+    "alternative_dfm_nowcast": 2.702011467197977,
+    "bridge_only": 2.3093749039636893,
+    "last_official_quarter": 3.134439185328523,
+    "bridge_spec": "changes",
+    "bridge_aggregate": 3.114816235178288,
+    "sector_bridge": 3.264112749938519,
+    "sector_weight": 0.25,
+    "sector_growth": {
+      "2026-10|agro": -0.13,
+      "2026-10|pesca": -28.68,
+      "2026-10|mineria": -2.22,
+      "2026-10|manufactura": -1.39,
+      "2026-10|electricidad": 6.7,
+      "2026-10|construccion": 9.69,
+      "2026-10|comercio": 6.8,
+      "2026-10|servicios": 3.11,
+      "2026-10|impuestos": 6.83,
+      "2026-11|agro": -0.13,
+      "2026-11|pesca": -13.98,
+      "2026-11|mineria": -2.22,
+      "2026-11|manufactura": 1.25,
+      "2026-11|electricidad": 8.37,
+      "2026-11|construccion": 9.69,
+      "2026-11|comercio": 6.66,
+      "2026-11|servicios": 3.45,
+      "2026-11|impuestos": 6.97,
+      "2026-12|agro": -0.13,
+      "2026-12|pesca": -13.98,
+      "2026-12|mineria": -2.22,
+      "2026-12|manufactura": 0.9,
+      "2026-12|electricidad": 6.87,
+      "2026-12|construccion": 9.69,
+      "2026-12|comercio": 6.66,
+      "2026-12|servicios": 3.45,
+      "2026-12|impuestos": 6.97
+    },
+    "bridge_levels": 2.3093749039636893,
+    "bridge_changes": 3.114816235178288,
     "model_params": {
       "k_factors": 3,
       "factor_order": 1,
@@ -25,7 +70,7 @@
   },
   "nowcast": {
     "target_period": "2026-Q4",
-    "value": 2.31,
+    "value": 3.15,
     "unit": "percent_yoy",
     "bridge_r2": 0.357
   },
@@ -982,7 +1027,7 @@
     {
       "quarter": "2026-Q4",
       "official": null,
-      "nowcast": 2.31,
+      "nowcast": 3.15,
       "error": null,
       "is_forecast": true
     }

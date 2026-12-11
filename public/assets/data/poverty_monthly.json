@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-10T20:02:20.645584",
+    "generated_at": "2026-12-10T23:10:10.354157",
     "method": "Temporal disaggregation (NTL + CPI)",
     "smoothing": "3-month moving average",
     "frequency": "monthly"
