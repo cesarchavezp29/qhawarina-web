@@ -1,14 +1,14 @@
 {
   "metadata": {
     "method": "Food/core basket decomposition",
-    "target_date": "2026-03",
+    "target_date": "2026-11",
     "n_departments": 25,
     "components": {
-      "food_ipc_monthly": 2.2039,
-      "core_ipc_monthly": 2.507,
-      "lima_headline_monthly": 2.3787,
-      "food_3m_avg": 1.2229,
-      "core_3m_avg": 0.9352
+      "food_ipc_monthly": 2.2855,
+      "core_ipc_monthly": 0.2061,
+      "lima_headline_monthly": 1.0814,
+      "food_3m_avg": 1.1236,
+      "core_3m_avg": 0.203
     },
     "food_share_source": "ENAHO 2023 (INEI) — Estructura del gasto de los hogares",
     "note": "IPC_regional = food_share × IPC_alimentos + (1 - food_share) × IPC_core. Alimentos y bebidas: PN01383PM. Core (sin alimentos y energía): PN38706PM. No es una estimación oficial del INEI."
@@ -17,201 +17,201 @@
     {
       "dept_code": "01",
       "department": "Amazonas",
-      "ipc_monthly": 2.3488,
-      "ipc_monthly_3ma": 1.0854,
-      "ipc_12m_approx": 32.13,
+      "ipc_monthly": 1.2916,
+      "ipc_monthly_3ma": 0.6836,
+      "ipc_12m_approx": 16.65,
       "food_share": 0.522
     },
     {
       "dept_code": "02",
       "department": "Ancash",
-      "ipc_monthly": 2.3712,
-      "ipc_monthly_3ma": 1.0641,
-      "ipc_12m_approx": 32.47,
+      "ipc_monthly": 1.1377,
+      "ipc_monthly_3ma": 0.6154,
+      "ipc_12m_approx": 14.54,
       "food_share": 0.448
     },
     {
       "dept_code": "03",
       "department": "Apurímac",
-      "ipc_monthly": 2.3518,
-      "ipc_monthly_3ma": 1.0825,
-      "ipc_12m_approx": 32.17,
+      "ipc_monthly": 1.2708,
+      "ipc_monthly_3ma": 0.6744,
+      "ipc_12m_approx": 16.36,
       "food_share": 0.512
     },
     {
       "dept_code": "04",
       "department": "Arequipa",
-      "ipc_monthly": 2.3912,
-      "ipc_monthly_3ma": 1.0451,
-      "ipc_12m_approx": 32.79,
+      "ipc_monthly": 1.0005,
+      "ipc_monthly_3ma": 0.5547,
+      "ipc_12m_approx": 12.69,
       "food_share": 0.382
     },
     {
       "dept_code": "05",
       "department": "Ayacucho",
-      "ipc_monthly": 2.3545,
-      "ipc_monthly_3ma": 1.0799,
-      "ipc_12m_approx": 32.22,
+      "ipc_monthly": 1.2521,
+      "ipc_monthly_3ma": 0.6661,
+      "ipc_12m_approx": 16.1,
       "food_share": 0.503
     },
     {
       "dept_code": "06",
       "department": "Cajamarca",
-      "ipc_monthly": 2.3564,
-      "ipc_monthly_3ma": 1.0782,
-      "ipc_12m_approx": 32.25,
+      "ipc_monthly": 1.2396,
+      "ipc_monthly_3ma": 0.6605,
+      "ipc_12m_approx": 15.93,
       "food_share": 0.497
     },
     {
       "dept_code": "07",
       "department": "Callao",
-      "ipc_monthly": 2.4106,
-      "ipc_monthly_3ma": 1.0267,
-      "ipc_12m_approx": 33.09,
+      "ipc_monthly": 0.8674,
+      "ipc_monthly_3ma": 0.4958,
+      "ipc_12m_approx": 10.92,
       "food_share": 0.318
     },
     {
       "dept_code": "08",
       "department": "Cusco",
-      "ipc_monthly": 2.3667,
-      "ipc_monthly_3ma": 1.0684,
-      "ipc_12m_approx": 32.41,
+      "ipc_monthly": 1.1689,
+      "ipc_monthly_3ma": 0.6292,
+      "ipc_12m_approx": 14.96,
       "food_share": 0.463
     },
     {
       "dept_code": "09",
       "department": "Huancavelica",
-      "ipc_monthly": 2.3455,
-      "ipc_monthly_3ma": 1.0885,
-      "ipc_12m_approx": 32.08,
+      "ipc_monthly": 1.3144,
+      "ipc_monthly_3ma": 0.6937,
+      "ipc_12m_approx": 16.96,
       "food_share": 0.533
     },
     {
       "dept_code": "10",
       "department": "Huánuco",
-      "ipc_monthly": 2.3561,
-      "ipc_monthly_3ma": 1.0785,
-      "ipc_12m_approx": 32.24,
+      "ipc_monthly": 1.2417,
+      "ipc_monthly_3ma": 0.6615,
+      "ipc_12m_approx": 15.96,
       "food_share": 0.498
     },
     {
       "dept_code": "11",
       "department": "Ica",
-      "ipc_monthly": 2.3864,
-      "ipc_monthly_3ma": 1.0497,
-      "ipc_12m_approx": 32.71,
+      "ipc_monthly": 1.0337,
+      "ipc_monthly_3ma": 0.5694,
+      "ipc_12m_approx": 13.13,
       "food_share": 0.398
     },
     {
       "dept_code": "12",
       "department": "Junín",
-      "ipc_monthly": 2.3733,
-      "ipc_monthly_3ma": 1.0621,
-      "ipc_12m_approx": 32.51,
+      "ipc_monthly": 1.1231,
+      "ipc_monthly_3ma": 0.609,
+      "ipc_12m_approx": 14.34,
       "food_share": 0.441
     },
     {
       "dept_code": "13",
       "department": "La Libertad",
-      "ipc_monthly": 2.3852,
-      "ipc_monthly_3ma": 1.0508,
-      "ipc_12m_approx": 32.69,
+      "ipc_monthly": 1.042,
+      "ipc_monthly_3ma": 0.5731,
+      "ipc_12m_approx": 13.25,
       "food_share": 0.402
     },
     {
       "dept_code": "14",
       "department": "Lambayeque",
-      "ipc_monthly": 2.3861,
-      "ipc_monthly_3ma": 1.05,
-      "ipc_12m_approx": 32.71,
+      "ipc_monthly": 1.0358,
+      "ipc_monthly_3ma": 0.5703,
+      "ipc_12m_approx": 13.16,
       "food_share": 0.399
     },
     {
       "dept_code": "15",
       "department": "Lima",
-      "ipc_monthly": 2.4155,
-      "ipc_monthly_3ma": 1.0221,
-      "ipc_12m_approx": 33.16,
+      "ipc_monthly": 0.8341,
+      "ipc_monthly_3ma": 0.481,
+      "ipc_12m_approx": 10.48,
       "food_share": 0.302
     },
     {
       "dept_code": "16",
       "department": "Loreto",
-      "ipc_monthly": 2.3473,
-      "ipc_monthly_3ma": 1.0868,
-      "ipc_12m_approx": 32.1,
+      "ipc_monthly": 1.302,
+      "ipc_monthly_3ma": 0.6882,
+      "ipc_12m_approx": 16.79,
       "food_share": 0.527
     },
     {
       "dept_code": "17",
       "department": "Madre de Dios",
-      "ipc_monthly": 2.3733,
-      "ipc_monthly_3ma": 1.0621,
-      "ipc_12m_approx": 32.51,
+      "ipc_monthly": 1.1231,
+      "ipc_monthly_3ma": 0.609,
+      "ipc_12m_approx": 14.34,
       "food_share": 0.441
     },
     {
       "dept_code": "18",
       "department": "Moquegua",
-      "ipc_monthly": 2.3949,
-      "ipc_monthly_3ma": 1.0416,
-      "ipc_12m_approx": 32.84,
+      "ipc_monthly": 0.9755,
+      "ipc_monthly_3ma": 0.5436,
+      "ipc_12m_approx": 12.35,
       "food_share": 0.37
     },
     {
       "dept_code": "19",
       "department": "Pasco",
-      "ipc_monthly": 2.3609,
-      "ipc_monthly_3ma": 1.0739,
-      "ipc_12m_approx": 32.32,
+      "ipc_monthly": 1.2084,
+      "ipc_monthly_3ma": 0.6467,
+      "ipc_12m_approx": 15.5,
       "food_share": 0.482
     },
     {
       "dept_code": "20",
       "department": "Piura",
-      "ipc_monthly": 2.3791,
-      "ipc_monthly_3ma": 1.0566,
-      "ipc_12m_approx": 32.6,
+      "ipc_monthly": 1.0836,
+      "ipc_monthly_3ma": 0.5915,
+      "ipc_12m_approx": 13.81,
       "food_share": 0.422
     },
     {
       "dept_code": "21",
       "department": "Puno",
-      "ipc_monthly": 2.3521,
-      "ipc_monthly_3ma": 1.0822,
-      "ipc_12m_approx": 32.18,
+      "ipc_monthly": 1.2687,
+      "ipc_monthly_3ma": 0.6734,
+      "ipc_12m_approx": 16.33,
       "food_share": 0.511
     },
     {
       "dept_code": "22",
       "department": "San Martín",
-      "ipc_monthly": 2.3627,
-      "ipc_monthly_3ma": 1.0721,
-      "ipc_12m_approx": 32.34,
+      "ipc_monthly": 1.1959,
+      "ipc_monthly_3ma": 0.6412,
+      "ipc_12m_approx": 15.33,
       "food_share": 0.476
     },
     {
       "dept_code": "23",
       "department": "Tacna",
-      "ipc_monthly": 2.3946,
-      "ipc_monthly_3ma": 1.0419,
-      "ipc_12m_approx": 32.84,
+      "ipc_monthly": 0.9776,
+      "ipc_monthly_3ma": 0.5446,
+      "ipc_12m_approx": 12.38,
       "food_share": 0.371
     },
     {
       "dept_code": "24",
       "department": "Tumbes",
-      "ipc_monthly": 2.3855,
-      "ipc_monthly_3ma": 1.0506,
-      "ipc_12m_approx": 32.7,
+      "ipc_monthly": 1.04,
+      "ipc_monthly_3ma": 0.5722,
+      "ipc_12m_approx": 13.22,
       "food_share": 0.401
     },
     {
       "dept_code": "25",
       "department": "Ucayali",
-      "ipc_monthly": 2.3582,
-      "ipc_monthly_3ma": 1.0765,
-      "ipc_12m_approx": 32.27,
+      "ipc_monthly": 1.2271,
+      "ipc_monthly_3ma": 0.655,
+      "ipc_12m_approx": 15.76,
       "food_share": 0.491
     }
   ]
