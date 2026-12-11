@@ -53,7 +53,7 @@ export default function InflacionPage() {
 
   const valStr = `${data.nowcast.value > 0 ? '+' : ''}${data.nowcast.value.toFixed(3)}%`;
 
-  const nowcastKey = isEn ? 'Nowcast (DFM)' : 'Nowcast (DFM)';
+  const nowcastKey = isEn ? 'Nowcast' : 'Nowcast';
   const officialKey = isEn ? 'INEI Official' : 'INEI Oficial';
 
   const recentMonths = (data.recent_months ?? []).slice(-12).map(m => ({
@@ -84,7 +84,7 @@ export default function InflacionPage() {
             {isEn ? 'Inflation' : 'Inflación'}
           </h1>
           <div className="flex gap-2 flex-shrink-0">
-            <CiteButton indicator={isEn ? 'Inflation Nowcast (DFM)' : 'Nowcast de Inflación (DFM)'} isEn={isEn} />
+            <CiteButton indicator={isEn ? 'Inflation Nowcast' : 'Nowcast de Inflación'} isEn={isEn} />
             <ShareButton
               title={`${isEn ? 'Inflation' : 'Inflación'} — Qhawarina`}
               text={
@@ -130,8 +130,8 @@ export default function InflacionPage() {
             </ResponsiveContainer>
             <p className="text-xs mt-3" style={{ color: CHART_DEFAULTS.axisStroke }}>
               {isEn
-                ? 'DFM nowcast (3M MA target) vs INEI official monthly CPI. RMSE ≈ 0.32 pp. Source: INEI / Qhawarina.'
-                : 'Nowcast DFM (objetivo MA3M) vs IPC mensual oficial INEI. RMSE ≈ 0.32 pp. Fuente: INEI / Qhawarina.'}
+                ? 'Nowcast vs INEI official monthly CPI. Source: INEI / Qhawarina.'
+                : 'Nowcast vs IPC mensual oficial INEI. Fuente: INEI / Qhawarina.'}
             </p>
           </div>
         )}
