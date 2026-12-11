@@ -60,7 +60,7 @@ function ChangeChart({ points, color, height, loc, big }: { points: { date: stri
         ))}
         {marks.map(({ p, i }) => (
           <text key={p.date} x={x(i)} y={H - 6} textAnchor="middle" fontSize="11" fill={MUTED}>
-            {new Date(`${p.date}T12:00:00`).toLocaleDateString(loc, { month: 'short' }).replace('.', '')}
+            {new Date(`${p.date}T12:00:00`).toLocaleDateString(loc, { month: 'short', year: points.length > 370 ? '2-digit' : undefined }).replace('.', '')}
           </text>
         ))}
         <path d={d} fill="none" stroke={color} strokeWidth={big ? 3 : 2.5} strokeLinejoin="round" strokeLinecap="round" />
@@ -71,7 +71,7 @@ function ChangeChart({ points, color, height, loc, big }: { points: { date: stri
       {h && hover != null && (
         <div className="absolute pointer-events-none rounded-lg px-3 py-2 text-xs shadow-md"
           style={{ left: `${(x(hover) / W) * 100}%`, top: 4, transform: `translateX(${x(hover) > W * 0.55 ? '-108%' : '12px'})`, background: PAPER, border: `1px solid ${RULE}`, color: INK }}>
-          <div style={{ color: MUTED }}>{new Date(`${h.date}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'long' })}</div>
+          <div style={{ color: MUTED }}>{new Date(`${h.date}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' })}</div>
           <div className="text-base font-bold" style={{ color }}>{sign(h.v)}</div>
         </div>
       )}
@@ -84,7 +84,7 @@ export default function PreciosMayoristasPage() {
   const loc = isEn ? 'en-US' : 'es-PE';
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
-  const [range, setRange] = useState<'30' | '90' | 'all'>('all');
+  const [range, setRange] = useState<'30' | '90' | '365' | 'all'>('365');
   const [filter, setFilter] = useState<'all' | Product['group']>('all');
   const [horizon, setHorizon] = useState<'change_7d' | 'change_30d'>('change_30d');
 
@@ -119,7 +119,8 @@ export default function PreciosMayoristasPage() {
   const maxAbs = Math.max(...rows.map(p => Math.abs(p[horizon] as number)), 1);
   const cut = range === 'all' ? data.series : data.series.slice(-(Number(range) + 1));
   const win = Object.fromEntries(GROUPS.map(g => [g.key, cut.map(pt => ({ date: pt.date, v: 100 * (pt[g.key] / cut[0][g.key] - 1) }))])) as Record<GroupKey, { date: string; v: number }[]>;
-  const rangeText = range === 'all' ? (isEn ? 'since February' : 'desde febrero') : (isEn ? `in ${range} days` : `en ${range} días`);
+  const baseMonth = new Date(`${data.metadata.base_date}T12:00:00`).toLocaleDateString(loc, { month: 'long', year: 'numeric' });
+  const rangeText = range === 'all' ? (isEn ? `since ${baseMonth}` : `desde ${baseMonth}`) : range === '365' ? (isEn ? 'in one year' : 'en un año') : (isEn ? `in ${range} days` : `en ${range} días`);
   const lead = [...GROUPS.slice(1)].sort((a, b) => Math.abs(L[b.key].change_30d ?? 0) - Math.abs(L[a.key].change_30d ?? 0))[0];
 
   return (
@@ -171,7 +172,7 @@ export default function PreciosMayoristasPage() {
                 <p className="text-sm" style={{ color: MUTED }}>{isEn ? 'Cumulative change of wholesale prices.' : 'Variación acumulada de los precios mayoristas.'}</p>
               </div>
               <div className="flex gap-1.5">
-                {([['30', isEn ? '30 days' : '30 días'], ['90', isEn ? '90 days' : '90 días'], ['all', isEn ? 'Since February' : 'Desde febrero']] as const).map(([k, t]) => (
+                {([['30', isEn ? '30 days' : '30 días'], ['90', isEn ? '90 days' : '90 días'], ['365', isEn ? 'One year' : 'Un año'], ['all', isEn ? `Since ${baseMonth}` : `Desde ${baseMonth}`]] as const).map(([k, t]) => (
                   <button key={k} onClick={() => setRange(k)} className="px-3 py-1.5 rounded-full text-xs font-semibold transition-all"
                     style={{ background: range === k ? INK : 'transparent', color: range === k ? 'white' : INK, border: `1px solid ${range === k ? INK : RULE}` }}>{t}</button>
                 ))}

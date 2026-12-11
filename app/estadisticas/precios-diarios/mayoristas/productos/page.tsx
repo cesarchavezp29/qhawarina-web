@@ -90,7 +90,7 @@ function PriceChart({ p, dates, loc, color }: { p: Product; dates: string[]; loc
         ))}
         {marks.map(m => (
           <text key={m} x={x(`${m}-01`)} y={H - 6} textAnchor="middle" fontSize="11" fill={MUTED}>
-            {new Date(`${m}-01T12:00:00`).toLocaleDateString(loc, { month: 'short', year: m.endsWith('-01') ? '2-digit' : undefined }).replace('.', '')}
+            {new Date(`${m}-01T12:00:00`).toLocaleDateString(loc, { month: 'short', year: months.length > 13 ? '2-digit' : undefined }).replace('.', '')}
           </text>
         ))}
         <path d={d} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
@@ -274,8 +274,8 @@ export default function ProductosMayoristasPage() {
           </p>
           <p className="leading-relaxed max-w-2xl mb-5" style={{ color: '#4A4E5C' }}>
             {isEn
-              ? `The product series start on ${day(data.dates[Math.min(...data.products.filter(p => p.group !== 'aves').map(p => p.start))], true)}. Poultry series start in 2024. When the bulletin corrects a price on a later day, the corrected price is the one shown.`
-              : `Las series por producto empiezan el ${day(data.dates[Math.min(...data.products.filter(p => p.group !== 'aves').map(p => p.start))], true)}. Las de pollo y huevo, en 2024. Cuando el boletín corrige un precio en un día posterior, se muestra el precio corregido.`}
+              ? `The series start on ${day(data.metadata.first_date, true)}. When the bulletin corrects a price on a later day, the corrected price is the one shown.`
+              : `Las series empiezan el ${day(data.metadata.first_date, true)}. Cuando el boletín corrige un precio en un día posterior, se muestra el precio corregido.`}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Link href="/estadisticas/precios-diarios/mayoristas" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
