@@ -10,7 +10,7 @@
     "pseudo_oos_rmse_pp": 1.28,
     "naive_rmse_pp": 1.81,
     "interval": "+/- 1.96 x pseudo-OOS RMSE",
-    "generated_at": "2026-12-10T20:02:20"
+    "generated_at": "2026-12-10T23:10:10"
   },
   "national_quarterly": [
     {
@@ -927,9 +927,9 @@
     },
     {
       "quarter": "2026-T4",
-      "nowcast": 27.2,
-      "lower": 24.7,
-      "upper": 29.7,
+      "nowcast": 27.1,
+      "lower": 24.6,
+      "upper": 29.6,
       "same_quarter_prev_year": 25.7,
       "gdp_source": "nowcast"
     }

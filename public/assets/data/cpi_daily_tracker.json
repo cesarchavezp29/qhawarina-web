@@ -9,7 +9,7 @@
   "record": "Cada día se calcula una sola vez y no se revisa. live = calculado ese mismo día; backfill = reconstruido después con los boletines fechados hasta ese día",
   "live_days": 1,
   "fallback_days": 0,
-  "generated_at": "2026-12-10T21:06:46"
+  "generated_at": "2026-12-10T23:05:31"
  },
  "daily": [
   {
