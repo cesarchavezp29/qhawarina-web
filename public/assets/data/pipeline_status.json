@@ -1,11 +1,7 @@
 {
-  "date": "2026-06-13",
-  "run_time": "2026-06-13T21:10:48.984657",
+  "date": "2026-12-10",
+  "run_time": "2026-12-10T23:38:45.388207",
   "supermarket": {
-    "passed": true,
-    "errors": []
-  },
-  "rss": {
     "passed": true,
     "errors": []
   }

@@ -170,7 +170,7 @@ export default function PriceIndexCard({
                 {cumPct.toFixed(2)}%
               </div>
               <div className="text-xs" style={{ color: "#8D99AE" }}>
-                {isEn ? "accumulated this month" : "acumulado mes en curso"}
+                {isEn ? "since February 2026" : "desde febrero de 2026"}
               </div>
               <div className="flex items-center gap-1 mt-2">
                 <span
