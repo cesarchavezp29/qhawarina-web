@@ -236,6 +236,11 @@ export default function PreciosMayoristasPage() {
                 );
               })}
             </div>
+            <p className="text-sm mt-4">
+              <Link href="/estadisticas/precios-diarios/mayoristas/productos" className="font-semibold hover:underline" style={{ color: TERRA }}>
+                {isEn ? 'See the price of every product in the bulletin, including those outside the index →' : 'Ver el precio de todos los productos del boletín, también los que no entran en el índice →'}
+              </Link>
+            </p>
           </section>
 
           <section className="pt-8" style={{ borderTop: `1px solid ${RULE}` }}>
@@ -254,6 +259,9 @@ export default function PreciosMayoristasPage() {
               <a href="/assets/data/midagri_daily_index.json" download className="text-sm px-4 py-2 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
                 {isEn ? 'Download the data' : 'Descargar los datos'}
               </a>
+              <Link href="/estadisticas/precios-diarios/mayoristas/productos" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
+                {isEn ? 'Every product' : 'Todos los productos'}
+              </Link>
               <Link href="/estadisticas/precios-diarios" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
                 {isEn ? 'Supermarket prices' : 'Precios de supermercados'}
               </Link>
