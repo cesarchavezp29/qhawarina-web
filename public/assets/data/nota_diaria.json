@@ -1,40 +1,35 @@
 {
-  "date": "2026-06-13",
-  "headline_es": "Precios supermercado -0.73% MTD · Nowcast PBI +2.81%",
-  "headline_en": "Supermarket prices -0.73% MTD · GDP nowcast +2.81%",
+  "date": "2026-12-10",
+  "headline_es": "Precios supermercado +1.19% MTD · Nowcast PBI +2.31%",
+  "headline_en": "Supermarket prices +1.19% MTD · GDP nowcast +2.31%",
   "body_es": "Datos de alta frecuencia actualizados. Revisa las páginas de estadísticas para el detalle completo.",
   "body_en": "High-frequency data updated. Visit the statistics pages for full detail.",
   "highlights": [
     {
       "icon": "🛒",
-      "text_es": "Precios de supermercado bajó 0.73% en lo que va del mes.",
-      "text_en": "Supermarket prices fell 0.73% month-to-date."
+      "text_es": "Precios de supermercado subió 1.19% en lo que va del mes.",
+      "text_en": "Supermarket prices rose 1.19% month-to-date."
     },
     {
       "icon": "📉",
-      "text_es": "Aceites y Grasas: -0.1% en el mes.",
-      "text_en": "Oils & Fats: -0.1% this month."
+      "text_es": "Arroz y Cereales: -0.9% en el mes.",
+      "text_en": "Rice & Cereals: -0.9% this month."
     },
     {
-      "icon": "📉",
-      "text_es": "Pan y Harinas: -0.1% en el mes.",
-      "text_en": "Bread & Flour: -0.1% this month."
+      "icon": "📈",
+      "text_es": "Verduras: +0.6% en el mes.",
+      "text_en": "Vegetables: +0.6% this month."
     },
     {
       "icon": "📊",
-      "text_es": "Nowcast PBI 2026-Q1: +2.81% (variación anual estimada).",
-      "text_en": "GDP nowcast 2026-Q1: +2.81% (estimated year-on-year)."
+      "text_es": "Nowcast PBI 2026-Q4: +2.31% (variación anual estimada).",
+      "text_en": "GDP nowcast 2026-Q4: +2.31% (estimated year-on-year)."
     },
     {
       "icon": "💹",
-      "text_es": "Nowcast inflación mensual: +2.39% (IPC mensual estimado).",
-      "text_en": "Monthly inflation nowcast: +2.39% (estimated monthly CPI)."
-    },
-    {
-      "icon": "🏛️",
-      "text_es": "Riesgo político: IRP 10 — nivel mínimo.",
-      "text_en": "Political risk: IRP 10 — minimal level."
+      "text_es": "Nowcast inflación mensual: +0.86% (IPC mensual estimado).",
+      "text_en": "Monthly inflation nowcast: +0.86% (estimated monthly CPI)."
     }
   ],
-  "updated_at": "2026-06-14T01:27:00.196427+00:00"
+  "updated_at": "2026-12-11T00:45:15.724107+00:00"
 }

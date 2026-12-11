@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-06-13T21:10:20.988852",
+    "generated_at": "2026-12-10T19:43:31.571193",
     "methodology": "Dynamic Factor Model with Ridge bridge equation (Baker 2023, Aruoba 2020)",
     "model": "DynamicFactorModel",
     "model_params": {
@@ -14,39 +14,33 @@
     "n_indicators": 36,
     "training_window": "2007-2024 (rolling 7-year window, excl. COVID 2020-2021)",
     "last_official_gdp": {
-      "quarter": "2025-Q4",
-      "official": 3.17,
+      "quarter": "2026-Q3",
+      "official": 3.13,
       "nowcast": null,
       "nowcast_full": null,
       "error": null
     },
-    "data_vintage": "2026-01",
+    "data_vintage": "2026-09",
     "series_coverage": "36/36"
   },
   "nowcast": {
-    "target_period": "2026-Q1",
-    "value": 2.81,
+    "target_period": "2026-Q4",
+    "value": 2.31,
     "unit": "percent_yoy",
-    "bridge_r2": 0.557
+    "bridge_r2": 0.357
   },
   "forecasts": [
     {
-      "quarter": "2026-Q1",
+      "quarter": "2026-Q4",
+      "value": 2.74,
+      "lower": -0.02,
+      "upper": 5.5
+    },
+    {
+      "quarter": "2027-Q1",
       "value": 2.81,
       "lower": 0.05,
       "upper": 5.57
-    },
-    {
-      "quarter": "2026-Q2",
-      "value": 3.57,
-      "lower": 0.81,
-      "upper": 6.33
-    },
-    {
-      "quarter": "2026-Q3",
-      "value": 3.83,
-      "lower": 1.07,
-      "upper": 6.59
     }
   ],
   "quarterly_series": [
@@ -220,31 +214,31 @@
     },
     {
       "quarter": "2010-Q1",
-      "official": 5.65,
+      "official": 5.48,
       "nowcast": 4.85,
       "nowcast_full": 4.85,
-      "error": -0.8
+      "error": -0.63
     },
     {
       "quarter": "2010-Q2",
-      "official": 9.47,
+      "official": 9.42,
       "nowcast": 6.32,
       "nowcast_full": 6.32,
-      "error": -3.15
+      "error": -3.09
     },
     {
       "quarter": "2010-Q3",
-      "official": 9.51,
+      "official": 9.57,
       "nowcast": 7.25,
       "nowcast_full": 7.25,
-      "error": -2.26
+      "error": -2.32
     },
     {
       "quarter": "2010-Q4",
-      "official": 8.5,
+      "official": 8.67,
       "nowcast": 7.57,
       "nowcast_full": 7.57,
-      "error": -0.94
+      "error": -1.1
     },
     {
       "quarter": "2011-Q1",
@@ -255,7 +249,7 @@
     },
     {
       "quarter": "2011-Q2",
-      "official": 5.29,
+      "official": 5.28,
       "nowcast": 7.13,
       "nowcast_full": 7.13,
       "error": 1.85
@@ -272,7 +266,7 @@
       "official": 6.01,
       "nowcast": 6.03,
       "nowcast_full": 6.03,
-      "error": 0.02
+      "error": 0.01
     },
     {
       "quarter": "2012-Q1",
@@ -535,7 +529,7 @@
     },
     {
       "quarter": "2021-Q2",
-      "official": 42.09,
+      "official": 42.08,
       "nowcast": null,
       "nowcast_full": 2.77,
       "error": null
@@ -556,17 +550,17 @@
     },
     {
       "quarter": "2022-Q1",
-      "official": 3.92,
+      "official": 3.93,
       "nowcast": 4.17,
       "nowcast_full": 4.17,
-      "error": 0.25
+      "error": 0.23
     },
     {
       "quarter": "2022-Q2",
-      "official": 3.42,
+      "official": 3.43,
       "nowcast": 4.06,
       "nowcast_full": 4.06,
-      "error": 0.64
+      "error": 0.62
     },
     {
       "quarter": "2022-Q3",
@@ -577,38 +571,38 @@
     },
     {
       "quarter": "2022-Q4",
-      "official": 2.03,
+      "official": 2.0,
       "nowcast": 2.46,
       "nowcast_full": 2.46,
-      "error": 0.43
+      "error": 0.46
     },
     {
       "quarter": "2023-Q1",
-      "official": 0.04,
+      "official": -0.02,
       "nowcast": 2.26,
       "nowcast_full": 2.26,
-      "error": 2.22
+      "error": 2.28
     },
     {
       "quarter": "2023-Q2",
-      "official": -0.36,
+      "official": -0.41,
       "nowcast": 2.04,
       "nowcast_full": 2.04,
-      "error": 2.4
+      "error": 2.45
     },
     {
       "quarter": "2023-Q3",
-      "official": -0.63,
+      "official": -0.62,
       "nowcast": 0.94,
       "nowcast_full": 0.94,
-      "error": 1.57
+      "error": 1.56
     },
     {
       "quarter": "2023-Q4",
-      "official": -0.43,
+      "official": -0.33,
       "nowcast": 1.42,
       "nowcast_full": 1.42,
-      "error": 1.85
+      "error": 1.75
     },
     {
       "quarter": "2024-Q1",
@@ -640,28 +634,49 @@
     },
     {
       "quarter": "2025-Q1",
-      "official": 4.03,
+      "official": 4.04,
       "nowcast": 4.85,
       "nowcast_full": 4.85,
       "error": 0.82
     },
     {
       "quarter": "2025-Q2",
-      "official": 2.84,
+      "official": 2.78,
       "nowcast": 4.22,
       "nowcast_full": 4.22,
-      "error": 1.38
+      "error": 1.44
     },
     {
       "quarter": "2025-Q3",
-      "official": 3.77,
+      "official": 3.6,
       "nowcast": 3.43,
       "nowcast_full": 3.43,
-      "error": -0.34
+      "error": -0.17
     },
     {
       "quarter": "2025-Q4",
-      "official": 3.17,
+      "official": 3.35,
+      "nowcast": null,
+      "nowcast_full": null,
+      "error": null
+    },
+    {
+      "quarter": "2026-Q1",
+      "official": 3.63,
+      "nowcast": null,
+      "nowcast_full": null,
+      "error": null
+    },
+    {
+      "quarter": "2026-Q2",
+      "official": 2.81,
+      "nowcast": null,
+      "nowcast_full": null,
+      "error": null
+    },
+    {
+      "quarter": "2026-Q3",
+      "official": 3.13,
       "nowcast": null,
       "nowcast_full": null,
       "error": null
@@ -712,7 +727,7 @@
     },
     {
       "year": 2010,
-      "official": 8.29,
+      "official": 8.28,
       "nowcast": 6.5,
       "nowcast_full": 6.5,
       "error": -1.79
@@ -768,7 +783,7 @@
     },
     {
       "year": 2018,
-      "official": 3.96,
+      "official": 3.95,
       "nowcast": 2.56,
       "nowcast_full": 2.56,
       "error": -1.39
@@ -803,7 +818,7 @@
     },
     {
       "year": 2023,
-      "official": -0.34,
+      "official": -0.35,
       "nowcast": 1.67,
       "nowcast_full": 1.67,
       "error": 2.01
@@ -817,25 +832,32 @@
     },
     {
       "year": 2025,
-      "official": 3.45,
+      "official": 3.44,
       "nowcast": 4.17,
       "nowcast_full": 4.17,
-      "error": 0.71
+      "error": 0.72
+    },
+    {
+      "year": 2026,
+      "official": 3.19,
+      "nowcast": null,
+      "nowcast_full": null,
+      "error": null
     }
   ],
   "recent_quarters": [
     {
       "quarter": "2022-Q1",
-      "official": 3.92,
+      "official": 3.93,
       "nowcast": 4.17,
-      "error": 0.25,
+      "error": 0.23,
       "is_forecast": false
     },
     {
       "quarter": "2022-Q2",
-      "official": 3.42,
+      "official": 3.43,
       "nowcast": 4.06,
-      "error": 0.64,
+      "error": 0.62,
       "is_forecast": false
     },
     {
@@ -847,37 +869,37 @@
     },
     {
       "quarter": "2022-Q4",
-      "official": 2.03,
+      "official": 2.0,
       "nowcast": 2.46,
-      "error": 0.43,
+      "error": 0.46,
       "is_forecast": false
     },
     {
       "quarter": "2023-Q1",
-      "official": 0.04,
+      "official": -0.02,
       "nowcast": 2.26,
-      "error": 2.22,
+      "error": 2.28,
       "is_forecast": false
     },
     {
       "quarter": "2023-Q2",
-      "official": -0.36,
+      "official": -0.41,
       "nowcast": 2.04,
-      "error": 2.4,
+      "error": 2.45,
       "is_forecast": false
     },
     {
       "quarter": "2023-Q3",
-      "official": -0.63,
+      "official": -0.62,
       "nowcast": 0.94,
-      "error": 1.57,
+      "error": 1.56,
       "is_forecast": false
     },
     {
       "quarter": "2023-Q4",
-      "official": -0.43,
+      "official": -0.33,
       "nowcast": 1.42,
-      "error": 1.85,
+      "error": 1.75,
       "is_forecast": false
     },
     {
@@ -910,36 +932,57 @@
     },
     {
       "quarter": "2025-Q1",
-      "official": 4.03,
+      "official": 4.04,
       "nowcast": 4.85,
       "error": 0.82,
       "is_forecast": false
     },
     {
       "quarter": "2025-Q2",
-      "official": 2.84,
+      "official": 2.78,
       "nowcast": 4.22,
-      "error": 1.38,
+      "error": 1.44,
       "is_forecast": false
     },
     {
       "quarter": "2025-Q3",
-      "official": 3.77,
+      "official": 3.6,
       "nowcast": 3.43,
-      "error": -0.34,
+      "error": -0.17,
       "is_forecast": false
     },
     {
       "quarter": "2025-Q4",
-      "official": 3.17,
+      "official": 3.35,
       "nowcast": null,
       "error": null,
       "is_forecast": false
     },
     {
       "quarter": "2026-Q1",
+      "official": 3.63,
+      "nowcast": null,
+      "error": null,
+      "is_forecast": false
+    },
+    {
+      "quarter": "2026-Q2",
+      "official": 2.81,
+      "nowcast": null,
+      "error": null,
+      "is_forecast": false
+    },
+    {
+      "quarter": "2026-Q3",
+      "official": 3.13,
+      "nowcast": null,
+      "error": null,
+      "is_forecast": false
+    },
+    {
+      "quarter": "2026-Q4",
       "official": null,
-      "nowcast": 2.81,
+      "nowcast": 2.31,
       "error": null,
       "is_forecast": true
     }
@@ -947,9 +990,9 @@
   "forecast_vs_actual": [
     {
       "quarter": "2023-Q4",
-      "official": -0.43,
+      "official": -0.33,
       "nowcast": 1.42,
-      "error": 1.85
+      "error": 1.75
     },
     {
       "quarter": "2024-Q1",
@@ -977,21 +1020,21 @@
     },
     {
       "quarter": "2025-Q1",
-      "official": 4.03,
+      "official": 4.04,
       "nowcast": 4.85,
       "error": 0.82
     },
     {
       "quarter": "2025-Q2",
-      "official": 2.84,
+      "official": 2.78,
       "nowcast": 4.22,
-      "error": 1.38
+      "error": 1.44
     },
     {
       "quarter": "2025-Q3",
-      "official": 3.77,
+      "official": 3.6,
       "nowcast": 3.43,
-      "error": -0.34
+      "error": -0.17
     }
   ],
   "subcomponent_contributions": [],

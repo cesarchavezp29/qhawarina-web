@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-06-13T21:10:23.599008",
+    "generated_at": "2026-12-10T19:43:33.436218",
     "model": "BottomUpInflationNowcaster+Ensemble",
     "model_params": {
       "primary": "BottomUpInflationNowcaster (Ridge, block-structured features)",
@@ -9,63 +9,59 @@
       "target": "ipc_monthly_var (raw monthly CPI, not 3m-MA)",
       "ragged_edge": "forward-fill 2 months (no truncation for primary model)"
     },
-    "data_vintage": "2026-06",
+    "data_vintage": "2026-12",
     "series_coverage": "36/26"
   },
   "nowcast": {
-    "target_period": "2026-06",
-    "value": 2.392,
+    "target_period": "2026-12",
+    "value": 0.856,
     "unit": "percent_monthly_var",
-    "bridge_r2": 0.805,
+    "bridge_r2": 0.808,
     "gnv_shock_active": false,
     "gnv_scarcity_score": 0.656
   },
   "model_breakdown": {
-    "bottom_up": 2.512,
-    "dfm_nowcast": 1.323,
-    "ml_lasso": 2.307,
-    "ml_elastic_net": 2.309,
-    "ml_gbm": 2.738,
-    "ar1_nowcast": 0.92,
-    "phillips_nowcast": 1.445,
+    "bottom_up": 0.471,
+    "ar1_nowcast": 0.508,
+    "phillips_nowcast": 1.261,
     "fuel_shock_zscore": 0.925
   },
   "forecasts": [
     {
-      "month": "2026-04",
-      "value": 0.554,
-      "lower": -0.045,
-      "upper": 1.154
+      "month": "2026-12",
+      "value": 0.412,
+      "lower": -0.204,
+      "upper": 1.027
     },
     {
-      "month": "2026-05",
-      "value": 0.398,
-      "lower": -0.201,
-      "upper": 0.997
+      "month": "2027-01",
+      "value": 0.346,
+      "lower": -0.269,
+      "upper": 0.962
     },
     {
-      "month": "2026-06",
-      "value": 0.397,
-      "lower": -0.203,
-      "upper": 0.996
+      "month": "2027-02",
+      "value": 0.338,
+      "lower": -0.278,
+      "upper": 0.953
     },
     {
-      "month": "2026-07",
-      "value": 0.409,
-      "lower": -0.19,
-      "upper": 1.008
+      "month": "2027-03",
+      "value": 0.335,
+      "lower": -0.281,
+      "upper": 0.95
     },
     {
-      "month": "2026-08",
-      "value": 0.421,
-      "lower": -0.179,
-      "upper": 1.02
+      "month": "2027-04",
+      "value": 0.332,
+      "lower": -0.283,
+      "upper": 0.948
     },
     {
-      "month": "2026-09",
-      "value": 0.431,
-      "lower": -0.168,
-      "upper": 1.03
+      "month": "2027-05",
+      "value": 0.33,
+      "lower": -0.286,
+      "upper": 0.945
     }
   ],
   "monthly_series": [
@@ -1667,26 +1663,62 @@
     },
     {
       "month": "2026-03",
-      "official": 2.3,
+      "official": 2.379,
       "nowcast": 0.291,
-      "error": -2.009
+      "error": -2.088
     },
     {
       "month": "2026-04",
-      "official": null,
-      "nowcast": 0.554,
+      "official": 0.521,
+      "nowcast": null,
       "error": null
     },
     {
       "month": "2026-05",
-      "official": null,
-      "nowcast": 0.398,
+      "official": -0.161,
+      "nowcast": null,
       "error": null
     },
     {
       "month": "2026-06",
+      "official": 0.229,
+      "nowcast": null,
+      "error": null
+    },
+    {
+      "month": "2026-07",
+      "official": 0.286,
+      "nowcast": null,
+      "error": null
+    },
+    {
+      "month": "2026-08",
+      "official": 0.067,
+      "nowcast": null,
+      "error": null
+    },
+    {
+      "month": "2026-09",
+      "official": 0.117,
+      "nowcast": null,
+      "error": null
+    },
+    {
+      "month": "2026-10",
+      "official": 0.571,
+      "nowcast": null,
+      "error": null
+    },
+    {
+      "month": "2026-11",
+      "official": 1.081,
+      "nowcast": null,
+      "error": null
+    },
+    {
+      "month": "2026-12",
       "official": null,
-      "nowcast": 2.392,
+      "nowcast": 0.856,
       "error": null
     }
   ],
@@ -1993,26 +2025,62 @@
     },
     {
       "month": "2026-03",
-      "official": 2.3,
+      "official": 2.379,
       "nowcast": 0.291,
-      "error": -2.009
+      "error": -2.088
     },
     {
       "month": "2026-04",
-      "official": null,
-      "nowcast": 0.554,
+      "official": 0.521,
+      "nowcast": null,
       "error": null
     },
     {
       "month": "2026-05",
-      "official": null,
-      "nowcast": 0.398,
+      "official": -0.161,
+      "nowcast": null,
       "error": null
     },
     {
       "month": "2026-06",
+      "official": 0.229,
+      "nowcast": null,
+      "error": null
+    },
+    {
+      "month": "2026-07",
+      "official": 0.286,
+      "nowcast": null,
+      "error": null
+    },
+    {
+      "month": "2026-08",
+      "official": 0.067,
+      "nowcast": null,
+      "error": null
+    },
+    {
+      "month": "2026-09",
+      "official": 0.117,
+      "nowcast": null,
+      "error": null
+    },
+    {
+      "month": "2026-10",
+      "official": 0.571,
+      "nowcast": null,
+      "error": null
+    },
+    {
+      "month": "2026-11",
+      "official": 1.081,
+      "nowcast": null,
+      "error": null
+    },
+    {
+      "month": "2026-12",
       "official": null,
-      "nowcast": 2.392,
+      "nowcast": 0.856,
       "error": null
     }
   ],
@@ -2034,9 +2102,9 @@
     }
   ],
   "backtest_metrics": {
-    "rmse": 0.369,
+    "rmse": 0.371,
     "mae": 0.27,
-    "r2": -0.073,
+    "r2": -0.072,
     "note": "computed live from backtest parquet, target=ipc_monthly_var"
   }
 }
