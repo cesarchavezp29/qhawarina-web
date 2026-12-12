@@ -157,7 +157,7 @@ export default function PreciosSupermercadosPage() {
               {isEn
                 ? `Change in the last 30 days of the prices of the same products at ${data.metadata.stores.join(', ')}, as of ${asOf}.`
                 : `Variación en los últimos 30 días de los precios de los mismos productos en ${data.metadata.stores.join(', ')}, al ${asOf}.`}
-              {nProducts ? (isEn ? ` ${nProducts.toLocaleString('en-US')} products compared today.` : ` ${nProducts.toLocaleString('es-PE')} productos comparados hoy.`) : ''}
+              {nProducts ? (isEn ? ` ${nProducts.toLocaleString('en-US')} products enter today's comparison: those with a price both today and yesterday in the same store.` : ` ${nProducts.toLocaleString('es-PE')} productos entran en la comparación de hoy: los que tienen precio hoy y ayer en la misma tienda.`) : ''}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-px mt-6 rounded-2xl overflow-hidden" style={{ background: RULE, border: `1px solid ${RULE}` }}>
               {[
