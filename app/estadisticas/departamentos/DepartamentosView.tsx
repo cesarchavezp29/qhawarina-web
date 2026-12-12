@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { num } from '../../lib/fmt';
 
 interface Indicator { key: string; name: { es: string; en: string }; unit: string; dec: number; higher_is_worse: boolean | null; source: string }
 interface Dept { code: string; name: string; values: Record<string, number | null> }
@@ -42,7 +43,7 @@ export default function DepartamentosView({ data, dengue, dengueWeeks, en }: { d
   const by = useMemo(() => Object.fromEntries(depts.map(d => [d.name, d])), [depts]);
   const sorted = useMemo(() => depts.map(d => d.values[key]).filter((v): v is number => v != null).sort((a, b) => a - b), [depts, key]);
   const cls = (v: number | null | undefined) => v == null ? -1 : Math.min(RAMP.length - 1, Math.floor((sorted.filter(x => x < v).length / sorted.length) * RAMP.length));
-  const fmt = (i: Indicator, v: number | null | undefined) => v == null ? '—' : `${i.unit === 'S/' ? 'S/ ' : ''}${v.toLocaleString('en-US', { minimumFractionDigits: i.dec, maximumFractionDigits: i.dec })}${i.unit === '%' ? '%' : ''}`;
+  const fmt = (i: Indicator, v: number | null | undefined) => v == null ? '—' : `${i.unit === 'S/' ? 'S/ ' : ''}${num(en, v, i.dec)}${i.unit === '%' ? '%' : ''}`;
   const rankOf = (k: string, name: string) => {
     const vals = depts.filter(d => d.values[k] != null).sort((a, b) => (b.values[k] as number) - (a.values[k] as number));
     const mine = by[name]?.values[k];
@@ -81,6 +82,7 @@ export default function DepartamentosView({ data, dengue, dengueWeeks, en }: { d
                   stroke={on ? INK : PAPER} strokeWidth={on ? 2.4 : 1} style={{ cursor: 'pointer' }}
                   onPointerEnter={() => setHover(s.name)} onClick={() => setPicked(s.name)} />;
               })}
+              <text x={MAP_W - 6} y={MAP_H - 10} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.75" textAnchor="end" style={{ letterSpacing: '0.02em' }}>qhawarina.pe</text>
             </svg>
             <div className="flex items-center gap-1 mt-2 text-[12px]" style={{ color: SOFT }}>
               <span>{fmt(ind, sorted[0])}</span>

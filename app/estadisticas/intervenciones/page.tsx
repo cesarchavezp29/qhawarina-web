@@ -740,9 +740,6 @@ function MethodologySection({ isEn }: { isEn: boolean }) {
           </p>
         </div>
         <div className="mt-4 flex gap-3">
-          <Link href="/estadisticas/riesgo-politico" className="text-sm text-blue-700 hover:underline">
-            {isEn ? "View political risk →" : "Ver riesgo político →"}
-          </Link>
           <Link href="/datos" className="text-sm text-blue-700 hover:underline">
             {isEn ? "Download data →" : "Descargar datos →"}
           </Link>

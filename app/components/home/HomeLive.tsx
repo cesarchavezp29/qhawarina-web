@@ -5,12 +5,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
+import { num, loc } from '../../lib/fmt';
+import SeaLoop from './SeaLoop';
 
 export type L10n = { es: string; en: string };
 export interface Point { d: string; v: number }
 export interface Story {
   topic: string; key: string; kicker: L10n; headline: L10n; summary: L10n; big: string; big_label: L10n;
-  href: string; link: L10n; source: L10n; chart: { unit: string; label: L10n; points: Point[]; bars?: boolean };
+  href: string; link: L10n; source: L10n; chart: { unit: string; label: L10n; points: Point[]; bars?: boolean; dec?: number; pre?: string; suf?: string };
 }
 export interface BasketItem { id: string; name: L10n; price: number; change_30d: number; change_1y?: number | null; points: Point[] }
 export interface DengueDept { name: string; incidence_recent: number; cases_recent: number; cases_year: number; spark: number[] }
@@ -29,7 +31,6 @@ const dShort = (iso: string, en: boolean, year = false) => {
 const FORMAT: Record<string, { dec: number; pre: string; suf: string }> = {
   wholesale: { dec: 2, pre: 'S/ ', suf: '' }, dengue: { dec: 0, pre: '', suf: '' }, sea: { dec: 1, pre: '', suf: ' °C' }, cpi: { dec: 2, pre: '', suf: '%' },
 };
-const num = (v: number, dec: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
 /* ── A chart that answers the cursor ───────────────────────────────────────── */
 export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans }:
@@ -52,7 +53,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
   const y = (v: number) => T + (1 - (v - lo) / (hiV - lo)) * (H - T - B);
   const path = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
   const area = `${path} L${x(pts.length - 1).toFixed(1)},${(H - B).toFixed(1)} L${x(0).toFixed(1)},${(H - B).toFixed(1)} Z`;
-  const fmt = (v: number) => `${pre}${num(v, dec)}${suf}`;
+  const fmt = (v: number) => `${pre}${num(en, v, dec)}${suf}`;
   const grid = [0.33, 0.66].map(f => lo + (vmax - lo) * f);
   const move = (e: React.PointerEvent) => {
     const r = ref.current!.getBoundingClientRect();
@@ -81,10 +82,11 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
         {grid.map((g, i) => (
           <g key={i}>
             <line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke={INK} strokeOpacity="0.09" />
-            <text x={W - R + 8} y={y(g) + 4} fontSize="12" fill={SOFT}>{num(g, dec > 1 && g >= 100 ? 0 : dec)}</text>
+            <text x={W - R + 8} y={y(g) + 4} fontSize="12" fill={SOFT}>{num(en, g, dec > 1 && g >= 100 ? 0 : dec)}</text>
           </g>
         ))}
         <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={INK} strokeOpacity="0.45" />
+        <text x={L + 4} y={H - B - 8} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.75" textAnchor="start" style={{ letterSpacing: '0.02em' }}>qhawarina.pe</text>
         {bars
           ? pts.map((p, i) => <rect key={i} x={L + i * bw} y={y(p.v)} width={Math.max(bw - 1, 1)} height={Math.max(H - B - y(p.v), 0)} fill={color} opacity={hi === null || hi === i ? 0.9 : 0.4} />)
           : <>
@@ -111,23 +113,38 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
 /* ── The stories of the day: the first one is today's lead, the reader can turn the page ── */
 export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
   const [i, setI] = useState(0);
+  const [held, setHeld] = useState(false);
+  const [still, setStill] = useState(false);
+  const TURN = 10000;
   const t = (s: L10n) => (en ? s.en : s.es);
-  const s = stories[i], f = FORMAT[s.topic] ?? FORMAT.cpi;
+  useEffect(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setStill(true); }, []);
+  useEffect(() => {
+    if (held || still || stories.length < 2) return;
+    const id = setTimeout(() => setI(v => (v + 1) % stories.length), TURN);
+    return () => clearTimeout(id);
+  }, [i, held, still, stories.length]);
+  const s = stories[i], base = FORMAT[s.topic] ?? { dec: 2, pre: '', suf: '' };
+  const f = { dec: s.chart.dec ?? base.dec, pre: s.chart.pre ?? (s.chart.dec != null ? '' : base.pre), suf: s.chart.suf ?? (s.chart.dec != null ? '' : base.suf) };
+  const running = !held && !still;
 
   return (
-    <div>
-      <div className="flex flex-wrap gap-x-1 gap-y-2 mb-8" role="tablist" aria-label={en ? 'Stories of the day' : 'Historias del día'}>
+    <div onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+      <div className="flex flex-wrap items-center gap-x-1 gap-y-2 mb-8" role="tablist" aria-label={en ? 'Stories of the day' : 'Historias del día'}>
         {stories.map((st, k) => (
           <button key={st.key} role="tab" aria-selected={k === i} onClick={() => setI(k)}
             className="relative text-[14px] font-semibold px-4 py-2 rounded-full transition-colors overflow-hidden"
             style={{ background: k === i ? INK : 'transparent', color: k === i ? 'white' : SOFT, border: `1px solid ${k === i ? INK : RULE}` }}>
             {k === 0 && <span className="mr-1.5" style={{ color: k === i ? '#F2B8A4' : TERRA }}>●</span>}{t(st.kicker)}
+            {k === i && running && <motion.span key={`bar${i}`} className="absolute left-0 bottom-0 h-[3px]" style={{ background: TERRA }} initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: TURN / 1000, ease: 'linear' }} />}
           </button>
         ))}
+        <button onClick={() => setStill(v => !v)} className="text-[13px] font-semibold px-3 py-2 underline underline-offset-4" style={{ color: SOFT }}>
+          {still ? (en ? 'Resume' : 'Reanudar') : (en ? 'Pause' : 'Pausar')}
+        </button>
       </div>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={s.key} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}
-          className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr),minmax(0,1fr)] gap-10 items-center">
+          className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr),minmax(0,1fr)] gap-10 items-center lg:min-h-[480px]">
           <div>
             <h1 className="text-balance mb-5" style={{ fontFamily: SERIF, fontSize: 'clamp(2.2rem, 4.6vw, 3.25rem)', lineHeight: 1.08 }}>{t(s.headline)}</h1>
             <p className="max-w-xl mb-6" style={{ fontSize: '1.125rem', lineHeight: 1.6, color: '#3A3D4A' }}>{t(s.summary)}</p>
@@ -137,13 +154,15 @@ export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
           </div>
           <div>
             <div className="flex items-baseline gap-3 mb-2">
-              <span style={{ fontFamily: SERIF, fontSize: 'clamp(3rem, 7vw, 4.75rem)', lineHeight: 1, color: TERRA }}>{s.big}</span>
+              <span style={{ fontFamily: SERIF, fontSize: 'clamp(3rem, 7vw, 4.75rem)', lineHeight: 1, color: TERRA }}>{loc(en, s.big)}</span>
               <span className="text-[15px]" style={{ color: SOFT }}>{t(s.big_label)}</span>
             </div>
-            <p className="text-[14px] font-semibold mb-2">{t(s.chart.label)}</p>
-            <LiveChart id={s.key} points={s.chart.points} bars={s.chart.bars} en={en} dec={f.dec} pre={f.pre} suf={f.suf} />
+            {s.topic === 'sea'
+              ? <div className="max-w-[440px]"><SeaLoop en={en} /></div>
+              : <><p className="text-[14px] font-semibold mb-2">{t(s.chart.label)}</p>
+                  <LiveChart id={s.key} points={s.chart.points} bars={s.chart.bars} en={en} dec={f.dec} pre={f.pre} suf={f.suf} /></>}
             <p className="text-[13px] mt-1" style={{ color: SOFT }}>
-              {en ? 'Source' : 'Fuente'}: {t(s.source)}. {en ? 'Move over the chart to read each day.' : 'Pasa el cursor por el gráfico para leer cada día.'}
+              {en ? 'Source' : 'Fuente'}: {t(s.source)}. {s.topic === 'sea' ? (en ? 'The film shows the last twelve months.' : 'La película muestra los últimos doce meses.') : (en ? 'Move over the chart to read each value.' : 'Pasa el cursor por el gráfico para leer cada valor.')}
             </p>
           </div>
         </motion.div>
@@ -171,7 +190,7 @@ export function PricePicker({ basket, en }: { basket: BasketItem[]; en: boolean 
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span key={p.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
-            style={{ fontFamily: SERIF, fontSize: '3rem', lineHeight: 1 }}>S/ {p.price.toFixed(2)}</motion.span>
+            style={{ fontFamily: SERIF, fontSize: '3rem', lineHeight: 1 }}>S/ {num(en, p.price, 2)}</motion.span>
         </AnimatePresence>
         <span className="text-[15px]" style={{ color: SOFT }}>{en ? 'per kilo, wholesale' : 'el kilo, al por mayor'}</span>
         <span className="text-[16px] font-bold" style={{ color: flat ? SOFT : up ? TERRA : TEAL }}>
@@ -223,6 +242,7 @@ export function DengueMap({ departments, weekFrom, weekTo, en }: { departments: 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: k * 0.025, duration: 0.4 }}
               onPointerEnter={() => setSel(s.name)} onPointerDown={() => setSel(s.name)} style={{ cursor: 'pointer' }} />;
           })}
+          <text x={MAP_W - 6} y={MAP_H - 10} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.75" textAnchor="end" style={{ letterSpacing: '0.02em' }}>qhawarina.pe</text>
         </svg>
         <div className="flex items-center gap-1 mt-2 text-[12px]" style={{ color: SOFT }}>
           <span>0</span>
@@ -234,8 +254,8 @@ export function DengueMap({ departments, weekFrom, weekTo, en }: { departments: 
       <div>
         <div className="pb-4 mb-4" style={{ borderBottom: `1px solid ${RULE}` }}>
           <p className="text-[13px] tracking-[0.14em] uppercase font-bold" style={{ color: SOFT }}>{nice(cur.name)}</p>
-          <p style={{ fontFamily: SERIF, fontSize: '2.5rem', lineHeight: 1.1 }}>{num(cur.cases_recent, 0)} <span className="text-[15px]" style={{ fontFamily: 'inherit', color: SOFT }}>{en ? 'cases in four weeks' : 'casos en cuatro semanas'}</span></p>
-          <p className="text-[15px] mb-2" style={{ color: '#3A3D4A' }}>{num(cur.cases_year, 0)} {en ? 'so far this year' : 'en lo que va del año'} · {num(cur.incidence_recent, 0)} {en ? 'per 100 thousand' : 'por 100 mil'}</p>
+          <p style={{ fontFamily: SERIF, fontSize: '2.5rem', lineHeight: 1.1 }}>{num(en, cur.cases_recent, 0)} <span className="text-[15px]" style={{ fontFamily: 'inherit', color: SOFT }}>{en ? 'cases in four weeks' : 'casos en cuatro semanas'}</span></p>
+          <p className="text-[15px] mb-2" style={{ color: '#3A3D4A' }}>{num(en, cur.cases_year, 0)} {en ? 'so far this year' : 'en lo que va del año'} · {num(en, cur.incidence_recent, 0)} {en ? 'per 100 thousand' : 'por 100 mil'}</p>
           <svg viewBox="0 0 260 44" className="w-full max-w-[320px] h-11" aria-hidden="true">
             {cur.spark.map((v, k) => <rect key={k} x={k * 10} y={44 - (v / sMax) * 42} width={8.5} height={(v / sMax) * 42} fill={TERRA} opacity="0.85" />)}
           </svg>
@@ -247,7 +267,7 @@ export function DengueMap({ departments, weekFrom, weekTo, en }: { departments: 
             className="w-full grid grid-cols-[110px,1fr,48px] items-center gap-2 py-1 text-left text-[15px]" style={{ fontWeight: cur.name === d.name ? 700 : 400 }}>
             <span className="truncate">{nice(d.name)}</span>
             <span className="h-3 rounded-r" style={{ width: `${Math.max((d.incidence_recent / max) * 100, 2)}%`, background: RAMP[classOf(d.incidence_recent)], outline: cur.name === d.name ? `1.5px solid ${INK}` : 'none' }} />
-            <span className="tabular-nums text-right">{num(d.incidence_recent, 0)}</span>
+            <span className="tabular-nums text-right">{num(en, d.incidence_recent, 0)}</span>
           </button>
         ))}
       </div>
