@@ -23,8 +23,11 @@ export default function CrecimientoPobreza() {
   const isEn = useLocale() === 'en';
   const [gdp, setGdp] = useState(3.0);
 
-  const impact      = BETA_POV * gdp;
-  const sePred      = RMSE * Math.sqrt(1 / N_OBS + Math.pow(gdp - X_MEAN, 2) / SXX);
+  // The regression has an intercept: in a year without growth poverty rose by ALPHA_POV points. Leaving it out
+  // (as before) showed "no change" at 0% growth. The range is for one year (prediction), so it carries the
+  // year-to-year noise as well as the uncertainty of the line.
+  const impact      = ALPHA_POV + BETA_POV * gdp;
+  const sePred      = RMSE * Math.sqrt(1 + 1 / N_OBS + Math.pow(gdp - X_MEAN, 2) / SXX);
   const ciLo        = impact - 1.645 * sePred;
   const ciHi        = impact + 1.645 * sePred;
   const outOfSample = gdp < X_MIN_OBS || gdp > X_MAX_OBS;
@@ -53,8 +56,8 @@ export default function CrecimientoPobreza() {
             </h1>
             <p className="text-lg text-stone-500 mt-2 font-light">
               {isEn
-                ? 'Our most robust estimate: each percentage point of growth reduces poverty by 0.66 percentage points.'
-                : 'Nuestra estimación más robusta: cada punto de crecimiento reduce la pobreza en 0.66 puntos porcentuales.'}
+                ? 'In the years when the economy grew one point more, poverty fell 0.66 points more. Without growth, poverty tended to rise about 0.9 points.'
+                : 'En los años en que la economía creció un punto más, la pobreza bajó 0,66 puntos más. Sin crecimiento, la pobreza tendió a subir unos 0,9 puntos.'}
             </p>
           </div>
           <div className="flex gap-2 flex-shrink-0">
@@ -67,8 +70,8 @@ export default function CrecimientoPobreza() {
             <ShareButton
               title={isEn ? 'Growth and poverty in Peru — Qhawarina' : 'Crecimiento y pobreza en Perú — Qhawarina'}
               text={isEn
-                ? 'Each percentage point of GDP growth reduces poverty by 0.66pp. Robust estimate for Peru 2005–2024. https://qhawarina.pe/simuladores/impacto-macro/crecimiento-pobreza'
-                : 'Cada punto de crecimiento del PBI reduce la pobreza en 0.66pp. Estimación robusta para Perú 2005–2024. https://qhawarina.pe/simuladores/impacto-macro/crecimiento-pobreza'}
+                ? 'In Peru, a year with one more point of growth has come with 0.66 points less poverty (2005–2024). https://qhawarina.pe/simuladores/impacto-macro/crecimiento-pobreza'
+                : 'En el Perú, un año con un punto más de crecimiento ha venido con 0,66 puntos menos de pobreza (2005–2024). https://qhawarina.pe/simuladores/impacto-macro/crecimiento-pobreza'}
             />
           </div>
         </div>
@@ -149,8 +152,8 @@ export default function CrecimientoPobreza() {
           >
             <h2 className="text-base font-bold text-stone-700">
               {isEn
-                ? 'Poverty impact (Δ percentage points)'
-                : 'Impacto en pobreza (Δ puntos porcentuales)'}
+                ? 'Change in poverty that usually comes with that growth (points)'
+                : 'Cambio en la pobreza que suele acompañar a ese crecimiento (puntos)'}
             </h2>
 
             <div className="flex items-baseline gap-3">
@@ -171,9 +174,9 @@ export default function CrecimientoPobreza() {
 
             <div className="grid grid-cols-3 gap-3 text-center">
               {[
-                { label: isEn ? 'Lower CI (90%)' : 'IC inferior (90%)', val: Math.min(ciLo, ciHi), bold: false },
-                { label: isEn ? 'Point estimate'  : 'Estimación puntual', val: impact, bold: true  },
-                { label: isEn ? 'Upper CI (90%)' : 'IC superior (90%)', val: Math.max(ciLo, ciHi), bold: false },
+                { label: isEn ? 'Could be as low as' : 'Podría ser tan bajo como', val: Math.min(ciLo, ciHi), bold: false },
+                { label: isEn ? 'Most likely'  : 'Lo más probable', val: impact, bold: true  },
+                { label: isEn ? 'Could be as high as' : 'Podría ser tan alto como', val: Math.max(ciLo, ciHi), bold: false },
               ].map(({ label, val, bold }) => (
                 <div
                   key={label}
@@ -209,8 +212,8 @@ export default function CrecimientoPobreza() {
               {isEn ? 'ΔPoverty' : 'ΔPobreza'} = {BETA_POV} × {gdp.toFixed(1)} = {fmtPP(impact)}
               {'  ·  '}
               {isEn
-                ? '90% CI uses prediction interval (widens when extrapolating)'
-                : 'IC 90% usa intervalo de predicción (se amplía al extrapolar)'}
+                ? 'Range: where the change fell in 9 of every 10 comparable years. It is a pattern of past years, not a law: other things move poverty too.'
+                : 'Rango: donde cayó el cambio en 9 de cada 10 años comparables. Es un patrón de años pasados, no una ley: la pobreza también se mueve por otras razones.'}
             </div>
           </div>
         </div>

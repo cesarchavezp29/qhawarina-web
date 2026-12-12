@@ -58,8 +58,8 @@ const SCATTER_DATA = [
 
 const X_RANGE   = Array.from({ length: 49 }, (_, i) => -1.5 + i * 0.25);
 const REG_LINE  = X_RANGE.map(x => ({ x, central: ALPHA_POV + BETA_POV * x }));
-const CI_UPPER  = X_RANGE.map(x => ({ x, upper: ALPHA_POV + BETA_POV * x + 1.645 * RMSE * Math.sqrt(1/N_OBS + Math.pow(x - X_MEAN, 2)/SXX) }));
-const CI_LOWER  = X_RANGE.map(x => ({ x, lower: ALPHA_POV + BETA_POV * x - 1.645 * RMSE * Math.sqrt(1/N_OBS + Math.pow(x - X_MEAN, 2)/SXX) }));
+const CI_UPPER  = X_RANGE.map(x => ({ x, upper: ALPHA_POV + BETA_POV * x + 1.645 * RMSE * Math.sqrt(1 + 1/N_OBS + Math.pow(x - X_MEAN, 2)/SXX) }));
+const CI_LOWER  = X_RANGE.map(x => ({ x, lower: ALPHA_POV + BETA_POV * x - 1.645 * RMSE * Math.sqrt(1 + 1/N_OBS + Math.pow(x - X_MEAN, 2)/SXX) }));
 
 type Tab = 'macro' | 'mw' | 'escenarios';
 
@@ -215,8 +215,9 @@ function PaperDownload({ href, title, subtitle }: { href: string; title: string;
 // ══════════════════════════════════════════════════════════════════════════════
 function SimPobreza({ isEn }: { isEn: boolean }) {
   const [gdp, setGdp] = useState(3.0);
-  const impact    = BETA_POV * gdp;
-  const sePred    = RMSE * Math.sqrt(1/N_OBS + Math.pow(gdp - X_MEAN, 2) / SXX);
+  // with the intercept, and a range for one year (see impacto-macro/crecimiento-pobreza)
+  const impact    = ALPHA_POV + BETA_POV * gdp;
+  const sePred    = RMSE * Math.sqrt(1 + 1/N_OBS + Math.pow(gdp - X_MEAN, 2) / SXX);
   const ciLo      = impact - 1.645 * sePred;
   const ciHi      = impact + 1.645 * sePred;
   const outOfSample = gdp < X_MIN_OBS || gdp > X_MAX_OBS;
@@ -892,10 +893,10 @@ function TabEscenarios({ isEn }: { isEn: boolean }) {
 
   const povPoint = BETA_POV * gdp;
   const povLo = isRatePreset
-    ? Math.min(BETA_POV * gdpCiLo, BETA_POV * gdpCiHi)
+    ? Math.min(CI90_POV_LO * gdpCiLo, CI90_POV_LO * gdpCiHi, CI90_POV_HI * gdpCiLo, CI90_POV_HI * gdpCiHi)
     : Math.min(CI90_POV_LO * gdp, CI90_POV_HI * gdp);
   const povHi = isRatePreset
-    ? Math.max(BETA_POV * gdpCiLo, BETA_POV * gdpCiHi)
+    ? Math.max(CI90_POV_LO * gdpCiLo, CI90_POV_LO * gdpCiHi, CI90_POV_HI * gdpCiLo, CI90_POV_HI * gdpCiHi)
     : Math.max(CI90_POV_LO * gdp, CI90_POV_HI * gdp);
 
   const fmt    = (v: number, dp = 2) => `${v >= 0 ? '+' : ''}${v.toFixed(dp)}`;

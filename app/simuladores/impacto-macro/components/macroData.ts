@@ -12,7 +12,7 @@ export const CARD_BORDER = 'rgba(120,113,108,0.18)';
 // FX→CPI:      LP OLS h=1 HAC, significant
 
 export const BETA_POV    = -0.656;   // pp poverty per 1pp GDP growth
-export const ALPHA_POV   =  0.888;   // intercept (regression line rendering only)
+export const ALPHA_POV   =  0.888;   // intercept: the change in poverty in a year without growth
 export const BETA_RATE   = -0.195;   // pp GDP per 100bp rate hike (Cholesky VAR)
 export const CI_RATE_LO  = -0.698;   // 90% bootstrap CI low (includes zero)
 export const CI_RATE_HI  =  0.271;   // 90% bootstrap CI high (includes zero)
@@ -60,10 +60,10 @@ export const REG_LINE = X_RANGE.map(x => ({
 
 export const PI_UPPER = X_RANGE.map(x => ({
   x,
-  upper: ALPHA_POV + BETA_POV * x + 1.645 * RMSE * Math.sqrt(1 / N_OBS + Math.pow(x - X_MEAN, 2) / SXX),
+  upper: ALPHA_POV + BETA_POV * x + 1.645 * RMSE * Math.sqrt(1 + 1 / N_OBS + Math.pow(x - X_MEAN, 2) / SXX),
 }));
 
 export const PI_LOWER = X_RANGE.map(x => ({
   x,
-  lower: ALPHA_POV + BETA_POV * x - 1.645 * RMSE * Math.sqrt(1 / N_OBS + Math.pow(x - X_MEAN, 2) / SXX),
+  lower: ALPHA_POV + BETA_POV * x - 1.645 * RMSE * Math.sqrt(1 + 1 / N_OBS + Math.pow(x - X_MEAN, 2) / SXX),
 }));
