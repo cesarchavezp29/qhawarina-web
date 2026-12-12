@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 export const metadata: Metadata = {
-  title: 'FX Market & BCRP Interventions | Qhawarina',
-  description: 'PEN/USD exchange rate, BCRP spot interventions and FX swaps, reference rate, BVL and sovereign bonds since 2020. / Tipo de cambio e intervenciones del BCRP desde 2020.',
+  title: 'Dólar, Banco Central, tasas y Bolsa de Lima | Qhawarina',
+  description: 'El dólar día a día, las compras y ventas de dólares del Banco Central, la tasa de referencia, los bonos del Estado y la Bolsa de Lima. / The dollar, Central Bank purchases, rates, bonds and the Lima exchange.',
   openGraph: {
     images: [{ url: '/og-mercado-cambiario.png', width: 1200, height: 630 }],
   },
