@@ -25,6 +25,19 @@ const nextConfig = {
       { source: '/estadisticas/inflacion/metodologia', destination: '/metodologia#inflacion', permanent: false },
       // the old reports page mixed suspended indices with superseded estimates; the statistics hub is the live summary
       { source: '/reportes', destination: '/estadisticas', permanent: false },
+      // night lights: one page with four compartments
+      { source: '/observatorio/luces-nocturnas/mapa', destination: '/observatorio/luces-nocturnas#donde', permanent: false },
+      { source: '/observatorio/luces-nocturnas/tendencias', destination: '/observatorio/luces-nocturnas#cambio', permanent: false },
+      { source: '/observatorio/luces-nocturnas/brechas', destination: '/observatorio/luces-nocturnas#donde', permanent: false },
+      { source: '/observatorio/luces-nocturnas/nowcasting', destination: '/observatorio/luces-nocturnas#sirve', permanent: false },
+      { source: '/observatorio/luces-nocturnas/metodologia', destination: '/observatorio/luces-nocturnas#sirve', permanent: false },
+      // macro simulators: one page with three compartments
+      { source: '/simuladores/impacto-macro', destination: '/simuladores', permanent: false },
+      { source: '/simuladores/impacto-macro/crecimiento-pobreza', destination: '/simuladores#crecimiento', permanent: false },
+      { source: '/simuladores/impacto-macro/politica-monetaria', destination: '/simuladores#tasa', permanent: false },
+      { source: '/simuladores/impacto-macro/tipo-cambio', destination: '/simuladores#dolar', permanent: false },
+      { source: '/simuladores/impacto-macro/:path*', destination: '/simuladores', permanent: false },
+      { source: '/escenarios', destination: '/simuladores', permanent: false },
       // one list of notes: /publicaciones. The notes themselves keep their /columnas/<slug> addresses
       { source: '/columnas', destination: '/publicaciones', permanent: false },
       // minimum wage: one page with three compartments; the old pages carried figures since withdrawn

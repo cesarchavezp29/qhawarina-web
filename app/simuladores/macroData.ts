@@ -67,3 +67,7 @@ export const PI_LOWER = X_RANGE.map(x => ({
   x,
   lower: ALPHA_POV + BETA_POV * x - 1.645 * RMSE * Math.sqrt(1 + 1 / N_OBS + Math.pow(x - X_MEAN, 2) / SXX),
 }));
+
+// ── Central estimate of the change in GDP growth, in points, in each of the eight quarters after a rise of one
+//    point in the policy rate (Cholesky VAR). No interval per quarter is available on the site.
+export const RATE_PATH = [-0.055, -0.194, -0.195, -0.172, -0.138, -0.104, -0.076, -0.054];
