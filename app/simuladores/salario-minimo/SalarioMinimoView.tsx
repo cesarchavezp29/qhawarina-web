@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { num } from '../../lib/fmt';
+import { LiveChart } from '../../components/home/HomeLive';
 
 /* Data: scripts/build_minimum_wage.py in the data repository.
    research = estimates of the study "Missing Mass and Minimum Wages" (frozen copy, changes only with a new version).
@@ -12,12 +13,14 @@ interface Est { below: number; above: number; below_ci: [number, number]; above_
 interface Ev { id: string; year: number; old: number; new: number; pre: number; post: number; zone_below: [number, number]; zone_above: [number, number];
   est: Record<'static' | 'trend' | 'factor', Est>; bins: { edges: number[]; width: number; pre: number[]; post: number[] } }
 interface Block { workers: number; n: number; below: number; at: number; median: number; floor_over_median: number; between: number[] }
-interface Dep extends Block { name: string; formal_share: number; below_margin: number }
+interface Dep extends Block { name: string; formal_share: number; below_margin: number; cdf: number[] }
+interface Q { quarter: string; below: Record<string, number>; below_margin: Record<string, number>; zone_above: number; zone_above_margin: number; under_new_floor: boolean; below_floor_informal_share: number | null }
+interface Epen { metadata: { last_quarter: string; first_quarter_under_floor: string; zone_above: [number, number] }; quarters: Q[] }
 interface Quarter { quarter: string; post: boolean; above: number; above_ci: [number, number] }
 interface Data {
   metadata: { survey_year: number; floor: number; floor_since: string; announced: { floor: number; when: string; when_en: string } };
   floors: { floor: number; since: string }[];
-  today: { steps: number[]; groups: Record<GroupKey, Block>; departments: Dep[]; below_informal_share: number; informal_share: number; weekly4: { below: number; between: number[] } };
+  today: { steps: number[]; cdf_steps: number[]; cdf_all: number[]; groups: Record<GroupKey, Block>; departments: Dep[]; below_informal_share: number; informal_share: number; weekly4: { below: number; between: number[] } };
   research: { events: Ev[]; quarters_2025: Quarter[] };
 }
 type Tab = 'aumentos' | 'salarios' | 'explorar';
@@ -44,7 +47,7 @@ const px = (lon: number) => ((lon - LON0) / (LON1 - LON0)) * MAP_W, py = (lat: n
 const NICE: Record<string, string> = { ANCASH: 'Áncash', APURIMAC: 'Apurímac', HUANUCO: 'Huánuco', JUNIN: 'Junín', 'SAN MARTIN': 'San Martín', 'LA LIBERTAD': 'La Libertad', 'MADRE DE DIOS': 'Madre de Dios' };
 const nice = (n: string) => NICE[n] ?? n.charAt(0) + n.slice(1).toLowerCase();
 
-export default function SalarioMinimoView({ data, en }: { data: Data; en: boolean }) {
+export default function SalarioMinimoView({ data, epen, en }: { data: Data; epen: Epen; en: boolean }) {
   const { metadata: M, today: T, research: R } = data;
   const [tab, setTab] = useState<Tab>('aumentos');
   /* each compartment has its own address (#aumentos, #salarios, #explorar), also when the hash changes on the open page */
@@ -97,6 +100,27 @@ export default function SalarioMinimoView({ data, en }: { data: Data; en: boolea
   const depMax = Math.max(...T.departments.map(d => d[ind]));
   const shownDep = byDep[hover ?? picked];
   const curDep = byDep[picked];
+
+  /* quarterly survey: the same share quarter by quarter, and the zone just above the floor in force */
+  const F = String(M.floor);
+  const qRows = epen.quarters;
+  const qLast = qRows[qRows.length - 1];
+  const qPoints = useMemo(() => qRows.map(q => ({ d: q.quarter, v: q.below[F] })), [qRows, F]);
+  const qName = (q: string) => en ? `quarter ${q.slice(-1)} of ${q.slice(0, 4)}` : `trimestre ${q.slice(-1)} de ${q.slice(0, 4)}`;
+  const follow = qRows.slice(-8);
+  const fmax = Math.max(...follow.map(q => q.zone_above + q.zone_above_margin), 1);
+  const anyUnder = qRows.some(q => q.under_new_floor);
+  /* two departments, whole distribution */
+  const [depA, setDepA] = useState('LIMA');
+  const [depB, setDepB] = useState('CAJAMARCA');
+  const [cx, setCx] = useState<number | null>(null);
+  const CW = 820, CH = 320, CL = 44, CR = 12, CT = 20, CB = 34;
+  const cs = T.cdf_steps;
+  const cX = (v: number) => CL + ((v - cs[0]) / (cs[cs.length - 1] - cs[0])) * (CW - CL - CR);
+  const cY = (v: number) => CH - CB - (v / 100) * (CH - CT - CB);
+  const cPath = (vals: number[]) => vals.map((v, i) => `${i ? 'L' : 'M'}${cX(cs[i]).toFixed(1)},${cY(v).toFixed(1)}`).join('');
+  const dA = byDep[depA], dB = byDep[depB];
+  const ci = cx ?? cs.findIndex(v => v >= M.floor);
 
   /* ── 3. another amount ── */
   const [k, setK] = useState(Math.max(0, T.steps.indexOf(M.announced.floor)));
@@ -233,6 +257,24 @@ export default function SalarioMinimoView({ data, en }: { data: Data; en: boolea
           </section>
         )}
 
+        {tab === 'aumentos' && (
+          <section className="mt-12 max-w-3xl">
+            <h3 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.5rem' }}>{en ? `The rise of ${month(M.floor_since)}: ${anyUnder ? 'the first figures' : 'no figures yet'}` : `El aumento de ${month(M.floor_since)}: ${anyUnder ? 'las primeras cifras' : 'todavía sin cifras'}`}</h3>
+            <p className="text-[15px] mb-4" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+              {anyUnder
+                ? (en ? `Share of employees earning from ${soles(epen.metadata.zone_above[0])} to under ${soles(epen.metadata.zone_above[1])}, quarter by quarter. Terracotta: quarters under the new minimum. It is a first look, not yet a result of the study.` : `Proporción de asalariados que gana entre ${soles(epen.metadata.zone_above[0])} y menos de ${soles(epen.metadata.zone_above[1])}, trimestre a trimestre. Terracota: trimestres con el nuevo mínimo. Es una primera mirada, todavía no un resultado del estudio.`)
+                : (en ? `The first whole quarter under ${soles(M.floor)} is the ${qName(epen.metadata.first_quarter_under_floor)}, which INEI has not published yet. This is the starting point: in the ${qName(qLast.quarter)}, ${num(en, qLast.zone_above, 1)}% of employees earned from ${soles(epen.metadata.zone_above[0])} to under ${soles(epen.metadata.zone_above[1])}. If this rise looks like the earlier ones, that share will go up. The chart updates by itself when the new quarter comes out.` : `El primer trimestre completo con ${soles(M.floor)} es el ${qName(epen.metadata.first_quarter_under_floor)}, que el INEI todavía no publica. Este es el punto de partida: en el ${qName(qLast.quarter)}, ${num(en, qLast.zone_above, 1)}% de los asalariados ganaba entre ${soles(epen.metadata.zone_above[0])} y menos de ${soles(epen.metadata.zone_above[1])}. Si este aumento se parece a los anteriores, esa proporción subirá. El gráfico se actualiza solo cuando salga el nuevo trimestre.`)}
+            </p>
+            {follow.map(q => (
+              <div key={q.quarter} className="grid grid-cols-[92px,1fr] items-center gap-3 py-[5px]">
+                <span className="text-[14px]">{en ? 'Q' : 'T'}{q.quarter.slice(-1)} {q.quarter.slice(0, 4)}</span>
+                <span className="flex items-center gap-2"><span className="h-4 rounded-r" style={{ width: `${(q.zone_above / fmax) * 70}%`, background: q.under_new_floor ? TERRA : GREY }} /><span className="text-[14px] tabular-nums font-bold">{num(en, q.zone_above, 1)}%</span><span className="text-[13px]" style={{ color: SOFT }}>±{num(en, q.zone_above_margin, 1)}</span></span>
+              </div>
+            ))}
+            <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'Quarterly employment survey (EPEN), all employees. The figure after ± is the margin of error.' : 'Encuesta trimestral de empleo (EPEN), todos los asalariados. La cifra después de ± es el margen de error.'}</p>
+          </section>
+        )}
+
         {tab === 'salarios' && (
           <section>
             <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.8rem' }}>
@@ -259,6 +301,16 @@ export default function SalarioMinimoView({ data, en }: { data: Data; en: boolea
               ))}
             </div>
             <p className="text-[14px] mb-8" style={{ color: SOFT }}>{en ? `${people(G.workers)} employees in this group. Pay converted to a month, main job.` : `${people(G.workers)} asalariados en este grupo. Pago llevado a un mes, ocupación principal.`}</p>
+
+            <div className="mb-10">
+              <h3 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.5rem' }}>{en ? `Quarter by quarter: ${num(en, qLast.below[F], 1)}% in the ${qName(qLast.quarter)}` : `Trimestre a trimestre: ${num(en, qLast.below[F], 1)}% en el ${qName(qLast.quarter)}`}</h3>
+              <p className="text-[15px] mb-3 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+                {en
+                  ? `Share of employees earning less than ${soles(M.floor)}, from the quarterly employment survey (EPEN), with a margin of ${num(en, qLast.below_margin[F], 1)} points either way. This survey gives somewhat lower figures than the annual one used on the rest of this page (about three points lower in 2025): they interview different samples and ask about pay in slightly different ways.`
+                  : `Proporción de asalariados que gana menos de ${soles(M.floor)}, según la encuesta trimestral de empleo (EPEN), con un margen de ${num(en, qLast.below_margin[F], 1)} puntos hacia arriba o hacia abajo. Esta encuesta da cifras algo menores que la anual usada en el resto de la página (unos tres puntos menos en 2025): entrevistan muestras distintas y preguntan por el pago de forma algo diferente.`}
+              </p>
+              <LiveChart id="mw-epen" points={qPoints} en={en} dec={1} suf="%" height={280} color={INK} ranges={false} />
+            </div>
 
             <div className="mb-10 max-w-3xl">
               <h3 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.5rem' }}>{en ? `Eight of every ten who earned less than ${soles(M.floor)} were informal` : `Ocho de cada diez que ganaban menos de ${soles(M.floor)} eran informales`}</h3>
@@ -320,6 +372,39 @@ export default function SalarioMinimoView({ data, en }: { data: Data; en: boolea
                 <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'All employees. A high figure describes local wages; it is not a forecast of job losses. In small departments the survey interviews few people and the figure is rough.' : 'Todos los asalariados. Una cifra alta describe los salarios del lugar; no es un pronóstico de pérdida de empleo. En departamentos pequeños la encuesta entrevista a poca gente y la cifra es gruesa.'}</p>
               </div>
             </div>
+          </section>
+        )}
+
+        {tab === 'salarios' && dA && dB && (
+          <section className="mt-12">
+            <h3 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.5rem' }}>{en ? 'Compare two departments' : 'Compara dos departamentos'}</h3>
+            <p className="text-[15px] mb-3 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>{en ? 'Each line says what share of employees earns less than each amount. The higher the line, the lower the wages.' : 'Cada línea dice qué proporción de los asalariados gana menos de cada monto. Cuanto más arriba va la línea, más bajos son los salarios.'}</p>
+            <div className="flex flex-wrap items-center gap-3 mb-3 text-[15px]">
+              <span className="inline-block w-4 h-1 rounded" style={{ background: INK }} />
+              <select value={depA} onChange={e => setDepA(e.target.value)} aria-label={en ? 'First department' : 'Primer departamento'} className="px-3 py-1.5 rounded-lg bg-white" style={{ border: `1px solid ${RULE}` }}>
+                {[...T.departments].sort((a, b) => nice(a.name).localeCompare(nice(b.name), 'es')).map(d => <option key={d.name} value={d.name}>{nice(d.name)}</option>)}
+              </select>
+              <span className="inline-block w-4 h-1 rounded ml-3" style={{ background: TERRA }} />
+              <select value={depB} onChange={e => setDepB(e.target.value)} aria-label={en ? 'Second department' : 'Segundo departamento'} className="px-3 py-1.5 rounded-lg bg-white" style={{ border: `1px solid ${RULE}` }}>
+                {[...T.departments].sort((a, b) => nice(a.name).localeCompare(nice(b.name), 'es')).map(d => <option key={d.name} value={d.name}>{nice(d.name)}</option>)}
+              </select>
+            </div>
+            <p className="text-[16px] mb-1" style={{ minHeight: 24 }}>
+              {en ? <>Less than <b>{soles(cs[ci])}</b>: {nice(dA.name)} <b>{num(en, dA.cdf[ci], 0)}%</b>, {nice(dB.name)} <b style={{ color: TERRA }}>{num(en, dB.cdf[ci], 0)}%</b></>
+                : <>Menos de <b>{soles(cs[ci])}</b>: {nice(dA.name)} <b>{num(en, dA.cdf[ci], 0)}%</b>, {nice(dB.name)} <b style={{ color: TERRA }}>{num(en, dB.cdf[ci], 0)}%</b></>}
+            </p>
+            <svg viewBox={`0 0 ${CW} ${CH}`} className="w-full h-auto" style={{ maxWidth: CW }} role="img" aria-label={en ? 'Share earning less than each amount, two departments' : 'Proporción que gana menos de cada monto, dos departamentos'}
+              onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); const v = cs[0] + ((((e.clientX - r.left) / r.width) * CW - CL) / (CW - CL - CR)) * (cs[cs.length - 1] - cs[0]); const i = Math.round((v - cs[0]) / (cs[1] - cs[0])); setCx(i >= 0 && i < cs.length ? i : null); }} onMouseLeave={() => setCx(null)}>
+              <text x={CL} y={12} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.8">qhawarina.pe</text>
+              {[0, 25, 50, 75, 100].map(g => <g key={g}><line x1={CL} x2={CW - CR} y1={cY(g)} y2={cY(g)} stroke={INK} strokeOpacity={g === 0 ? 0.45 : 0.1} /><text x={CL - 6} y={cY(g) + 4} fontSize="12" fill={SOFT} textAnchor="end">{g}%</text></g>)}
+              {cs.filter(v => v % 500 === 0).map(v => <text key={v} x={cX(v)} y={CH - 12} fontSize="12" fill={SOFT} textAnchor={v === cs[cs.length - 1] ? 'end' : 'middle'}>{num(en, v, 0)}</text>)}
+              <line x1={cX(M.floor)} x2={cX(M.floor)} y1={CT} y2={CH - CB} stroke={INK} strokeDasharray="4 3" strokeOpacity="0.6" />
+              <text x={cX(M.floor) + 5} y={CT + 10} fontSize="12" fill={INK}>{en ? 'Minimum' : 'Mínimo'}: {soles(M.floor)}</text>
+              <path d={cPath(dA.cdf)} fill="none" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+              <path d={cPath(dB.cdf)} fill="none" stroke={TERRA} strokeWidth="3" strokeLinejoin="round" />
+              {cx != null && <><line x1={cX(cs[ci])} x2={cX(cs[ci])} y1={CT} y2={CH - CB} stroke={INK} strokeOpacity="0.35" strokeDasharray="3 3" /><circle cx={cX(cs[ci])} cy={cY(dA.cdf[ci])} r="5" fill={INK} stroke="#FAF8F4" strokeWidth="2" /><circle cx={cX(cs[ci])} cy={cY(dB.cdf[ci])} r="5" fill={TERRA} stroke="#FAF8F4" strokeWidth="2" /></>}
+            </svg>
+            <p className="text-[13px] mt-1" style={{ color: SOFT }}>{en ? `Monthly wage in soles, all employees, ${M.survey_year} household survey. Move over the chart to read another amount.` : `Salario mensual en soles, todos los asalariados, encuesta de hogares de ${M.survey_year}. Pasa por el gráfico para leer otro monto.`}</p>
           </section>
         )}
 
