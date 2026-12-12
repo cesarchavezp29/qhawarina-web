@@ -228,7 +228,7 @@ const DATA_SECTIONS: DataSection[] = [
   },
   {
     "id": "clima",
-    "title": "Clima y salud",
+    "title": "Clima, salud y satélite",
     "icon": "🌊",
     "badgeStyle": {
       "background": "#E6EEF5",
@@ -249,6 +249,13 @@ const DATA_SECTIONS: DataSection[] = [
         "file": "dengue_map.json",
         "format": "JSON",
         "rows": "Semanal"
+      },
+      {
+        "name": "Luces nocturnas por departamento",
+        "description": "Luz nocturna medida por satélite en cada departamento, mes a mes desde 2012, con su promedio de doce meses. NASA.",
+        "file": "ntl_departments.json",
+        "format": "JSON",
+        "rows": "Mensual"
       }
     ]
   }
