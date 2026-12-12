@@ -13,6 +13,7 @@ import {
 import { CHART_COLORS, CHART_DEFAULTS, tooltipContentStyle, axisTickStyle } from '../../lib/chartTheme';
 // Official poverty rate of every year, as published by INEI (it is the series the households page shows).
 import households from '../../../public/assets/data/peru_households.json';
+import departments from '../../../public/assets/data/peru_departments.json';
 
 const WATERMARK = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ctext transform='rotate(-45 150 150)' x='20' y='160' font-family='sans-serif' font-size='28' font-weight='700' letter-spacing='4' fill='%232D3142' opacity='0.018'%3EQHAWARINA%3C/text%3E%3C/svg%3E")`;
 
@@ -168,6 +169,14 @@ export default function PobrezaPage() {
   const _ti = (_H.years as number[]).indexOf(data.metadata.target_year);
   const officialTarget: number | null = _ti >= 0 ? _H.poverty[_ti] : null;
   const officialPrev: number | null = _ti > 0 ? _H.poverty[_ti - 1] : null;
+  const _D = departments as any;
+  const deptYear: number = _D.metadata.year;
+  const _nice: Record<string, string> = { ANCASH: 'Áncash', APURIMAC: 'Apurímac', HUANUCO: 'Huánuco', JUNIN: 'Junín', 'SAN MARTIN': 'San Martín', 'LA LIBERTAD': 'La Libertad', 'MADRE DE DIOS': 'Madre de Dios' };
+  const deptBars: { name: string; label: string; value: number }[] = (_D.departments as any[])
+    .filter(d => d.values.poverty != null)
+    .map(d => ({ name: d.name as string, label: _nice[d.name] ?? (d.name.charAt(0) + d.name.slice(1).toLowerCase()), value: d.values.poverty as number }))
+    .sort((x, y) => y.value - x.value);
+  const deptMax = Math.max(...deptBars.map(d => d.value), 1);
   const changePP    = official2024 != null ? nat.poverty_rate - official2024 : null;
   const changeColor = changePP == null ? '#8D99AE' : changePP < 0 ? '#2A9D8F' : changePP > 0 ? '#9B2226' : '#8D99AE';
   const ciHalf      = ((nat.upper_bound - nat.lower_bound) / 2).toFixed(1);
@@ -267,39 +276,17 @@ export default function PobrezaPage() {
             )}
           </div>
 
-          {/* Extreme departments */}
-          {extremeDepts && (
+          {/* Highest and lowest department, from the same survey as the bars below */}
+          {deptBars.length > 1 && (
             <div className="flex flex-col gap-3">
-              <div className="rounded-xl p-4 flex-1"
-                style={{ background: '#FFFCF7', border: '1px solid #E8E4DF' }}>
-                <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: '#8D99AE' }}>
-                  {isEn ? 'Highest poverty' : 'Mayor pobreza'}
-                </p>
-                <p className="text-base font-semibold" style={{ color: '#1a1a1a' }}>
-                  {deptName(extremeDepts.highest.code, extremeDepts.highest.name)}
-                </p>
-                <p className="text-2xl font-bold" style={{ color: '#9B2226' }}>
-                  {extremeDepts.highest.poverty_rate_2025_proyeccion.toFixed(1)}%
-                </p>
-                <p className="text-xs mt-0.5" style={{ color: extremeDepts.highest.change_pp > 0 ? '#9B2226' : '#2A9D8F' }}>
-                  {extremeDepts.highest.change_pp > 0 ? '+' : ''}{extremeDepts.highest.change_pp.toFixed(1)} pp vs 2024
-                </p>
-              </div>
-              <div className="rounded-xl p-4 flex-1"
-                style={{ background: '#FFFCF7', border: '1px solid #E8E4DF' }}>
-                <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: '#8D99AE' }}>
-                  {isEn ? 'Lowest poverty' : 'Menor pobreza'}
-                </p>
-                <p className="text-base font-semibold" style={{ color: '#1a1a1a' }}>
-                  {deptName(extremeDepts.lowest.code, extremeDepts.lowest.name)}
-                </p>
-                <p className="text-2xl font-bold" style={{ color: '#2A9D8F' }}>
-                  {extremeDepts.lowest.poverty_rate_2025_proyeccion.toFixed(1)}%
-                </p>
-                <p className="text-xs mt-0.5" style={{ color: extremeDepts.lowest.change_pp > 0 ? '#9B2226' : '#2A9D8F' }}>
-                  {extremeDepts.lowest.change_pp > 0 ? '+' : ''}{extremeDepts.lowest.change_pp.toFixed(1)} pp vs 2024
-                </p>
-              </div>
+              {[{ d: deptBars[0], es: 'Mayor pobreza', en: 'Highest poverty' }, { d: deptBars[deptBars.length - 1], es: 'Menor pobreza', en: 'Lowest poverty' }].map(x => (
+                <div key={x.es} className="rounded-xl p-4 flex-1" style={{ background: '#FFFDFA', border: '1px solid #E4DED5' }}>
+                  <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: '#5F605B' }}>{isEn ? x.en : x.es} · {deptYear}</p>
+                  <p className="text-base font-semibold" style={{ color: '#2D3142' }}>{x.d.label}</p>
+                  <p className="text-2xl font-bold" style={{ color: '#2D3142' }}>{x.d.value.toFixed(1).replace('.', isEn ? '.' : ',')}%</p>
+                  <p className="text-xs mt-0.5" style={{ color: '#5F605B' }}>INEI, ENAHO {deptYear}</p>
+                </div>
+              ))}
             </div>
           )}
         </div>
@@ -351,75 +338,42 @@ export default function PobrezaPage() {
           </p>
         </div>
 
-        {/* ── Department table ─────────────────────────────────────────────── */}
-        <div className="rounded-xl overflow-hidden mb-6" style={{ border: '1px solid #E8E4DF' }}>
-          <div className="p-5" style={{ borderBottom: '1px solid #E8E4DF', background: '#FFFCF7' }}>
-            <h2 className="text-base font-semibold" style={{ color: '#1a1a1a' }}>
-              {isEn ? 'Poverty by Department' : 'Pobreza por Departamento'}
-            </h2>
-            <p className="text-xs mt-0.5" style={{ color: '#8D99AE' }}>
-              {isEn ? 'Click column headers to sort.' : 'Haz clic en las cabeceras para ordenar.'}
-            </p>
+        {/* ── Departments: bars, not a table. The table is a download. ───────── */}
+        <div className="rounded-xl p-6 mb-6" style={{ background: '#FFFDFA', border: '1px solid #E4DED5' }}>
+          <h2 className="text-xl font-semibold mb-1" style={{ color: '#2D3142' }}>
+            {isEn ? `Poverty by department, ${deptYear}` : `Pobreza por departamento, ${deptYear}`}
+          </h2>
+          <p className="text-sm mb-4" style={{ color: '#5F605B' }}>
+            {isEn ? 'Share of people living in poverty. The dark line marks the country as a whole.' : 'Porcentaje de personas en situación de pobreza. La línea oscura marca el país en su conjunto.'}
+          </p>
+          <div className="relative">
+            {deptBars.map(d => (
+              <Link key={d.name} href="/estadisticas/departamentos" className="grid grid-cols-[8.5rem,1fr,3.5rem] items-center gap-3 py-1 text-sm hover:bg-[#FBF6EE]" title={isEn ? 'See the profile of this department' : 'Ver el perfil del departamento'}>
+                <span className="truncate" style={{ color: '#2D3142' }}>{d.label}</span>
+                <span className="relative h-4">
+                  <span className="absolute left-0 top-0 bottom-0 rounded-r" style={{ width: `${(d.value / deptMax) * 100}%`, background: '#C9897A' }} />
+                  {officialTarget != null && <span className="absolute top-[-2px] bottom-[-2px] w-[2px]" style={{ left: `${(officialTarget / deptMax) * 100}%`, background: '#2D3142' }} />}
+                </span>
+                <span className="text-right tabular-nums font-semibold" style={{ color: '#2D3142' }}>{d.value.toFixed(1).replace('.', isEn ? '.' : ',')}%</span>
+              </Link>
+            ))}
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-xs uppercase tracking-wide"
-                  style={{ borderBottom: `1px solid ${CHART_DEFAULTS.gridStroke}`, background: '#FAF8F4', color: '#8D99AE' }}>
-                  {([
-                    ['name',                         isEn ? 'Department'   : 'Departamento'],
-                    ['poverty_rate_2024',             isEn ? '2024 (INEI)'  : '2024 (INEI)'],
-                    ['poverty_rate_2025_proyeccion',  'Nowcast 2025'],
-                    ['change_pp',                    isEn ? 'Change'        : 'Cambio'],
-                  ] as [SortKey, string][]).map(([k, label]) => (
-                    <th key={k}
-                      className="px-4 py-3 text-left cursor-pointer select-none hover:text-gray-700"
-                      onClick={() => handleSort(k)}>
-                      {label}
-                      <span className="ml-1" style={{ color: sortKey === k ? AMBER : '#d1d5db' }}>
-                        {sortIndicator(k)}
-                      </span>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {sortedDepts.map((dept, i) => (
-                  <tr key={dept.code}
-                    style={{ borderBottom: `1px solid ${CHART_DEFAULTS.gridStroke}`, background: i % 2 === 0 ? '#FFFCF7' : '#FAF8F4' }}>
-                    <td className="px-4 py-2.5 font-medium" style={{ color: '#1a1a1a' }}>{deptName(dept.code, dept.name)}</td>
-                    <td className="px-4 py-2.5" style={{ color: '#8D99AE' }}>
-                      {dept.poverty_rate_2024.toFixed(1)}%
-                    </td>
-                    <td className="px-4 py-2.5 font-semibold" style={{ color: AMBER }}>
-                      {dept.poverty_rate_2025_proyeccion.toFixed(1)}%
-                    </td>
-                    <td className="px-4 py-2.5 font-semibold"
-                      style={{ color: dept.change_pp < 0 ? '#2A9D8F' : dept.change_pp > 0 ? '#9B2226' : '#8D99AE' }}>
-                      {dept.change_pp > 0 ? '+' : ''}{dept.change_pp.toFixed(1)} pp
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <p className="text-sm mt-4" style={{ color: '#5F605B' }}>
+            {isEn
+              ? `Source: INEI, ENAHO ${deptYear}, calculated from the microdata. In small departments the margin of error is wide, so small differences between neighbours do not mean much. `
+              : `Fuente: INEI, ENAHO ${deptYear}, calculado sobre los microdatos. En los departamentos pequeños el margen de error es amplio, así que diferencias chicas entre vecinos no significan mucho. `}
+            <a href="/assets/data/peru_departments.json" download className="font-semibold underline underline-offset-4" style={{ color: '#A9432B' }}>{isEn ? 'Download the table' : 'Descargar la tabla'}</a>
+            {' · '}
+            <Link href="/estadisticas/departamentos" className="font-semibold underline underline-offset-4" style={{ color: '#A9432B' }}>{isEn ? 'Explore each department' : 'Explorar cada departamento'}</Link>
+          </p>
         </div>
 
-        {/* ── Backtest + model stats ─────────────────────────────────────────── */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-          {([
-            [isEn ? 'MAE' : 'MAE',   `${data.backtest_metrics.mae.toFixed(2)} pp`],
-            [isEn ? 'RMSE' : 'RMSE', `${data.backtest_metrics.rmse.toFixed(2)} pp`],
-            ['R²',                    data.backtest_metrics.r2.toFixed(2)],
-            [isEn ? 'Departments' : 'Departamentos', String(data.metadata.departments)],
-          ] as [string, string][]).map(([label, val]) => (
-            <div key={label} className="rounded-xl p-4 text-center"
-              style={{ background: '#FFFCF7', border: '1px solid #E8E4DF' }}>
-              <p className="text-xs uppercase tracking-wide mb-1" style={{ color: '#8D99AE' }}>{label}</p>
-              <p className="text-sm font-semibold" style={{ color: '#1a1a1a' }}>{val}</p>
-            </div>
-          ))}
-        </div>
+        {/* ── How the projection did, in plain words ─────────────────────────── */}
+        <p className="text-sm mb-6 px-1" style={{ color: '#5F605B' }}>
+          {isEn
+            ? `In earlier years Qhawarina's projection was off by ${data.backtest_metrics.mae.toFixed(1)} points on average. It is an estimate made from economic indicators before the survey comes out, not a measurement.`
+            : `En años anteriores la proyección de Qhawarina se equivocó en ${data.backtest_metrics.mae.toFixed(1).replace('.', ',')} puntos en promedio. Es una estimación hecha con indicadores económicos antes de que salga la encuesta, no una medición.`}
+        </p>
 
         {/* ── Methodology (collapsible) ──────────────────────────────────────── */}
         <div className="rounded-xl overflow-hidden mb-8" style={{ border: '1px solid #E8E4DF' }}>
