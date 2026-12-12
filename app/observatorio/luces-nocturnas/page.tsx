@@ -101,8 +101,8 @@ export default function LucesNocturasPage() {
         </h1>
         <p className="text-stone-500 max-w-2xl text-lg">
           {isEn
-            ? 'Satellites photograph the Earth every night. Artificial lights reveal where economic activity exists before any official statistics.'
-            : 'Los satélites fotografían la Tierra cada noche. Las luces artificiales revelan dónde hay actividad económica antes que cualquier estadística oficial.'
+            ? 'Satellites photograph the Earth every night. The lights show where there are cities, roads and mines, and how that has changed. They do not measure how much an economy grows from one year to the next.'
+            : 'Los satélites fotografían la Tierra cada noche. Las luces muestran dónde hay ciudades, carreteras y minas, y cómo ha cambiado eso. No miden cuánto crece una economía de un año a otro.'
           }
         </p>
 
@@ -171,7 +171,7 @@ export default function LucesNocturasPage() {
       <FadeSection className="space-y-5">
         <div>
           <h2 className="text-xl font-bold text-stone-900">
-            {isEn ? '32 years of growth' : '32 años de crecimiento'}
+            {isEn ? 'Three decades of change in night lights' : 'Tres décadas de cambios en la luz nocturna'}
           </h2>
           <p className="text-sm text-stone-500 mt-1">
             {isEn

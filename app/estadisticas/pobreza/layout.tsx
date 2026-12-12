@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import PobrezaSectionNav from './components/SectionNav';
 
 export const metadata: Metadata = {
-  title: 'Poverty / Pobreza — Annual Nowcast | Qhawarina',
-  description: 'Annual poverty nowcast for Peru by department using Gradient Boosting and nighttime light data. / Nowcast anual de pobreza monetaria por departamento con GBR y datos NTL.',
+  title: 'Pobreza en el Perú: cifras oficiales y estimación del año | Qhawarina',
+  description: 'La pobreza en el Perú desde 2004, por departamento y por distrito, con la cifra oficial del INEI y la estimación de Qhawarina para el año en curso. / Poverty in Peru since 2004.',
   openGraph: {
     images: [{ url: '/og-pobreza.png', width: 1200, height: 630 }],
   },

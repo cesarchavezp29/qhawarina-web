@@ -124,7 +124,7 @@ export default function ActividadView({ data, en }: { data: Data; en: boolean })
                   </button>
                 );
               })}
-              <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? `Fixed order: from highest to lowest in ${label(lastP)}. Green: falls. Bars stop at ${num(en, max, 0)}%.` : `Orden fijo: de mayor a menor en ${label(lastP)}. Verde: caídas. Las barras se detienen en ${num(en, max, 0)}%.`}</p>
+              <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? `Fixed order: from highest to lowest in ${label(lastP)}. Green: falls.${order.some(d => Math.abs(d[key]?.[p] ?? 0) > max) ? ` Bars stop at ${num(en, max, 0)}%.` : ''}` : `Orden fijo: de mayor a menor en ${label(lastP)}. Verde: caídas.${order.some(d => Math.abs(d[key]?.[p] ?? 0) > max) ? ` Las barras se detienen en ${num(en, max, 0)}%.` : ''}`}</p>
             </div>
           </div>
         </section>
