@@ -115,7 +115,7 @@ export default function CrecimientoPobreza() {
               <input
                 type="number" step="0.1" value={gdp} min="-6" max="9"
                 onChange={e => setGdp(Number(e.target.value))}
-                className="flex-1 px-3 py-2 rounded-xl border text-center font-bold text-lg"
+                className="flex-1 min-w-0 px-3 py-2 rounded-xl border text-center font-bold text-lg"
                 style={{ borderColor: CARD_BORDER, background: CARD_BG }}
               />
               <span className="text-sm text-stone-400">%</span>
@@ -156,7 +156,7 @@ export default function CrecimientoPobreza() {
                 : 'Cambio en la pobreza que suele acompañar a ese crecimiento (puntos)'}
             </h2>
 
-            <div className="flex items-baseline gap-3">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span
                 className="text-5xl font-black"
                 style={{ color: impact > 0 ? '#dc2626' : TEAL }}

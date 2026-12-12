@@ -152,7 +152,7 @@ export default function PoliticaMonetaria() {
               <input
                 type="number" step="25" value={bp} min="-300" max="300"
                 onChange={e => setBp(Number(e.target.value))}
-                className="flex-1 px-3 py-2 rounded-xl border text-center font-bold text-lg"
+                className="flex-1 min-w-0 px-3 py-2 rounded-xl border text-center font-bold text-lg"
                 style={{ borderColor: CARD_BORDER, background: CARD_BG }}
               />
               <span className="text-sm text-stone-400">{isEn ? 'bps' : 'pb'}</span>
@@ -185,7 +185,7 @@ export default function PoliticaMonetaria() {
             <div className="text-xs font-bold text-amber-700 uppercase tracking-wide">
               {isEn ? 'Step 1: Rate → GDP' : 'Paso 1: Tasa → PBI'}
             </div>
-            <div className="flex items-baseline gap-3">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-3xl font-black" style={{ color: gdpPoint <= 0 ? '#dc2626' : TEAL }}>
                 {fmtPP(gdpPoint)}
               </span>
@@ -231,7 +231,7 @@ export default function PoliticaMonetaria() {
                 ? `GDP ${fmtPP(gdpPoint)} × β_poverty (−0.656) = poverty impact — Step 1 uncertainty propagates fully`
                 : `PBI ${fmtPP(gdpPoint)} × β_pobreza (−0.656) = impacto pobreza — incertidumbre del Paso 1 se propaga completa`}
             </p>
-            <div className="flex items-baseline gap-3">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-3xl font-black" style={{ color: povPoint >= 0 ? '#dc2626' : TEAL }}>
                 {fmtPP(povPoint)}
               </span>

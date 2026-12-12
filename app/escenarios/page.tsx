@@ -214,7 +214,7 @@ export default function EscenariosPage() {
             {isEn ? 'Poverty Impact' : 'Impacto en Pobreza'}
           </h2>
 
-          <div className="flex items-baseline gap-3">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span
               className="text-5xl font-black"
               style={{ color: povPoint > 0 ? '#dc2626' : TEAL }}
