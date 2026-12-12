@@ -208,7 +208,7 @@ export const DATA_SECTIONS: DataSection[] = [
       },
       {
         "name": "Lluvias por departamento",
-        "description": "Lluvia de cada mes por departamento y lo normal para ese mes (promedio 1991-2020), desde 2015. CHIRPS.",
+        "description": "Lluvia de cada mes por departamento y lo normal para ese mes (promedio 1991-2020), desde 2015. CHIRPS versión 3.",
         "file": "rainfall_departments.json",
         "format": "JSON",
         "csvFile": "lluvias_departamentos.csv",

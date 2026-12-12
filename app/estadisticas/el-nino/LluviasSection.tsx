@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { num } from '../../lib/fmt';
 
 /* Rainfall by department against its normal. Data: scripts/build_rainfall_departments.py in the data repository
-   (CHIRPS, satellite plus rain gauges; normal = 1991-2020 average of the same month). Where it barely rains in those
+   (CHIRPS version 3, satellite plus rain gauges; normal = 1991-2020 average of the same month). Where it barely rains in those
    months (normal under 10 mm a month: a few millimetres more or less would read as +50%) a percentage would be meaningless, so those departments are shown in grey with
    their millimetres. Within 15% of the normal counts as normal. */
 interface Dep { code: string; name: string; rain: (number | null)[]; normal: number[] }
@@ -43,7 +43,9 @@ export default function LluviasSection({ en }: { en: boolean }) {
       const idx = Array.from({ length: span }, (_, i) => n - 1 - i);
       const mm = idx.reduce((s, i) => s + (d.rain[i] ?? NaN), 0), norm = idx.reduce((s, i) => s + d.normal[i], 0);
       const dry = norm < 10 * span;
-      return { d, mm, norm, dry, pct: dry || !isFinite(mm) ? null : Math.round(100 * (mm / norm - 1)) };   // rounded as shown, so +15% reads as normal
+      // where it barely rains a percentage means little, but a downpour still counts: more than 10 mm a month above normal
+      const extra = dry && isFinite(mm) && mm - norm > 10 * span;
+      return { d, mm, norm, dry, extra, pct: dry || !isFinite(mm) ? null : Math.round(100 * (mm / norm - 1)) };   // rounded as shown, so +15% reads as normal
     });
   }, [data, span]);
   if (!data || !rows.length) return null;
@@ -54,7 +56,9 @@ export default function LluviasSection({ en }: { en: boolean }) {
   const first = data.months[data.months.length - span];
   const period = span === 1 ? month(last) : (en ? `${month(first)} to ${month(last)}` : `${month(first).replace(/ de \d+$/, '')} a ${month(last)}`);
   const ranked = rows.filter(r => r.pct != null).sort((a, b) => (b.pct as number) - (a.pct as number));
-  const wet = ranked.filter(r => (r.pct as number) > 15).length, dryN = ranked.filter(r => (r.pct as number) < -15).length;
+  const extras = rows.filter(r => r.extra);
+  const extraTxt = extras.map(r => `${nice(r.d.name)} (${num(en, r.mm, 0)} mm ${en ? 'against' : 'frente a'} ${num(en, r.norm, 0)})`).join(', ');
+  const wet = ranked.filter(r => (r.pct as number) > 15).length + extras.length, dryN = ranked.filter(r => (r.pct as number) < -15).length;
   const pmax = Math.max(...ranked.map(r => Math.abs(r.pct as number)), 20);
   const sgn = (v: number) => `${v < 0 ? '−' : '+'}${num(en, Math.abs(v), 0)}%`;
   const shown = by[hover ?? picked];
@@ -75,12 +79,19 @@ export default function LluviasSection({ en }: { en: boolean }) {
       <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>
         {wet + dryN === 0
           ? (en ? `Rain was close to normal everywhere in ${period}` : `La lluvia estuvo cerca de lo normal en todo el país en ${period}`)
+          : wet === 0
+          ? (en ? `Rain was below normal in ${dryN} ${dryN === 1 ? 'department' : 'departments'} and above in none (${period})` : `Llovió menos de lo normal en ${dryN} ${dryN === 1 ? 'departamento' : 'departamentos'} y en ninguno llovió más (${period})`)
+          : dryN === 0
+          ? (en ? `Rain was above normal in ${wet} ${wet === 1 ? 'department' : 'departments'} and below in none (${period})` : `Llovió más de lo normal en ${wet} ${wet === 1 ? 'departamento' : 'departamentos'} y en ninguno llovió menos (${period})`)
           : (en ? `Rain was above normal in ${wet} ${wet === 1 ? 'department' : 'departments'} and below in ${dryN} (${period})` : `Llovió más de lo normal en ${wet} ${wet === 1 ? 'departamento' : 'departamentos'} y menos en ${dryN} (${period})`)}
       </h2>
       <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
         {en
           ? 'Rain in each department against the average of the same months from 1991 to 2020. Within 15% either way counts as normal. Where it barely rains in these months, as on much of the coast outside summer, there is no percentage.'
           : 'La lluvia de cada departamento frente al promedio de los mismos meses entre 1991 y 2020. Hasta 15% por encima o por debajo cuenta como normal. Donde en estos meses casi no llueve, como en buena parte de la costa fuera del verano, no hay porcentaje.'}
+        {extras.length > 0 && (en
+          ? ` Where it barely rains it still counts as above normal when it rains more than 10 mm a month over the usual: ${extraTxt}.`
+          : ` Donde casi no llueve, igual cuenta como más de lo normal si llueve más de 10 mm al mes por encima de lo habitual: ${extraTxt}.`)}
       </p>
       <div className="flex flex-wrap gap-2 mb-5" role="group">
         <button onClick={() => setSpan(3)} className="text-[15px] px-3.5 py-1.5 rounded-full" style={chip(span === 3)}>{en ? 'Last three months' : 'Últimos tres meses'}</button>
@@ -93,7 +104,7 @@ export default function LluviasSection({ en }: { en: boolean }) {
             <span className="text-[13px] text-right" style={{ color: SOFT }}>{shown && <><b style={{ color: INK }}>{nice(shown.d.name)}</b> · {label(shown)}</>}</span>
           </div>
           <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="w-full h-auto" role="img" aria-label={en ? 'Map of rainfall against normal by department' : 'Mapa de la lluvia frente a lo normal por departamento'} onMouseLeave={() => setHover(null)}>
-            {shapes.map(s => { const r = by[s.name]; return <path key={s.name} d={s.d} fill={!r ? '#EFECE6' : r.pct == null ? DRY : shade(r.pct)} stroke="#FAF8F4" strokeWidth="1" style={{ cursor: 'pointer' }} onMouseEnter={() => setHover(s.name)} onClick={() => r && setPicked(s.name)} />; })}
+            {shapes.map(s => { const r = by[s.name]; return <path key={s.name} d={s.d} fill={!r ? '#EFECE6' : r.extra ? shade(100) : r.pct == null ? DRY : shade(r.pct)} stroke="#FAF8F4" strokeWidth="1" style={{ cursor: 'pointer' }} onMouseEnter={() => setHover(s.name)} onClick={() => r && setPicked(s.name)} />; })}
             {shapes.filter(s => s.name === picked || s.name === hover).map(s => <path key={`o-${s.name}`} d={s.d} fill="none" stroke={INK} strokeWidth="2" pointerEvents="none" />)}
           </svg>
           <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[13px]" style={{ color: SOFT }}>
@@ -152,7 +163,7 @@ export default function LluviasSection({ en }: { en: boolean }) {
           </svg>
           <p className="text-[13px] mt-1 max-w-3xl" style={{ color: SOFT }}>
             {en ? 'Millimetres of rain in the month, averaged over the whole department. ' : 'Milímetros de lluvia en el mes, promedio de todo el departamento. '}
-            {en ? 'Source: CHIRPS (Climate Hazards Center, University of California Santa Barbara), which combines satellite readings and rain gauges; the latest month is revised for some weeks. ' : 'Fuente: CHIRPS (Climate Hazards Center, Universidad de California en Santa Bárbara), que combina satélite y pluviómetros; el último mes se revisa durante algunas semanas. '}
+            {en ? 'Source: CHIRPS version 3 (Climate Hazards Center, University of California Santa Barbara), which combines satellite readings and rain gauges; the latest months are revised for some weeks. Compared with SENAMHI\u2019s PISCOp grid for Peru, it is the closer of the two CHIRPS versions in most departments. ' : 'Fuente: CHIRPS versión 3 (Climate Hazards Center, Universidad de California en Santa Bárbara), que combina satélite y pluviómetros; los últimos meses se revisan durante algunas semanas. Comparada con la grilla PISCOp del SENAMHI para el Perú, es la más cercana de las dos versiones de CHIRPS en la mayoría de departamentos. '}
             <a href="/assets/data/rainfall_departments.json" download className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Download the data' : 'Descargar los datos'}</a>
           </p>
         </div>
