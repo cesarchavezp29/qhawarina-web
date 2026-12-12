@@ -93,6 +93,10 @@ export default function Footer() {
               </svg>
               GitHub
             </a>
+            <a href="https://peruobservatorio.onrender.com/" target="_blank" rel="noopener noreferrer"
+              className="block mt-2 text-sm transition-colors hover:text-[#C65D3E]" style={linkStyle}>
+              Observatorio de Datos del Perú
+            </a>
           </div>
 
           {/* Col 2: Investigación */}
