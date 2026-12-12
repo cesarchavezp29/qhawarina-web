@@ -12,12 +12,12 @@ interface Est { below: number; above: number; below_ci: [number, number]; above_
 interface Ev { id: string; year: number; old: number; new: number; pre: number; post: number; zone_below: [number, number]; zone_above: [number, number];
   est: Record<'static' | 'trend' | 'factor', Est>; bins: { edges: number[]; width: number; pre: number[]; post: number[] } }
 interface Block { workers: number; n: number; below: number; at: number; median: number; floor_over_median: number; between: number[] }
-interface Dep extends Block { name: string; formal_share: number }
+interface Dep extends Block { name: string; formal_share: number; below_margin: number }
 interface Quarter { quarter: string; post: boolean; above: number; above_ci: [number, number] }
 interface Data {
   metadata: { survey_year: number; floor: number; floor_since: string; announced: { floor: number; when: string; when_en: string } };
   floors: { floor: number; since: string }[];
-  today: { steps: number[]; groups: Record<GroupKey, Block>; departments: Dep[]; below_informal_share: number };
+  today: { steps: number[]; groups: Record<GroupKey, Block>; departments: Dep[]; below_informal_share: number; informal_share: number; weekly4: { below: number; between: number[] } };
   research: { events: Ev[]; quarters_2025: Quarter[] };
 }
 type Tab = 'aumentos' | 'salarios' | 'explorar';
@@ -260,6 +260,27 @@ export default function SalarioMinimoView({ data, en }: { data: Data; en: boolea
             </div>
             <p className="text-[14px] mb-8" style={{ color: SOFT }}>{en ? `${people(G.workers)} employees in this group. Pay converted to a month, main job.` : `${people(G.workers)} asalariados en este grupo. Pago llevado a un mes, ocupación principal.`}</p>
 
+            <div className="mb-10 max-w-3xl">
+              <h3 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.5rem' }}>{en ? `Eight of every ten who earned less than ${soles(M.floor)} were informal` : `Ocho de cada diez que ganaban menos de ${soles(M.floor)} eran informales`}</h3>
+              {[
+                { es: `Entre quienes ganaban menos de ${soles(M.floor)}`, en: `Among those earning less than ${soles(M.floor)}`, inf: T.below_informal_share },
+                { es: 'Entre todos los asalariados', en: 'Among all employees', inf: T.informal_share },
+              ].map(r => (
+                <div key={r.es} className="mb-3">
+                  <p className="text-[15px] mb-1">{en ? r.en : r.es}</p>
+                  <div className="flex h-7 rounded overflow-hidden text-[13px] font-bold text-white">
+                    <span className="flex items-center pl-2" style={{ width: `${r.inf}%`, background: TERRA }}>{num(en, r.inf, 0)}% {en ? 'informal' : 'informales'}</span>
+                    <span className="flex items-center pl-2" style={{ width: `${100 - r.inf}%`, background: INK }}>{num(en, 100 - r.inf, 0)}% {en ? 'formal' : 'formales'}</span>
+                  </div>
+                </div>
+              ))}
+              <p className="text-[15px] mt-3" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+                {en
+                  ? `Looked at the other way: ${num(en, T.groups.informal.below, 0)} of every 100 informal employees earned less than ${soles(M.floor)}, against ${num(en, T.groups.formal.below, 0)} of every 100 formal ones. Formal here means the workplace pays the worker's health insurance.`
+                  : `Visto al revés: ${num(en, T.groups.informal.below, 0)} de cada 100 asalariados informales ganaban menos de ${soles(M.floor)}, frente a ${num(en, T.groups.formal.below, 0)} de cada 100 formales. Formal quiere decir aquí que el centro de trabajo paga el seguro de salud del trabajador.`}
+              </p>
+            </div>
+
             <h3 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.5rem' }}>{en ? 'Department by department' : 'Departamento por departamento'}</h3>
             <div className="flex flex-wrap gap-2 mb-4" role="group">
               <button onClick={() => setInd('below')} className="text-[14px] px-3 py-1.5 rounded-full" style={chip(ind === 'below')}>{en ? `Earn less than ${soles(M.floor)}` : `Ganan menos de ${soles(M.floor)}`}</button>
@@ -286,8 +307,8 @@ export default function SalarioMinimoView({ data, en }: { data: Data; en: boolea
                 {curDep && (
                   <p className="text-[16px] mb-4" style={{ lineHeight: 1.55 }}>
                     {en
-                      ? <><b>{nice(curDep.name)}</b>: {num(en, curDep.below, 0)} of every 100 employees earned less than {soles(M.floor)}. The typical wage was {soles(curDep.median)}, so the minimum is {num(en, curDep.floor_over_median, 0)}% of it. {num(en, curDep.formal_share, 0)} of every 100 employees were formal.</>
-                      : <><b>{nice(curDep.name)}</b>: {num(en, curDep.below, 0)} de cada 100 asalariados ganaban menos de {soles(M.floor)}. El salario típico era de {soles(curDep.median)}, así que el mínimo equivale al {num(en, curDep.floor_over_median, 0)}% de ese salario. {num(en, curDep.formal_share, 0)} de cada 100 asalariados eran formales.</>}
+                      ? <><b>{nice(curDep.name)}</b>: {num(en, curDep.below, 0)} of every 100 employees earned less than {soles(M.floor)}, give or take {num(en, curDep.below_margin, 0)} because the survey interviewed {num(en, curDep.n, 0)} employees there. The typical wage was {soles(curDep.median)}, so the minimum is {num(en, curDep.floor_over_median, 0)}% of it. {num(en, curDep.formal_share, 0)} of every 100 employees were formal.</>
+                      : <><b>{nice(curDep.name)}</b>: {num(en, curDep.below, 0)} de cada 100 asalariados ganaban menos de {soles(M.floor)}, con un margen de {num(en, curDep.below_margin, 0)} hacia arriba o hacia abajo porque la encuesta entrevistó allí a {num(en, curDep.n, 0)} asalariados. El salario típico era de {soles(curDep.median)}, así que el mínimo equivale al {num(en, curDep.floor_over_median, 0)}% de ese salario. {num(en, curDep.formal_share, 0)} de cada 100 asalariados eran formales.</>}
                   </p>
                 )}
                 {depOrder.map(d => (
@@ -319,6 +340,7 @@ export default function SalarioMinimoView({ data, en }: { data: Data; en: boolea
               <div className="pt-4" style={{ borderTop: `3px solid ${TERRA}` }}>
                 <p style={{ fontFamily: SERIF, fontSize: '2.6rem', lineHeight: 1, color: TERRA }}>{people(T.groups.all.between[k])}</p>
                 <p className="text-[15px] mt-2">{en ? `earned from ${soles(M.floor)} to under ${soles(x)}` : `ganaban entre ${soles(M.floor)} y menos de ${soles(x)}`}</p>
+                <p className="text-[13px] mt-1" style={{ color: SOFT }}>{en ? `${people(T.weekly4.between[k])} if a month is counted as four weeks` : `${people(T.weekly4.between[k])} si el mes se cuenta como cuatro semanas`}</p>
               </div>
               <div className="pt-4" style={{ borderTop: `3px solid ${INK}` }}>
                 <p style={{ fontFamily: SERIF, fontSize: '2.6rem', lineHeight: 1 }}>{people(belowNow + T.groups.all.between[k])}</p>
@@ -329,6 +351,11 @@ export default function SalarioMinimoView({ data, en }: { data: Data; en: boolea
                 <p className="text-[15px] mt-2">{en ? `${soles(x - M.floor)} more a month than today's minimum` : `${soles(x - M.floor)} más al mes que el mínimo de hoy`}</p>
               </div>
             </div>
+            <p className="text-[15px] mb-8 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+              {en
+                ? `These counts are approximate, more so for narrow bands. One in four employees is paid by the week and declares round amounts, so the answer depends on how a week is turned into a month. With 4.33 weeks per month, the convention of the study, ${num(en, T.groups.all.below, 1)}% earned less than ${soles(M.floor)}; with four weeks, ${num(en, T.weekly4.below, 1)}%.`
+                : `Estos conteos son aproximados, más aún en tramos angostos. Uno de cada cuatro asalariados cobra por semana y declara montos redondos, así que la respuesta depende de cómo se lleva una semana a un mes. Con 4,33 semanas por mes, la convención del estudio, ${num(en, T.groups.all.below, 1)}% ganaba menos de ${soles(M.floor)}; con cuatro semanas, ${num(en, T.weekly4.below, 1)}%.`}
+            </p>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
               <div>
                 <h3 className="text-[16px] font-bold mb-2">{en ? `Who earned from ${soles(M.floor)} to under ${soles(x)}` : `Quiénes ganaban entre ${soles(M.floor)} y menos de ${soles(x)}`}</h3>
