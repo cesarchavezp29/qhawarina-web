@@ -84,7 +84,7 @@ export default function TrimestralView({ data, en }: { data: Data; en: boolean }
               const max = Math.max(...est.map(x => Math.max(x.upper, x.same_quarter_prev_year)));
               return (
                 <div key={e.quarter} className="grid grid-cols-[minmax(0,170px),1fr] items-center gap-4 py-2.5" style={{ borderBottom: `1px solid ${RULE}` }}>
-                  <span className="text-[15px] capitalize">{label(e.quarter, en)}</span>
+                  <span className="text-[15px]">{label(e.quarter, en).replace(/^./, c => c.toUpperCase())}</span>
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="h-4 rounded-r" style={{ width: `${(e.nowcast / max) * 78}%`, background: TERRA }} />
@@ -104,8 +104,8 @@ export default function TrimestralView({ data, en }: { data: Data; en: boolean }
 
         <p className="text-[14px] max-w-3xl" style={{ color: SOFT, lineHeight: 1.6 }}>
           {en
-            ? `Measured figures: INEI, National Household Survey (ENAHO), by quarter of interview, up to ${label(data.metadata.measured_through, true)}. The estimate uses economic growth and inflation, and in earlier years it was off by ${n(data.metadata.pseudo_oos_rmse_pp)} points on average. `
-            : `Cifras medidas: INEI, Encuesta Nacional de Hogares (ENAHO), por trimestre de entrevista, hasta el ${label(data.metadata.measured_through, false)}. La estimación usa el crecimiento económico y la inflación, y en años anteriores se equivocó en ${n(data.metadata.pseudo_oos_rmse_pp)} puntos en promedio. `}
+            ? `Measured figures: INEI, National Household Survey (ENAHO), by quarter of interview, up to ${label(data.metadata.measured_through, true)}. The estimate starts from the last measured figure and moves with economic growth and inflation. For the close of a year it has been off by about ${n(data.metadata.pseudo_oos_rmse_pp)} points. `
+            : `Cifras medidas: INEI, Encuesta Nacional de Hogares (ENAHO), por trimestre de entrevista, hasta el ${label(data.metadata.measured_through, false)}. La estimación parte del último dato medido y se mueve con el crecimiento económico y la inflación. Para el cierre de un año se ha equivocado en alrededor de ${n(data.metadata.pseudo_oos_rmse_pp)} puntos. `}
           <a href="/assets/data/poverty_quarterly.json" download className="font-semibold underline underline-offset-4" style={{ color: '#A9432B' }}>{en ? 'Download the data' : 'Descargar los datos'}</a>
         </p>
       </div>
