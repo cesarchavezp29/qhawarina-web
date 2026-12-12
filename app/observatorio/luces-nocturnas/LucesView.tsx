@@ -8,9 +8,9 @@ import { num } from '../../lib/fmt';
 /* Data: scripts/update_ntl_if_due.py in the data repository (NASA Black Marble, monthly since 2012).
    smooth = average of the last twelve months, which removes the seasons and the cloudy months;
    yoy = change of that average against a year before; per_thousand_people = light per thousand inhabitants. */
-interface Dep { code: string; name: string; population_2020: number | null; monthly: Record<string, number>; smooth: Record<string, number>; yoy: Record<string, number>; yoy3: Record<string, number>; per_thousand_people: number | null; annual: Record<string, number>; margin_1y?: number; margin_3y?: number; pending_1y?: boolean; pending_3y?: boolean }
+interface Dep { code: string; name: string; population_2020: number | null; monthly: Record<string, number>; smooth: Record<string, number>; yoy: Record<string, number>; yoy3: Record<string, number>; per_thousand_people: number | null; annual: Record<string, number>; margin_1y?: number; margin_3y?: number; pending_1y?: boolean; pending_3y?: boolean; noaa20?: { month: string; change_1y: number | null; change_3y: number | null } }
 interface Data {
-  metadata: { first_month: string; last_month: string; months_without_image: string[]; smooth_last: string; margin_1y: number; margin_3y: number };
+  metadata: { first_month: string; last_month: string; months_without_image: string[]; smooth_last: string; margin_1y: number; margin_3y: number; second_sensor?: { month: string; same_month_as_page: boolean } };
   national: { smooth: Record<string, number>; yoy: Record<string, number> };
   validation: { r2_cross_section?: number; cross_section_year?: number; r2_growth?: number; growth_years?: string };
   departments: Dep[];
@@ -92,6 +92,34 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
   const flat = change.length - up - down;
   const mgs = change.map(mg), mlo = Math.min(...mgs, 99), mhi = Math.max(...mgs, 0);
   const base = (() => { const [y, m] = last.split('-').map(Number); return `${y - span}-${String(m).padStart(2, '0')}`; })();
+  /* Second satellite: NASA flies the same instrument on NOAA-20; Qhawarina processes its images the same way. A
+     department counts as agreeing when both readings fall on the same side of the same margin. */
+  const second = M.second_sensor?.same_month_as_page === true;
+  const cat = (v: number, m: number) => (v > m ? 1 : v < -m ? -1 : 0);
+  const other = (d: Dep, h: number) => (h === 1 ? d.noaa20?.change_1y : d.noaa20?.change_3y) ?? null;
+  const both = (dir: 1 | -1) => change.filter(d => { const o = other(d, span); return o != null && cat(chg(d), mg(d)) === dir && cat(o, mg(d)) === dir; });
+  const listNames = (ds: Dep[]) => { const n = ds.map(d => nice(d.name)); return n.length < 2 ? n.join('') : `${n.slice(0, -1).join(', ')} ${en ? 'and' : 'y'} ${n[n.length - 1]}`; };
+  const secondLine = (() => {
+    if (!second || up + down === 0) return null;
+    const bu = both(1), bd = both(-1);
+    const part = (k: Dep[], total: number, dir: 1 | -1) => {
+      if (total === 0) return '';
+      const word = dir === 1 ? (en ? 'rises' : 'aumentos') : (en ? 'falls' : 'caídas');
+      if (k.length === 0) return en ? `None of the clear ${word} is also seen by NASA\u2019s second satellite (NOAA-20).` : `Ninguna de esas ${dir === 1 ? 'subidas' : 'caídas'} aparece también en el segundo satélite de la NASA (NOAA-20).`;
+      if (k.length <= 5) return en ? `${listNames(k)} show${k.length === 1 ? 's' : ''} ${word} beyond the margin of noise in both NASA satellites that measure night light (Suomi-NPP and NOAA-20).` : `${listNames(k)} ${k.length === 1 ? 'registra' : 'registran'} ${word} de luz que superan el margen de ruido en los dos satélites de la NASA que miden la luz nocturna (Suomi-NPP y NOAA-20).`;
+      return en ? `In ${k.length} of those ${total} departments NASA\u2019s second satellite (NOAA-20) also sees a clear ${dir === 1 ? 'rise' : 'fall'}.` : `En ${k.length} de esos ${total} departamentos el segundo satélite de la NASA (NOAA-20) también ve ${dir === 1 ? 'una subida' : 'una caída'} clara.`;
+    };
+    return [part(bu, up, 1), part(bd, down, -1)].filter(Boolean).join(' ');
+  })();
+  const deptSecond = (() => {
+    if (!second || !cur || cur.pending_1y) return null;
+    const v = cur.yoy[last], o = cur.noaa20?.change_1y, m = cur.margin_1y ?? M.margin_1y;
+    if (v == null || o == null) return null;
+    const a = cat(v, m), b = cat(o, m);
+    if (a === b && a === 0) return en ? `Neither of NASA\u2019s two satellites shows a clear change in a year (Suomi-NPP, the one this page uses, ${signed(v)}; NOAA-20, ${signed(o)}).` : `Ninguno de los dos satélites de la NASA muestra un cambio claro en un año (Suomi-NPP, el que usa esta página, ${signed(v)}; NOAA-20, ${signed(o)}).`;
+    if (a === b) return en ? `NASA\u2019s two satellites agree on the ${a === 1 ? 'rise' : 'fall'}: ${signed(v)} with Suomi-NPP, the one this page uses, and ${signed(o)} with NOAA-20.` : `Los dos satélites de la NASA coinciden en ${a === 1 ? 'la subida' : 'la caída'}: ${signed(v)} con Suomi-NPP, el que usa esta página, y ${signed(o)} con NOAA-20.`;
+    return en ? `NASA\u2019s two satellites do not agree: Suomi-NPP, the one this page uses, reads ${signed(v)} and NOAA-20 ${signed(o)}; only one passes the margin of noise of ${m} points.` : `Los dos satélites de la NASA no coinciden: Suomi-NPP, el que usa esta página, marca ${signed(v)} y NOAA-20, ${signed(o)}; solo uno pasa el margen de ruido de ${m} puntos.`;
+  })();
 
   /* one department */
   const points = useMemo(() => {
@@ -176,6 +204,7 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
                 ? `Average light of the twelve months to ${month(last)} against the twelve months to ${month(base)}. Clouds, storms and smoke move the satellite\u2019s reading, more where it rains a lot. Each department has its own margin of noise (from ${num(en, mlo, 0)}% to ${num(en, mhi, 0)}%), and changes within it are shown in grey: that is the case in ${flat} ${flat === 1 ? 'department' : 'departments'}.`
                 : `Luz promedio de los doce meses hasta ${month(last)} frente a los doce meses hasta ${month(base)}. Las nubes, las tormentas y el humo mueven la lectura del satélite, más donde llueve mucho. Cada departamento tiene su propio margen de ruido (de ${num(en, mlo, 0)}% a ${num(en, mhi, 0)}%), y los cambios dentro de él van en gris: es el caso de ${flat} ${flat === 1 ? 'departamento' : 'departamentos'}.`}
             </p>
+            {secondLine && <p className="text-[16px] -mt-2 mb-5 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>{secondLine}</p>}
             <div className="flex flex-wrap gap-2 mb-5" role="group">
               <button onClick={() => setSpan(1)} className="text-[15px] px-3.5 py-1.5 rounded-full" style={chip(span === 1)}>{en ? 'In one year' : 'En un año'}</button>
               <button onClick={() => setSpan(3)} className="text-[15px] px-3.5 py-1.5 rounded-full" style={chip(span === 3)}>{en ? 'In three years' : 'En tres años'}</button>
@@ -213,6 +242,7 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
         {tab === 'departamento' && cur && (
           <section>
             <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.8rem' }}>{nice(cur.name)}{cur.yoy[last] == null ? '' : cur.pending_1y ? (en ? ': latest figure to be confirmed' : ': última cifra por confirmar') : Math.abs(cur.yoy[last]) <= (cur.margin_1y ?? M.margin_1y) ? (en ? ': no clear change in a year' : ': sin cambio claro en un año') : `: ${signed(cur.yoy[last])} ${en ? 'in a year' : 'en un año'}`}</h2>
+            {deptSecond && <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>{deptSecond}</p>}
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <select value={picked} onChange={e => setPicked(e.target.value)} aria-label={en ? 'Department' : 'Departamento'} className="px-3 py-2 rounded-lg bg-white text-[15px]" style={{ border: `1px solid ${RULE}` }}>
                 {[...data.departments].sort((a, b) => nice(a.name).localeCompare(nice(b.name), 'es')).map(d => <option key={d.code} value={d.name}>{nice(d.name)}</option>)}
