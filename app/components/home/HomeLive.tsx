@@ -33,8 +33,8 @@ const FORMAT: Record<string, { dec: number; pre: string; suf: string }> = {
 };
 
 /* ── A chart that answers the cursor ───────────────────────────────────────── */
-export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans }:
-  { points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][] }) {
+export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans, estimateFrom, estimateColor = TERRA }:
+  { points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][]; estimateFrom?: string; estimateColor?: string }) {
   const [span, setSpan] = useState(0);                       // 0 = everything
   const [hi, setHi] = useState<number | null>(null);
   const ref = useRef<SVGSVGElement>(null);
@@ -51,8 +51,12 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
   const bw = (W - L - R) / pts.length;
   const x = (i: number) => bars ? L + (i + 0.5) * bw : L + (i / (pts.length - 1)) * (W - L - R);   // bars: the centre of each bar
   const y = (v: number) => T + (1 - (v - lo) / (hiV - lo)) * (H - T - B);
-  const path = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
-  const area = `${path} L${x(pts.length - 1).toFixed(1)},${(H - B).toFixed(1)} L${x(0).toFixed(1)},${(H - B).toFixed(1)} Z`;
+  // estimateFrom: the first date that is an estimate. Up to it the line is solid; from it, dashed and in the estimate colour.
+  const cut = estimateFrom ? pts.findIndex(p => p.d >= estimateFrom) : -1;
+  const seg = (a: number, b: number) => pts.slice(a, b).map((p, i) => `${i ? 'L' : 'M'}${x(a + i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
+  const path = cut > 0 ? seg(0, cut) : seg(0, pts.length);
+  const estPath = cut > 0 ? seg(cut - 1, pts.length) : '';
+  const area = `${seg(0, pts.length)} L${x(pts.length - 1).toFixed(1)},${(H - B).toFixed(1)} L${x(0).toFixed(1)},${(H - B).toFixed(1)} Z`;
   const fmt = (v: number) => `${pre}${num(en, v, dec)}${suf}`;
   const grid = [0.33, 0.66].map(f => lo + (vmax - lo) * f);
   const move = (e: React.PointerEvent) => {
@@ -94,9 +98,10 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
               {fromZero && <motion.path key={`a${id}${span}`} d={area} fill={color} initial={{ opacity: 0 }} animate={{ opacity: 0.1 }} transition={{ duration: 0.9, delay: 0.3 }} />}
               <motion.path key={`l${id}${span}`} d={path} fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"
                 initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: 'easeOut' }} />
+              {estPath && <path d={estPath} fill="none" stroke={estimateColor} strokeWidth="3" strokeDasharray="7 6" strokeLinecap="round" />}
             </>}
         {hi !== null && <line x1={x(cur)} x2={x(cur)} y1={T - 4} y2={H - B} stroke={INK} strokeOpacity="0.35" strokeDasharray="3 3" />}
-        {!bars && <circle cx={x(cur)} cy={y(pts[cur].v)} r="5.5" fill={color} stroke={PAPER} strokeWidth="2.5" />}
+        {!bars && <circle cx={x(cur)} cy={y(pts[cur].v)} r="5.5" fill={cut > 0 && cur >= cut ? estimateColor : color} stroke={PAPER} strokeWidth="2.5" />}
         {hi !== null ? (
           <g>
             <rect x={tipX} y={2} width={tipW} height={26} rx={13} fill={INK} />
