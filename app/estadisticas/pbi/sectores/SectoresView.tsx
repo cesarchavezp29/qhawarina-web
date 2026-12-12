@@ -73,14 +73,15 @@ export default function SectoresView({ data, en }: { data: Data; en: boolean }) 
             return (
               <button key={s.id} onClick={() => setId(s.id)} className="w-full grid grid-cols-[minmax(0,150px),1fr] items-center gap-4 py-2 text-left" style={{ borderTop: `1px solid ${RULE}`, background: s.id === id ? '#F3EEE6' : 'transparent' }}>
                 <span className="text-[15px]" style={{ fontWeight: s.id === id || s.id === 'total' ? 700 : 400 }}>{nm(s)}</span>
-                <span className="flex items-center gap-2">
-                  <span className="h-4 rounded-r" style={{ width: `${(Math.min(Math.abs(v ?? 0), CAP) / CAP) * 78}%`, minWidth: 2, background: v == null ? RULE : s.id === 'total' ? INK : v < 0 ? TEAL : TERRA, transition: 'width 300ms, background 300ms' }} />
-                  <span className="text-[15px] tabular-nums font-bold">{v != null ? signed(v) : '—'}</span>
+                <span className="relative block h-5">
+                  <span className="absolute top-0 bottom-0" style={{ left: '50%', width: 1, background: INK, opacity: 0.45 }} />
+                  {v != null && <span className="absolute top-[2px] h-4" style={{ [v < 0 ? 'right' : 'left']: '50%', width: `${(Math.min(Math.abs(v), CAP) / CAP) * 38}%`, minWidth: 2, background: s.id === 'total' ? INK : v < 0 ? TEAL : TERRA, borderRadius: v < 0 ? '4px 0 0 4px' : '0 4px 4px 0', transition: 'width 300ms' }} />}
+                  {v != null && <span className="absolute top-0 text-[15px] tabular-nums font-bold" style={v < 0 ? { right: `calc(50% + ${(Math.min(Math.abs(v), CAP) / CAP) * 38}% + 8px)` } : { left: `calc(50% + ${(Math.min(Math.abs(v), CAP) / CAP) * 38}% + 8px)` }}>{signed(v)}{Math.abs(v) > CAP ? ' ›' : ''}</span>}
                 </span>
               </button>
             );
           })}
-          <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? `Change against the same quarter a year before. Fixed order: by growth in the ${qLabel(lastQ)}. Bars stop at ${CAP}%. Tap a sector to see its history.` : `Cambio frente al mismo trimestre un año antes. Orden fijo: según el crecimiento del ${qLabel(lastQ)}. Las barras se detienen en ${CAP}%. Toca un sector para ver su historia.`}</p>
+          <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? `Change against the same quarter a year before. Fixed order: by growth in the ${qLabel(lastQ)}. Falls go to the left, rises to the right. A bar marked › is longer than shown (it stops at ${CAP}%). Tap a sector to see its history.` : `Cambio frente al mismo trimestre un año antes. Orden fijo: según el crecimiento del ${qLabel(lastQ)}. Las caídas van a la izquierda y las alzas a la derecha. Una barra marcada con › es más larga de lo que se ve (se detiene en ${CAP}%). Toca un sector para ver su historia.`}</p>
         </section>
 
         <section className="mb-12">

@@ -124,8 +124,8 @@ export default function TendenciasPage() {
         ? 'Amazonas: highest 5-year growth'
         : 'Amazonas: mayor crecimiento 5 años',
       body: isEn
-        ? 'The Amazonian region shows the highest NTL growth for 2018–2023 (+394%), driven by rural electrification and urban expansion in cities such as Chachapoyas and Bagua Grande.'
-        : 'La región amazónica muestra el mayor crecimiento de NTL 2018-2023 (+394%), impulsado por electrificación rural y expansión de centros urbanos como Chachapoyas y Bagua Grande.',
+        ? 'Amazonas is the department whose night lights grew most between 2018 and 2023: +133%. Starting from very little light, a small absolute change is a large percentage. The data do not say what caused it.'
+        : 'Amazonas es el departamento donde más creció la luz nocturna entre 2018 y 2023: +133%. Como parte de muy poca luz, un cambio pequeño es un porcentaje grande. Los datos no dicen qué lo causó.',
       color: TEAL,
     },
     {
@@ -297,8 +297,8 @@ export default function TendenciasPage() {
           {era === 'monthly' && latestMonth && (
             <p className="text-xs text-stone-400 mt-3">
               {isEn
-                ? <>VIIRS-DNB monthly 2012-01 → <strong>{latestMonth}</strong> · {monthKeys.length} months</>
-                : <>VIIRS-DNB mensual 2012-01 → <strong>{latestMonth}</strong> · {monthKeys.length} meses</>
+                ? <>VIIRS-DNB monthly 2012-01 → <strong>{latestMonth}</strong> · {monthKeys.length} months with a valid image (months lost to cloud or sensor problems are left out)</>
+                : <>VIIRS-DNB mensual 2012-01 → <strong>{latestMonth}</strong> · {monthKeys.length} meses con imagen válida (se omiten los meses perdidos por nubes o fallas del sensor)</>
               }
             </p>
           )}
@@ -310,7 +310,7 @@ export default function TendenciasPage() {
         <FadeSection className="space-y-4">
           <div>
             <h2 className="text-xl font-bold text-stone-900">
-              {isEn ? 'Recent acceleration (last 3 vs. prior 3 months)' : 'Aceleración reciente (últimos 3 vs. 3 anteriores)'}
+              {isEn ? 'Recent change in light (last 3 months against the 3 before)' : 'Cambio reciente de la luz (últimos 3 meses frente a los 3 anteriores)'}
             </h2>
             <p className="text-sm text-stone-500 mt-1">
               {isEn

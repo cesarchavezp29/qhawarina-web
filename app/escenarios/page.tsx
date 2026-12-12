@@ -53,10 +53,10 @@ export default function EscenariosPage() {
   // β is negative, so GDP_CI_high → most negative poverty change, GDP_CI_low → most positive.
   // For non-rate presets: GDP is a fixed assumption; CI comes from β uncertainty only.
   const povLo = isRatePreset
-    ? Math.min(BETA_POV * gdpCiLo, BETA_POV * gdpCiHi)
+    ? Math.min(-0.847 * gdpCiLo, -0.847 * gdpCiHi, -0.466 * gdpCiLo, -0.466 * gdpCiHi)   // slope 90% range, as in the monetary policy simulator
     : Math.min(CI90_LO * gdp, CI90_HI * gdp);
   const povHi = isRatePreset
-    ? Math.max(BETA_POV * gdpCiLo, BETA_POV * gdpCiHi)
+    ? Math.max(-0.847 * gdpCiLo, -0.847 * gdpCiHi, -0.466 * gdpCiLo, -0.466 * gdpCiHi)
     : Math.max(CI90_LO * gdp, CI90_HI * gdp);
 
   const fmt    = (v: number, dp = 2) => `${v >= 0 ? '+' : ''}${v.toFixed(dp)}`;
@@ -282,7 +282,7 @@ export default function EscenariosPage() {
               </div>
               <div className="text-xs text-stone-400">
                 {isRatePreset
-                  ? `IC 90%: ${BETA_POV} × GDP_CI[${fmtPP(Math.min(gdpCiLo,gdpCiHi))}, ${fmtPP(Math.max(gdpCiLo,gdpCiHi))}] = [${fmtPP(povLo)}, ${fmtPP(povHi)}]`
+                  ? `90% range: slope [-0.847, -0.466] × GDP range [${fmtPP(Math.min(gdpCiLo,gdpCiHi))}, ${fmtPP(Math.max(gdpCiLo,gdpCiHi))}] = [${fmtPP(povLo)}, ${fmtPP(povHi)}]`
                   : `IC 90%: [${BETA_POV} ± 1.645×0.115] × ${fmtPct(gdp)} = [${fmtPP(povLo)}, ${fmtPP(povHi)}]`}
               </div>
             </div>

@@ -132,7 +132,7 @@ export default function EstadisticasPage() {
           note: d.sst?.metadata?.last_date ? `NOAA · ${day(d.sst.metadata.last_date)}` : undefined },
         { href: "/estadisticas/dengue", title: isEn ? "Dengue by department" : "Dengue por departamento",
           value: dengueBig ?? "—", color: INK,
-          caption: isEn ? "Weekly cases reported to the Ministry of Health" : "Casos semanales notificados al Ministerio de Salud",
+          caption: isEn ? "Cases reported so far this year to the Ministry of Health" : "Casos notificados en lo que va del año al Ministerio de Salud",
           note: "CDC-MINSA" },
         { href: "/observatorio/luces-nocturnas", title: isEn ? "Nighttime lights" : "Luces nocturnas",
           value: "→", color: MUTED,

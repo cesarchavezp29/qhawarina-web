@@ -60,7 +60,13 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
   const estPath = cut > 0 ? seg(cut - 1, pts.length) : '';
   const area = `${seg(0, pts.length)} L${x(pts.length - 1).toFixed(1)},${(H - B).toFixed(1)} L${x(0).toFixed(1)},${(H - B).toFixed(1)} Z`;
   const fmt = (v: number) => `${pre}${num(en, v, dec)}${suf}`;
-  const grid = [0.33, 0.66].map(f => lo + (vmax - lo) * f);
+  // round graduations (2, 4, 6... or 0.25, 0.5...) instead of fractions of the range
+  const rawStep = (vmax - lo) / 3 || 1;
+  const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= rawStep) ?? rawStep;
+  const stepDec = Math.max(0, Math.min(3, -Math.floor(Math.log10(step) + 1e-9) + (Math.round(step / mag * 10) % 10 ? 1 : 0)));
+  const grid: number[] = [];
+  for (let g = Math.ceil((lo + (vmax - lo) * 0.06) / step) * step; g <= vmax + step * 0.001 && grid.length < 5; g += step) grid.push(Math.abs(g) < step * 1e-6 ? 0 : g);
   const move = (e: React.PointerEvent) => {
     const r = ref.current!.getBoundingClientRect();
     const sx = ((e.clientX - r.left) / r.width) * W;
@@ -89,7 +95,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
           <g key={i}>
             <line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke={INK} strokeOpacity="0.09" />
             {/* axis figures share the right margin with the latest value: the one that would touch it is left out */}
-            {(bars || Math.abs(y(g) - y(pts[pts.length - 1].v)) > 15) && <text x={W - R + 10} y={y(g) + 4} fontSize="12" fill={SOFT}>{num(en, g, dec > 1 && g >= 100 ? 0 : dec)}</text>}
+            {(bars || Math.abs(y(g) - y(pts[pts.length - 1].v)) > 15) && <text x={W - R + 10} y={y(g) + 4} fontSize="12" fill={SOFT}>{num(en, g, Math.min(dec, stepDec))}</text>}
           </g>
         ))}
         <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={INK} strokeOpacity="0.45" />

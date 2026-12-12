@@ -62,7 +62,9 @@ export default function MapasView({ data, en }: { data: Data; en: boolean }) {
   const y = String(years[i]);
   const by = useMemo(() => Object.fromEntries(data.departments.map(d => [d.name, d])), [data]);
   const order = useMemo(() => [...data.departments].sort((a, b) => b.rates[String(lastY)] - a.rates[String(lastY)]), [data, lastY]);
-  const top = order[0], low = order[order.length - 1];
+  const top = order[0], second = order[1], low = order[order.length - 1];
+  // the first two are told apart only if the gap is wider than the margin of error of the first
+  const tie = top.rates[String(lastY)] - second.rates[String(lastY)] < 1.96 * top.se[String(lastY)];
   const n = (v: number) => num(en, v, 1);
   const cur = by[picked];
   const shown = by[hover ?? picked];
@@ -79,7 +81,9 @@ export default function MapasView({ data, en }: { data: Data; en: boolean }) {
         </nav>
         <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? `Poverty by department, ${years[0]} to ${lastY}` : `Pobreza por departamento, ${years[0]} a ${lastY}`}</p>
         <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
-          {en ? `${nice(top.name)} has the most poverty: ${n(top.rates[lastS])}%` : `${nice(top.name)} es el departamento con más pobreza: ${n(top.rates[lastS])}%`}
+          {tie
+            ? (en ? `${nice(top.name)} and ${nice(second.name)} have the highest poverty: ${n(top.rates[lastS])}% and ${n(second.rates[lastS])}%` : `${nice(top.name)} y ${nice(second.name)} tienen la pobreza más alta: ${n(top.rates[lastS])}% y ${n(second.rates[lastS])}%`)
+            : (en ? `${nice(top.name)} has the most poverty: ${n(top.rates[lastS])}%` : `${nice(top.name)} es el departamento con más pobreza: ${n(top.rates[lastS])}%`)}
         </h1>
         <p className="text-[17px] max-w-3xl mb-8" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
           {en

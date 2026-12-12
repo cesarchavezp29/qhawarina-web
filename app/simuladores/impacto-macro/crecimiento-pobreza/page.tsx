@@ -80,8 +80,8 @@ export default function CrecimientoPobreza() {
           style={{ background: TEAL }}
         >
           {isEn
-            ? 'Level 1 — High confidence · β=−0.656 · R²=0.669 · p<0.0001'
-            : 'Nivel 1 — Alta confianza · β=−0.656 · R²=0.669 · p<0.0001'}
+            ? 'A pattern of 18 years (2005–2024, without 2020–21): in years of faster growth, poverty tended to fall more'
+            : 'Un patrón de 18 años (2005–2024, sin 2020–21): en los años de mayor crecimiento, la pobreza tendió a bajar más'}
         </div>
       </section>
 
@@ -209,7 +209,7 @@ export default function CrecimientoPobreza() {
             )}
 
             <div className="text-xs text-stone-400 text-center font-mono">
-              {isEn ? 'ΔPoverty' : 'ΔPobreza'} = {BETA_POV} × {gdp.toFixed(1)} = {fmtPP(impact)}
+              {isEn ? 'Change in poverty' : 'Cambio en la pobreza'} = {ALPHA_POV} − {Math.abs(BETA_POV)} × {gdp.toFixed(1)} = {fmtPP(impact)}
               {'  ·  '}
               {isEn
                 ? 'Range: where the change fell in 9 of every 10 comparable years. It is a pattern of past years, not a law: other things move poverty too.'

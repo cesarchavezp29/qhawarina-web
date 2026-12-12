@@ -120,7 +120,7 @@ export default function SalarioMinimoView({ data, epen, en }: { data: Data; epen
   const cY = (v: number) => CH - CB - (v / 100) * (CH - CT - CB);
   const cPath = (vals: number[]) => vals.map((v, i) => `${i ? 'L' : 'M'}${cX(cs[i]).toFixed(1)},${cY(v).toFixed(1)}`).join('');
   const dA = byDep[depA], dB = byDep[depB];
-  const ci = cx ?? cs.findIndex(v => v >= M.floor);
+  const ci = cx ?? cs.indexOf(M.floor);
 
   /* ── 3. another amount ── */
   const [k, setK] = useState(Math.max(0, T.steps.indexOf(M.announced.floor)));
@@ -236,7 +236,7 @@ export default function SalarioMinimoView({ data, epen, en }: { data: Data; epen
                 <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'Change in the share of formal employees, in points. Not jobs.' : 'Cambio en la proporción de asalariados formales, en puntos. No son empleos.'}</p>
               </div>
               <div>
-                <h3 className="text-[16px] font-bold mb-2">{en ? 'The 2025 rise showed from the first quarter' : 'El aumento de 2025 se notó desde el primer trimestre'}</h3>
+                <h3 className="text-[16px] font-bold mb-2">{en ? 'The share of wages in this band rose from the first quarter of 2025' : 'La proporción de salarios en este tramo aumentó desde el primer trimestre de 2025'}</h3>
                 <svg viewBox="0 0 520 230" className="w-full h-auto" role="img" aria-label={en ? 'Quarterly change above the new minimum around the 2025 rise' : 'Cambio trimestral encima del nuevo mínimo alrededor del aumento de 2025'}>
                   <line x1={8} x2={512} y1={120} y2={120} stroke={INK} strokeOpacity="0.45" />
                   {qs.map((q, i) => {
@@ -263,7 +263,7 @@ export default function SalarioMinimoView({ data, epen, en }: { data: Data; epen
             <p className="text-[15px] mb-4" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
               {anyUnder
                 ? (en ? `Share of employees earning from ${soles(epen.metadata.zone_above[0])} to under ${soles(epen.metadata.zone_above[1])}, quarter by quarter. Terracotta: quarters under the new minimum. It is a first look, not yet a result of the study.` : `Proporción de asalariados que gana entre ${soles(epen.metadata.zone_above[0])} y menos de ${soles(epen.metadata.zone_above[1])}, trimestre a trimestre. Terracota: trimestres con el nuevo mínimo. Es una primera mirada, todavía no un resultado del estudio.`)
-                : (en ? `The first whole quarter under ${soles(M.floor)} is the ${qName(epen.metadata.first_quarter_under_floor)}, which INEI has not published yet. This is the starting point: in the ${qName(qLast.quarter)}, ${num(en, qLast.zone_above, 1)}% of employees earned from ${soles(epen.metadata.zone_above[0])} to under ${soles(epen.metadata.zone_above[1])}. If this rise looks like the earlier ones, that share will go up. The chart updates by itself when the new quarter comes out.` : `El primer trimestre completo con ${soles(M.floor)} es el ${qName(epen.metadata.first_quarter_under_floor)}, que el INEI todavía no publica. Este es el punto de partida: en el ${qName(qLast.quarter)}, ${num(en, qLast.zone_above, 1)}% de los asalariados ganaba entre ${soles(epen.metadata.zone_above[0])} y menos de ${soles(epen.metadata.zone_above[1])}. Si este aumento se parece a los anteriores, esa proporción subirá. El gráfico se actualiza solo cuando salga el nuevo trimestre.`)}
+                : (en ? `The first whole quarter under ${soles(M.floor)} is the ${qName(epen.metadata.first_quarter_under_floor)}, which INEI has not published yet. This is the starting point: in the ${qName(qLast.quarter)}, ${num(en, qLast.zone_above, 1)}% of employees earned from ${soles(epen.metadata.zone_above[0])} to under ${soles(epen.metadata.zone_above[1])}. Earlier rises came with an increase in that share. What happened after the October rise is not known yet. The chart updates by itself when the new quarter comes out.` : `El primer trimestre completo con ${soles(M.floor)} es el ${qName(epen.metadata.first_quarter_under_floor)}, que el INEI todavía no publica. Este es el punto de partida: en el ${qName(qLast.quarter)}, ${num(en, qLast.zone_above, 1)}% de los asalariados ganaba entre ${soles(epen.metadata.zone_above[0])} y menos de ${soles(epen.metadata.zone_above[1])}. Los aumentos anteriores vinieron acompañados de un incremento de esa proporción. Todavía no se sabe qué ocurrió tras el aumento de octubre. El gráfico se actualiza solo cuando salga el nuevo trimestre.`)}
             </p>
             {follow.map(q => (
               <div key={q.quarter} className="grid grid-cols-[92px,1fr] items-center gap-3 py-[5px]">
@@ -394,7 +394,7 @@ export default function SalarioMinimoView({ data, epen, en }: { data: Data; epen
                 : <>Menos de <b>{soles(cs[ci])}</b>: {nice(dA.name)} <b>{num(en, dA.cdf[ci], 0)}%</b>, {nice(dB.name)} <b style={{ color: TERRA }}>{num(en, dB.cdf[ci], 0)}%</b></>}
             </p>
             <svg viewBox={`0 0 ${CW} ${CH}`} className="w-full h-auto" style={{ maxWidth: CW }} role="img" aria-label={en ? 'Share earning less than each amount, two departments' : 'Proporción que gana menos de cada monto, dos departamentos'}
-              onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); const v = cs[0] + ((((e.clientX - r.left) / r.width) * CW - CL) / (CW - CL - CR)) * (cs[cs.length - 1] - cs[0]); const i = Math.round((v - cs[0]) / (cs[1] - cs[0])); setCx(i >= 0 && i < cs.length ? i : null); }} onMouseLeave={() => setCx(null)}>
+              onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); const v = cs[0] + ((((e.clientX - r.left) / r.width) * CW - CL) / (CW - CL - CR)) * (cs[cs.length - 1] - cs[0]); let i = 0; cs.forEach((c, j) => { if (Math.abs(c - v) < Math.abs(cs[i] - v)) i = j; }); setCx(v >= cs[0] - 30 && v <= cs[cs.length - 1] + 30 ? i : null); }} onMouseLeave={() => setCx(null)}>
               <text x={CL} y={12} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.8">qhawarina.pe</text>
               {[0, 25, 50, 75, 100].map(g => <g key={g}><line x1={CL} x2={CW - CR} y1={cY(g)} y2={cY(g)} stroke={INK} strokeOpacity={g === 0 ? 0.45 : 0.1} /><text x={CL - 6} y={cY(g) + 4} fontSize="12" fill={SOFT} textAnchor="end">{g}%</text></g>)}
               {cs.filter(v => v % 500 === 0).map(v => <text key={v} x={cX(v)} y={CH - 12} fontSize="12" fill={SOFT} textAnchor={v === cs[cs.length - 1] ? 'end' : 'middle'}>{num(en, v, 0)}</text>)}
@@ -410,7 +410,7 @@ export default function SalarioMinimoView({ data, epen, en }: { data: Data; epen
 
         {tab === 'explorar' && (
           <section>
-            <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.8rem' }}>{en ? `How many employees earn less than ${soles(x)}?` : `¿Cuántos asalariados ganan menos de ${soles(x)}?`}</h2>
+            <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.8rem' }}>{en ? `How many employees earned less than ${soles(x)} in ${M.survey_year}?` : `¿Cuántos asalariados ganaban menos de ${soles(x)} en ${M.survey_year}?`}</h2>
             <p className="text-[16px] mb-6 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
               {en ? `Choose an amount. The answer counts people by the wages they reported in ${M.survey_year}. It does not predict how wages or jobs would change.` : `Elige un monto. La respuesta cuenta personas según el salario que declararon en ${M.survey_year}. No predice cómo cambiarían los salarios ni el empleo.`}
             </p>
