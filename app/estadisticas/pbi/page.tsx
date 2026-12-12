@@ -55,13 +55,13 @@ export default function PBIPage() {
   const T = isEn ? {
     breadcrumb: 'Statistics',
     title: 'Gross Domestic Product',
-    nowcastLabel: 'Quarterly nowcast',
+    nowcastLabel: 'Estimate for the quarter',
     cardCharts: 'Time Series',
     cardChartsDesc: 'Quarterly GDP historical series',
     cardSectors: 'Economic Sectors',
     cardSectorsDesc: 'Breakdown by productive sector',
     cardMaps: 'Regional Distribution',
-    cardMapsDesc: 'Departmental breakdown with NTL',
+    cardMapsDesc: 'Growth, electricity, credit and taxes by department',
     methodology: 'View full methodology →',
     error: 'Error loading data.',
     retry: 'Retry',
@@ -71,13 +71,13 @@ export default function PBIPage() {
   } : {
     breadcrumb: 'Estadísticas',
     title: 'Producto Bruto Interno',
-    nowcastLabel: 'Nowcast trimestral',
+    nowcastLabel: 'Estimación del trimestre',
     cardCharts: 'Evolución Temporal',
     cardChartsDesc: 'Serie histórica trimestral del PBI',
     cardSectors: 'Sectores Económicos',
     cardSectorsDesc: 'Desagregación por sector productivo',
     cardMaps: 'Distribución Regional',
-    cardMapsDesc: 'Desagregación departamental con NTL',
+    cardMapsDesc: 'Crecimiento, electricidad, crédito e impuestos por departamento',
     methodology: 'Ver metodología completa →',
     error: 'Error cargando datos.',
     retry: 'Reintentar',
@@ -153,7 +153,7 @@ export default function PBIPage() {
         <div className="flex items-start justify-between flex-wrap gap-4 mb-2">
           <h1 className="text-3xl font-bold" style={{ color: '#1a1a1a' }}>{T.title}</h1>
           <div className="flex gap-2">
-            <CiteButton indicator={isEn ? 'Gross Domestic Product — Nowcasting (PBI)' : 'Producto Bruto Interno — Nowcasting (PBI)'} isEn={isEn} />
+            <CiteButton indicator={isEn ? 'Gross Domestic Product (GDP)' : 'Producto Bruto Interno (PBI)'} isEn={isEn} />
             <ShareButton
               title={`${isEn ? 'GDP' : 'PBI'} — Qhawarina`}
               text={T.shareText(data.nowcast.target_period, valStr)}
@@ -194,8 +194,8 @@ export default function PBIPage() {
               <ChartShareButton
                 url="https://qhawarina.pe/estadisticas/pbi"
                 shareText={isEn
-                  ? `Peru GDP Nowcast: +${data.nowcast.value?.toFixed(1) ?? '?'}% YoY (${data.nowcast.target_period}) — Qhawarina`
-                  : `Nowcast PBI Perú: +${data.nowcast.value?.toFixed(1) ?? '?'}% interanual (${data.nowcast.target_period}) — Qhawarina`}
+                  ? `Peru's economy: Qhawarina estimates +${data.nowcast.value?.toFixed(1) ?? '?'}% growth for ${data.nowcast.target_period}`
+                  : `Economía peruana: Qhawarina estima un crecimiento de +${data.nowcast.value?.toFixed(1) ?? '?'}% para ${data.nowcast.target_period}`}
               />
             </div>
             <ResponsiveContainer width="100%" height={300}>
@@ -214,7 +214,7 @@ export default function PBIPage() {
                 />
                 <Legend wrapperStyle={{ fontSize: CHART_DEFAULTS.axisFontSize, fontFamily: CHART_DEFAULTS.axisFontFamily }} />
                 <ReferenceLine y={0} stroke={CHART_DEFAULTS.axisStroke} strokeDasharray="4 2" />
-                <Bar dataKey="Nowcast" fill="#C65D3E" radius={[3, 3, 0, 0]}>
+                <Bar dataKey="Nowcast" name={isEn ? 'Qhawarina estimate' : 'Estimación de Qhawarina'} fill="#C65D3E" radius={[3, 3, 0, 0]}>
                   {trackRecord.map((entry, i) => (
                     <Cell key={i} fill={entry.isForecast ? '#C65D3E55' : '#C65D3E'} />
                   ))}
