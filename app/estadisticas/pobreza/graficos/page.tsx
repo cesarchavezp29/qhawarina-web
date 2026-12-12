@@ -165,12 +165,12 @@ export default function PobrezaGraficosPage() {
                     formatter={(v: any) => [v != null ? `${Number(v).toFixed(1)}%` : '—']}
                   />
                   <Legend wrapperStyle={{ fontSize: CHART_DEFAULTS.axisFontSize, fontFamily: CHART_DEFAULTS.axisFontFamily, paddingTop: 8 }} />
-                  <Bar dataKey={officialKey} radius={[2, 2, 0, 0]}>
+                  <Bar dataKey={officialKey} fill="#2D3142" fillOpacity={0.6} radius={[2, 2, 0, 0]}>
                     {annualChartData.map((entry, i) => (
                       <Cell key={i} fill={entry.isNowcast ? 'transparent' : '#2D3142'} fillOpacity={0.6} />
                     ))}
                   </Bar>
-                  <Bar dataKey={nowcastKey} radius={[2, 2, 0, 0]}>
+                  <Bar dataKey={nowcastKey} fill={AMBER} radius={[2, 2, 0, 0]}>
                     {annualChartData.map((entry, i) => (
                       <Cell key={i} fill={entry.isNowcast ? AMBER : 'transparent'} />
                     ))}
