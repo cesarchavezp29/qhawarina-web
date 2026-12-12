@@ -42,7 +42,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
   useEffect(() => setHi(null), [id, span]);
   if (pts.length < 2) return null;
 
-  const W = 640, H = height, L = 6, R = 70, T = 34, B = 28;
+  const W = 640, H = height, L = 6, R = 84, T = 34, B = 28;
   const vals = pts.map(p => p.v);
   const vmin = Math.min(...vals), vmax = Math.max(...vals);
   const lo = bars || vmin >= 0 && vmin < vmax * 0.5 ? Math.min(0, vmin) : vmin - (vmax - vmin) * 0.12;
@@ -66,7 +66,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
   const options: [number, string][] = spans ?? [[30, en ? '1 month' : '1 mes'], [90, en ? '3 months' : '3 meses'], [0, en ? 'All' : 'Todo']];
 
   return (
-    <div>
+    <div style={{ maxWidth: 820 }}>
       {ranges && !bars && points.length > 45 && (
         <div className="flex gap-1.5 mb-1" role="group" aria-label={en ? 'Period' : 'Periodo'}>
           {options.map(([n, label]) => (
@@ -82,11 +82,12 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
         {grid.map((g, i) => (
           <g key={i}>
             <line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke={INK} strokeOpacity="0.09" />
-            <text x={W - R + 8} y={y(g) + 4} fontSize="12" fill={SOFT}>{num(en, g, dec > 1 && g >= 100 ? 0 : dec)}</text>
+            {/* axis figures share the right margin with the latest value: the one that would touch it is left out */}
+            {(bars || Math.abs(y(g) - y(pts[pts.length - 1].v)) > 15) && <text x={W - R + 10} y={y(g) + 4} fontSize="12" fill={SOFT}>{num(en, g, dec > 1 && g >= 100 ? 0 : dec)}</text>}
           </g>
         ))}
         <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={INK} strokeOpacity="0.45" />
-        <text x={L + 4} y={H - B - 8} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.75" textAnchor="start" style={{ letterSpacing: '0.02em' }}>qhawarina.pe</text>
+        {hi === null && <text x={L} y={16} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.8" style={{ letterSpacing: '0.02em' }}>qhawarina.pe</text>}
         {bars
           ? pts.map((p, i) => <rect key={i} x={L + i * bw} y={y(p.v)} width={Math.max(bw - 1, 1)} height={Math.max(H - B - y(p.v), 0)} fill={color} opacity={hi === null || hi === i ? 0.9 : 0.4} />)
           : <>
@@ -101,7 +102,8 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
             <rect x={tipX} y={2} width={tipW} height={26} rx={13} fill={INK} />
             <text x={tipX + tipW / 2} y={20} fontSize="13.5" fill="white" textAnchor="middle" fontWeight="600">{dShort(pts[cur].d, en, true)} · {fmt(pts[cur].v)}</text>
           </g>
-        ) : !bars && <text x={x(cur) - 4} y={y(pts[cur].v) - 13} fontSize="15" fontWeight="700" fill={INK} textAnchor="end" stroke={PAPER} strokeWidth="4" paintOrder="stroke">{fmt(pts[cur].v)}</text>}
+        ) : bars ? <text x={x(cur)} y={y(pts[cur].v) - 6} fontSize="14.5" fontWeight="700" fill={INK} textAnchor="middle">{fmt(pts[cur].v)}</text>
+          : <text x={x(cur) + 10} y={y(pts[cur].v) + 5} fontSize="14.5" fontWeight="700" fill={INK}>{fmt(pts[cur].v)}</text>}
         {[0, Math.floor(pts.length / 2), pts.length - 1].map(i => (
           <text key={i} x={x(i)} y={H - 8} fontSize="12.5" fill={SOFT} textAnchor={i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}>{dShort(pts[i].d, en, pts.length > 200)}</text>
         ))}
