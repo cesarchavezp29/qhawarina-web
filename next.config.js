@@ -19,6 +19,12 @@ const nextConfig = {
       { source: '/pricing', destination: '/sobre-nosotros', permanent: false },
       { source: '/institucional', destination: '/sobre-nosotros', permanent: false },
       { source: '/prensa', destination: '/sobre-nosotros', permanent: false },
+      // one methodology page for the whole site; the old per-indicator ones described models no longer in use
+      { source: '/estadisticas/pobreza/metodologia', destination: '/metodologia#pobreza', permanent: false },
+      { source: '/estadisticas/pbi/metodologia', destination: '/metodologia#pbi', permanent: false },
+      { source: '/estadisticas/inflacion/metodologia', destination: '/metodologia#inflacion', permanent: false },
+      // the old reports page mixed suspended indices with superseded estimates; the statistics hub is the live summary
+      { source: '/reportes', destination: '/estadisticas', permanent: false },
     ];
   },
   async headers() {
