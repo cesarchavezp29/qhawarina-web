@@ -41,11 +41,11 @@ export default function Footer() {
   const datosLinks = isEn ? [
     ["/datos",       "Download data"],
     ["/metodologia", "Methodology"],
-    ["/columnas",    "Notes and analysis"],
+    ["/publicaciones", "Notes and research"],
   ] : [
     ["/datos",       "Descargar datos"],
     ["/metodologia", "Metodología"],
-    ["/columnas",    "Notas y análisis"],
+    ["/publicaciones", "Notas e investigaciones"],
   ];
 
   const institucionalLinks = isEn ? [

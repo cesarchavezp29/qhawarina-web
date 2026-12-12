@@ -19,7 +19,7 @@ interface DataFile {
   description: string;
   file: string;
   format: "JSON" | "CSV";
-  csvFile?: string;  // companion CSV at /assets/data/csv/
+  csvFile?: string;  // CSV copy written by scripts/export_csv_downloads.py, next to the JSON
   rows?: string;
 }
 
@@ -53,21 +53,24 @@ const DATA_SECTIONS: DataSection[] = [
         "description": "Crecimiento trimestral oficial del INEI y la estimación de Qhawarina para el trimestre en curso, con el registro de aciertos.",
         "file": "gdp_nowcast.json",
         "format": "JSON",
-        "rows": "Trimestral"
+        "rows": "Trimestral",
+        "csvFile": "pbi_trimestral.csv"
       },
       {
         "name": "Empleo en Lima",
         "description": "Desempleo, empleo adecuado, subempleo e ingreso en Lima Metropolitana. INEI, vía Banco Central.",
         "file": "lima_employment.json",
         "format": "JSON",
-        "rows": "Mensual"
+        "rows": "Mensual",
+        "csvFile": "empleo_lima.csv"
       },
       {
         "name": "Dólar, Banco Central, tasas y bolsa",
         "description": "Tipo de cambio, compras y ventas de dólares del Banco Central, tasa de referencia, bonos del Estado y Bolsa de Lima.",
         "file": "fx_interventions.json",
         "format": "JSON",
-        "rows": "Diario y mensual desde 2020"
+        "rows": "Diario y mensual desde 2020",
+        "csvFile": "dolar_y_mercados_diario.csv"
       },
       {
         "name": "Panel nacional mensual",
@@ -75,6 +78,21 @@ const DATA_SECTIONS: DataSection[] = [
         "file": "panel_national_monthly.csv",
         "format": "CSV",
         "rows": "Mensual"
+      },
+      {
+        "name": "La economía de cada departamento",
+        "description": "Crecimiento oficial por departamento (INEI) y cambio de electricidad, crédito y recaudación (BCRP).",
+        "file": "department_activity.json",
+        "format": "JSON",
+        "rows": "Anual y mensual",
+        "csvFile": "economia_departamentos.csv"
+      },
+      {
+        "name": "Crecimiento por sector",
+        "description": "Crecimiento trimestral de cada sector de la economía. INEI, vía Banco Central.",
+        "file": "gdp_sectoral.json",
+        "format": "JSON",
+        "rows": "Trimestral"
       }
     ]
   },
@@ -93,7 +111,8 @@ const DATA_SECTIONS: DataSection[] = [
         "description": "Inflación mensual oficial del INEI y la estimación de Qhawarina para el mes en curso.",
         "file": "inflation_nowcast.json",
         "format": "JSON",
-        "rows": "Mensual"
+        "rows": "Mensual",
+        "csvFile": "inflacion_mensual.csv"
       },
       {
         "name": "Inflación día a día",
@@ -107,7 +126,8 @@ const DATA_SECTIONS: DataSection[] = [
         "description": "Índice diario de precios de Plaza Vea, Metro y Wong, total y por rubro.",
         "file": "daily_price_index.json",
         "format": "JSON",
-        "rows": "Diario"
+        "rows": "Diario",
+        "csvFile": "precios_supermercados_diario.csv"
       },
       {
         "name": "Precios en supermercados, por mes",
@@ -121,7 +141,23 @@ const DATA_SECTIONS: DataSection[] = [
         "description": "Precio por kilo de cada alimento en los mercados mayoristas de Lima. MIDAGRI.",
         "file": "midagri_products.json",
         "format": "JSON",
-        "rows": "Diario desde 2024"
+        "rows": "Diario desde 2024",
+        "csvFile": "precios_mayoristas_productos.csv"
+      },
+      {
+        "name": "Inflación en 26 ciudades",
+        "description": "Inflación del mes y de doce meses en cada ciudad, del informe mensual de precios del INEI.",
+        "file": "inflation_cities.json",
+        "format": "JSON",
+        "rows": "Mensual",
+        "csvFile": "inflacion_ciudades.csv"
+      },
+      {
+        "name": "Inflación por grupos",
+        "description": "Alimentos, resto de la canasta y medidas de tendencia de la inflación de Lima.",
+        "file": "inflation_categories.json",
+        "format": "JSON",
+        "rows": "Mensual"
       }
     ]
   },
@@ -140,14 +176,16 @@ const DATA_SECTIONS: DataSection[] = [
         "description": "Pobreza medida en la ENAHO por trimestre desde 2004 y la estimación de Qhawarina para el año en curso.",
         "file": "poverty_quarterly.json",
         "format": "JSON",
-        "rows": "Trimestral"
+        "rows": "Trimestral",
+        "csvFile": "pobreza_trimestral.csv"
       },
       {
         "name": "Pobreza por departamento y año",
         "description": "Pobreza medida en la ENAHO en cada departamento, de 2004 al último año, con su margen de error.",
         "file": "poverty_departments.json",
         "format": "JSON",
-        "rows": "Anual"
+        "rows": "Anual",
+        "csvFile": "pobreza_departamentos.csv"
       },
       {
         "name": "Pobreza por distrito",
@@ -169,6 +207,22 @@ const DATA_SECTIONS: DataSection[] = [
         "file": "peru_departments.json",
         "format": "JSON",
         "rows": "25 departamentos"
+      },
+      {
+        "name": "Salario mínimo: cuánto ganan los trabajadores",
+        "description": "Asalariados que ganan menos del mínimo, salario típico y mínimo frente al salario típico, por departamento. ENAHO.",
+        "file": "minimum_wage.json",
+        "format": "JSON",
+        "rows": "Anual",
+        "csvFile": "salario_minimo_departamentos.csv"
+      },
+      {
+        "name": "Salario mínimo, trimestre a trimestre",
+        "description": "Proporción de asalariados bajo distintos montos en cada trimestre. EPEN.",
+        "file": "minimum_wage_epen.json",
+        "format": "JSON",
+        "rows": "Trimestral",
+        "csvFile": "salario_minimo_trimestral.csv"
       }
     ]
   },
@@ -428,7 +482,7 @@ export default function DatosPage() {
                           {/* CSV primary button */}
                           {hasCsv && (
                             <a
-                              href={`/assets/data/csv/${file.csvFile}`}
+                              href={`/assets/data/${file.csvFile}`}
                               download={file.csvFile}
                               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-sm font-medium text-white hover:opacity-80 transition-opacity"
                               style={{ backgroundColor: TERRA }}
