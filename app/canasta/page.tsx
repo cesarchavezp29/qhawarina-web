@@ -103,7 +103,7 @@ export default function CanastaPage() {
           {en ? 'How much has your shopping changed in price?' : '¿Cuánto ha cambiado el precio de lo que compras?'}
         </h1>
         <p className="max-w-2xl mb-8" style={{ fontSize: '1.0625rem', lineHeight: 1.6, color: '#3A3D4A' }}>
-          {en ? 'Choose the products and the kilos. The page prices the same basket today and on an earlier date, with the wholesale prices of Lima.' : 'Elige los productos y los kilos. La página calcula cuánto cuesta esa misma canasta hoy y en una fecha anterior, con los precios mayoristas de Lima.'}
+          {en ? 'Choose the products and the kilos. The page prices the same basket today and on an earlier date, with the prices MIDAGRI records in Lima every day.' : 'Elige los productos y los kilos. La página calcula cuánto cuesta esa misma canasta hoy y en una fecha anterior, con los precios que el MIDAGRI registra cada día en Lima.'}
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr),minmax(0,1.05fr)] gap-12 items-start">
@@ -158,7 +158,7 @@ export default function CanastaPage() {
                   </>
                 )}
                 <p className="text-[13px] mt-3" style={{ color: SOFT, lineHeight: 1.5 }}>
-                  {en ? 'Wholesale prices in soles per kilo (MIDAGRI), not what a household pays at a shop. Quantities stay fixed, so the change is the change in prices. Your basket is kept only in this browser.' : 'Precios mayoristas en soles por kilo (MIDAGRI), no lo que paga una familia en la bodega. Las cantidades se mantienen fijas, así que el cambio es el de los precios. Tu canasta se guarda solo en este navegador.'}
+                  {en ? 'Prices in soles per kilo from MIDAGRI: wholesale for fruit, vegetables, tubers and eggs, and market prices for dressed chicken. They are not what a household pays at a shop. Quantities stay fixed, so the change is the change in prices. If a product has no price on a date, the basket is not priced for that date. Your basket is kept only in this browser.' : 'Precios en soles por kilo del MIDAGRI: mayoristas para frutas, verduras, tubérculos y huevo, y de mercados para el pollo eviscerado. No son lo que paga una familia en la bodega. Las cantidades se mantienen fijas, así que el cambio es el de los precios. Si un producto no tiene precio en una fecha, la canasta no se calcula para esa fecha. Tu canasta se guarda solo en este navegador.'}
                 </p>
               </>
             )}
