@@ -118,7 +118,7 @@ export default function LluviasSection({ en }: { en: boolean }) {
             );
           })}
           {rows.some(r => r.pct == null) && (
-            <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'Barely rains in these months: ' : 'Casi no llueve en estos meses: '}{rows.filter(r => r.pct == null).map(r => nice(r.d.name)).join(', ')}.</p>
+            <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'Where it barely rains in these months, in millimetres against normal: ' : 'Donde casi no llueve en estos meses, en milímetros frente a lo normal: '}{rows.filter(r => r.pct == null).map(r => `${nice(r.d.name)} ${num(en, r.mm, 0)} (${num(en, r.norm, 0)})`).join(', ')}.</p>
           )}
         </div>
       </div>
