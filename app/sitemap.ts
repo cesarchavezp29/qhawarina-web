@@ -28,6 +28,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/metodologia`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/sobre-nosotros`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/simuladores`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${baseUrl}/escenarios`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
   ]
 }
