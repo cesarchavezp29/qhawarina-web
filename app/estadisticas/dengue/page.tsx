@@ -11,7 +11,7 @@ interface Area {
   peak_week: string | null; weekly: number[];
 }
 interface Data {
-  metadata: { year: number; cut_week: number; cut_date: string; recent_weeks: number; probable_share_recent: number; generated_at: string };
+  metadata: { year: number; cut_week: number; cut_date: string; recent_weeks: number; recent_first_week: number; recent_last_week: number; probable_share_recent: number; generated_at: string };
   weeks: string[]; week_start: string[]; national: Area; departments: Area[];
 }
 type Metric = 'incidence_recent' | 'incidence_year';
@@ -35,12 +35,14 @@ const MAP_W = 420, MAP_H = 600, LON0 = -81.6, LON1 = -68.4, LAT0 = 0.2, LAT1 = -
 const px = (lon: number) => ((lon - LON0) / (LON1 - LON0)) * MAP_W;
 const py = (lat: number) => ((LAT0 - lat) / (LAT0 - LAT1)) * MAP_H;
 
-/* Class breaks at round numbers, chosen from the largest value on the map. */
-function breaksFor(max: number): number[] {
-  const top = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000].find(v => v >= max) ?? 10000;
-  return [0.02, 0.1, 0.25, 0.5, 1].map(f => Math.max(1, Math.round(top * f)));
-}
+/* Fixed class breaks, the same all year: a department changes colour only when its own incidence changes.
+   Descriptive cuts chosen by Qhawarina, not official alert levels. */
+const BREAKS: Record<'incidence_recent' | 'incidence_year', number[]> = {
+  incidence_recent: [20, 100, 250, 500],
+  incidence_year: [50, 250, 750, 1500],
+};
 const classOf = (v: number, br: number[]) => { if (v <= 0) return 0; const i = br.findIndex(b => v <= b); return i === -1 ? RAMP.length - 1 : i + 1; };
+const NO_DATA = '#D9D5CE';
 
 function WeeklyChart({ area, data, loc, isEn }: { area: Area; data: Data; loc: string; isEn: boolean }) {
   const [hover, setHover] = useState<number | null>(null);
@@ -122,7 +124,7 @@ export default function DenguePage() {
   }, []);
 
   const byName = useMemo(() => Object.fromEntries((data?.departments ?? []).map(d => [d.name, d])), [data]);
-  const breaks = useMemo(() => breaksFor(Math.max(...(data?.departments ?? []).map(d => d[metric]), 1)), [data, metric]);
+  const breaks = BREAKS[metric];
 
   if (failed) return (
     <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: '#FAF8F4' }}>
@@ -137,10 +139,10 @@ export default function DenguePage() {
   const ratio = N.cases_last_year_same_weeks > 0 ? N.cases_year / N.cases_last_year_same_weeks : null;
   const shown = picked ? byName[picked] : N;
   const rows = [...data.departments].sort((a, b) => b[metric] - a[metric]);
-  const colorOf = (name: string) => { const a = byName[name]; return a ? RAMP[classOf(a[metric], breaks)] : RAMP[0]; };
+  const colorOf = (name: string) => { const a = byName[name]; return a ? RAMP[classOf(a[metric], breaks)] : NO_DATA; };
   const h = hover ? byName[hover.name] : null;
   const metricLabel = metric === 'incidence_recent'
-    ? (isEn ? `Cases per 100 thousand inhabitants, last ${M.recent_weeks} weeks` : `Casos por 100 mil habitantes, últimas ${M.recent_weeks} semanas`)
+    ? (isEn ? `Cases per 100 thousand inhabitants, weeks ${M.recent_first_week} to ${M.recent_last_week}` : `Casos por 100 mil habitantes, semanas ${M.recent_first_week} a ${M.recent_last_week}`)
     : (isEn ? `Cases per 100 thousand inhabitants, ${M.year} so far` : `Casos por 100 mil habitantes, en lo que va de ${M.year}`);
   const chip = (on: boolean) => ({ background: on ? INK : 'transparent', color: on ? 'white' : INK, border: `1px solid ${on ? INK : RULE}` });
 
@@ -163,17 +165,17 @@ export default function DenguePage() {
           </div>
           <p className="text-base max-w-2xl" style={{ color: '#4A4E5C' }}>
             {isEn
-              ? `Dengue cases reported in ${M.year} up to epidemiological week ${M.cut_week} (${cutDate}).`
-              : `Casos de dengue notificados en ${M.year} hasta la semana epidemiológica ${M.cut_week} (${cutDate}).`}
+              ? `Confirmed and probable dengue cases in ${M.year} up to epidemiological week ${M.cut_week} (${cutDate}). Preliminary figures.`
+              : `Casos confirmados y probables de dengue en ${M.year} hasta la semana epidemiológica ${M.cut_week} (${cutDate}). Cifras preliminares.`}
             {ratio != null && (isEn
               ? ` That is ${nf(ratio, 1)} times the cases of the same weeks of ${M.year - 1}.`
               : ` Son ${nf(ratio, 1)} veces los casos de las mismas semanas de ${M.year - 1}.`)}
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-px mt-6 rounded-2xl overflow-hidden" style={{ background: RULE, border: `1px solid ${RULE}` }}>
             {[
-              [isEn ? `Last ${M.recent_weeks} weeks` : `Últimas ${M.recent_weeks} semanas`, nf(N.cases_recent), isEn ? `${nf(N.cases_before)} in the ${M.recent_weeks} before` : `${nf(N.cases_before)} en las ${M.recent_weeks} anteriores`],
+              [isEn ? `Weeks ${M.recent_first_week} to ${M.recent_last_week}` : `Semanas ${M.recent_first_week} a ${M.recent_last_week}`, nf(N.cases_recent), isEn ? 'cases, still incomplete' : 'casos, todavía incompletas'],
               [isEn ? 'Per 100 thousand people' : 'Por 100 mil habitantes', nf(N.incidence_year, 1), isEn ? `${M.year} so far` : `en lo que va de ${M.year}`],
-              [isEn ? 'Deaths' : 'Fallecidos', nf(N.deaths), isEn ? `${nf(N.deaths_under_investigation)} more under investigation` : `${nf(N.deaths_under_investigation)} más en investigación`],
+              [isEn ? 'Deaths from dengue' : 'Fallecidos por dengue', nf(N.deaths), isEn ? `and ${nf(N.deaths_under_investigation)} deaths under investigation` : `y ${nf(N.deaths_under_investigation)} fallecidos en investigación`],
               [isEn ? `Same weeks of ${M.year - 1}` : `Mismas semanas de ${M.year - 1}`, nf(N.cases_last_year_same_weeks), isEn ? 'cases' : 'casos'],
             ].map(([a, b, c]) => (
               <div key={a} className="px-4 py-3" style={{ background: PAPER }}>
@@ -223,7 +225,7 @@ export default function DenguePage() {
                 {RAMP.map((c, i) => (
                   <div key={c} className="flex-1">
                     <div className="h-2.5" style={{ background: c, borderRadius: i === 0 ? '4px 0 0 4px' : i === RAMP.length - 1 ? '0 4px 4px 0' : 0 }} />
-                    <div className="mt-1 tabular-nums">{i === 0 ? '0' : `≤ ${nf(breaks[i - 1])}`}</div>
+                    <div className="mt-1 tabular-nums">{i === 0 ? '0' : i === RAMP.length - 1 ? `> ${nf(breaks[breaks.length - 1])}` : `≤ ${nf(breaks[i - 1])}`}</div>
                   </div>
                 ))}
               </div>
@@ -271,8 +273,8 @@ export default function DenguePage() {
             <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs mt-3" style={{ color: MUTED }}>
               <span>{M.year}: <b style={{ color: INK }}>{nf(shown.cases_year)}</b> {isEn ? 'cases' : 'casos'}</span>
               <span>{isEn ? `Same weeks of ${M.year - 1}` : `Mismas semanas de ${M.year - 1}`}: <b style={{ color: INK }}>{nf(shown.cases_last_year_same_weeks)}</b></span>
-              <span>{isEn ? `Last ${M.recent_weeks} weeks` : `Últimas ${M.recent_weeks} semanas`}: <b style={{ color: shown.cases_recent > shown.cases_before ? TERRA : TEAL_TEXT }}>{nf(shown.cases_recent)}</b> ({isEn ? 'before' : 'antes'}: {nf(shown.cases_before)})</span>
-              <span>{isEn ? 'Deaths' : 'Fallecidos'}: <b style={{ color: INK }}>{nf(shown.deaths)}</b></span>
+              <span>{isEn ? `Weeks ${M.recent_first_week} to ${M.recent_last_week}` : `Semanas ${M.recent_first_week} a ${M.recent_last_week}`}: <b style={{ color: INK }}>{nf(shown.cases_recent)}</b></span>
+              <span>{isEn ? 'Deaths from dengue' : 'Fallecidos por dengue'}: <b style={{ color: INK }}>{nf(shown.deaths)}</b>{shown.deaths_under_investigation > 0 ? (isEn ? ` (+${nf(shown.deaths_under_investigation)} under investigation)` : ` (+${nf(shown.deaths_under_investigation)} en investigación)`) : ''}</span>
             </div>
           </div>
         </section>
@@ -286,8 +288,8 @@ export default function DenguePage() {
           </p>
           <p className="leading-relaxed max-w-2xl mb-5" style={{ color: '#4A4E5C' }}>
             {isEn
-              ? `Notifications keep arriving for several weeks, so the most recent weeks always look lower than they will end up: ${nf(100 * M.probable_share_recent)}% of the cases of the last ${M.recent_weeks} weeks are still probable, waiting for a laboratory result. A fall at the right edge of the chart is not yet a fall in the outbreak.`
-              : `Las notificaciones siguen llegando durante varias semanas, así que las semanas más recientes siempre se ven más bajas de lo que terminarán siendo: ${nf(100 * M.probable_share_recent)}% de los casos de las últimas ${M.recent_weeks} semanas todavía son probables, a la espera de resultado de laboratorio. Una caída en el borde derecho del gráfico todavía no es una caída del brote.`}
+              ? `Notifications keep arriving for several weeks, so the most recent weeks always look lower than they will end up, and a fall at the right edge of the chart is not yet a fall in the outbreak. Separately, ${nf(100 * M.probable_share_recent)}% of the cases of the last ${M.recent_weeks} weeks are still probable, waiting for a laboratory result. The colours of the map use fixed cuts chosen by Qhawarina to describe the data: they are not official alert levels.`
+              : `Las notificaciones siguen llegando durante varias semanas, así que las semanas más recientes siempre se ven más bajas de lo que terminarán siendo, y una caída en el borde derecho del gráfico todavía no es una caída del brote. Aparte, ${nf(100 * M.probable_share_recent)}% de los casos de las últimas ${M.recent_weeks} semanas todavía son probables, a la espera de resultado de laboratorio. Los colores del mapa usan cortes fijos elegidos por Qhawarina para describir los datos: no son niveles oficiales de alerta.`}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <a href="/assets/data/dengue_map.json" download className="text-sm px-4 py-2 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
