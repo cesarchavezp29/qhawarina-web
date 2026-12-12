@@ -39,8 +39,10 @@ export default function PoliticaMonetaria() {
   const gdpCiLo    = CI_RATE_LO * (bp / 100);
   const gdpCiHi    = CI_RATE_HI * (bp / 100);
   const povPoint   = gdpPoint * BETA_POV;
-  const povCiLo    = Math.min(BETA_POV * gdpCiLo, BETA_POV * gdpCiHi);
-  const povCiHi    = Math.max(BETA_POV * gdpCiLo, BETA_POV * gdpCiHi);
+  // the range carries the uncertainty of the poverty slope (90%: -0.847 to -0.466) as well as that of the GDP response
+  const povCorners = [-0.847 * gdpCiLo, -0.847 * gdpCiHi, -0.466 * gdpCiLo, -0.466 * gdpCiHi];
+  const povCiLo    = Math.min(...povCorners);
+  const povCiHi    = Math.max(...povCorners);
   const ciInclZero = gdpCiLo <= 0 && gdpCiHi >= 0;
 
   const fmtPP  = (v: number, dp = 2) => `${v >= 0 ? '+' : ''}${v.toFixed(dp)}pp`;
