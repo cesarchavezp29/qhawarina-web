@@ -25,7 +25,8 @@ function readingTime(excerpt: string): number {
 }
 
 function fmtDate(iso: string, locale: string): string {
-  return new Date(iso).toLocaleDateString(locale === "en" ? "en-US" : "es-PE", {
+  // noon, so that the date does not slip to the day before in Lima (a bare date is read as midnight UTC)
+  return new Date(iso.length === 10 ? `${iso}T12:00:00` : iso).toLocaleDateString(locale === "en" ? "en-US" : "es-PE", {
     day: "numeric",
     month: "long",
     year: "numeric",

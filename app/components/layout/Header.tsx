@@ -52,8 +52,8 @@ const MENUS: Menu[] = [
     { href: "/observatorio/luces-nocturnas",  es: "Luces nocturnas",               en: "Nighttime lights" },
   ] },
   { key: "publicaciones", es: "Publicaciones", en: "Publications", items: [
-    { href: "/columnas",      es: "Notas y análisis", en: "Notes and analysis" },
-    { href: "/publicaciones", es: "Investigaciones",  en: "Research" },
+    { href: "/publicaciones", es: "Notas e investigaciones", en: "Notes and research" },
+    { href: "/simuladores/salario-minimo", es: "Salario mínimo", en: "Minimum wage" },
   ] },
   { key: "datos", es: "Datos", en: "Data", items: [
     { href: "/datos",       es: "Descargar datos", en: "Download data" },

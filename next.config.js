@@ -25,6 +25,8 @@ const nextConfig = {
       { source: '/estadisticas/inflacion/metodologia', destination: '/metodologia#inflacion', permanent: false },
       // the old reports page mixed suspended indices with superseded estimates; the statistics hub is the live summary
       { source: '/reportes', destination: '/estadisticas', permanent: false },
+      // one list of notes: /publicaciones. The notes themselves keep their /columnas/<slug> addresses
+      { source: '/columnas', destination: '/publicaciones', permanent: false },
       // minimum wage: one page with three compartments; the old pages carried figures since withdrawn
       { source: '/simuladores/salario-minimo/evidencia', destination: '/simuladores/salario-minimo#aumentos', permanent: false },
       { source: '/simuladores/salario-minimo/distribucion', destination: '/simuladores/salario-minimo#aumentos', permanent: false },
