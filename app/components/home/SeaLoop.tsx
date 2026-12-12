@@ -1,10 +1,10 @@
 'use client';
 
-/* The sea off Peru as a short film: the last thirty days of sea surface temperature against normal,
+/* The sea off Peru as a short film: the last year of sea surface temperature against normal, week by week,
    running by itself in a loop. It stops while the cursor is on the map. Rebuilt every day by the pipeline. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-interface Frame { date: string; values: (number | null)[] }
+interface Frame { date: string; nino12?: number | null; values: (number | null)[] }
 interface SstData {
   metadata: { last_date: string; generated_at: string };
   grid: { lat_north: number; lat_south: number; lon_west: number; lon_east: number; n_lat: number; n_lon: number; step: number };
@@ -116,25 +116,25 @@ export default function SeaLoop({ en }: { en: boolean }) {
   const [idx, setIdx] = useState(0);
   const [held, setHeld] = useState(false);
   useEffect(() => {
-    fetch(`/assets/data/sst_anomaly_map.json?v=${new Date().toISOString().slice(0, 13)}`).then(r => r.json())
+    fetch(`/assets/data/sst_anomaly_film.json?v=${new Date().toISOString().slice(0, 13)}`).then(r => r.json())
       .then((d: SstData) => { if (d?.frames?.length) setData(d); }).catch(() => {});
   }, []);
   useEffect(() => {
     if (held || !data) return;
     const last = data.frames.length - 1;
-    const t = setTimeout(() => setIdx(i => (i >= last ? 0 : i + 1)), idx >= last ? 3500 : 320);
+    const t = setTimeout(() => setIdx(i => (i >= last ? 0 : i + 1)), idx >= last ? 4000 : 190);
     return () => clearTimeout(t);
   }, [held, data, idx]);
   if (!data) return <div className="rounded-2xl" style={{ aspectRatio: '101 / 89', background: LAND, border: `1px solid ${RULE}` }} />;
   const frame = data.frames[idx], scale = data.color_scale_max ?? 8;
   const fmt = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}`;
-  const date = new Date(`${frame.date}T12:00:00`).toLocaleDateString(en ? 'en-US' : 'es-PE', { day: 'numeric', month: 'long' });
+  const date = new Date(`${frame.date}T12:00:00`).toLocaleDateString(en ? 'en-US' : 'es-PE', { day: 'numeric', month: 'short', year: 'numeric' });
   return (
     <div>
       <div className="relative" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
         <SeaMap data={data as any} frame={frame} scale={scale} isEn={en} fmt={fmt} />
-        <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-sm font-bold tabular-nums pointer-events-none" style={{ background: 'rgba(255,252,247,.92)', border: `1px solid ${RULE}` }}>{date}</div>
-        <div className="absolute left-0 bottom-0 h-1 rounded-r" style={{ width: `${((idx + 1) / data.frames.length) * 100}%`, background: INK, transition: 'width .3s linear' }} />
+        <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-sm font-bold tabular-nums pointer-events-none" style={{ background: 'rgba(255,252,247,.92)', border: `1px solid ${RULE}` }}>{date}{frame.nino12 != null && <span style={{ color: TERRA }}> · {fmt(frame.nino12)} °C</span>}</div>
+        <div className="absolute left-0 bottom-0 h-1 rounded-r" style={{ width: `${((idx + 1) / data.frames.length) * 100}%`, background: INK, transition: 'width .19s linear' }} />
       </div>
       <div className="flex items-center gap-2 mt-2 text-[12px]" style={{ color: MUTED }}>
         <span>{en ? 'colder' : 'más frío'}</span>

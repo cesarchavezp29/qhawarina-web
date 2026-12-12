@@ -21,6 +21,7 @@ const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct
 const MEN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dShort = (iso: string, en: boolean, year = false) => {
   const [y, m, d] = iso.split('-').map(Number);
+  if (!m) return String(y);                                    // yearly series
   if (!d) return `${(en ? MEN : MES)[m - 1]} ${y}`;            // monthly series: month and year
   const s = en ? `${MEN[m - 1]} ${d}` : `${d} ${MES[m - 1]}`;
   return year ? `${s} ${y}` : s;
