@@ -77,6 +77,9 @@ export default async function HomePage() {
             <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.5rem', lineHeight: 1.2 }}>{en ? 'Pick a food and see its price' : 'Elige un alimento y mira su precio'}</h2>
             <p className="text-[15px] mb-4" style={{ color: SOFT }}>{en ? 'Wholesale price in Lima over the last months.' : 'Precio mayorista en Lima en los últimos meses.'}</p>
             <PricePicker basket={e.basket} en={en} />
+            <Link href="/canasta" className="inline-block mt-5 text-[15px] px-5 py-2.5 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
+              {en ? 'Build your basket and see how much it changed' : 'Arma tu canasta y mira cuánto cambió'} →
+            </Link>
           </div>
           <div>
             <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.5rem', lineHeight: 1.2 }}>{en ? 'This week in the wholesale markets' : 'Esta semana en los mercados mayoristas'}</h2>
