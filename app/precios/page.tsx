@@ -157,6 +157,8 @@ export default function PreciosPage() {
   }, [data, searchText, query, store, cat, sort, desc]);
 
   useEffect(() => { setShown(PAGE); }, [query, store, cat, sort, desc]);
+  // a search that arrives in the address (from the home page): /precios?q=arroz
+  useEffect(() => { const q = new URLSearchParams(window.location.search).get('q'); if (q) setQuery(q); }, []);
 
   const toggle = (id: string) => {
     if (open === id) { setOpen(null); return; }

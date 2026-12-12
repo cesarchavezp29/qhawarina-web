@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
-import PriceIndexCard from './components/hero/PriceIndexCard';
 
 const WATERMARK = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ctext transform='rotate(-45 150 150)' x='20' y='160' font-family='sans-serif' font-size='28' font-weight='700' letter-spacing='4' fill='%232D3142' opacity='0.045'%3EQHAWARINA%3C/text%3E%3C/svg%3E")`;
 
@@ -62,6 +61,32 @@ export default function HomePage() {
   const gdpColor = gdpValue != null ? (gdpValue >= 0 ? '#2A9D8F' : '#9B2226') : '#2D3142';
   const ipdCum   = data?.prices?.latest?.cum_pct ?? 0;
   const ipdColor = ipdCum > 0 ? '#C65D3E' : '#2A9D8F';
+
+  // today's prices block
+  const loc = isEn ? 'en-US' : 'es-PE';
+  const num = (v: number, d: number) => v.toLocaleString(loc, { minimumFractionDigits: d, maximumFractionDigits: d });
+  const signed = (v: number, d: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${num(Math.abs(v), d)}`;
+  const dayLabel = (iso?: string) => iso ? new Date(`${iso}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'long' }) : '';
+  const wsLast: string | undefined = data?.wholesale?.latest?.date;
+  const wsAll: any[] = (data?.wholesale?.products ?? []).filter((p: any) => p.group !== 'aves' && p.change_7d != null && (!wsLast || !p.price_date || p.price_date >= wsLast));
+  const wsUp = [...wsAll].sort((x, y) => y.change_7d - x.change_7d).slice(0, 4);
+  const wsDown = [...wsAll].sort((x, y) => x.change_7d - y.change_7d).slice(0, 4);
+  const wsDate = dayLabel(wsLast);
+  const superLatest = data?.prices?.latest;
+  const superN = superLatest?.stores_coverage ? Object.values(superLatest.stores_coverage as Record<string, number>).reduce((t, n) => t + n, 0) : 0;
+  const superDate = dayLabel(superLatest?.date);
+  const superSeries: any[] = data?.prices?.series ?? [];
+  const superCats = (() => {
+    if (superSeries.length < 2) return [] as { label: string; v: number }[];
+    const end = superSeries[superSeries.length - 1];
+    const cut = new Date(new Date(`${end.date}T12:00:00`).getTime() - 30 * 86400000).toISOString().slice(0, 10);
+    const start = [...superSeries].reverse().find(r => r.date <= cut) ?? superSeries[0];
+    const cats = data?.prices?.categories ?? {};
+    return Object.keys(cats)
+      .filter(k => k !== 'other' && k !== 'alcohol_tabaco' && end[`index_${k}`] != null && start[`index_${k}`] != null)
+      .map(k => ({ label: isEn ? cats[k].label_en : cats[k].label_es, v: 100 * (end[`index_${k}`] / start[`index_${k}`] - 1) }))
+      .sort((x, y) => Math.abs(y.v) - Math.abs(x.v)).slice(0, 5);
+  })();
 
   const latestArticles = [...columnas].sort((a, b) => b.date > a.date ? 1 : -1).slice(0, 3);
   const citationText = `Qhawarina (${new Date().getFullYear()}). Índice de Precios Diarios para Perú. qhawarina.pe. Licencia CC BY 4.0.`;
@@ -157,7 +182,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── NOTA DIARIA + INDEX CARDS ─────────────────────────────────────── */}
+      {/* ── TODAY'S PRICES: wholesale market and supermarkets, product by product ── */}
       <section style={{ background: '#FAF8F4', borderBottom: '1px solid #E8E4DC' }}>
         <div className="max-w-[1200px] mx-auto px-6 py-10">
 
@@ -165,134 +190,94 @@ export default function HomePage() {
           {(isStale || hasErrors) && (
             <div className="mb-6 px-4 py-2.5 text-sm flex items-center gap-2 rounded"
               style={{ background: '#FEF3C7', border: '1px solid #F59E0B', color: '#92400E' }}>
-              <span>⚠</span>
               <span>
                 {isStale
-                  ? (isEn ? 'Data may be outdated — pipeline last ran more than 36h ago.' : 'Los datos pueden estar desactualizados — el pipeline corrió hace más de 36h.')
-                  : (isEn ? 'Pipeline reported errors in the last run. Some data may be missing.' : 'El pipeline reportó errores en la última ejecución. Algunos datos pueden faltar.')}
+                  ? (isEn ? 'Data may be outdated: the last update was more than 36 hours ago.' : 'Los datos pueden estar desactualizados: la última actualización fue hace más de 36 horas.')
+                  : (isEn ? 'The last update had errors. Some data may be missing.' : 'La última actualización tuvo errores. Algunos datos pueden faltar.')}
               </span>
             </div>
           )}
 
-          {/* Nota Diaria */}
-          {notaDiaria && (
-            <div className="mb-8">
-              <div className="relative overflow-hidden rounded-xl"
-                style={{ background: '#2D3142', color: '#FAF8F4' }}>
-                <div aria-hidden="true" style={{
-                  position: 'absolute', top: 0, left: 0, right: 0, height: 3,
-                  background: 'linear-gradient(90deg, #C65D3E, #E0A458)',
-                }} />
-                <div className="p-6 pt-8 flex flex-col md:flex-row gap-6">
-                  <div className="flex-1">
-                    <div className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: '#C65D3E' }}>
-                      {isEn ? 'Daily Brief' : 'Nota Diaria'}
-                      {notaDiaria.date !== todayStr && (
-                        <span className="ml-2 normal-case font-normal" style={{ color: '#8D99AE', opacity: 0.8 }}>
-                          ({isEn ? `Last: ${notaDiaria.date}` : `Última: ${notaDiaria.date}`})
+          <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
+            <h2 className="text-3xl" style={{ fontFamily: 'var(--font-serif, Georgia, serif)', color: '#2D3142' }}>
+              {isEn ? 'Today\u2019s prices, product by product' : 'Los precios de hoy, producto por producto'}
+            </h2>
+            <p className="text-sm" style={{ color: '#6B665D' }}>
+              {isEn ? 'Updated every night.' : 'Se actualizan cada noche.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {/* Wholesale market */}
+            <div className="rounded-3xl p-6" style={{ background: '#FFFCF7', border: '1px solid #E8E4DF' }}>
+              <div className="text-xs tracking-[0.16em] uppercase font-semibold mb-1" style={{ color: '#C65D3E' }}>
+                {isEn ? 'Lima wholesale market' : 'Mercado mayorista de Lima'}
+              </div>
+              <p className="text-sm mb-4" style={{ color: '#6B665D' }}>
+                {isEn ? 'Soles per kilo and change in 7 days' : 'Soles por kilo y variación en 7 días'}
+                {wsDate ? ` · ${wsDate}` : ''} · MIDAGRI
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+                {[{ rows: wsUp, title: isEn ? 'Rising' : 'Suben', color: '#C65D3E' }, { rows: wsDown, title: isEn ? 'Falling' : 'Bajan', color: '#1F776C' }].map(col => (
+                  <div key={col.title}>
+                    <div className="text-sm font-bold mb-1" style={{ color: col.color }}>{col.title}</div>
+                    {col.rows.map((p: any) => (
+                      <div key={p.name} className="flex items-baseline justify-between gap-2 py-1.5" style={{ borderTop: '1px solid #EFEAE2' }}>
+                        <span className="truncate" style={{ color: '#2D3142' }}>{p.name}</span>
+                        <span className="tabular-nums whitespace-nowrap text-sm" style={{ color: '#6B665D' }}>
+                          S/ {num(p.price, 2)} <b style={{ color: col.color }}>{signed(p.change_7d, 0)}%</b>
                         </span>
-                      )}
-                    </div>
-                    <h2 className="text-xl mb-2" style={{ fontFamily: 'var(--font-serif, Georgia, serif)' }}>
-                      {isEn ? notaDiaria.headline_en : notaDiaria.headline_es}
-                    </h2>
-                    <p className="text-sm leading-relaxed" style={{ opacity: 0.75 }}>
-                      {isEn ? notaDiaria.body_en : notaDiaria.body_es}
-                    </p>
+                      </div>
+                    ))}
                   </div>
-                  {notaDiaria.highlights?.length > 0 && (
-                    <div className="md:min-w-[220px] flex flex-col gap-2.5">
-                      {notaDiaria.highlights.map((h: any, i: number) => (
-                        <div key={i} className="text-sm flex items-start gap-2" style={{ opacity: 0.8 }}>
-                          <span className="mt-0.5 shrink-0">{h.icon}</span>
-                          <span>{isEn ? h.text_en : h.text_es}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-2 mt-5">
+                <Link href="/estadisticas/precios-diarios/mayoristas/productos" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ background: '#C65D3E', color: 'white' }}>
+                  {isEn ? 'See every product' : 'Ver todos los productos'}
+                </Link>
+                <Link href="/estadisticas/precios-diarios/mayoristas" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: '1px solid #E8E4DF', color: '#2D3142' }}>
+                  {isEn ? 'Wholesale index' : 'Índice mayorista'}
+                </Link>
               </div>
             </div>
-          )}
 
-          {/* Index cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {data?.prices    && <PriceIndexCard data={data.prices}    isEn={isEn} />}
-          </div>
-
-        </div>
-      </section>
-
-      {/* ── CREDIBILITY BAR ────────────────────────────────────────────────── */}
-      <section style={{ background: '#2D3142', borderBottom: '1px solid #3d4160' }}>
-        <div className="max-w-[1200px] mx-auto px-6 py-5">
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
-            {[
-              { value: '30k+', label: isEn ? 'products tracked' : 'productos rastreados' },
-              { value: '84',   label: isEn ? 'economic series' : 'series económicas' },
-              { value: '1,891', label: isEn ? 'districts covered' : 'distritos cubiertos' },
-              { value: 'CC BY 4.0', label: isEn ? 'open data license' : 'licencia datos abiertos' },
-            ].map(({ value, label }) => (
-              <div key={label} className="text-center">
-                <div className="text-xl font-bold" style={{ color: '#C65D3E', fontFamily: 'ui-monospace, monospace' }}>{value}</div>
-                <div className="text-xs mt-0.5" style={{ color: '#8D99AE' }}>{label}</div>
+            {/* Supermarkets */}
+            <div className="rounded-3xl p-6" style={{ background: '#FFFCF7', border: '1px solid #E8E4DF' }}>
+              <div className="text-xs tracking-[0.16em] uppercase font-semibold mb-1" style={{ color: '#C65D3E' }}>
+                {isEn ? 'Supermarkets' : 'Supermercados'}
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── FEATURES ───────────────────────────────────────────────────────── */}
-      <section style={{ background: '#FAF8F4', borderBottom: '1px solid #E8E4DC' }}>
-        <div className="max-w-[1200px] mx-auto px-6 py-12">
-          <h2 className="text-center text-2xl mb-2" style={{ color: '#2D3142', fontFamily: 'var(--font-serif, Georgia, serif)', fontWeight: 400 }}>
-            {isEn ? 'What Qhawarina offers' : 'Qué ofrece Qhawarina'}
-          </h2>
-          <p className="text-center text-sm mb-10" style={{ color: '#8D99AE' }}>
-            {isEn ? 'Three complementary lenses on the Peruvian economy' : 'Tres lentes complementarios sobre la economía peruana'}
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {[
-              {
-                href: '/estadisticas/precios-diarios',
-                color: '#C65D3E',
-                icon: '📊',
-                title: isEn ? 'Daily Prices' : 'Precios Diarios',
-                desc: isEn
-                  ? 'Jevons price index of supermarket shelf prices. Updated every night from Plaza Vea, Metro, and Wong.'
-                  : 'Índice Jevons de precios de góndola en supermercados. Actualizado cada noche de Plaza Vea, Metro y Wong.',
-              },
-              {
-                href: '/estadisticas/pbi',
-                color: '#2A9D8F',
-                icon: '📈',
-                title: isEn ? 'GDP & Inflation' : 'PBI e Inflación',
-                desc: isEn
-                  ? 'Machine-learning nowcasts for quarterly GDP and monthly inflation, updated as new data arrives.'
-                  : 'Nowcasts de machine learning para PBI trimestral e inflación mensual, actualizados con cada dato nuevo.',
-              },
-              {
-                href: '/datos',
-                color: '#E0A458',
-                icon: '🗂️',
-                title: isEn ? 'Open Data & API' : 'Datos Abiertos y API',
-                desc: isEn
-                  ? 'All series downloadable as CSV/JSON. REST API with 100 free calls/day. CC BY 4.0 license.'
-                  : 'Todas las series descargables en CSV/JSON. API REST con 100 llamadas gratuitas/día. Licencia CC BY 4.0.',
-              },
-            ].map(({ href, color, icon, title, desc }) => (
-              <Link key={href} href={href} className="block group">
-                <div className="h-full p-6 rounded-xl transition-all group-hover:shadow-md"
-                  style={{ background: '#FFFCF7', border: '1px solid #E8E4DC', borderTop: `3px solid ${color}` }}>
-                  <div className="text-2xl mb-3">{icon}</div>
-                  <h3 className="text-base font-semibold mb-2" style={{ color: '#2D3142' }}>{title}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: '#8D99AE' }}>{desc}</p>
-                  <div className="mt-4 text-xs font-semibold" style={{ color }}>
-                    {isEn ? 'View →' : 'Ver →'}
-                  </div>
+              <p className="text-sm mb-4" style={{ color: '#6B665D' }}>
+                {superN ? `${num(superN, 0)} ` : ''}{isEn ? 'products at Plaza Vea, Metro and Wong' : 'productos en Plaza Vea, Metro y Wong'}
+                {superDate ? ` · ${superDate}` : ''}
+              </p>
+              <form action="/precios" method="get" className="flex gap-2 mb-4">
+                <input type="search" name="q" placeholder={isEn ? 'Search a product: rice, milk, oil…' : 'Busca un producto: arroz, leche, aceite…'}
+                  aria-label={isEn ? 'Search a supermarket product' : 'Buscar un producto de supermercado'}
+                  className="flex-1 min-w-0 px-4 py-2.5 rounded-full text-sm outline-none focus:ring-2"
+                  style={{ background: 'white', border: '1px solid #E8E4DF', color: '#2D3142' }} />
+                <button type="submit" className="text-sm px-4 py-2.5 rounded-full font-semibold" style={{ background: '#2D3142', color: 'white' }}>
+                  {isEn ? 'Search' : 'Buscar'}
+                </button>
+              </form>
+              <div className="text-sm font-bold mb-1" style={{ color: '#2D3142' }}>
+                {isEn ? 'By category, last 30 days' : 'Por categoría, últimos 30 días'}
+              </div>
+              {superCats.map((c: any) => (
+                <div key={c.label} className="flex items-baseline justify-between gap-2 py-1.5" style={{ borderTop: '1px solid #EFEAE2' }}>
+                  <span style={{ color: '#2D3142' }}>{c.label}</span>
+                  <b className="tabular-nums" style={{ color: c.v > 0 ? '#C65D3E' : c.v < 0 ? '#1F776C' : '#6B665D' }}>{signed(c.v, 1)}%</b>
                 </div>
-              </Link>
-            ))}
+              ))}
+              <div className="flex flex-wrap gap-2 mt-5">
+                <Link href="/precios" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ background: '#C65D3E', color: 'white' }}>
+                  {isEn ? 'See every product' : 'Ver todos los productos'}
+                </Link>
+                <Link href="/estadisticas/precios-diarios" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: '1px solid #E8E4DF', color: '#2D3142' }}>
+                  {isEn ? 'Supermarket index' : 'Índice de supermercados'}
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
