@@ -99,12 +99,16 @@ export default function EstadisticasPage() {
     {
       key: "observatorio",
       title: isEn ? "Observatory" : "Observatorio",
-      lead: isEn ? "Physical events that can move the economy." : "Fenómenos físicos que pueden mover la economía.",
+      lead: isEn ? "Events outside the economy that can move it." : "Fenómenos fuera de la economía que pueden moverla.",
       cards: [
         { href: "/estadisticas/el-nino", title: isEn ? "El Niño and sea temperature" : "El Niño y temperatura del mar",
           value: sst == null ? "—" : `${num(sst, 1, true)} °C`, color: (sst ?? 0) >= 0 ? TERRA : "#2166AC",
           caption: isEn ? "Sea off northern Peru, against normal" : "Mar frente al norte del Perú, frente a lo normal",
           note: d.sst?.metadata?.last_date ? `NOAA · ${day(d.sst.metadata.last_date)}` : undefined },
+        { href: "/estadisticas/dengue", title: isEn ? "Dengue by department" : "Dengue por departamento",
+          value: "→", color: MUTED,
+          caption: isEn ? "Weekly cases reported to the Ministry of Health" : "Casos semanales notificados al Ministerio de Salud",
+          note: "CDC-MINSA" },
         { href: "/observatorio/luces-nocturnas", title: isEn ? "Nighttime lights" : "Luces nocturnas",
           value: "→", color: MUTED,
           caption: isEn ? "Economic activity seen from satellites" : "Actividad económica vista desde satélites" },

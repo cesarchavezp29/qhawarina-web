@@ -43,6 +43,7 @@ const MENUS: Menu[] = [
   ] },
   { key: "observatorio", es: "Observatorio", en: "Observatory", items: [
     { href: "/estadisticas/el-nino",          es: "El Niño y temperatura del mar", en: "El Niño and sea temperature" },
+    { href: "/estadisticas/dengue",           es: "Dengue por departamento",       en: "Dengue by department" },
     { href: "/observatorio/luces-nocturnas",  es: "Luces nocturnas",               en: "Nighttime lights" },
   ] },
   { key: "publicaciones", es: "Publicaciones", en: "Publications", items: [
