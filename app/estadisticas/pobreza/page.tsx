@@ -11,6 +11,8 @@ import {
   ResponsiveContainer, ReferenceLine, Cell, Legend,
 } from 'recharts';
 import { CHART_COLORS, CHART_DEFAULTS, tooltipContentStyle, axisTickStyle } from '../../lib/chartTheme';
+// Official poverty rate of every year, as published by INEI (it is the series the households page shows).
+import households from '../../../public/assets/data/peru_households.json';
 
 const WATERMARK = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ctext transform='rotate(-45 150 150)' x='20' y='160' font-family='sans-serif' font-size='28' font-weight='700' letter-spacing='4' fill='%232D3142' opacity='0.018'%3EQHAWARINA%3C/text%3E%3C/svg%3E")`;
 
@@ -94,20 +96,19 @@ export default function PobrezaPage() {
   // ── All useMemo hooks BEFORE early returns ──────────────────────────────
   const historicalChartData = useMemo(() => {
     if (!data) return [];
-    // historical years: official bars + backtest nowcast line (2012-2024)
-    const hist = data.historical_series.map(h => ({
-      year:       h.year,
-      official:   h.official ?? null,
-      nowcast_bt: h.nowcast ?? null,   // backtest — both official & nowcast filled
-      nowcast_25: null as number | null,
+    // Official bars: the INEI rate of every year that has one, including the latest. The model's own copy of the
+    // official series stops a year earlier and differs from INEI's by up to a point and a half, so it is not drawn.
+    const H = households as any;
+    const official: Record<number, number> = Object.fromEntries((H.years as number[]).map((y, i) => [y, H.poverty[i]]));
+    const backtest: Record<number, number | null> = Object.fromEntries(data.historical_series.map(h => [h.year, h.nowcast ?? null]));
+    const target = data.metadata.target_year;
+    const years = Array.from(new Set([...(H.years as number[]), ...data.historical_series.map(h => h.year), target])).sort((a, b) => a - b);
+    const hist = years.map(year => ({
+      year,
+      official:   official[year] ?? null,
+      nowcast_bt: year === target ? null : backtest[year] ?? null,
+      nowcast_25: year === target ? data.national.poverty_rate : (null as number | null),
     }));
-    // append 2025 nowcast as a separate bar (not in historical_series)
-    hist.push({
-      year:       data.metadata.target_year,
-      official:   null,
-      nowcast_bt: null,
-      nowcast_25: data.national.poverty_rate,
-    });
     return hist;
   }, [data]);
 
@@ -162,6 +163,10 @@ export default function PobrezaPage() {
 
   // ── Derived values ──────────────────────────────────────────────────────
   const nat         = data.national;
+  const _H = households as any;
+  const officialSpan = `${_H.years[0]}–${_H.years[_H.years.length - 1]}`;
+  const _ti = (_H.years as number[]).indexOf(data.metadata.target_year);
+  const officialTarget: number | null = _ti >= 0 ? _H.poverty[_ti] : null;
   const changePP    = official2024 != null ? nat.poverty_rate - official2024 : null;
   const changeColor = changePP == null ? '#8D99AE' : changePP < 0 ? '#2A9D8F' : changePP > 0 ? '#9B2226' : '#8D99AE';
   const ciHalf      = ((nat.upper_bound - nat.lower_bound) / 2).toFixed(1);
@@ -291,22 +296,22 @@ export default function PobrezaPage() {
           </h2>
           <p className="text-xs mb-4" style={{ color: '#8D99AE' }}>
             {isEn
-              ? 'Dark bars = INEI official (2004–2024). Teal line = model backtest (2012–2024). Amber bar = 2025 nowcast.'
-              : 'Barras oscuras = oficial INEI (2004–2024). Línea teal = backtest del modelo (2012–2024). Barra ámbar = nowcast 2025.'}
+              ? `Dark bars: INEI official rate, ${officialSpan}. Amber bar: Qhawarina's projection for ${data.metadata.target_year}${officialTarget != null ? `, which can now be compared with the official ${officialTarget.toFixed(1)}%` : ''}. Dashed line: what the model would have said in earlier years.`
+              : `Barras oscuras: tasa oficial del INEI, ${officialSpan}. Barra ámbar: proyección de Qhawarina para ${data.metadata.target_year}${officialTarget != null ? `, que ya se puede comparar con el ${officialTarget.toFixed(1).replace('.', ',')}% oficial` : ''}. Línea punteada: lo que el modelo habría dicho en años anteriores.`}
           </p>
           <ResponsiveContainer width="100%" height={280}>
             <ComposedChart data={historicalChartData} margin={{ top: 8, right: 20, left: 0, bottom: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke={CHART_DEFAULTS.gridStroke}
                 strokeWidth={CHART_DEFAULTS.gridStrokeWidth} vertical={false} />
               <XAxis dataKey="year" tick={{ ...axisTickStyle, fontSize: 9 }}
-                stroke={CHART_DEFAULTS.axisStroke} interval={2} />
+                stroke={CHART_DEFAULTS.axisStroke} interval={0} angle={-45} textAnchor="end" height={44} />
               <YAxis tick={axisTickStyle} stroke={CHART_DEFAULTS.axisStroke}
                 tickFormatter={(v: number) => `${v}%`} domain={[0, 65]} />
               <Tooltip contentStyle={tooltipContentStyle}
                 formatter={(v: any) => [v != null ? `${Number(v).toFixed(1)}%` : '—']} />
               {/* Official bars 2004–2024 */}
               <Bar dataKey="official" name={isEn ? 'Official (INEI)' : 'Oficial (INEI)'}
-                fill={CHART_COLORS.ink} fillOpacity={0.6} radius={[2, 2, 0, 0]} />
+                fill={CHART_COLORS.ink} radius={[2, 2, 0, 0]} />
               {/* 2025 nowcast bar */}
               <Bar dataKey="nowcast_25" name={`Nowcast ${data.metadata.target_year}`}
                 fill={AMBER} radius={[2, 2, 0, 0]} />
