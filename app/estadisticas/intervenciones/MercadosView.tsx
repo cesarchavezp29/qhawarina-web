@@ -33,8 +33,10 @@ export default function MercadosView({ data, en }: { data: Data; en: boolean }) 
   const [hi, setHi] = useState<number | null>(null);
   /* Each compartment has its own address (#dolar, #banco, #tasas, #bolsa) so that it can be linked. */
   useEffect(() => {
-    const h = window.location.hash.slice(1) as Tab;
-    if (TABS.some(t => t.key === h)) setTab(h);
+    const read = () => { const h = window.location.hash.slice(1) as Tab; if (TABS.some(t => t.key === h)) setTab(h); };
+    read();
+    window.addEventListener('hashchange', read);
+    return () => window.removeEventListener('hashchange', read);
   }, []);
   const go = (t: Tab) => { setTab(t); window.history.replaceState(null, '', `#${t}`); };
 
