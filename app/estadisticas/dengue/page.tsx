@@ -123,6 +123,17 @@ export default function DenguePage() {
     }).catch(() => setShapes([]));
   }, []);
 
+  // The film: the map runs by itself through the last 52 weeks (cases of the four weeks up to each one), then rests on the present.
+  const [film, setFilm] = useState(true);
+  const [wk, setWk] = useState(0);
+  const [held, setHeld] = useState(false);
+  const FILM_WEEKS = 52;
+  useEffect(() => {
+    if (!film || held || !data) return;
+    const t = setTimeout(() => setWk(w => (w >= FILM_WEEKS - 1 ? 0 : w + 1)), wk >= FILM_WEEKS - 1 ? 4500 : 230);
+    return () => clearTimeout(t);
+  }, [film, held, data, wk]);
+
   const byName = useMemo(() => Object.fromEntries((data?.departments ?? []).map(d => [d.name, d])), [data]);
   const breaks = BREAKS[metric];
 
@@ -139,7 +150,11 @@ export default function DenguePage() {
   const ratio = N.cases_last_year_same_weeks > 0 ? N.cases_year / N.cases_last_year_same_weeks : null;
   const shown = picked ? byName[picked] : N;
   const rows = [...data.departments].sort((a, b) => b[metric] - a[metric]);
-  const colorOf = (name: string) => { const a = byName[name]; return a ? RAMP[classOf(a[metric], breaks)] : NO_DATA; };
+  const filmIdx = data.weeks.length - FILM_WEEKS + wk;
+  const cases4 = (a: Area) => a.weekly.slice(Math.max(filmIdx - 3, 0), filmIdx + 1).reduce((x, y) => x + y, 0);
+  const valueOf = (a: Area) => film ? (a.population ? (cases4(a) / a.population) * 1e5 : 0) : a[metric];
+  const colorOf = (name: string) => { const a = byName[name]; return a ? RAMP[classOf(valueOf(a), film ? BREAKS.incidence_recent : breaks)] : NO_DATA; };
+  const filmDate = new Date(`${data.week_start[filmIdx]}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'short', year: 'numeric' });
   const h = hover ? byName[hover.name] : null;
   const metricLabel = metric === 'incidence_recent'
     ? (isEn ? `Cases per 100 thousand inhabitants, weeks ${M.recent_first_week} to ${M.recent_last_week}` : `Casos por 100 mil habitantes, semanas ${M.recent_first_week} a ${M.recent_last_week}`)
@@ -191,24 +206,36 @@ export default function DenguePage() {
           <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
             <div>
               <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'Where it is' : 'Dónde está'}</h2>
-              <p className="text-sm" style={{ color: MUTED }}>{metricLabel}. {isEn ? 'Click a department to see its weeks.' : 'Haz clic en un departamento para ver sus semanas.'}</p>
+              <p className="text-sm" style={{ color: MUTED }}>{film ? (isEn ? 'Cases per 100 thousand inhabitants in the four weeks up to each date. The map stops while the cursor is on it' : 'Casos por 100 mil habitantes en las cuatro semanas hasta cada fecha. El mapa se detiene mientras el cursor está encima') : metricLabel}. {isEn ? 'Click a department to see its weeks.' : 'Haz clic en un departamento para ver sus semanas.'}</p>
             </div>
             <div className="flex gap-1.5">
-              <button onClick={() => setMetric('incidence_recent')} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(metric === 'incidence_recent')}>
+              <button onClick={() => { setFilm(true); setMetric('incidence_recent'); setWk(0); }} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(film)}>
+                {isEn ? 'The last year, week by week' : 'El último año, semana a semana'}
+              </button>
+              <button onClick={() => { setFilm(false); setMetric('incidence_recent'); }} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(!film && metric === 'incidence_recent')}>
                 {isEn ? `Last ${M.recent_weeks} weeks` : `Últimas ${M.recent_weeks} semanas`}
               </button>
-              <button onClick={() => setMetric('incidence_year')} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(metric === 'incidence_year')}>
+              <button onClick={() => { setFilm(false); setMetric('incidence_year'); }} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(!film && metric === 'incidence_year')}>
                 {isEn ? `All of ${M.year}` : `Todo ${M.year}`}
               </button>
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-[minmax(0,26rem),1fr] gap-4">
-            <div className="rounded-3xl p-4 relative" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+            <div className="rounded-3xl p-4 relative" style={{ background: PAPER, border: `1px solid ${RULE}` }} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
+              {film && (
+                <div className="absolute top-4 right-4 text-right pointer-events-none">
+                  <div className="text-sm font-bold tabular-nums">{isEn ? 'Week of' : 'Semana del'} {filmDate}</div>
+                  <div className="text-xs" style={{ color: MUTED }}>{nf(cases4(N))} {isEn ? 'cases in four weeks' : 'casos en cuatro semanas'}</div>
+                  <div className="h-1 mt-1.5 rounded-full ml-auto" style={{ width: '9rem', background: RULE }}>
+                    <div className="h-1 rounded-full" style={{ width: `${((wk + 1) / FILM_WEEKS) * 100}%`, background: TERRA, transition: 'width .2s linear' }} />
+                  </div>
+                </div>
+              )}
               <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="w-full h-auto" role="img" aria-label={isEn ? 'Map of dengue by department' : 'Mapa del dengue por departamento'}
                 onMouseLeave={() => setHover(null)}>
                 {shapes.map(s => (
                   <path key={s.name} d={s.d} fill={colorOf(s.name)} stroke={picked === s.name ? INK : PAPER} strokeWidth={picked === s.name ? 2 : 1} strokeLinejoin="round"
-                    style={{ cursor: 'pointer' }} onClick={() => setPicked(picked === s.name ? null : s.name)}
+                    style={{ cursor: 'pointer', transition: 'fill .2s linear' }} onClick={() => setPicked(picked === s.name ? null : s.name)}
                     onMouseMove={e => { const b = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect(); setHover({ name: s.name, x: ((e.clientX - b.left) / b.width) * 100, y: ((e.clientY - b.top) / b.height) * 100 }); }} />
                 ))}
                 {picked && shapes.filter(s => s.name === picked).map(s => <path key="sel" d={s.d} fill="none" stroke={INK} strokeWidth="2" pointerEvents="none" />)}
@@ -217,8 +244,8 @@ export default function DenguePage() {
                 <div className="absolute pointer-events-none rounded-lg px-3 py-2 text-xs shadow-md"
                   style={{ left: `${hover.x}%`, top: `${hover.y}%`, transform: `translate(${hover.x > 55 ? '-108%' : '14px'}, ${hover.y > 70 ? '-110%' : '10px'})`, background: PAPER, border: `1px solid ${RULE}`, color: INK, minWidth: '11rem' }}>
                   <div className="font-bold text-sm mb-0.5">{nice(h.name)}</div>
-                  <div>{nf(h[metric], 1)} {isEn ? 'per 100 thousand' : 'por 100 mil'}</div>
-                  <div style={{ color: MUTED }}>{nf(metric === 'incidence_recent' ? h.cases_recent : h.cases_year)} {isEn ? 'cases' : 'casos'}</div>
+                  <div>{nf(valueOf(h), 1)} {isEn ? 'per 100 thousand' : 'por 100 mil'}</div>
+                  <div style={{ color: MUTED }}>{nf(film ? cases4(h) : metric === 'incidence_recent' ? h.cases_recent : h.cases_year)} {isEn ? 'cases' : 'casos'}{film ? (isEn ? ' in the four weeks to that date' : ' en las cuatro semanas hasta esa fecha') : ''}</div>
                 </div>
               )}
               <div className="flex items-center gap-1 mt-2 text-[11px]" style={{ color: MUTED }}>

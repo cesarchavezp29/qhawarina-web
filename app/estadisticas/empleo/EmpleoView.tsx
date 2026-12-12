@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { LiveChart, CountUp } from '../../components/home/HomeLive';
+import { LiveChart } from '../../components/home/HomeLive';
 
 interface Data {
   metadata: { source: string; definition: string };
@@ -54,7 +54,9 @@ export default function EmpleoView({ data, en }: { data: Data; en: boolean }) {
   const L = data.latest;
   const [y, m] = L.month.split('-').map(Number);
   const names = en ? MEN : MES;
-  const quarter = `${names[(m + 9) % 12]}–${names[m - 1]} ${en ? '' : 'de '}${y}`;       // the three months of the moving average
+  const quarter = m >= 3 ? `${names[m - 3]}–${names[m - 1]} ${en ? '' : 'de '}${y}`       // the three months of the moving average
+    : `${names[m + 9]} ${en ? '' : 'de '}${y - 1}–${names[m - 1]} ${en ? '' : 'de '}${y}`;
+  const same = L.unemployment === L.unemployment_year_ago;
   const down = L.unemployment < L.unemployment_year_ago;
   const tiles = [
     { big: `${(L.employed / 1000).toFixed(2)}`, unit: en ? 'million people in work' : 'millones de personas con empleo',
@@ -64,7 +66,7 @@ export default function EmpleoView({ data, en }: { data: Data; en: boolean }) {
     { big: `${L.underemployment_share}%`, unit: en ? 'of workers are underemployed' : 'de quienes trabajan está subempleado',
       note: en ? `${L.underemployment_share_year_ago}% a year ago` : `${L.underemployment_share_year_ago}% hace un año` },
     { big: `${L.unemployment_14_24}%`, unit: en ? 'unemployment among those aged 14 to 24' : 'de desempleo entre jóvenes de 14 a 24',
-      note: en ? `Women ${L.unemployment_women}%, men ${L.unemployment_men}%` : `Mujeres ${L.unemployment_women}%, hombres ${L.unemployment_men}%` },
+      note: en ? `Against ${L.unemployment}% for all ages` : `Frente a ${L.unemployment}% en todas las edades` },
   ];
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
@@ -73,27 +75,27 @@ export default function EmpleoView({ data, en }: { data: Data; en: boolean }) {
         <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Employment in Lima' : 'Empleo en Lima'}</p>
         <h1 className="text-balance mb-3" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
           {en
-            ? (down ? 'Unemployment in Lima is lower than a year ago' : 'Unemployment in Lima is higher than a year ago')
-            : (down ? 'El desempleo en Lima es menor que hace un año' : 'El desempleo en Lima es mayor que hace un año')}
+            ? (same ? 'Unemployment in Lima is the same as a year ago' : down ? 'Unemployment in Lima is lower than a year ago' : 'Unemployment in Lima is higher than a year ago')
+            : (same ? 'El desempleo en Lima es igual que hace un año' : down ? 'El desempleo en Lima es menor que hace un año' : 'El desempleo en Lima es mayor que hace un año')}
         </h1>
         <div className="flex flex-wrap items-baseline gap-x-4 mb-2">
-          <span style={{ fontFamily: SERIF, fontSize: 'clamp(3.5rem, 10vw, 6rem)', lineHeight: 1, color: down ? TEAL : TERRA }}><CountUp text={`${L.unemployment}%`} /></span>
+          <span style={{ fontFamily: SERIF, fontSize: 'clamp(3.5rem, 10vw, 6rem)', lineHeight: 1, color: down ? TEAL : TERRA }}>{L.unemployment}%</span>
           <span className="text-[17px]" style={{ color: '#3A3D4A' }}>
-            {en ? `of people looking for work in Lima cannot find it. A year ago it was ${L.unemployment_year_ago}%.` : `de quienes buscan trabajo en Lima no lo encuentra. Hace un año era ${L.unemployment_year_ago}%.`}
+            {en ? `unemployed: out of every 100 people in Lima who work or look for work, about ${Math.round(L.unemployment)} have no job. A year ago it was ${L.unemployment_year_ago}%.` : `de desempleo: de cada 100 personas que trabajan o buscan trabajo en Lima, unas ${Math.round(L.unemployment)} no tienen empleo. Hace un año era ${L.unemployment_year_ago}%.`}
           </span>
         </div>
         <p className="text-[14px] mb-10" style={{ color: SOFT }}>{en ? `Official figure for ${quarter}.` : `Cifra oficial del trimestre ${quarter}.`}</p>
 
         <section className="mb-14">
           <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.6rem' }}>{en ? 'Unemployment since 2001' : 'El desempleo desde 2001'}</h2>
-          <p className="text-[15px] mb-4" style={{ color: SOFT }}>{en ? 'Percentage of the labour force. Choose a group and move over the chart.' : 'Porcentaje de la población que trabaja o busca trabajo. Elige un grupo y pasa el cursor por el gráfico.'}</p>
+          <p className="text-[15px] mb-4" style={{ color: SOFT }}>{en ? 'Percentage of the people who work or look for work. Choose a group and move over the chart.' : 'Porcentaje de las personas que trabajan o buscan trabajo. Elige un grupo y pasa el cursor por el gráfico.'}</p>
           <Picker data={data} options={RATES} en={en} id="rate" />
         </section>
 
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 mb-14">
           {tiles.map(t => (
             <div key={t.unit} className="pt-4" style={{ borderTop: `3px solid ${INK}` }}>
-              <p style={{ fontFamily: SERIF, fontSize: '2.4rem', lineHeight: 1 }}><CountUp text={t.big} /></p>
+              <p style={{ fontFamily: SERIF, fontSize: '2.4rem', lineHeight: 1 }}>{t.big}</p>
               <p className="text-[16px] mt-2 mb-1" style={{ lineHeight: 1.35 }}>{t.unit}</p>
               <p className="text-[13px]" style={{ color: SOFT }}>{t.note}</p>
             </div>

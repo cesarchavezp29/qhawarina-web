@@ -45,7 +45,8 @@ export default function DepartamentosView({ data, dengue, dengueWeeks, en }: { d
   const fmt = (i: Indicator, v: number | null | undefined) => v == null ? '—' : `${i.unit === 'S/' ? 'S/ ' : ''}${v.toLocaleString('en-US', { minimumFractionDigits: i.dec, maximumFractionDigits: i.dec })}${i.unit === '%' ? '%' : ''}`;
   const rankOf = (k: string, name: string) => {
     const vals = depts.filter(d => d.values[k] != null).sort((a, b) => (b.values[k] as number) - (a.values[k] as number));
-    return { pos: vals.findIndex(d => d.name === name) + 1, n: vals.length, min: vals[vals.length - 1]?.values[k] as number, max: vals[0]?.values[k] as number };
+    const mine = by[name]?.values[k];
+    return { pos: mine == null ? 0 : vals.filter(d => (d.values[k] as number) > mine).length + 1, n: vals.length, min: vals[vals.length - 1]?.values[k] as number, max: vals[0]?.values[k] as number };
   };
   const cur = by[picked];
   const shown = hover ?? picked;
@@ -86,7 +87,7 @@ export default function DepartamentosView({ data, dengue, dengueWeeks, en }: { d
               {RAMP.map(c => <span key={c} className="h-2.5 flex-1 rounded-sm" style={{ background: c }} />)}
               <span>{fmt(ind, sorted[sorted.length - 1])}</span>
             </div>
-            <p className="text-[12px] mt-1" style={{ color: SOFT }}>{en ? 'Five groups of five departments each: the darker, the higher the value.' : 'Cinco grupos de cinco departamentos: más oscuro, valor más alto.'}</p>
+            <p className="text-[12px] mt-1" style={{ color: SOFT }}>{en ? 'Departments in five groups from lowest to highest: the darker, the higher the value.' : 'Departamentos en cinco grupos de menor a mayor: más oscuro, valor más alto.'}</p>
             {hover && by[hover] && <p className="text-[15px] mt-3"><b>{nice(hover)}</b>: {fmt(ind, by[hover].values[key])}</p>}
           </div>
 
@@ -107,7 +108,7 @@ export default function DepartamentosView({ data, dengue, dengueWeeks, en }: { d
                 </button>
               );
             })}
-            <p className="text-[12px] mt-2" style={{ color: SOFT }}>{en ? 'The dot places the department between the lowest and the highest in the country. Rank 1 is the highest value.' : 'El punto ubica al departamento entre el más bajo y el más alto del país. El puesto 1 es el valor más alto.'}</p>
+            <p className="text-[12px] mt-2" style={{ color: SOFT }}>{en ? 'The dot shows the size of the figure between the lowest and the highest department, not a position of well-being. Rank 1 is the highest value.' : 'El punto muestra el tamaño de la cifra entre el departamento más bajo y el más alto, no una posición de bienestar. El puesto 1 es el valor más alto.'}</p>
           </div>
 
           <div>

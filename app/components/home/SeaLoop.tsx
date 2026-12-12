@@ -116,29 +116,50 @@ export default function SeaLoop({ en }: { en: boolean }) {
   const [idx, setIdx] = useState(0);
   const [held, setHeld] = useState(false);
   useEffect(() => {
-    fetch(`/assets/data/sst_anomaly_film.json?v=${new Date().toISOString().slice(0, 13)}`).then(r => r.json())
-      .then((d: SstData) => { if (d?.frames?.length) setData(d); }).catch(() => {});
+    fetch(`/assets/data/sst_anomaly_film.json?v=${new Date().toISOString().slice(0, 10)}`).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((d: SstData) => {
+        const n = d.grid.n_lat * d.grid.n_lon;
+        const frames = (d.frames ?? []).filter(f => f.values.length === n);      // a frame of the wrong size is dropped, not drawn
+        if (!frames.length) return;
+        setData({ ...d, frames });
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setStill(true); setIdx(frames.length - 1); }
+      }).catch(() => {});
   }, []);
+  // The film runs only while it is on screen and the tab is in front.
+  const box = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
+  const [still, setStill] = useState(false);
   useEffect(() => {
-    if (held || !data) return;
+    if (!box.current) return;
+    const io = new IntersectionObserver(es => setSeen(es[0].isIntersecting), { threshold: 0.25 });
+    io.observe(box.current);
+    const vis = () => setSeen(s => s && !document.hidden);
+    document.addEventListener('visibilitychange', vis);
+    return () => { io.disconnect(); document.removeEventListener('visibilitychange', vis); };
+  }, [data]);
+  useEffect(() => {
+    if (held || still || !seen || !data) return;
     const last = data.frames.length - 1;
     const t = setTimeout(() => setIdx(i => (i >= last ? 0 : i + 1)), idx >= last ? 4000 : 190);
     return () => clearTimeout(t);
-  }, [held, data, idx]);
+  }, [held, still, seen, data, idx]);
   if (!data) return <div className="rounded-2xl" style={{ aspectRatio: '101 / 89', background: LAND, border: `1px solid ${RULE}` }} />;
   const frame = data.frames[idx], scale = data.color_scale_max ?? 8;
   const fmt = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}`;
   const date = new Date(`${frame.date}T12:00:00`).toLocaleDateString(en ? 'en-US' : 'es-PE', { day: 'numeric', month: 'short', year: 'numeric' });
   return (
     <div>
-      <div className="relative" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
+      <div ref={box} className="relative" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onClick={() => setStill(v => !v)}
+        role="button" tabIndex={0} onKeyDown={e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setStill(v => !v); } }}
+        aria-label={en ? 'Film of the sea temperature. Press to stop or resume' : 'Película de la temperatura del mar. Pulsa para detener o reanudar'}>
         <SeaMap data={data as any} frame={frame} scale={scale} isEn={en} fmt={fmt} />
         <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-sm font-bold tabular-nums pointer-events-none" style={{ background: 'rgba(255,252,247,.92)', border: `1px solid ${RULE}` }}>{date}{frame.nino12 != null && <span style={{ color: TERRA }}> · {fmt(frame.nino12)} °C</span>}</div>
         <div className="absolute left-0 bottom-0 h-1 rounded-r" style={{ width: `${((idx + 1) / data.frames.length) * 100}%`, background: INK, transition: 'width .19s linear' }} />
       </div>
+      <p className="text-[12px] mt-1.5" style={{ color: MUTED }}>{still ? (en ? 'Stopped. Click the map to resume.' : 'Detenida. Haz clic en el mapa para reanudar.') : (en ? 'Click the map to stop it.' : 'Haz clic en el mapa para detenerla.')}</p>
       <div className="flex items-center gap-2 mt-2 text-[12px]" style={{ color: MUTED }}>
-        <span>{en ? 'colder' : 'más frío'}</span>
-        <span className="h-2.5 flex-1 rounded-sm" style={{ background: 'linear-gradient(90deg, rgb(33,102,172), rgb(146,197,222), rgb(250,246,238), rgb(244,165,110), rgb(205,84,56), rgb(122,20,28))' }} />
+        <span>{en ? `colder (−${scale} °C)` : `más frío (−${scale} °C)`}</span>
+        <span className="h-2.5 flex-1 rounded-sm" style={{ background: 'linear-gradient(90deg, rgb(33,102,172) 0%, rgb(146,197,222) 25%, rgb(250,246,238) 50%, rgb(253,219,180) 62.5%, rgb(244,165,110) 75%, rgb(205,84,56) 87.5%, rgb(122,20,28) 100%)' }} />
         <span>{en ? `warmer (+${scale} °C)` : `más caliente (+${scale} °C)`}</span>
       </div>
     </div>
