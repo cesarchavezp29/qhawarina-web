@@ -8,11 +8,11 @@ import { num } from '../../lib/fmt';
 /* Data: scripts/update_ntl_if_due.py in the data repository (NASA Black Marble, monthly since 2012).
    smooth = average of the last twelve months, which removes the seasons and the cloudy months;
    yoy = change of that average against a year before; per_thousand_people = light per thousand inhabitants. */
-interface Dep { code: string; name: string; population_2020: number | null; monthly: Record<string, number>; smooth: Record<string, number>; yoy: Record<string, number>; yoy3: Record<string, number>; per_thousand_people: number | null; annual: Record<string, number>; margin_1y?: number; margin_3y?: number; pending?: boolean }
+interface Dep { code: string; name: string; population_2020: number | null; monthly: Record<string, number>; smooth: Record<string, number>; yoy: Record<string, number>; yoy3: Record<string, number>; per_thousand_people: number | null; annual: Record<string, number>; margin_1y?: number; margin_3y?: number; pending_1y?: boolean; pending_3y?: boolean }
 interface Data {
   metadata: { first_month: string; last_month: string; months_without_image: string[]; smooth_last: string; margin_1y: number; margin_3y: number };
   national: { smooth: Record<string, number>; yoy: Record<string, number> };
-  validation: { r2_cross_section_2019?: number; r2_growth?: number };
+  validation: { r2_cross_section?: number; cross_section_year?: number; r2_growth?: number; growth_years?: string };
   departments: Dep[];
 }
 type Tab = 'donde' | 'cambio' | 'departamento' | 'sirve';
@@ -79,7 +79,7 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
   /* Each department has its own margin (a cloudy jungle department moves more than the coast); a department whose latest
      months are still unconfirmed (a dark or flaring month waiting for the next image) is shown apart and not counted. */
   const mg = (d: Dep) => (span === 1 ? d.margin_1y ?? M.margin_1y : d.margin_3y ?? M.margin_3y);
-  const pend = (d: Dep) => d.pending === true;
+  const pend = (d: Dep) => (span === 1 ? d.pending_1y : d.pending_3y) === true;
   const chg = (d: Dep) => (span === 1 ? d.yoy : d.yoy3)[last];
   const change = [...data.departments].filter(d => chg(d) != null && !pend(d)).sort((a, b) => chg(b) - chg(a));
   const pending = data.departments.filter(d => chg(d) != null && pend(d));
@@ -209,7 +209,7 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
 
         {tab === 'departamento' && cur && (
           <section>
-            <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.8rem' }}>{nice(cur.name)}{cur.yoy[last] == null ? '' : pend(cur) ? (en ? ': latest figure to be confirmed' : ': última cifra por confirmar') : Math.abs(cur.yoy[last]) <= (cur.margin_1y ?? M.margin_1y) ? (en ? ': no clear change in a year' : ': sin cambio claro en un año') : `: ${signed(cur.yoy[last])} ${en ? 'in a year' : 'en un año'}`}</h2>
+            <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.8rem' }}>{nice(cur.name)}{cur.yoy[last] == null ? '' : cur.pending_1y ? (en ? ': latest figure to be confirmed' : ': última cifra por confirmar') : Math.abs(cur.yoy[last]) <= (cur.margin_1y ?? M.margin_1y) ? (en ? ': no clear change in a year' : ': sin cambio claro en un año') : `: ${signed(cur.yoy[last])} ${en ? 'in a year' : 'en un año'}`}</h2>
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <select value={picked} onChange={e => setPicked(e.target.value)} aria-label={en ? 'Department' : 'Departamento'} className="px-3 py-2 rounded-lg bg-white text-[15px]" style={{ border: `1px solid ${RULE}` }}>
                 {[...data.departments].sort((a, b) => nice(a.name).localeCompare(nice(b.name), 'es')).map(d => <option key={d.code} value={d.name}>{nice(d.name)}</option>)}
@@ -226,7 +226,7 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
                   : (en ? 'Average light of each whole year since 2012, when the current satellite sensor began.' : 'Luz promedio de cada año completo desde 2012, cuando empezó el sensor actual del satélite.')}
             </p>
             <LiveChart id={`ntl-${cur.code}-${view}`} points={points} en={en} dec={0} height={320} color={INK} ranges={false} />
-            <p className="text-[13px] mt-2 max-w-3xl" style={{ color: SOFT }}>{en ? `Units of light added over the department. Dim background below one unit is left out and, district by district, months that jump to more than twice or under half of the surrounding year (storms, smoke) are replaced by the line between their neighbours. ${M.months_without_image.length} months between 2013 and 2017 have no valid image and are bridged the same way.` : `Unidades de luz sumadas sobre el departamento. Se deja fuera el fondo tenue de menos de una unidad y, distrito por distrito, los meses que saltan a más del doble o a menos de la mitad del año que los rodea (tormentas, humo) se reemplazan por la recta entre sus vecinos. ${M.months_without_image.length} meses entre 2013 y 2017 no tienen imagen válida y se unen de la misma forma.`}</p>
+            <p className="text-[13px] mt-2 max-w-3xl" style={{ color: SOFT }}>{en ? `Units of light added over the department. Dim background below one unit is left out and, district by district, episodes of up to six months that jump to more than twice or under half of the two years around them (storms, smoke) and then come back are replaced by the line between the months on either side. A change that lasts longer, such as a new mine, is kept. The rule cannot tell a real blackout of a few months from an artefact, and would smooth it out.${M.months_without_image.length ? ` ${M.months_without_image.length} months have no valid image and are bridged the same way.` : ''}` : `Unidades de luz sumadas sobre el departamento. Se deja fuera el fondo tenue de menos de una unidad y, distrito por distrito, los episodios de hasta seis meses que saltan a más del doble o a menos de la mitad de los dos años que los rodean (tormentas, humo) y luego vuelven se reemplazan por la recta entre los meses de antes y de después. Un cambio que dura más, como una mina nueva, se conserva. La regla no distingue un apagón real de pocos meses de un error del satélite, y lo suavizaría.${M.months_without_image.length ? ` ${M.months_without_image.length} meses no tienen imagen válida y se unen de la misma forma.` : ''}`}</p>
           </section>
         )}
 
@@ -235,12 +235,12 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
             <h2 className="mb-3" style={{ fontFamily: SERIF, fontSize: '1.8rem' }}>{en ? 'Light says where things are, not how fast the economy grows' : 'La luz dice dónde están las cosas, no qué tan rápido crece la economía'}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
               <div className="pt-4" style={{ borderTop: `3px solid ${INK}` }}>
-                <p style={{ fontFamily: SERIF, fontSize: '2.8rem', lineHeight: 1 }}>{data.validation.r2_cross_section_2019 != null ? `${num(en, data.validation.r2_cross_section_2019 * 100, 0)}%` : '—'}</p>
-                <p className="text-[15px] mt-2">{en ? 'of the differences in credit between departments in 2019 go together with their differences in light. Where there is more light there is more economy.' : 'de las diferencias de crédito entre departamentos en 2019 van de la mano con sus diferencias de luz. Donde hay más luz hay más economía.'}</p>
+                <p style={{ fontFamily: SERIF, fontSize: '2.8rem', lineHeight: 1 }}>{data.validation.r2_cross_section != null ? `${num(en, data.validation.r2_cross_section * 100, 0)}%` : '—'}</p>
+                <p className="text-[15px] mt-2">{en ? `of the differences in GDP between departments in ${data.validation.cross_section_year ?? ''} go together with their differences in light. Where there is more light there is more economy.` : `de las diferencias de PBI entre departamentos en ${data.validation.cross_section_year ?? ''} van de la mano con sus diferencias de luz. Donde hay más luz hay más economía.`}</p>
               </div>
               <div className="pt-4" style={{ borderTop: `3px solid ${TERRA}` }}>
                 <p style={{ fontFamily: SERIF, fontSize: '2.8rem', lineHeight: 1, color: TERRA }}>{data.validation.r2_growth != null ? `${num(en, data.validation.r2_growth * 100, 0)}%` : '—'}</p>
-                <p className="text-[15px] mt-2">{en ? 'of the changes from one year to the next. Knowing that a department’s light rose says nothing about whether its economy grew.' : 'de los cambios de un año al siguiente. Saber que la luz de un departamento subió no dice nada sobre si su economía creció.'}</p>
+                <p className="text-[15px] mt-2">{en ? `of the changes in GDP from one year to the next (${data.validation.growth_years ?? ''}). Knowing that a department’s light rose says almost nothing about whether its economy grew.` : `de los cambios del PBI de un año al siguiente (${data.validation.growth_years ?? ''}). Saber que la luz de un departamento subió no dice casi nada sobre si su economía creció.`}</p>
               </div>
             </div>
             {[
