@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 export const metadata: Metadata = {
-  title: "Poverty by District | Qhawarina",
-  description: "Poverty estimates for ~1,800 Peruvian districts using satellite NTL dasymetric proxy.",
+  title: "Pobreza por distrito en el Perú | Qhawarina",
+  description: "Estimación de la pobreza en los distritos del Perú: el mapa distrital del INEI puesto al día con la ENAHO más reciente. / Poverty estimates for Peru's districts.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) { return <>{children}</>; }
