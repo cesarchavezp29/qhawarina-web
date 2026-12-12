@@ -10,7 +10,7 @@
     "pseudo_oos_rmse_pp": 1.28,
     "naive_rmse_pp": 1.81,
     "interval": "+/- 1.96 x pseudo-OOS RMSE",
-    "generated_at": "2026-12-10T23:10:10"
+    "generated_at": "2026-12-11T20:16:12"
   },
   "national_quarterly": [
     {
