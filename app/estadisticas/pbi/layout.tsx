@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import PBISectionNav from './components/SectionNav';
 
 export const metadata: Metadata = {
-  title: 'GDP / PBI — Quarterly Nowcast | Qhawarina',
-  description: 'Quarterly GDP nowcast for Peru using Dynamic Factor Models. Historical data since 2003, updated daily. / Nowcast trimestral del PBI de Perú con DFM. Actualizado diariamente.',
+  title: 'Crecimiento de la economía peruana: cifra oficial y estimación del trimestre | Qhawarina',
+  description: 'Cuánto crece la economía peruana: la cifra oficial del INEI, la estimación de Qhawarina para el trimestre en curso, por sector y por departamento. / Peru economic growth, official and estimated.',
   openGraph: {
     images: [{ url: '/og-pbi.png', width: 1200, height: 630 }],
   },

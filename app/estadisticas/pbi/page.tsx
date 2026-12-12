@@ -1,431 +1,89 @@
-'use client';
-
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useLocale } from 'next-intl';
-import LastUpdate from '../../components/stats/LastUpdate';
-import EmbedWidget from '../../components/EmbedWidget';
-import ShareButton from '../../components/ShareButton';
-import CiteButton from '../../components/CiteButton';
-import ChartShareButton from '../../components/ChartShareButton';
-import DataFreshnessWarning from '../../components/DataFreshnessWarning';
-import PageSkeleton from '../../components/PageSkeleton';
-import {
-  BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
-  ResponsiveContainer, ReferenceLine, ComposedChart, Line, AreaChart, Area,
-} from 'recharts';
-import {
-  CHART_COLORS, CHART_DEFAULTS, tooltipContentStyle, axisTickStyle,
-} from '../../lib/chartTheme';
+import { getLocale } from 'next-intl/server';
+import { num } from '../../lib/fmt';
+import PairBars from '../components/PairBars';
+// Built every night by scripts/export_web_data.py: official quarterly growth and Qhawarina's estimate of the current quarter.
+import data from '../../../public/assets/data/gdp_nowcast.json';
 
-const WATERMARK = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ctext transform='rotate(-45 150 150)' x='20' y='160' font-family='sans-serif' font-size='28' font-weight='700' letter-spacing='4' fill='%232D3142' opacity='0.018'%3EQHAWARINA%3C/text%3E%3C/svg%3E")`;
+const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E', LINK = '#A9432B';
+const SERIF = 'var(--font-serif, Georgia, serif)';
 
-const SECTOR_COLORS: Record<string, string> = {
-  Servicios:   '#C65D3E',
-  Comercio:    '#D4956A',
-  Manufactura: '#7FBFB5',
-  Mineria:     '#5B8C5A',
-  Construc:    '#2A9D8F',
-  Agro:        '#8B7355',
-  Electr:      '#C4A35A',
-  Pesca:       '#4A7C8C',
-};
-
-const SECTOR_ORDER = ['Servicios', 'Manufactura', 'Mineria', 'Comercio', 'Construc', 'Agro', 'Electr', 'Pesca'];
-
-interface GDPData {
-  metadata: { generated_at: string; model?: string };
-  recent_quarters: Array<{ quarter: string; official: number | null; nowcast: number | null; error?: number | null; is_forecast?: boolean }>;
-  nowcast: { target_period: string; value: number };
-  backtest_metrics?: { rmse: number; mae: number; r2?: number };
-}
-
-interface ContribData {
-  metadata: { latest_quarter: string; total_yoy_latest: number | null };
-  sector_keys: string[];
-  sector_labels: Record<string, string>;
-  contributions: Array<Record<string, string | number>>;
-  shares: Array<Record<string, string | number>>;
-}
-
-export default function PBIPage() {
-  const locale = useLocale();
-  const isEn = locale === 'en';
-
-  const T = isEn ? {
-    breadcrumb: 'Statistics',
-    title: 'Gross Domestic Product',
-    nowcastLabel: 'Estimate for the quarter',
-    cardCharts: 'Time Series',
-    cardChartsDesc: 'Quarterly GDP historical series',
-    cardSectors: 'Economic Sectors',
-    cardSectorsDesc: 'Breakdown by productive sector',
-    cardMaps: 'Regional Distribution',
-    cardMapsDesc: 'Growth, electricity, credit and taxes by department',
-    methodology: 'View full methodology →',
-    error: 'Error loading data.',
-    retry: 'Retry',
-    dataName: 'GDP data',
-    shareText: (period: string, val: string) =>
-      `GDP Nowcast Peru ${period}: ${val} YoY | Qhawarina\nhttps://qhawarina.pe/estadisticas/pbi`,
-  } : {
-    breadcrumb: 'Estadísticas',
-    title: 'Producto Bruto Interno',
-    nowcastLabel: 'Estimación del trimestre',
-    cardCharts: 'Evolución Temporal',
-    cardChartsDesc: 'Serie histórica trimestral del PBI',
-    cardSectors: 'Sectores Económicos',
-    cardSectorsDesc: 'Desagregación por sector productivo',
-    cardMaps: 'Distribución Regional',
-    cardMapsDesc: 'Crecimiento, electricidad, crédito e impuestos por departamento',
-    methodology: 'Ver metodología completa →',
-    error: 'Error cargando datos.',
-    retry: 'Reintentar',
-    dataName: 'los datos del PBI',
-    shareText: (period: string, val: string) =>
-      `Nowcast PBI Perú ${period}: ${val} interanual | Qhawarina\nhttps://qhawarina.pe/estadisticas/pbi`,
-  };
-
-  const [data, setData]       = useState<GDPData | null>(null);
-  const [contrib, setContrib] = useState<ContribData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError]     = useState(false);
-
-  useEffect(() => {
-    const v = new Date().toISOString().slice(0, 13);
-    Promise.all([
-      fetch(`/assets/data/gdp_nowcast.json?v=${v}`).then(r => r.json()),
-      fetch(`/assets/data/gdp_contributions.json?v=${v}`).then(r => r.json()).catch(() => null),
-    ]).then(([gdp, con]) => {
-      setData(gdp); setContrib(con); setLoading(false);
-    }).catch(() => { setError(true); setLoading(false); });
-  }, []);
-
-  if (loading) return <PageSkeleton cards={3} />;
-  if (error || !data) return (
-    <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#FAF8F4' }}>
-      <p className="text-red-500">{T.error}{' '}
-        <button onClick={() => window.location.reload()} className="underline">{T.retry}</button>
-      </p>
-    </div>
-  );
-
-  const valStr = `${data.nowcast.value > 0 ? '+' : ''}${data.nowcast.value.toFixed(2)}%`;
-
-  const trackRecord = (data.recent_quarters ?? [])
-    .filter(q => q.nowcast !== null)
-    .slice(-9)
-    .map(q => ({
-      quarter: q.quarter,
-      Nowcast: q.nowcast,
-      [isEn ? 'INEI Official' : 'INEI Oficial']: q.official,
-      isForecast: q.is_forecast ?? false,
-    }));
-  const rmse = data.backtest_metrics?.rmse;
-
-  const latestContribs = contrib
-    ? SECTOR_ORDER
-        .filter(k => k in SECTOR_COLORS)
-        .map(k => ({
-          sector: contrib.sector_labels[k] ?? k,
-          value: contrib.contributions.at(-1)?.[k] as number ?? 0,
-          color: SECTOR_COLORS[k],
-        }))
-        .filter(d => d.value !== undefined)
-        .sort((a, b) => Math.abs(b.value) - Math.abs(a.value))
-    : [];
-
-  const latestQ  = contrib?.metadata?.latest_quarter ?? '';
-  const totalYoY = contrib?.metadata?.total_yoy_latest;
+export default async function PBIPage() {
+  const en = (await getLocale()) === 'en';
+  const d = data as any;
+  const off = (d.quarterly_series as { quarter: string; official: number | null }[]).filter(r => r.official != null) as { quarter: string; official: number }[];
+  const last = off[off.length - 1];
+  const target: string = d.nowcast.target_period, est: number = d.nowcast.value;
+  const pending = !off.some(r => r.quarter === target);
+  const known: number = d.metadata?.official_months_in_quarter ?? 0;
+  const bt = d.backtest_metrics ?? {};
+  const typical: number | undefined = bt.by_official_months?.[String(known)];
+  const q = (s: string, e: boolean) => e ? `quarter ${s.slice(-1)} of ${s.slice(0, 4)}` : `trimestre ${s.slice(-1)} de ${s.slice(0, 4)}`;
+  const n = (v: number) => num(en, v, 1);
+  // the record of past quarters is rebuilt with no official month of the quarter known: the same footing as an
+  // estimate made before any month is out. With months already published the typical miss is smaller (stated in the text).
+  const rows = (d.recent_quarters as { quarter: string; official: number | null; nowcast: number | null }[]).slice(-9)
+    .map(r => ({ label: `${en ? 'Q' : 'T'}${r.quarter.slice(-1)} ${r.quarter.slice(2, 4)}`, official: r.official, estimate: r.nowcast, pending: r.official == null }));
+  const monthsWord = (k: number, e: boolean) => k === 0 ? (e ? 'no month of the quarter published by INEI' : 'ningún mes del trimestre publicado por el INEI') : k === 1 ? (e ? 'one month of the quarter published' : 'un mes del trimestre publicado') : (e ? 'two months of the quarter published' : 'dos meses del trimestre publicados');
+  const cards = [
+    { href: '/estadisticas/pbi/graficos', es: 'Evolución', en: 'Over time', dEs: 'El crecimiento trimestre a trimestre desde 2004.', dEn: 'Growth quarter by quarter since 2004.' },
+    { href: '/estadisticas/pbi/sectores', es: 'Sectores', en: 'Sectors', dEs: 'Qué sectores crecen y cuáles caen: construcción, minería, pesca, servicios y los demás.', dEn: 'Which sectors grow and which fall: construction, mining, fishing, services and the rest.' },
+    { href: '/estadisticas/pbi/mapas', es: 'Departamentos', en: 'Departments', dEs: 'Crecimiento, electricidad, crédito e impuestos en cada departamento.', dEn: 'Growth, electricity, credit and taxes in each department.' },
+  ];
 
   return (
-    <div className="min-h-screen py-10" style={{ backgroundColor: '#FAF8F4', backgroundImage: WATERMARK }}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Breadcrumb */}
-        <nav className="text-sm text-gray-500 mb-6">
-          <Link href="/estadisticas" className="hover:underline">{T.breadcrumb}</Link>
-          {' / '}
-          <span className="text-gray-900 font-medium">{isEn ? 'GDP' : 'PBI'}</span>
-        </nav>
-
-        {/* Header */}
-        <div className="flex items-start justify-between flex-wrap gap-4 mb-2">
-          <h1 className="text-3xl font-bold" style={{ color: '#1a1a1a' }}>{T.title}</h1>
-          <div className="flex gap-2">
-            <CiteButton indicator={isEn ? 'Gross Domestic Product (GDP)' : 'Producto Bruto Interno (PBI)'} isEn={isEn} />
-            <ShareButton
-              title={`${isEn ? 'GDP' : 'PBI'} — Qhawarina`}
-              text={T.shareText(data.nowcast.target_period, valStr)}
-            />
-            <EmbedWidget
-              path="/estadisticas/pbi"
-              title={`${isEn ? 'GDP' : 'PBI'} — Nowcasting Qhawarina`}
-              height={600}
-            />
-          </div>
-        </div>
-        <p className="text-base text-gray-600 mb-1">
-          {T.nowcastLabel} · {data.nowcast.target_period}:{' '}
-          <strong style={{ color: '#C65D3E' }}>{valStr}</strong>
+    <div style={{ background: '#FAF8F4', color: INK }}>
+      <div className="max-w-[1000px] mx-auto px-6 pt-10 pb-16">
+        <nav className="text-sm mb-8" style={{ color: SOFT }}><Link href="/estadisticas" className="hover:underline">{en ? 'Statistics' : 'Estadísticas'}</Link></nav>
+        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Economic growth' : 'Crecimiento de la economía'}</p>
+        <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
+          {pending
+            ? (en ? `The economy would grow ${n(est)}% in the ${q(target, true)}` : `La economía crecería ${n(est)}% en el ${q(target, false)}`)
+            : (en ? `The economy grew ${n(last.official)}% in the ${q(last.quarter, true)}` : `La economía creció ${n(last.official)}% en el ${q(last.quarter, false)}`)}
+        </h1>
+        <p className="text-[17px] max-w-3xl mb-8" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+          {en ? `In the ${q(last.quarter, true)} it grew ${n(last.official)}%, according to INEI. Growth is measured against the same quarter a year before.` : `En el ${q(last.quarter, false)} creció ${n(last.official)}%, según el INEI. El crecimiento se mide frente al mismo trimestre un año antes.`}
         </p>
-        <div className="mb-1">
-          <LastUpdate date={new Date(data.metadata.generated_at).toLocaleDateString(
-            isEn ? 'en-US' : 'es-PE',
-            { day: 'numeric', month: 'short', year: 'numeric' }
-          )} />
-        </div>
-        <DataFreshnessWarning generatedAt={data.metadata.generated_at} dataName={T.dataName} />
 
-        {/* Track Record chart */}
-        {trackRecord.length >= 2 && (
-          <div className="mt-6 rounded-xl border p-6" style={{ background: '#FFFCF7', borderColor: '#E8E4DF' }}>
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h3 className="text-base font-semibold" style={{ color: '#1a1a1a' }}>
-                  {isEn ? 'How close did we get? Our estimate and the official figure' : '¿Qué tan cerca estuvimos? Nuestra estimación y la cifra oficial'}
-                </h3>
-                {rmse && (
-                  <span className="inline-block mt-1 px-2 py-0.5 rounded-full text-xs font-semibold text-white" style={{ background: '#C65D3E' }}>
-                    {isEn ? `We are usually off by about ${(data.backtest_metrics?.mae ?? rmse).toFixed(1)} points` : `Solemos fallar por unos ${(data.backtest_metrics?.mae ?? rmse).toFixed(1).replace('.', ',')} puntos`}
-                  </span>
-                )}
-              </div>
-              <ChartShareButton
-                url="https://qhawarina.pe/estadisticas/pbi"
-                shareText={isEn
-                  ? `Peru's economy: Qhawarina estimates +${data.nowcast.value?.toFixed(1) ?? '?'}% growth for ${data.nowcast.target_period}`
-                  : `Economía peruana: Qhawarina estima un crecimiento de +${data.nowcast.value?.toFixed(1) ?? '?'}% para ${data.nowcast.target_period}`}
-              />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+          {pending && (
+            <div className="pt-4" style={{ borderTop: `3px solid ${TERRA}` }}>
+              <p style={{ fontFamily: SERIF, fontSize: '3.2rem', lineHeight: 1, color: TERRA }}>{n(est)}%</p>
+              <p className="text-[16px] mt-2">{en ? `Qhawarina's estimate for the ${q(target, true)}, with ${monthsWord(known, true)}.` : `Estimación de Qhawarina para el ${q(target, false)}, con ${monthsWord(known, false)}.`}</p>
+              {typical != null && <p className="text-[13px] mt-1" style={{ color: SOFT }}>{en ? `At this point of a quarter it has been off by ${n(typical)} points on average. Not official.` : `A esta altura de un trimestre se ha alejado ${n(typical)} puntos en promedio. No es oficial.`}</p>}
             </div>
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={trackRecord} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke={CHART_DEFAULTS.gridStroke} strokeWidth={CHART_DEFAULTS.gridStrokeWidth} />
-                <XAxis dataKey="quarter" tick={axisTickStyle} stroke={CHART_DEFAULTS.axisStroke} />
-                <YAxis
-                  tick={axisTickStyle}
-                  stroke={CHART_DEFAULTS.axisStroke}
-                  tickFormatter={v => `${v}%`}
-                  label={{ value: isEn ? 'Growth (% YoY)' : 'Crecimiento (% i.a.)', angle: -90, position: 'insideLeft', style: { fontSize: 10, fill: CHART_DEFAULTS.axisStroke } }}
-                />
-                <Tooltip
-                  contentStyle={tooltipContentStyle}
-                  formatter={(v: number | undefined) => [`${v?.toFixed(2) ?? '—'}%`]}
-                />
-                <Legend wrapperStyle={{ fontSize: CHART_DEFAULTS.axisFontSize, fontFamily: CHART_DEFAULTS.axisFontFamily }} />
-                <ReferenceLine y={0} stroke={CHART_DEFAULTS.axisStroke} strokeDasharray="4 2" />
-                <Bar dataKey="Nowcast" name={isEn ? 'Qhawarina estimate' : 'Estimación de Qhawarina'} fill="#C65D3E" radius={[3, 3, 0, 0]}>
-                  {trackRecord.map((entry, i) => (
-                    <Cell key={i} fill={entry.isForecast ? '#C65D3E55' : '#C65D3E'} />
-                  ))}
-                </Bar>
-                <Bar dataKey={isEn ? 'INEI Official' : 'INEI Oficial'} fill={CHART_COLORS.ink3} radius={[3, 3, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-            {trackRecord.some(q => q.isForecast) && (
-              <p className="text-xs mt-2" style={{ color: CHART_COLORS.ink3 }}>
-                {isEn
-                  ? `Paler bar: the quarter in progress, with no official figure yet. Earlier quarters show what today\u2019s model would have said two weeks after each quarter closed.`
-                  : `Barra más clara: el trimestre en curso, todavía sin cifra oficial. Los trimestres anteriores muestran lo que el modelo de hoy habría dicho dos semanas después de cerrar cada trimestre.`}
-              </p>
-            )}
+          )}
+          <div className="pt-4" style={{ borderTop: `3px solid ${INK}` }}>
+            <p style={{ fontFamily: SERIF, fontSize: '3.2rem', lineHeight: 1 }}>{n(last.official)}%</p>
+            <p className="text-[16px] mt-2">{en ? `Official figure for the ${q(last.quarter, true)}.` : `Cifra oficial del ${q(last.quarter, false)}.`}</p>
+            <p className="text-[13px] mt-1" style={{ color: SOFT }}>INEI</p>
           </div>
-        )}
+        </div>
 
-        {/* Navigation cards — no emojis, colored left borders */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-          {[
-            { href: '/estadisticas/pbi/graficos',  label: T.cardCharts,  desc: T.cardChartsDesc,  color: '#C65D3E' },
-            { href: '/estadisticas/pbi/sectores',  label: T.cardSectors, desc: T.cardSectorsDesc, color: '#2A9D8F' },
-            { href: '/estadisticas/pbi/mapas',     label: T.cardMaps,    desc: T.cardMapsDesc,    color: '#8B7355' },
-          ].map(card => (
-            <Link key={card.href} href={card.href}>
-              <div
-                className="rounded-xl p-5 transition-all hover:shadow-md cursor-pointer"
-                style={{
-                  background: '#FFFCF7',
-                  border: '1px solid #E8E4DF',
-                  borderLeft: `4px solid ${card.color}`,
-                }}
-              >
-                <h2 className="text-base font-bold mb-1" style={{ color: '#1a1a1a' }}>{card.label}</h2>
-                <p className="text-sm text-gray-500">{card.desc}</p>
-              </div>
+        <section className="mb-12">
+          <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? 'How the estimate has done' : 'Cómo le ha ido a la estimación'}</h2>
+          <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+            {en
+              ? `Growth in each quarter. For past quarters the estimate is what the current method would have said before INEI published any month of that quarter: the same footing as an estimate made at the start of a quarter. It is a reconstruction, not a record of what was published then.${bt.by_official_months ? ` The typical miss falls as months come out: ${n(bt.by_official_months['0'])} points with none, ${n(bt.by_official_months['1'])} with one, ${n(bt.by_official_months['2'])} with two.` : ''}`
+              : `Crecimiento en cada trimestre. Para los trimestres pasados, la estimación es lo que el método actual habría dicho antes de que el INEI publicara algún mes de ese trimestre: el mismo punto de partida que una estimación hecha al comienzo de un trimestre. Es una reconstrucción, no un registro de lo publicado entonces.${bt.by_official_months ? ` El error típico baja a medida que salen los meses: ${n(bt.by_official_months['0'])} puntos con ninguno, ${n(bt.by_official_months['1'])} con uno, ${n(bt.by_official_months['2'])} con dos.` : ''}`}
+          </p>
+          <PairBars rows={rows} en={en} dec={1} aria={en ? 'Official quarterly growth and Qhawarina estimate' : 'Crecimiento trimestral oficial y estimación de Qhawarina'} />
+        </section>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+          {cards.map(c => (
+            <Link key={c.href} href={c.href} className="block pt-4" style={{ borderTop: `3px solid ${INK}` }}>
+              <p className="text-[18px] font-bold underline underline-offset-4" style={{ color: LINK }}>{en ? c.en : c.es}</p>
+              <p className="text-[15px] mt-1.5" style={{ color: '#3A3D4A', lineHeight: 1.5 }}>{en ? c.dEn : c.dEs}</p>
             </Link>
           ))}
         </div>
 
-        {/* Methodology link */}
-        <div className="mt-6 text-center">
-          <Link href="/estadisticas/pbi/metodologia" className="text-sm font-medium hover:underline" style={{ color: '#C65D3E' }}>
-            {T.methodology}
-          </Link>
-        </div>
-
-        {/* Sectoral contribution charts */}
-        {contrib && latestContribs.length > 0 && (
-          <>
-            {/* Chart 3: Latest quarter waterfall */}
-            <div className="mt-8 rounded-xl border p-6" style={{ background: '#FFFCF7', borderColor: '#E8E4DF' }}>
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h3 className="text-base font-semibold" style={{ color: '#1a1a1a' }}>
-                    {isEn ? `Sectoral contribution — ${latestQ}` : `Contribución sectorial — ${latestQ}`}
-                  </h3>
-                  {totalYoY != null && (
-                    <p className="text-sm mt-0.5" style={{ color: CHART_COLORS.ink3 }}>
-                      {isEn ? `Total YoY: ${totalYoY > 0 ? '+' : ''}${totalYoY.toFixed(2)}%` : `Total i.a.: ${totalYoY > 0 ? '+' : ''}${totalYoY.toFixed(2)}%`}
-                    </p>
-                  )}
-                </div>
-                <ChartShareButton
-                  url="https://qhawarina.pe/estadisticas/pbi"
-                  shareText={isEn
-                    ? `Peru GDP ${latestQ}: Services +${contrib.contributions.at(-1)?.['Servicios'] ?? '?'}pp. Total: +${totalYoY?.toFixed(2) ?? '?'}% — Qhawarina`
-                    : `PBI Perú ${latestQ}: Servicios +${contrib.contributions.at(-1)?.['Servicios'] ?? '?'}pp. Total: +${totalYoY?.toFixed(2) ?? '?'}% — Qhawarina`}
-                />
-              </div>
-              <ResponsiveContainer width="100%" height={260}>
-                <BarChart layout="vertical" data={latestContribs} margin={{ top: 4, right: 60, left: 90, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={CHART_DEFAULTS.gridStroke} strokeWidth={CHART_DEFAULTS.gridStrokeWidth} horizontal={false} />
-                  <XAxis
-                    type="number"
-                    tick={axisTickStyle}
-                    stroke={CHART_DEFAULTS.axisStroke}
-                    tickFormatter={v => `${v > 0 ? '+' : ''}${v.toFixed(1)} pp`}
-                  />
-                  <YAxis type="category" dataKey="sector" tick={axisTickStyle} stroke={CHART_DEFAULTS.axisStroke} width={85} />
-                  <Tooltip
-                    contentStyle={tooltipContentStyle}
-                    formatter={(v: number | undefined) => [v != null ? `${v > 0 ? '+' : ''}${v.toFixed(2)} pp` : '—', isEn ? 'Contribution' : 'Contribución']}
-                  />
-                  <ReferenceLine x={0} stroke={CHART_DEFAULTS.axisStroke} />
-                  <Bar dataKey="value" radius={[0, 3, 3, 0]}>
-                    {latestContribs.map((entry, i) => (
-                      <Cell key={i} fill={entry.value >= 0 ? CHART_COLORS.teal : CHART_COLORS.red} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-              <p className="text-xs mt-2" style={{ color: CHART_COLORS.ink3 }}>
-                {isEn
-                  ? 'contribution_i = (GDP_i,t − GDP_i,t−4) / GDP_total,t−4 × 100. Source: BCRP (constant 2007 soles).'
-                  : 'contribución_i = (PBI_i,t − PBI_i,t−4) / PBI_total,t−4 × 100. Fuente: BCRP (soles constantes 2007).'}
-              </p>
-            </div>
-
-            {/* Chart 2: Contributions over time */}
-            {contrib.contributions.length >= 4 && (
-              <div className="mt-8 rounded-xl border p-6" style={{ background: '#FFFCF7', borderColor: '#E8E4DF' }}>
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-base font-semibold" style={{ color: '#1a1a1a' }}>
-                    {isEn ? 'Growth contribution by sector (pp)' : 'Contribución al crecimiento del PBI por sector (pp)'}
-                  </h3>
-                  <ChartShareButton
-                    url="https://qhawarina.pe/estadisticas/pbi"
-                    shareText={isEn
-                      ? `Peru GDP growth decomposition: Servicios +${contrib.contributions.at(-1)?.['Servicios'] ?? '?'}pp in ${latestQ} — Qhawarina`
-                      : `Descomposición PBI Perú: Servicios +${contrib.contributions.at(-1)?.['Servicios'] ?? '?'}pp en ${latestQ} — Qhawarina`}
-                  />
-                </div>
-                <ResponsiveContainer width="100%" height={320}>
-                  <ComposedChart data={contrib.contributions} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke={CHART_DEFAULTS.gridStroke} strokeWidth={CHART_DEFAULTS.gridStrokeWidth} />
-                    <XAxis dataKey="quarter" tick={axisTickStyle} stroke={CHART_DEFAULTS.axisStroke} />
-                    <YAxis
-                      tick={axisTickStyle}
-                      stroke={CHART_DEFAULTS.axisStroke}
-                      tickFormatter={v => `${v > 0 ? '+' : ''}${v.toFixed(1)}`}
-                      label={{ value: 'pp', angle: -90, position: 'insideLeft', style: { fontSize: 10, fill: CHART_DEFAULTS.axisStroke } }}
-                    />
-                    <Tooltip
-                      contentStyle={tooltipContentStyle}
-                      formatter={(v: number | undefined, name: string | undefined) => [
-                        `${(v ?? 0) > 0 ? '+' : ''}${typeof v === 'number' ? v.toFixed(2) : '—'} ${name === (isEn ? 'Total YoY' : 'Total i.a.') ? '%' : 'pp'}`,
-                        name ?? '',
-                      ]}
-                    />
-                    <Legend wrapperStyle={{ fontSize: CHART_DEFAULTS.axisFontSize, fontFamily: CHART_DEFAULTS.axisFontFamily }} />
-                    <ReferenceLine y={0} stroke={CHART_DEFAULTS.axisStroke} strokeDasharray="4 2" />
-                    {SECTOR_ORDER.map(key => (
-                      <Bar key={key} dataKey={key} name={contrib.sector_labels[key] ?? key}
-                        fill={SECTOR_COLORS[key]} stackId="a" />
-                    ))}
-                    <Line
-                      type="monotone"
-                      dataKey="total_yoy"
-                      name={isEn ? 'Total YoY' : 'Total i.a.'}
-                      stroke={CHART_COLORS.ink}
-                      strokeWidth={2}
-                      dot={{ r: 3, fill: CHART_COLORS.ink }}
-                    />
-                  </ComposedChart>
-                </ResponsiveContainer>
-              </div>
-            )}
-
-            {/* Chart 1: GDP composition over time (stacked area) */}
-            {contrib.shares.length >= 8 && (
-              <div className="mt-8 rounded-xl border p-6" style={{ background: '#FFFCF7', borderColor: '#E8E4DF' }}>
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <h3 className="text-base font-semibold" style={{ color: '#1a1a1a' }}>
-                      {isEn ? 'GDP composition by sector (%)' : 'Estructura del PBI por sector (%)'}
-                    </h3>
-                    <p className="text-xs mt-0.5" style={{ color: CHART_COLORS.ink3 }}>
-                      {isEn ? 'Servicios: 45.6% (2006) → 50.3% (2025)' : 'Servicios: 45.6% (2006) → 50.3% (2025) · Minería: 15.5% → 11.8%'}
-                    </p>
-                  </div>
-                  <ChartShareButton
-                    url="https://qhawarina.pe/estadisticas/pbi"
-                    shareText={isEn
-                      ? `Peru GDP structure: Services now ${contrib.shares.at(-1)?.['Servicios'] ?? '?'}% of GDP (2025). Qhawarina`
-                      : `Estructura PBI Perú: Servicios ${contrib.shares.at(-1)?.['Servicios'] ?? '?'}% del PBI (2025). Qhawarina`}
-                  />
-                </div>
-                <ResponsiveContainer width="100%" height={300}>
-                  <AreaChart data={contrib.shares} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke={CHART_DEFAULTS.gridStroke} strokeWidth={CHART_DEFAULTS.gridStrokeWidth} />
-                    <XAxis
-                      dataKey="quarter"
-                      tick={axisTickStyle}
-                      stroke={CHART_DEFAULTS.axisStroke}
-                      interval={15}
-                    />
-                    <YAxis
-                      tick={axisTickStyle}
-                      stroke={CHART_DEFAULTS.axisStroke}
-                      tickFormatter={v => `${v.toFixed(0)}%`}
-                      domain={[0, 100]}
-                    />
-                    <Tooltip
-                      contentStyle={tooltipContentStyle}
-                      formatter={(v: number | undefined, name: string | undefined) => [`${v?.toFixed(1) ?? '—'}%`, name ?? '']}
-                    />
-                    <Legend wrapperStyle={{ fontSize: CHART_DEFAULTS.axisFontSize, fontFamily: CHART_DEFAULTS.axisFontFamily }} />
-                    {SECTOR_ORDER.map(key => (
-                      <Area
-                        key={key}
-                        type="monotone"
-                        dataKey={key}
-                        name={contrib.sector_labels[key] ?? key}
-                        stackId="1"
-                        fill={SECTOR_COLORS[key]}
-                        stroke={SECTOR_COLORS[key]}
-                        fillOpacity={0.85}
-                      />
-                    ))}
-                  </AreaChart>
-                </ResponsiveContainer>
-                <p className="text-xs mt-2" style={{ color: CHART_COLORS.ink3 }}>
-                  {isEn
-                    ? 'share_i,t = GDP_i,t / GDP_total,t × 100. Source: BCRP (constant 2007 soles).'
-                    : 'participación_i,t = PBI_i,t / PBI_total,t × 100. Fuente: BCRP (soles constantes 2007).'}
-                </p>
-              </div>
-            )}
-          </>
-        )}
+        <p className="text-[14px] max-w-3xl" style={{ color: SOFT, lineHeight: 1.6 }}>
+          {en ? 'Source: INEI, quarterly gross domestic product, through the Central Bank. Estimate: Qhawarina. ' : 'Fuente: INEI, producto bruto interno trimestral, vía Banco Central. Estimación: Qhawarina. '}
+          <Link href="/metodologia#pbi" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'How it is made' : 'Cómo se hace'}</Link>{' · '}
+          <a href="/assets/data/pbi_trimestral.csv" download className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Download the data' : 'Descargar los datos'}</a>
+        </p>
       </div>
     </div>
   );

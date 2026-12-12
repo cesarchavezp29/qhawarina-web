@@ -101,7 +101,22 @@ function Budget({ data, en }: { data: Data; en: boolean }) {
   );
 }
 
+type Tab = 'ingresos' | 'desigualdad' | 'pobreza' | 'gasto';
+const TABS: { key: Tab; es: string; en: string }[] = [
+  { key: 'ingresos', es: 'Ingresos', en: 'Income' }, { key: 'desigualdad', es: 'Desigualdad', en: 'Inequality' },
+  { key: 'pobreza', es: 'Pobreza y movilidad', en: 'Poverty and mobility' }, { key: 'gasto', es: 'En qué se gasta', en: 'What it is spent on' },
+];
+
 export default function HogaresView({ data, en }: { data: Data; en: boolean }) {
+  // one subject at a time, each with its own address (#ingresos, #desigualdad, #pobreza, #gasto)
+  const [tab, setTab] = useState<Tab>('ingresos');
+  useEffect(() => {
+    const read = () => { const h = window.location.hash.slice(1) as Tab; if (TABS.some(t => t.key === h)) setTab(h); };
+    read();
+    window.addEventListener('hashchange', read);
+    return () => window.removeEventListener('hashchange', read);
+  }, []);
+  const go = (t: Tab) => { setTab(t); window.history.replaceState(null, '', `#${t}`); };
   const n = data.years.length - 1, year = data.years[n];
   const med = data.income.median[n], pov = data.poverty[n], first = data.years[0];
   const INCOME: Opt[] = [
@@ -139,35 +154,41 @@ export default function HogaresView({ data, en }: { data: Data; en: boolean }) {
           </span>
         </div>
 
-        <section className="mt-12 mb-14">
-          <H2>{en ? 'How much Peruvians earn' : 'Cuánto ganan los peruanos'}</H2>
+        <div className="flex flex-wrap gap-2 mt-10 mb-8" role="tablist">
+          {TABS.map(t => <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => go(t.key)} className="text-[15px] px-4 py-2 rounded-full"
+            style={{ background: tab === t.key ? TERRA : 'white', color: tab === t.key ? 'white' : INK, border: `1px solid ${tab === t.key ? TERRA : '#E4DED5'}`, fontWeight: tab === t.key ? 700 : 400 }}>{en ? t.en : t.es}</button>)}
+        </div>
+
+        {tab === 'ingresos' && <section className="mb-14">
+          <H2>{en ? 'What Peruvians live on' : 'Con cuánto viven los peruanos'}</H2>
           <Sub>{en ? 'Monthly household income per person, in 2025 soles at Lima prices. Choose which point of the distribution to look at.' : 'Ingreso mensual del hogar por persona, en soles de 2025 a precios de Lima. Elige qué punto de la distribución mirar.'}</Sub>
           <Picker years={data.years} options={INCOME} en={en} id="inc" />
-        </section>
+        </section>}
 
-        <section className="mb-14">
+        {tab === 'desigualdad' && <section className="mb-14">
           <H2>{en ? 'The gap between those with most and those with least' : 'La distancia entre los que más y los que menos tienen'}</H2>
           <Sub>{en ? `In ${first} the income at percentile 90 was ${num(en, data.p90_p10[0], 1)} times the income at percentile 10. In ${year}, ${num(en, data.p90_p10[n], 1)} times.` : `En ${first} el ingreso del percentil 90 era ${num(en, data.p90_p10[0], 1)} veces el del percentil 10. En ${year}, ${num(en, data.p90_p10[n], 1)} veces.`}</Sub>
           <Picker years={data.years} options={UNEQUAL} en={en} id="gap" />
-        </section>
+        </section>}
 
-        <section className="mb-14">
+        {tab === 'pobreza' && <section className="mb-14">
           <H2>{en ? `${num(en, pov, 1)}% of Peruvians are poor` : `El ${num(en, pov, 1)}% de los peruanos es pobre`}</H2>
           <Sub>{en ? `Official monetary poverty. Before the pandemic, in 2019, it was ${num(en, data.poverty[data.years.indexOf(2019)], 1)}%.` : `Pobreza monetaria oficial. Antes de la pandemia, en 2019, era ${num(en, data.poverty[data.years.indexOf(2019)], 1)}%.`}</Sub>
           <Picker years={data.years} options={POVERTY} en={en} id="pov" />
-        </section>
+        </section>}
 
-        <section className="mb-14">
+        {tab === 'pobreza' && <section className="mb-14">
           <H2>{en ? 'Poverty is not always the same people' : 'La pobreza no son siempre las mismas personas'}</H2>
           <Sub>{en ? 'Every year many people leave poverty and many others fall into it. The survey follows the same households from one year to the next. Move over the bars.' : 'Cada año mucha gente sale de la pobreza y mucha otra cae en ella. La encuesta sigue a los mismos hogares de un año al siguiente. Pasa el cursor por las barras.'}</Sub>
           <Transitions rows={data.transitions} en={en} />
-        </section>
+          <p className="text-[14px] mt-3 max-w-3xl" style={{ color: SOFT, lineHeight: 1.55 }}>{en ? 'The two percentages are not comparable as numbers of people: those who fall into poverty are counted among people who were not poor, and those who leave it among people who were. The first group is much larger.' : 'Los dos porcentajes no se comparan como cantidades de personas: quienes caen en pobreza se cuentan entre los que no eran pobres, y quienes salen, entre los que sí lo eran. El primer grupo es mucho más grande.'}</p>
+        </section>}
 
-        <section className="mb-12">
+        {tab === 'gasto' && <section className="mb-12">
           <H2>{en ? 'What households spend on' : 'En qué gastan los hogares'}</H2>
           <Sub>{en ? 'Out of every 100 soles a household spends, how much goes to each thing. The years run by themselves. Take the slider to stop on one.' : 'De cada 100 soles que gasta un hogar, cuánto va a cada cosa. Los años corren solos. Toma el control para detenerte en uno.'}</Sub>
           <Budget data={data} en={en} />
-        </section>
+        </section>}
 
         <p className="text-[14px] max-w-3xl" style={{ color: SOFT, lineHeight: 1.6 }}>
           {en

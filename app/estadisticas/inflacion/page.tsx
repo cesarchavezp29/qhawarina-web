@@ -1,169 +1,97 @@
-'use client';
-
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useLocale } from 'next-intl';
-import LastUpdate from "../../components/stats/LastUpdate";
-import CiteButton from '../../components/CiteButton';
-import ShareButton from '../../components/ShareButton';
-import PageSkeleton from '../../components/PageSkeleton';
-import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
-  ResponsiveContainer, ReferenceLine,
-} from 'recharts';
-import { CHART_DEFAULTS, tooltipContentStyle, axisTickStyle } from '../../lib/chartTheme';
+import { getLocale } from 'next-intl/server';
+import { num } from '../../lib/fmt';
+import PairBars from '../components/PairBars';
+// Built every night by scripts/export_web_data.py: official monthly inflation and Qhawarina's estimate of the current month.
+import data from '../../../public/assets/data/inflation_nowcast.json';
 
-const WATERMARK = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ctext transform='rotate(-45 150 150)' x='20' y='160' font-family='sans-serif' font-size='28' font-weight='700' letter-spacing='4' fill='%232D3142' opacity='0.018'%3EQHAWARINA%3C/text%3E%3C/svg%3E")`;
+const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E', LINK = '#A9432B';
+const SERIF = 'var(--font-serif, Georgia, serif)';
+const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const SHORT_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'], SHORT_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-interface InflationData {
-  metadata: { generated_at: string };
-  recent_months: Array<{ month: string; official: number | null; nowcast: number | null }>;
-  nowcast: { target_period: string; value: number };
-}
-
-export default function InflacionPage() {
-  const isEn = useLocale() === 'en';
-  const [data, setData] = useState<InflationData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    fetch(`/assets/data/inflation_nowcast.json?v=${new Date().toISOString().slice(0, 13)}`)
-      .then(r => r.json())
-      .then(d => { setData(d); setLoading(false); })
-      .catch(() => { setError(true); setLoading(false); });
-  }, []);
-
-  if (loading) return <PageSkeleton cards={2} />;
-  if (error || !data) return (
-    <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: '#FAF8F4' }}>
-      <div className="max-w-md text-center">
-        <p className="text-red-500 font-medium mb-2">{isEn ? 'Error loading data.' : 'Error cargando datos.'}</p>
-        <p className="text-sm text-gray-500 mb-4">
-          {isEn ? 'Data is updated monthly. Try again later.' : 'Los datos se actualizan mensualmente. Intenta de nuevo más tarde.'}
-        </p>
-        <button onClick={() => window.location.reload()}
-          className="px-4 py-2 rounded-lg border text-sm font-medium"
-          style={{ borderColor: '#C65D3E', color: '#C65D3E' }}>
-          {isEn ? 'Retry' : 'Reintentar'}
-        </button>
-      </div>
-    </div>
-  );
-
-  const valStr = `${data.nowcast.value > 0 ? '+' : ''}${data.nowcast.value.toFixed(3)}%`;
-
-  const nowcastKey = isEn ? 'Qhawarina estimate' : 'Estimación de Qhawarina';
-  const officialKey = isEn ? 'INEI Official' : 'INEI Oficial';
-
-  // Only the months estimated by the model published today: the earlier model's figures are not mixed in.
-  const recentMonths = (data.recent_months ?? []).filter((m: any) => m.model && m.model !== 'earlier').slice(-12).map(m => ({
-    month: m.month.slice(0, 7),
-    [nowcastKey]: m.nowcast,
-    [officialKey]: m.official,
-  }));
-
-  const navCards = [
-    { href: '/estadisticas/inflacion/tiempo-real',            labelEs: 'IPC en tiempo real',         labelEn: 'Real-time CPI',             descEs: 'Estimación diaria de la inflación del mes',   descEn: 'Daily estimate of the month\'s inflation',   borderColor: '#C65D3E' },
-    { href: '/estadisticas/inflacion/graficos',               labelEs: 'Evolución Temporal',         labelEn: 'Time Series',               descEs: 'Serie histórica mensual de inflación',        descEn: 'Monthly inflation historical series',        borderColor: '#C65D3E' },
-    { href: '/estadisticas/inflacion/categorias',             labelEs: 'Categorías',                  labelEn: 'Categories',                descEs: 'Core, alimentos, transables y más',           descEn: 'Core, food, tradables and more',             borderColor: '#2A9D8F' },
-    { href: '/estadisticas/inflacion/mapas',                  labelEs: 'Distribución Regional',       labelEn: 'Regional Distribution',     descEs: 'IPC estimado por ciudades',                   descEn: 'Estimated CPI by cities',                   borderColor: '#8B7355' },
-    { href: '/estadisticas/precios-diarios/mayoristas',        labelEs: 'Precios mayoristas',         labelEn: 'Wholesale prices',          descEs: 'Índice diario de alimentos frescos',          descEn: 'Daily index of fresh food',                  borderColor: '#4A7C8C' },
+export default async function InflacionPage() {
+  const en = (await getLocale()) === 'en';
+  const d = data as any;
+  const months = d.monthly_series as { month: string; official: number | null }[];
+  const off = months.filter(m => m.official != null) as { month: string; official: number }[];
+  const last = off[off.length - 1];
+  const yearly = (off.slice(-12).reduce((a, x) => a * (1 + x.official / 100), 1) - 1) * 100;       // twelve months compounded
+  const target: string = d.nowcast.target_period, est: number = d.nowcast.value;
+  const pending = !off.some(m => m.month === target);
+  const mName = (ym: string, e: boolean) => (e ? MON : MES)[Number(ym.slice(5)) - 1];
+  const recent = (d.recent_months as { month: string; official: number | null; nowcast: number | null; model?: string }[]).filter(r => r.model !== 'earlier').slice(-12);
+  const rows = recent.map(r => ({ label: `${(en ? SHORT_EN : SHORT_ES)[Number(r.month.slice(5)) - 1]} ${r.month.slice(2, 4)}`, official: r.official, estimate: r.nowcast, pending: r.official == null }));
+  const n = (v: number, dec = 2) => num(en, v, dec);
+  const up = (v: number, e: boolean) => v >= 0 ? (e ? 'rose' : 'subieron') : (e ? 'fell' : 'bajaron');
+  const cards = [
+    { href: '/estadisticas/inflacion/tiempo-real', es: 'Día a día', en: 'Day by day', dEs: 'Cómo cambia la estimación del mes cada día y qué productos la mueven.', dEn: 'How this month\u2019s estimate changes every day and which products move it.' },
+    { href: '/estadisticas/inflacion/graficos', es: 'Evolución', en: 'Over time', dEs: 'La inflación de Lima desde 2004, mes a mes y frente a un año antes.', dEn: 'Lima inflation since 2004, month by month and against a year before.' },
+    { href: '/estadisticas/inflacion/categorias', es: 'Qué sube', en: 'What is rising', dEs: 'Alimentos, el resto de la canasta y las medidas de tendencia.', dEn: 'Food, the rest of the basket and the trend measures.' },
+    { href: '/estadisticas/inflacion/mapas', es: 'Ciudades', en: 'Cities', dEs: 'La inflación oficial en 26 ciudades del país.', dEn: 'Official inflation in 26 cities.' },
   ];
 
   return (
-    <div className="min-h-screen py-10" style={{ backgroundColor: '#FAF8F4', backgroundImage: WATERMARK }}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <nav className="text-sm text-gray-500 mb-6">
-          <Link href="/estadisticas" className="hover:underline">{isEn ? 'Statistics' : 'Estadísticas'}</Link>
-          {' / '}
-          <span className="text-gray-900 font-medium">{isEn ? 'Inflation' : 'Inflación'}</span>
-        </nav>
-
-        <div className="flex items-start justify-between flex-wrap gap-4 mb-2">
-          <h1 className="text-3xl font-bold" style={{ color: '#1a1a1a' }}>
-            {isEn ? 'Inflation' : 'Inflación'}
-          </h1>
-          <div className="flex gap-2 flex-shrink-0">
-            <CiteButton indicator={isEn ? 'Inflation in Lima' : 'Inflación de Lima'} isEn={isEn} />
-            <ShareButton
-              title={`${isEn ? 'Inflation' : 'Inflación'} — Qhawarina`}
-              text={
-                isEn
-                  ? `📊 Peru Inflation Nowcast: ${valStr} (${data.nowcast.target_period}) | Qhawarina\nhttps://qhawarina.pe/estadisticas/inflacion`
-                  : `📊 Nowcast de inflación Perú: ${valStr} (${data.nowcast.target_period}) | Qhawarina\nhttps://qhawarina.pe/estadisticas/inflacion`
-              }
-            />
-          </div>
-        </div>
-        <p className="text-base text-gray-600 mb-1">
-          {isEn ? 'Estimate for the month' : 'Estimación del mes'} · {data.nowcast.target_period}:{' '}
-          <strong style={{ color: '#C65D3E' }}>{valStr}</strong>
+    <div style={{ background: '#FAF8F4', color: INK }}>
+      <div className="max-w-[1000px] mx-auto px-6 pt-10 pb-16">
+        <nav className="text-sm mb-8" style={{ color: SOFT }}><Link href="/estadisticas" className="hover:underline">{en ? 'Statistics' : 'Estadísticas'}</Link></nav>
+        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Inflation in Lima' : 'Inflación en Lima'}</p>
+        <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
+          {pending
+            ? (en ? `Prices in Lima would rise ${n(est)}% in ${mName(target, true)}` : `Los precios en Lima subirían ${n(est)}% en ${mName(target, false)}`)
+            : (en ? `Prices in Lima ${up(last.official, true)} ${n(Math.abs(last.official))}% in ${mName(last.month, true)}` : `Los precios en Lima ${up(last.official, false)} ${n(Math.abs(last.official))}% en ${mName(last.month, false)}`)}
+        </h1>
+        <p className="text-[17px] max-w-3xl mb-8" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+          {en
+            ? `In ${mName(last.month, true)} they ${up(last.official, true)} ${n(Math.abs(last.official))}%, according to INEI. Over twelve months: ${n(yearly, 1)}%.`
+            : `En ${mName(last.month, false)} ${up(last.official, false)} ${n(Math.abs(last.official))}%, según el INEI. En doce meses: ${n(yearly, 1)}%.`}
         </p>
-        <div className="mb-6">
-          <LastUpdate date={new Date(data.metadata.generated_at).toLocaleDateString(isEn ? 'en-US' : 'es-PE', { day: 'numeric', month: 'short', year: 'numeric' })} />
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+          {pending && (
+            <div className="pt-4" style={{ borderTop: `3px solid ${TERRA}` }}>
+              <p style={{ fontFamily: SERIF, fontSize: '3rem', lineHeight: 1, color: TERRA }}>{n(est)}%</p>
+              <p className="text-[15px] mt-2">{en ? `Qhawarina's estimate for ${mName(target, true)}, with prices up to today.` : `Estimación de Qhawarina para ${mName(target, false)}, con los precios hasta hoy.`}</p>
+              <p className="text-[13px] mt-1" style={{ color: SOFT }}>{en ? 'Not official. INEI publishes its figure on day 1.' : 'No es oficial. El INEI publica su cifra el día 1.'}</p>
+            </div>
+          )}
+          <div className="pt-4" style={{ borderTop: `3px solid ${INK}` }}>
+            <p style={{ fontFamily: SERIF, fontSize: '3rem', lineHeight: 1 }}>{n(last.official)}%</p>
+            <p className="text-[15px] mt-2">{en ? `Official figure for ${mName(last.month, true)} ${last.month.slice(0, 4)}.` : `Cifra oficial de ${mName(last.month, false)} de ${last.month.slice(0, 4)}.`}</p>
+            <p className="text-[13px] mt-1" style={{ color: SOFT }}>INEI</p>
+          </div>
+          <div className="pt-4" style={{ borderTop: `3px solid ${INK}` }}>
+            <p style={{ fontFamily: SERIF, fontSize: '3rem', lineHeight: 1 }}>{n(yearly, 1)}%</p>
+            <p className="text-[15px] mt-2">{en ? `Rise in the twelve months to ${mName(last.month, true)}.` : `Alza en los doce meses hasta ${mName(last.month, false)}.`}</p>
+            <p className="text-[13px] mt-1" style={{ color: SOFT }}>INEI</p>
+          </div>
         </div>
 
-        {/* Hero chart */}
-        {recentMonths.length >= 2 && (
-          <div className="rounded-xl border p-6 mb-6" style={{ background: '#FFFCF7', borderColor: '#E8E4DF' }}>
-            <h2 className="text-base font-semibold mb-4" style={{ color: '#1a1a1a' }}>
-              {isEn ? 'Qhawarina estimate and INEI official figure, recent months (% in the month)' : 'Estimación de Qhawarina y cifra oficial del INEI, últimos meses (% en el mes)'}
-            </h2>
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={recentMonths} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke={CHART_DEFAULTS.gridStroke} strokeWidth={CHART_DEFAULTS.gridStrokeWidth} />
-                <XAxis dataKey="month" tick={axisTickStyle} stroke={CHART_DEFAULTS.axisStroke} />
-                <YAxis
-                  tick={axisTickStyle}
-                  stroke={CHART_DEFAULTS.axisStroke}
-                  tickFormatter={v => `${v?.toFixed(2)}%`}
-                />
-                <Tooltip
-                  contentStyle={tooltipContentStyle}
-                  formatter={(v: any) => [`${v != null ? Number(v).toFixed(3) : '—'}%`]}
-                />
-                <Legend wrapperStyle={{ fontSize: CHART_DEFAULTS.axisFontSize, fontFamily: CHART_DEFAULTS.axisFontFamily }} />
-                <ReferenceLine y={0} stroke={CHART_DEFAULTS.axisStroke} strokeDasharray="4 2" />
-                <Bar dataKey={officialKey} fill="#2D3142" radius={[3, 3, 0, 0]} />
-                <Bar dataKey={nowcastKey} fill="#C65D3E" radius={[3, 3, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-            <p className="text-xs mt-3" style={{ color: CHART_DEFAULTS.axisStroke }}>
-              {isEn
-                ? 'Qhawarina estimate on the last day of each month against the official monthly CPI. Months before the current one were rebuilt with today\u2019s model and the data available on each date. Source: INEI and Qhawarina.'
-                : 'Estimación de Qhawarina al último día de cada mes frente al IPC mensual oficial. Los meses anteriores al actual se reconstruyeron con el modelo de hoy y los datos disponibles en cada fecha. Fuente: INEI y Qhawarina.'}
-            </p>
-          </div>
-        )}
+        <section className="mb-12">
+          <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? 'The last twelve months' : 'Los últimos doce meses'}</h2>
+          <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+            {en
+              ? 'Price change in each month. For past months the estimate is what the current method would have said at the end of the month: a reconstruction, not a record of what was published then. For the month in course it is today\u2019s estimate, with the month still unfinished.'
+              : 'Cambio de precios en cada mes. Para los meses pasados, la estimación es lo que el método actual habría dicho al cierre del mes: una reconstrucción, no un registro de lo publicado entonces. Para el mes en curso es la estimación de hoy, con el mes todavía sin terminar.'}
+          </p>
+          <PairBars rows={rows} en={en} dec={2} aria={en ? 'Official monthly inflation and Qhawarina estimate, last twelve months' : 'Inflación mensual oficial y estimación de Qhawarina, últimos doce meses'} />
+        </section>
 
-        {/* Nav cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-          {navCards.map(card => (
-            <Link key={card.href} href={card.href}>
-              <div
-                className="rounded-xl p-5 transition-all hover:shadow-md cursor-pointer"
-                style={{
-                  background: '#FFFCF7',
-                  border: '1px solid #E8E4DF',
-                  borderLeft: `4px solid ${card.borderColor}`,
-                }}
-              >
-                <h2 className="text-base font-bold mb-1" style={{ color: '#1a1a1a' }}>
-                  {isEn ? card.labelEn : card.labelEs}
-                </h2>
-                <p className="text-sm text-gray-600">{isEn ? card.descEn : card.descEs}</p>
-              </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+          {cards.map(c => (
+            <Link key={c.href} href={c.href} className="block pt-4" style={{ borderTop: `3px solid ${INK}` }}>
+              <p className="text-[18px] font-bold underline underline-offset-4" style={{ color: LINK }}>{en ? c.en : c.es}</p>
+              <p className="text-[15px] mt-1.5" style={{ color: '#3A3D4A', lineHeight: 1.5 }}>{en ? c.dEn : c.dEs}</p>
             </Link>
           ))}
         </div>
 
-        <div className="text-center">
-          <Link href="/estadisticas/inflacion/metodologia" className="text-sm font-medium hover:underline" style={{ color: '#C65D3E' }}>
-            {isEn ? 'View full methodology →' : 'Ver metodología completa →'}
-          </Link>
-        </div>
+        <p className="text-[14px] max-w-3xl" style={{ color: SOFT, lineHeight: 1.6 }}>
+          {en ? 'Source: INEI, consumer price index for Metropolitan Lima. Estimate: Qhawarina. ' : 'Fuente: INEI, índice de precios al consumidor de Lima Metropolitana. Estimación: Qhawarina. '}
+          <Link href="/metodologia#inflacion" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'How it is made' : 'Cómo se hace'}</Link>{' · '}
+          <a href="/assets/data/inflacion_mensual.csv" download className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Download the data' : 'Descargar los datos'}</a>
+        </p>
       </div>
     </div>
   );
