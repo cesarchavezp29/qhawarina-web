@@ -1,217 +1,106 @@
-'use client';
+import Link from 'next/link';
+import { getLocale } from 'next-intl/server';
+import { num } from '../lib/fmt';
+// The figures quoted on this page are read from the same files the indicator pages use, so they cannot go stale.
+import gdp from '../../public/assets/data/gdp_nowcast.json';
+import prices from '../../public/assets/data/daily_price_index.json';
+import wholesale from '../../public/assets/data/midagri_products.json';
+import povertyQ from '../../public/assets/data/poverty_quarterly.json';
+import districts from '../../public/assets/data/poverty_districts.json';
 
-import { useEffect, useState } from 'react';
-import { useLocale } from 'next-intl';
-import BreadcrumbJsonLd from '../components/BreadcrumbJsonLd';
+const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E', RULE = '#E4DED5', LINK = '#A9432B';
+const SERIF = 'var(--font-serif, Georgia, serif)';
 
-function DynamicLastUpdate({ isEn }: { isEn: boolean }) {
-  const [dateStr, setDateStr] = useState('');
-  useEffect(() => {
-    fetch('/assets/data/gdp_nowcast.json?v=' + new Date().toISOString().slice(0, 10))
-      .then(r => r.json())
-      .then(d => {
-        const iso = d?.metadata?.generated_at ?? new Date().toISOString();
-        setDateStr(new Date(iso).toLocaleDateString(isEn ? 'en-US' : 'es-PE', { day: '2-digit', month: 'long', year: 'numeric' }));
-      })
-      .catch(() => setDateStr(new Date().toLocaleDateString(isEn ? 'en-US' : 'es-PE', { day: '2-digit', month: 'long', year: 'numeric' })));
-  }, [isEn]);
-  if (!dateStr) return null;
-  return (
-    <div className="flex items-center justify-end text-sm text-gray-500">
-      <svg className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-      <span>{isEn ? 'Last update:' : 'Última actualización:'} {dateStr}</span>
-    </div>
-  );
-}
+interface Card { id: string; kind: 'est' | 'off'; es: string; en: string; href: string; rows: { es: [string, string]; en: [string, string] }[] }
 
-export default function MetodologiaPage() {
-  const locale = useLocale();
-  const isEn = locale === 'en';
+export default async function MetodologiaPage() {
+  const en = (await getLocale()) === 'en';
+  const g = (gdp as any).backtest_metrics, p = (prices as any).metadata, w = (wholesale as any).metadata;
+  const q = (povertyQ as any).metadata, d = (districts as any).metadata;
+  const n = (v: number, dec = 1) => num(en, v, dec);
+  const stores = (p.stores as string[]).join(', ');
 
-  const T = isEn ? {
-    title: 'Methodology',
-    subtitle: 'Complete technical documentation of our nowcasting models and data sources.',
-    overviewTitle: 'About Our Methodology',
-    overviewText: 'QHAWARINA uses advanced economic nowcasting techniques to predict key indicators of the Peruvian economy before their official publication. Our models combine:',
-    items: [
-      { bold: 'Dynamic Factor Models (DFM)', text: 'that summarize dozens of high-frequency indicators into latent factors' },
-      { bold: 'Machine Learning', text: '(Gradient Boosting, Ridge regression) to capture non-linear relationships' },
-      { bold: 'Satellite data', text: '(nighttime lights) for real-time monitoring of economic activity' },
-      { bold: 'Web scraping and NLP', text: 'for high-frequency prices and analysis of political events' },
-      { bold: 'Rigorous validation', text: 'through out-of-sample backtests with vintage data' },
-    ],
-    overviewClose: 'Our entire methodology is documented with academic transparency, including mathematical formulas, historical performance, known limitations and bibliographic references.',
-    gdpTitle: 'GDP Nowcast',
-    gdpDesc: 'Dynamic Factor Model with 35+ monthly indicators, Ridge bridge equation, COVID-19 handling and NTL regional disaggregation.',
-    gdpStats: ['✓ RMSE: 1.47pp (pre-COVID)', '✓ R²: 0.93'],
-    infTitle: 'Inflation Nowcast',
-    infDesc: 'DFM with lagged factors, 3M-MA target, high-frequency prices (BPP), supermarket and MIDAGRI scraping.',
-    infStats: ['✓ RMSE: ~0.32pp (variación mensual)', '✓ Mejor que AR1 y Random Walk'],
-    povTitle: 'Poverty Nowcast',
-    povDesc: 'Departmental panel with Gradient Boosting: predicts annual changes in poverty using GDP, food inflation, employment and nighttime lights (NTL). Temporal disaggregation Chow-Lin (annual → quarterly). Spatial distribution to districts via NTL dasymetric.',
-    povStats: ['✓ RMSE: 2.54pp', '✓ Rel.RMSE: 0.953 vs AR1'],
-    polTitle: 'Political Instability Index (AI-GPR)',
-    polDesc: 'AI-GPR methodology (Iacoviello & Tong, 2026). Claude Sonnet 4.6 classifies each article by category (political/economic/both/irrelevant) and severity (0–1). PRR_t = 100 × Σs_it / S̄. Mean = 100, unbounded. Crisis periods: 200–400+.',
-    polStats: ['✓ Daily update', '✓ ~3,000 articles/month classified'],
-    viewMethodology: 'View full methodology',
-    principlesTitle: '📊 Methodological Principles',
-    principles: [
-      { title: 'Transparency', text: 'We fully document our models with mathematical formulas, open source code and rigorous historical validation.' },
-      { title: 'Reproducibility', text: 'All backtests use vintage data (point-in-time) to simulate real-time predictions without look-ahead bias.' },
-      { title: 'Out-of-Sample Validation', text: 'We compare against naive benchmarks (AR1, Random Walk) in expanding windows to evaluate real added value.' },
-      { title: 'Honest Limitations', text: 'Each methodology documents known limitations, potential biases and areas for future improvement.' },
-    ],
-    codeTitle: '💻 Open Source Code',
-    codeText: 'All code is publicly available in our GitHub repository:',
-    codeButton: 'View NEXUS repository',
-    codeNote: 'Includes: nowcasting models, data ingestion scripts, backtesting, visualizations and tests.',
-    pdfButton: 'Download full methodology (PDF)',
-    pdfNote: '13 pages · mathematical formulas · backtesting results',
-  } : {
-    title: 'Metodología',
-    subtitle: 'Documentación técnica completa de nuestros modelos de nowcasting y fuentes de datos.',
-    overviewTitle: 'Acerca de Nuestra Metodología',
-    overviewText: 'QHAWARINA utiliza técnicas avanzadas de nowcasting económico para predecir indicadores clave de la economía peruana antes de su publicación oficial. Nuestros modelos combinan:',
-    items: [
-      { bold: 'Modelos de Factores Dinámicos (DFM)', text: 'que resumen decenas de indicadores de alta frecuencia en factores latentes' },
-      { bold: 'Machine Learning', text: '(Gradient Boosting, Ridge regression) para capturar relaciones no-lineales' },
-      { bold: 'Datos satelitales', text: '(luces nocturnas) para monitoreo en tiempo real de actividad económica' },
-      { bold: 'Web scraping y NLP', text: 'para precios de alta frecuencia y análisis de eventos políticos' },
-      { bold: 'Validación rigurosa', text: 'mediante backtests out-of-sample con datos vintage' },
-    ],
-    overviewClose: 'Toda nuestra metodología está documentada con transparencia académica, incluyendo fórmulas matemáticas, desempeño histórico, limitaciones conocidas y referencias bibliográficas.',
-    gdpTitle: 'Nowcast de PBI',
-    gdpDesc: 'Modelo de Factores Dinámicos con 35+ indicadores mensuales, ecuación puente Ridge, manejo de COVID-19 y desagregación regional NTL.',
-    gdpStats: ['✓ RMSE: 1.47pp (pre-COVID)', '✓ R²: 0.93'],
-    infTitle: 'Nowcast de Inflación',
-    infDesc: 'DFM con factores rezagados, target 3M-MA, precios de alta frecuencia (BPP), scraping de supermercados y MIDAGRI.',
-    infStats: ['✓ RMSE: ~0.32pp (variación mensual)', '✓ Mejor que AR1 y Random Walk'],
-    povTitle: 'Nowcast de Pobreza',
-    povDesc: 'Panel departamental con Gradient Boosting: predice cambios anuales en pobreza usando PBI, inflación alimentaria, empleo y luminosidad nocturna (NTL). Desagregación temporal Chow-Lin (anual → trimestral). Distribución espacial a distritos por NTL dasimétrica.',
-    povStats: ['✓ RMSE: 2.54pp', '✓ Rel.RMSE: 0.953 vs AR1'],
-    polTitle: 'Índice de Riesgo Político (AI-GPR)',
-    polDesc: 'Metodología AI-GPR (Iacoviello & Tong, 2026). Claude Sonnet 4.6 clasifica cada artículo por categoría (político/económico/ambos/irrelevante) y severidad (0–1). PRR_t = 100 × Σs_it / S̄. Media = 100, sin límite superior. Períodos de crisis: 200–400+.',
-    polStats: ['✓ Actualización diaria', '✓ ~3,000 artículos/mes clasificados'],
-    viewMethodology: 'Ver metodología completa',
-    principlesTitle: '📊 Principios Metodológicos',
-    principles: [
-      { title: 'Transparencia', text: 'Documentamos completamente nuestros modelos con fórmulas matemáticas, código fuente abierto y validación histórica rigurosa.' },
-      { title: 'Reproducibilidad', text: 'Todos los backtests usan datos vintage (punto-en-el-tiempo) para simular predicciones en tiempo real sin look-ahead bias.' },
-      { title: 'Validación Out-of-Sample', text: 'Comparamos contra benchmarks naive (AR1, Random Walk) en ventanas expansivas para evaluar valor agregado real.' },
-      { title: 'Limitaciones Honestas', text: 'Cada metodología documenta limitaciones conocidas, sesgos potenciales y áreas de mejora futura.' },
-    ],
-    codeTitle: '💻 Código Fuente Abierto',
-    codeText: 'Todo el código está disponible públicamente en nuestro repositorio GitHub:',
-    codeButton: 'Ver repositorio NEXUS',
-    codeNote: 'Incluye: modelos de nowcasting, scripts de ingesta de datos, backtesting, visualizaciones y tests.',
-    pdfButton: 'Descargar metodología completa (PDF)',
-    pdfNote: '13 páginas · fórmulas matemáticas · resultados de backtesting',
-  };
-
-  const cards = [
-    { href: '/estadisticas/pbi/metodologia', color: 'blue', title: T.gdpTitle, desc: T.gdpDesc, stats: T.gdpStats },
-    { href: '/estadisticas/inflacion/metodologia', color: 'green', title: T.infTitle, desc: T.infDesc, stats: T.infStats },
-    { href: '/estadisticas/pobreza/metodologia', color: 'purple', title: T.povTitle, desc: T.povDesc, stats: T.povStats },
-    { href: '/estadisticas/riesgo-politico/metodologia', color: 'red', title: T.polTitle, desc: T.polDesc, stats: T.polStats },
-  ] as const;
-
-  const iconPaths = [
-    'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6',
-    'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
-    'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z',
-    'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z',
+  const cards: Card[] = [
+    { id: 'inflacion', kind: 'est', es: 'Inflación del mes en curso', en: 'Inflation for the current month', href: '/estadisticas/inflacion/tiempo-real', rows: [
+      { es: ['Qué es', 'Cuánto van subiendo los precios en Lima este mes, antes de que el INEI publique la cifra oficial el día 1 del mes siguiente.'], en: ['What it is', 'How much prices in Lima are rising this month, before INEI publishes the official figure on day 1 of the next month.'] },
+      { es: ['Cómo se hace', 'Se arma la canasta del INEI rubro por rubro, con sus pesos oficiales. Los rubros que se pueden seguir a diario (alimentos frescos, pollo, pescado, combustibles, gas, electricidad) usan precios del día. El resto repite su último cambio o su cambio habitual de la temporada.'], en: ['How it is made', 'The INEI basket is rebuilt item by item with its official weights. Items that can be followed daily (fresh food, chicken, fish, fuels, gas, electricity) use the day’s prices. The rest repeat their latest or usual seasonal change.'] },
+      { es: ['Qué pasa cuando sale el dato oficial', 'La cifra del INEI reemplaza a la estimación y ambas quedan a la vista para comparar.'], en: ['When the official figure comes out', 'The INEI figure replaces the estimate and both stay visible for comparison.'] },
+    ] },
+    { id: 'pbi', kind: 'est', es: 'Crecimiento de la economía (PBI)', en: 'Economic growth (GDP)', href: '/estadisticas/pbi', rows: [
+      { es: ['Qué es', 'Cuánto está creciendo la economía en el trimestre en curso, antes de la cifra oficial del INEI.'], en: ['What it is', 'How much the economy is growing in the current quarter, before INEI’s official figure.'] },
+      { es: ['Cómo se hace', 'El crecimiento del trimestre es el promedio de sus tres meses. Los meses que el INEI ya publicó se usan tal cual. Los que faltan se estiman con los indicadores que ya salieron y con la producción de cada sector.'], en: ['How it is made', 'Quarterly growth is the average of its three months. Months INEI has already published are used as they are. The missing ones are estimated from the indicators already out and from each sector’s output.'] },
+      { es: ['Cuánto se equivoca', `En ${g.n_quarters} trimestres (${g.sample}) se alejó ${n(g.rmse)} puntos de la cifra oficial cuando aún no había ningún mes publicado, y ${n(g.by_official_months['2'])} puntos con dos meses publicados. Es una reconstrucción con el método actual, no un registro de lo publicado en su momento.`], en: ['How far off it is', `Over ${g.n_quarters} quarters (${String(g.sample).replace(' a ', ' to ')}) it was ${n(g.rmse)} points away from the official figure when no month had been published yet, and ${n(g.by_official_months['2'])} points with two months published. This is a reconstruction with the current method, not a record of what was published at the time.`] },
+    ] },
+    { id: 'supermercados', kind: 'est', es: 'Precios en supermercados', en: 'Supermarket prices', href: '/estadisticas/precios-diarios', rows: [
+      { es: ['Qué es', `Los precios de unos ${num(en, p.n_products_approx, 0)} productos en las tiendas en línea de ${stores}, recogidos todos los días.`], en: ['What it is', `The prices of about ${num(en, p.n_products_approx, 0)} products in the online stores of ${stores}, collected every day.`] },
+      { es: ['Cómo se hace', 'Se compara el precio de cada producto con el del día anterior, siempre el mismo producto en la misma tienda. Los cambios se promedian por rubro y los rubros se suman con los pesos de la canasta del INEI.'], en: ['How it is made', 'Each product’s price is compared with the day before, always the same product in the same store. Changes are averaged by item group and the groups are added with the weights of the INEI basket.'] },
+      { es: ['Qué no es', 'No es la inflación oficial: cubre solo supermercados de Lima, no mercados, bodegas ni servicios.'], en: ['What it is not', 'It is not official inflation: it covers Lima supermarkets only, not markets, corner shops or services.'] },
+    ] },
+    { id: 'mayoristas', kind: 'off', es: 'Precios en mercados mayoristas', en: 'Wholesale market prices', href: '/estadisticas/precios-diarios/mayoristas', rows: [
+      { es: ['Qué es', `El precio por kilo de ${w.n_products} alimentos en los mercados mayoristas de Lima, día por día.`], en: ['What it is', `The price per kilo of ${w.n_products} foods in Lima’s wholesale markets, day by day.`] },
+      { es: ['De dónde sale', 'Del boletín diario del Ministerio de Desarrollo Agrario y Riego (MIDAGRI). Qhawarina lo lee cada noche y no cambia las cifras.'], en: ['Where it comes from', 'From the daily bulletin of the Ministry of Agrarian Development (MIDAGRI). Qhawarina reads it every night and does not alter the figures.'] },
+    ] },
+    { id: 'pobreza', kind: 'est', es: 'Pobreza', en: 'Poverty', href: '/estadisticas/pobreza', rows: [
+      { es: ['Lo medido', 'La pobreza del país y de cada departamento se calcula con la Encuesta Nacional de Hogares (ENAHO) del INEI. Las cifras nacionales coinciden con las oficiales.'], en: ['What is measured', 'Poverty in the country and in each department is computed from INEI’s National Household Survey (ENAHO). National figures match the official ones.'] },
+      { es: ['La estimación del año en curso', `Parte del último dato medido y se mueve con el crecimiento económico y la inflación. Para el cierre de un año se ha equivocado en alrededor de ${n(q.pseudo_oos_rmse_pp)} puntos.`], en: ['The estimate for the current year', `It starts from the last measured figure and moves with economic growth and inflation. For the close of a year it has been off by about ${n(q.pseudo_oos_rmse_pp)} points.`] },
+      { es: ['Por distrito', `La encuesta no llega a todos los distritos. Qhawarina pone al día el mapa de pobreza distrital del INEI con las encuestas de ${d.survey_years[0]} a ${d.year} y lo ajusta a la pobreza medida en cada departamento. Frente a los distritos que la encuesta sí mide, se equivoca en alrededor de ${n(d.model_error_pp)} puntos.`], en: ['By district', `The survey does not reach every district. Qhawarina brings INEI’s district poverty map up to date with the ${d.survey_years[0]} to ${d.year} surveys and adjusts it to the poverty measured in each department. Against the districts the survey does measure, it is off by about ${n(d.model_error_pp)} points.`] },
+    ] },
+    { id: 'empleo', kind: 'off', es: 'Empleo, ingresos y hogares', en: 'Employment, income and households', href: '/estadisticas/empleo', rows: [
+      { es: ['De dónde sale', 'El empleo en Lima viene de la Encuesta Permanente de Empleo del INEI. Los ingresos, el gasto de los hogares y los perfiles por departamento vienen de la ENAHO y la encuesta de salud ENDES, calculados con los archivos de cada encuesta.'], en: ['Where it comes from', 'Employment in Lima comes from INEI’s Permanent Employment Survey. Income, household spending and department profiles come from ENAHO and the ENDES health survey, computed from each survey’s files.'] },
+      { es: ['Qué tener en cuenta', 'Son encuestas: en departamentos pequeños el margen de error es amplio.'], en: ['Keep in mind', 'These are surveys: in small departments the margin of error is wide.'] },
+    ] },
+    { id: 'mar', kind: 'off', es: 'Temperatura del mar y dengue', en: 'Sea temperature and dengue', href: '/estadisticas/el-nino', rows: [
+      { es: ['Temperatura del mar', 'Mediciones diarias por satélite de la agencia NOAA de Estados Unidos. Se muestra cuánto más caliente o fría está el agua frente a lo normal para la fecha.'], en: ['Sea temperature', 'Daily satellite measurements from the US agency NOAA. The page shows how much warmer or colder the water is than normal for the date.'] },
+      { es: ['Dengue', 'Casos por semana y por departamento, del Centro Nacional de Epidemiología del Ministerio de Salud.'], en: ['Dengue', 'Cases by week and department, from the Ministry of Health’s National Epidemiology Centre.'] },
+    ] },
+    { id: 'dolar', kind: 'off', es: 'Dólar, tasas y bolsa', en: 'Dollar, rates and stock exchange', href: '/estadisticas/intervenciones', rows: [
+      { es: ['De dónde sale', 'Series diarias del Banco Central de Reserva del Perú: tipo de cambio entre bancos, compras y ventas de dólares del Banco, tasa de referencia, bonos del Estado y el índice de la Bolsa de Lima.'], en: ['Where it comes from', 'Daily series from the Central Reserve Bank of Peru: bank-to-bank exchange rate, the Bank’s dollar purchases and sales, policy rate, government bonds and the Lima exchange index.'] },
+    ] },
   ];
 
-  const colorMap: Record<string, string> = { blue: 'bg-blue-100 text-blue-800', green: 'bg-green-100 text-green-800', purple: 'bg-purple-100 text-purple-800', red: 'bg-red-100 text-red-800' };
-
   return (
-    <div className="min-h-screen py-12" style={{ background: '#FAF8F4' }}>
-      <BreadcrumbJsonLd crumbs={[
-        { name: 'Qhawarina', href: '/' },
-        { name: T.title, href: '/metodologia' },
-      ]} />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">{T.title}</h1>
-        <p className="text-xl text-gray-600 mb-8">{T.subtitle}</p>
-        <div className="mt-4 mb-8"><DynamicLastUpdate isEn={isEn} /></div>
-
-        <div className="bg-white rounded-lg border border-gray-200 p-8 mb-8">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-4">{T.overviewTitle}</h2>
-          <p className="text-gray-700 mb-4">{T.overviewText}</p>
-          <ul className="list-disc pl-6 mb-4 space-y-2 text-gray-700">
-            {T.items.map((item, i) => (
-              <li key={i}><strong>{item.bold}</strong> {item.text}</li>
-            ))}
-          </ul>
-          <p className="text-gray-700">{T.overviewClose}</p>
+    <div style={{ background: '#FAF8F4', color: INK }}>
+      <div className="max-w-[900px] mx-auto px-6 pt-10 pb-16">
+        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'How it is made' : 'Cómo se hace'}</p>
+        <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
+          {en ? 'Where each figure comes from' : 'De dónde sale cada cifra'}
+        </h1>
+        <p className="text-[17px] max-w-3xl mb-6" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+          {en
+            ? 'Qhawarina publishes two kinds of figures. Official ones, copied without changes from the institution that produces them. And its own estimates, for what has no official figure yet. Each page says which is which.'
+            : 'Qhawarina publica dos tipos de cifras. Las oficiales, copiadas sin cambios de la institución que las produce. Y sus propias estimaciones, para lo que todavía no tiene cifra oficial. Cada página dice cuál es cuál.'}
+        </p>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 mb-8 text-[15px]">
+          <span className="flex items-center gap-2"><span className="inline-block w-4 h-4 rounded-sm" style={{ background: INK }} />{en ? 'Official figure' : 'Cifra oficial'}</span>
+          <span className="flex items-center gap-2"><span className="inline-block w-4 h-4 rounded-sm" style={{ background: TERRA }} />{en ? 'Qhawarina estimate' : 'Estimación de Qhawarina'}</span>
         </div>
+        <nav className="flex flex-wrap gap-2 mb-10" aria-label={en ? 'Sections' : 'Secciones'}>
+          {cards.map(c => <a key={c.id} href={`#${c.id}`} className="text-[14px] px-3 py-1.5 rounded-full" style={{ background: 'white', border: `1px solid ${RULE}` }}>{en ? c.en : c.es}</a>)}
+        </nav>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-          {cards.map((card, i) => (
-            <a key={card.href} href={card.href} className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-lg transition-shadow">
-              <div className="flex items-start">
-                <div className="flex-shrink-0">
-                  <div className={`flex items-center justify-center h-12 w-12 rounded-md ${colorMap[card.color]}`}>
-                    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={iconPaths[i]} />
-                    </svg>
-                  </div>
+        {cards.map(c => (
+          <section key={c.id} id={c.id} className="mb-10 pt-4 scroll-mt-24" style={{ borderTop: `3px solid ${c.kind === 'est' ? TERRA : INK}` }}>
+            <p className="text-[12px] tracking-[0.12em] uppercase font-bold mb-1" style={{ color: c.kind === 'est' ? TERRA : SOFT }}>
+              {c.kind === 'est' ? (en ? 'Qhawarina estimate' : 'Estimación de Qhawarina') : (en ? 'Official figure' : 'Cifra oficial')}
+            </p>
+            <h2 className="mb-3" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? c.en : c.es}</h2>
+            {c.rows.map((r, i) => {
+              const [k, v] = en ? r.en : r.es;
+              return (
+                <div key={i} className="grid grid-cols-1 sm:grid-cols-[190px,1fr] gap-x-6 gap-y-1 py-2.5" style={{ borderTop: i ? `1px solid ${RULE}` : undefined }}>
+                  <p className="text-[15px] font-bold">{k}</p>
+                  <p className="text-[16px]" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>{v}</p>
                 </div>
-                <div className="ml-4">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">{card.title}</h3>
-                  <p className="text-sm text-gray-600 mb-3">{card.desc}</p>
-                  <div className="flex items-center space-x-4 text-xs text-gray-500">
-                    {card.stats.map(s => <span key={s}>{s}</span>)}
-                  </div>
-                  <div className="mt-3 font-medium text-sm flex items-center" style={{ color: '#C65D3E' }}>
-                    {T.viewMethodology}
-                    <svg className="ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
+              );
+            })}
+            <Link href={c.href} className="inline-block mt-2 text-[15px] font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'See the page' : 'Ver la página'}</Link>
+          </section>
+        ))}
 
-        <div className="bg-[#fdf3f0] border border-[#E8E4DC] rounded-lg p-6 mb-8">
-          <h2 className="text-xl font-semibold mb-3" style={{ color: '#2D3142' }}>{T.principlesTitle}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm" style={{ color: '#2D3142' }}>
-            {T.principles.map(p => (
-              <div key={p.title}>
-                <h3 className="font-semibold mb-2">{p.title}</h3>
-                <p>{p.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
-          <h2 className="text-xl font-semibold text-gray-900 mb-3">{T.codeTitle}</h2>
-          <p className="text-gray-700 mb-4">{T.codeText}</p>
-          <div className="flex flex-wrap gap-3">
-            <a href="https://github.com/cesarchavezp29/qhawarina" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
-              <svg className="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
-                <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
-              </svg>
-              {T.codeButton}
-            </a>
-            <a href="/qhawarina_metodologia.pdf" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center px-4 py-2 rounded-md shadow-sm text-sm font-medium text-white"
-              style={{ background: '#C65D3E' }}>
-              <svg className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              {T.pdfButton}
-            </a>
-          </div>
-          <p className="text-sm text-gray-500 mt-3">{T.codeNote}</p>
-          <p className="text-sm text-gray-500 mt-1">{T.pdfNote}</p>
-        </div>
+        <p className="text-[14px] max-w-3xl" style={{ color: SOFT, lineHeight: 1.6 }}>
+          {en ? 'Everything is updated by itself every night. The data behind each chart can be downloaded from its page or from ' : 'Todo se actualiza solo cada noche. Los datos detrás de cada gráfico se pueden descargar desde su página o desde '}
+          <Link href="/datos" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'the data page' : 'la página de datos'}</Link>.
+        </p>
       </div>
     </div>
   );
