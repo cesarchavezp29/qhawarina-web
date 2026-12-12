@@ -5,8 +5,8 @@
     "classification_version": "2026-12-10.v2",
     "base_date": "2026-02-10",
     "base_value": 100,
-    "last_date": "2026-12-10",
-    "n_days": 304,
+    "last_date": "2026-12-11",
+    "n_days": 305,
     "stores": [
       "Plaza Vea",
       "Metro",
@@ -16,7 +16,7 @@
     "ratio_filter": "0.5 < ratio < 2.0",
     "inflation_window": "30-day rolling average (yoy_inflation, mom_inflation)",
     "reference": "Cavallo & Rigobon (2016), Billion Prices Project, MIT",
-    "updated": "2026-12-10"
+    "updated": "2026-12-11"
   },
   "categories": {
     "arroz_cereales": {
@@ -8914,88 +8914,117 @@
       "index_cuidado_personal": 100.15690000000001,
       "index_alcohol_tabaco": 93.27660000000002,
       "index_other": 103.8481
+    },
+    {
+      "date": "2026-12-11",
+      "index_all": 101.01114768165877,
+      "index_all_unweighted": null,
+      "index_food": 102.00229437836954,
+      "index_nonfood": 97.90548035386003,
+      "var_all": -0.1785,
+      "var_food": -0.1797,
+      "cum_pct": 1.0111,
+      "yoy_inflation": null,
+      "mom_inflation": 1.1403,
+      "interpolated": false,
+      "n_matched": 19342,
+      "status": "observed",
+      "index_arroz_cereales": 99.89229999999996,
+      "index_pan_harinas": 100.97280000000002,
+      "index_carnes": 98.18249999999996,
+      "index_pescados_mariscos": 100.0642,
+      "index_lacteos": 103.5733,
+      "index_frutas": 106.85490000000003,
+      "index_verduras": 107.25480000000002,
+      "index_aceites_grasas": 107.1098,
+      "index_azucar_dulces": 100.93540000000002,
+      "index_bebidas": 100.36329999999997,
+      "index_limpieza": 97.12350000000002,
+      "index_cuidado_personal": 100.15690000000001,
+      "index_alcohol_tabaco": 93.14280000000001,
+      "index_other": 103.4718
     }
   ],
   "latest": {
-    "date": "2026-12-10",
-    "index_all": 101.19172861463166,
-    "index_food": 102.1859573866499,
-    "cum_pct": 1.1917,
-    "var_all": -0.0187,
+    "date": "2026-12-11",
+    "index_all": 101.01114768165877,
+    "index_food": 102.00229437836954,
+    "cum_pct": 1.0111,
+    "var_all": -0.1785,
     "yoy_inflation": null,
-    "mom_inflation": 1.1883,
-    "n_products_today": 21503,
+    "mom_inflation": 1.1403,
+    "n_products_today": 19342,
     "top_movers": [
+      {
+        "category": "aceites_grasas",
+        "label_es": "Aceites y Grasas",
+        "label_en": "Oils & Fats",
+        "var": -1.48
+      },
+      {
+        "category": "limpieza",
+        "label_es": "Limpieza",
+        "label_en": "Cleaning",
+        "var": -0.74
+      },
+      {
+        "category": "pan_harinas",
+        "label_es": "Pan y Harinas",
+        "label_en": "Bread & Flour",
+        "var": -0.45
+      },
       {
         "category": "arroz_cereales",
         "label_es": "Arroz y Cereales",
         "label_en": "Rice & Cereals",
-        "var": -0.9
-      },
-      {
-        "category": "verduras",
-        "label_es": "Verduras",
-        "label_en": "Vegetables",
-        "var": 0.56
-      },
-      {
-        "category": "bebidas",
-        "label_es": "Bebidas",
-        "label_en": "Beverages",
-        "var": -0.41
-      },
-      {
-        "category": "pescados_mariscos",
-        "label_es": "Pescados y Mariscos",
-        "label_en": "Fish & Seafood",
-        "var": 0.4
+        "var": -0.38
       }
     ],
     "product_movers": [
       {
-        "name": "Pitachips de Finas Hierbas Cuisine & ...",
-        "store": "wong",
-        "category": "pan_harinas",
-        "var": 98.63
-      },
-      {
-        "name": "Fondos de Alcachofas Pequeñas 6un",
+        "name": "Papa Negra Andina Procesada Metro x kg",
         "store": "metro",
         "category": "verduras",
-        "var": 90.79
+        "var": 95.24
       },
       {
-        "name": "Pitachips de Finas Hierbas Cuisine & ...",
-        "store": "wong",
-        "category": "pan_harinas",
-        "var": 89.05
-      },
-      {
-        "name": "Papa Canchán Procesada Especial x kg",
+        "name": "Apio x atado",
         "store": "metro",
         "category": "verduras",
-        "var": 59.61
+        "var": 91.98
+      },
+      {
+        "name": "Cebollita Perla La Huerta Wong Bandej...",
+        "store": "metro",
+        "category": "verduras",
+        "var": 84.44
+      },
+      {
+        "name": "Cebolla China x atado",
+        "store": "metro",
+        "category": "verduras",
+        "var": 71.63
       }
     ],
     "stores_coverage": {
-      "metro": 10301,
-      "plazavea": 10203,
-      "wong": 8599
+      "metro": 9587,
+      "plazavea": 8024,
+      "wong": 13890
     },
     "categories_coverage": {
-      "aceites_grasas": 423,
-      "alcohol_tabaco": 3124,
-      "arroz_cereales": 895,
-      "azucar_dulces": 3205,
-      "bebidas": 2996,
-      "carnes": 1747,
-      "cuidado_personal": 161,
-      "frutas": 533,
-      "lacteos": 2502,
-      "limpieza": 4680,
-      "pan_harinas": 2979,
-      "pescados_mariscos": 403,
-      "verduras": 927
+      "aceites_grasas": 191,
+      "alcohol_tabaco": 5571,
+      "arroz_cereales": 795,
+      "azucar_dulces": 2041,
+      "bebidas": 3037,
+      "carnes": 1865,
+      "cuidado_personal": 5323,
+      "frutas": 716,
+      "lacteos": 2075,
+      "limpieza": 1073,
+      "pan_harinas": 2357,
+      "pescados_mariscos": 374,
+      "verduras": 1048
     }
   }
 }

@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-10",
-  "headline_es": "Precios supermercado +1.19% MTD · Nowcast PBI +3.15%",
-  "headline_en": "Supermarket prices +1.19% MTD · GDP nowcast +3.15%",
+  "date": "2026-12-11",
+  "headline_es": "Precios supermercado +1.01% desde febrero · Nowcast PBI +3.05%",
+  "headline_en": "Supermarket prices +1.01% since February · GDP nowcast +3.05%",
   "body_es": "Datos de alta frecuencia actualizados. Revisa las páginas de estadísticas para el detalle completo.",
   "body_en": "High-frequency data updated. Visit the statistics pages for full detail.",
   "highlights": [
     {
       "icon": "🛒",
-      "text_es": "Precios de supermercado subió 1.19% en lo que va del mes.",
-      "text_en": "Supermarket prices rose 1.19% month-to-date."
+      "text_es": "Precios de supermercado subió 1.01% desde febrero.",
+      "text_en": "Supermarket prices rose 1.01% since February."
     },
     {
       "icon": "📉",
-      "text_es": "Arroz y Cereales: -0.9% en el mes.",
-      "text_en": "Rice & Cereals: -0.9% this month."
+      "text_es": "Aceites y Grasas: -1.5% hoy.",
+      "text_en": "Oils & Fats: -1.5% today."
     },
     {
-      "icon": "📈",
-      "text_es": "Verduras: +0.6% en el mes.",
-      "text_en": "Vegetables: +0.6% this month."
+      "icon": "📉",
+      "text_es": "Limpieza: -0.7% hoy.",
+      "text_en": "Cleaning: -0.7% today."
     },
     {
       "icon": "📊",
-      "text_es": "Nowcast PBI 2026-Q4: +3.15% (variación anual estimada).",
-      "text_en": "GDP nowcast 2026-Q4: +3.15% (estimated year-on-year)."
+      "text_es": "Nowcast PBI 2026-Q4: +3.05% (variación anual estimada).",
+      "text_en": "GDP nowcast 2026-Q4: +3.05% (estimated year-on-year)."
     },
     {
       "icon": "💹",
@@ -31,5 +31,5 @@
       "text_en": "Monthly inflation nowcast: +0.88% (estimated monthly CPI)."
     }
   ],
-  "updated_at": "2026-12-11T04:13:39.696968+00:00"
+  "updated_at": "2026-12-12T01:17:46.429867+00:00"
 }
