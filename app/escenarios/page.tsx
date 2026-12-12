@@ -110,8 +110,8 @@ export default function EscenariosPage() {
           <p className="text-sm text-amber-900">
             <strong>{isEn ? 'What is estimated here:' : 'Qué se estima aquí:'}</strong>{' '}
             {isEn
-              ? 'The GDP→Poverty elasticity (β=−0.656) is our Tier 1 high-confidence result. The rate→GDP elasticity (β=−0.195) is a Tier 2 point estimate — its 90% CI includes zero. Scenarios that go via rate→GDP→Poverty carry compounded uncertainty.'
-              : 'La elasticidad PBI→Pobreza (β=−0.656) es nuestro resultado Nivel 1 de alta confianza. La elasticidad tasa→PBI (β=−0.195) es una estimación puntual Nivel 2 — su IC 90% incluye cero. Los escenarios que pasan por tasa→PBI→Pobreza tienen incertidumbre compuesta.'}
+              ? 'The GDP→Poverty elasticity (β=−0.656) is a pattern of 18 years of data. The rate→GDP elasticity (β=−0.195) is a point estimate — its 90% CI includes zero. Scenarios that go via rate→GDP→Poverty carry compounded uncertainty.'
+              : 'La elasticidad PBI→Pobreza (β=−0.656) es un patrón de 18 años de datos. La elasticidad tasa→PBI (β=−0.195) es una estimación puntual — su IC 90% incluye cero. Los escenarios que pasan por tasa→PBI→Pobreza tienen incertidumbre compuesta.'}
           </p>
         </div>
       </FadeSection>
@@ -181,7 +181,7 @@ export default function EscenariosPage() {
         <FadeSection>
           <div className="rounded-2xl p-5 space-y-3" style={{ background: '#fffbeb', border: '2px solid #fcd34d' }}>
             <h3 className="font-semibold text-amber-900">
-              {isEn ? '⚠️ Rate → GDP (Tier 2 — CI includes zero)' : '⚠️ Tasa → PBI (Nivel 2 — IC incluye cero)'}
+              {isEn ? '⚠️ Rate → GDP (the range includes zero)' : '⚠️ Tasa → PBI (el rango incluye el cero)'}
             </h3>
             <div className="grid grid-cols-3 gap-3 text-center">
               {[
@@ -301,15 +301,15 @@ export default function EscenariosPage() {
           </h3>
           <div className="space-y-2 text-sm text-stone-600">
             <div className="flex gap-2 items-start">
-              <span className="rounded-full px-3 py-0.5 text-xs font-medium whitespace-nowrap" style={{ background: '#dcfce7', color: '#166534' }}>Nivel 1</span>
+              <span className="rounded-full px-3 py-0.5 text-xs font-medium whitespace-nowrap" style={{ background: '#dcfce7', color: '#166534' }}>Patrón de 18 años</span>
               <span>{isEn ? 'GDP→Poverty β=−0.656: significant (p<0.0001), stable, N=18.' : 'PBI→Pobreza β=−0.656: significativo (p<0.0001), estable, N=18.'}</span>
             </div>
             <div className="flex gap-2 items-start">
-              <span className="rounded-full px-3 py-0.5 text-xs font-medium whitespace-nowrap" style={{ background: '#fef9c3', color: '#854d0e' }}>Nivel 2</span>
+              <span className="rounded-full px-3 py-0.5 text-xs font-medium whitespace-nowrap" style={{ background: '#fef9c3', color: '#854d0e' }}>Rango amplio</span>
               <span>{isEn ? 'Rate→GDP β=−0.195: 90% CI includes zero, point estimate literature-consistent.' : 'Tasa→PBI β=−0.195: IC 90% incluye cero, estimación puntual consistente con la literatura.'}</span>
             </div>
             <div className="flex gap-2 items-start">
-              <span className="rounded-full px-3 py-0.5 text-xs font-medium whitespace-nowrap" style={{ background: 'rgba(0,0,0,0.06)', color: '#57534e' }}>Nivel 3</span>
+              <span className="rounded-full px-3 py-0.5 text-xs font-medium whitespace-nowrap" style={{ background: 'rgba(0,0,0,0.06)', color: '#57534e' }}>Sin medir</span>
               <span>{isEn ? 'Narrative SR, Proxy-SVAR: attempted, not identified with available data.' : 'SR narrativa, Proxy-SVAR: intentados, no identificados con los datos disponibles.'}</span>
             </div>
           </div>

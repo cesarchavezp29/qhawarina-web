@@ -18,7 +18,7 @@ type SortKey = 'name' | 'price' | 'c7' | 'c30';
 const INK = '#2D3142', TERRA = '#C65D3E', TEAL_TEXT = '#1F776C', RULE = '#E8E4DF', MUTED = '#6B665D', PAPER = '#FFFCF7';
 const SERIF = 'var(--font-serif, Georgia, serif)';
 const MONO = 'var(--font-mono, ui-monospace, monospace)';
-const PAGE = 100;
+const PAGE = 25;        // a short first screen: the search box is the way in, not the list
 const STORES: Record<string, { label: string; color: string }> = {
   plazavea: { label: 'Plaza Vea', color: '#C65D3E' },
   metro: { label: 'Metro', color: '#C9922E' },

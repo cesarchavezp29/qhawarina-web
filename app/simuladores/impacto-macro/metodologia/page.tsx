@@ -310,14 +310,14 @@ export default function Metodologia() {
       <FadeSection className="grid sm:grid-cols-3 gap-4">
         <div className="rounded-2xl p-5" style={{ background: '#f0fdf4', border: `2px solid ${TEAL}` }}>
           <div className="text-xs font-bold text-green-800 uppercase tracking-wide mb-2">
-            {isEn ? 'Level 1 — High confidence' : 'Nivel 1 — Alta confianza'}
+            {isEn ? 'A pattern of 18 years' : 'Patrón de 18 años'}
           </div>
           <div className="font-black text-2xl" style={{ color: TEAL }}>GDP → {isEn ? 'Poverty' : 'Pobreza'}</div>
           <p className="text-xs text-green-700 mt-2">β=−0.656 · SE=0.115 · t=−5.69 · p&lt;0.0001 · R²=0.669 · N=18</p>
         </div>
         <div className="rounded-2xl p-5" style={{ background: '#fffbeb', border: `2px solid #fcd34d` }}>
           <div className="text-xs font-bold text-amber-800 uppercase tracking-wide mb-2">
-            {isEn ? 'Level 2 — Point estimate' : 'Nivel 2 — Puntual'}
+            {isEn ? 'The data cannot pin it down' : 'Los datos no permiten precisarlo'}
           </div>
           <div className="font-black text-2xl" style={{ color: '#d97706' }}>
             {isEn ? 'Rate → GDP' : 'Tasa → GDP'}
@@ -326,7 +326,7 @@ export default function Metodologia() {
         </div>
         <div className="rounded-2xl p-5" style={{ background: '#f5f5f4', border: `2px solid #d6d3d1` }}>
           <div className="text-xs font-bold text-stone-500 uppercase tracking-wide mb-2">
-            {isEn ? 'Level 3 — Not identified' : 'Nivel 3 — No identificado'}
+            {isEn ? 'Not measured' : 'No se pudo medir'}
           </div>
           <div className="font-black text-2xl text-stone-400">SR / Proxy-SVAR</div>
           <p className="text-xs text-stone-500 mt-2">
@@ -477,7 +477,7 @@ export default function Metodologia() {
           {isEn ? 'Details by elasticity' : 'Detalles por elasticidad'}
         </h2>
 
-        <Accordion title={isEn ? 'A. Growth → Poverty (Level 1)' : 'A. Crecimiento → Pobreza (Nivel 1)'}>
+        <Accordion title={isEn ? 'A. Growth → Poverty' : 'A. Crecimiento → Pobreza'}>
           <p><strong>{isEn ? 'Specification:' : 'Especificación:'}</strong> {isEn ? 'OLS · ΔPoverty_t = α + β × GDPgrowth_t + ε_t' : 'MCO · ΔPobreza_t = α + β × PBIcrecimiento_t + ε_t'}</p>
           <p><strong>{isEn ? 'Data:' : 'Datos:'}</strong> ENAHO 2005–2024, {isEn ? 'excluding 2020–2021 (COVID). N=18 years.' : 'excluyendo 2020–2021 (COVID). N=18 años.'}</p>
           <div className="overflow-x-auto">
@@ -514,7 +514,7 @@ export default function Metodologia() {
           <p><strong>{isEn ? 'Outliers:' : 'Atípicos:'}</strong> {isEn ? '2009 (Juntos transfers exceeded model, residual −3.55pp, 2.9×SD) · 2022 (K-recovery post-COVID, +2.49pp, 2.0×SD). Both interpretable.' : '2009 (transferencias Juntos superaron el modelo, residuo −3.55pp, 2.9×SD) · 2022 (recuperación en K post-COVID, +2.49pp, 2.0×SD). Ambos interpretables.'}</p>
         </Accordion>
 
-        <Accordion title={isEn ? 'B. Rate → GDP: Cholesky VAR (Level 2)' : 'B. Tasa → PBI: VAR Cholesky (Nivel 2)'}>
+        <Accordion title={isEn ? 'B. Rate → GDP: Cholesky VAR' : 'B. Tasa → PBI: VAR Cholesky'}>
           <p><strong>{isEn ? 'Specification:' : 'Especificación:'}</strong> VAR(1) · {isEn ? 'Cholesky order: [ToT, GDP, CPI, FX, Δrate] · T=85 quarters' : 'Orden Cholesky: [ToT, PBI, IPC, TC, Δtasa] · T=85 trimestres'}</p>
           <p><strong>{isEn ? 'COVID treatment:' : 'Tratamiento COVID:'}</strong> {isEn ? 'FWL partial-out — each variable is regressed on a dummy [1 if Q1/Q2 2020] and the residuals are used in the VAR.' : 'FWL partial-out — se regresa cada variable sobre una dummy [1 si Q1/Q2 2020] y se usan los residuales en el VAR.'}</p>
           <p><strong>{isEn ? 'Result:' : 'Resultado:'}</strong> β=−0.195pp {isEn ? 'per 100bps' : 'por 100pb'} · 90% CI bootstrap (2,000 {isEn ? 'replications' : 'réplicas'}, seed 42): [−0.698, +0.271] · {isEn ? 'Peak at h=3 quarters.' : 'Pico en h=3 trimestres.'}</p>
@@ -523,7 +523,7 @@ export default function Metodologia() {
           <p>{isEn ? 'The point estimate is ' : 'El punto estimado es '}<strong>{isEn ? 'consistent with literature' : 'consistente con literatura'}</strong>{isEn ? ' but not statistically significant. Normal with T=85.' : ' pero no estadísticamente significativo. Normal con T=85.'}</p>
         </Accordion>
 
-        <Accordion title={isEn ? 'C. Exchange Rate → Inflation (Level 2)' : 'C. Tipo de Cambio → Inflación (Nivel 2)'}>
+        <Accordion title={isEn ? 'C. Exchange Rate → Inflation' : 'C. Tipo de Cambio → Inflación'}>
           <p><strong>{isEn ? 'Specification:' : 'Especificación:'}</strong> LP OLS · {isEn ? 'ΔCPI(t+h) = α + β × ΔFX(t) + ε · h=1 quarter · HAC SE' : 'ΔIPC(t+h) = α + β × ΔTC(t) + ε · h=1 trimestre · SE HAC'}</p>
           <p><strong>{isEn ? 'Result:' : 'Resultado:'}</strong> β=+0.237pp {isEn ? 'per 10% depreciation · Significant (HAC SE).' : 'por 10% de depreciación · Significativo (SE HAC).'}</p>
           <p><strong>{isEn ? 'Limitation:' : 'Limitación:'}</strong> {isEn ? 'Short run only (h=1). The FX→GDP channel is not well identified due to reverse causality.' : 'Solo corto plazo (h=1). El canal TC→PBI no está bien identificado por causalidad inversa.'}</p>

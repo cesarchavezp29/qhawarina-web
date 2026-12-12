@@ -100,8 +100,8 @@ export default function PoliticaMonetaria() {
           style={{ background: '#d97706' }}
         >
           {isEn
-            ? 'Level 2 — Point estimate · 90% CI includes zero'
-            : 'Nivel 2 — Estimación puntual · IC 90% incluye cero'}
+            ? 'The range includes zero: the data cannot say whether growth falls'
+            : 'El rango incluye el cero: los datos no permiten decir si el crecimiento baja'}
         </div>
       </section>
 
@@ -164,7 +164,7 @@ export default function PoliticaMonetaria() {
             style={{ background: '#fffbeb', border: `1px solid #fcd34d` }}
           >
             <div className="text-xs font-bold text-amber-800 mb-1 uppercase tracking-wide">
-              {isEn ? 'Level 2 — Point Estimate Only' : 'Nivel 2 — Solo Estimación Puntual'}
+              {isEn ? 'The data cannot pin it down' : 'Los datos no permiten precisarlo'}
             </div>
             <p className="text-xs text-amber-700">
               {isEn

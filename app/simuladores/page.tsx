@@ -79,7 +79,7 @@ const getMacroCards = (isEn: boolean) => [
     icon: '📉',
     title: isEn ? 'Poverty Simulator' : 'Simulador de Pobreza',
     desc: isEn ? 'How much does poverty rise or fall if GDP grows X%?' : '¿Cuánto sube o baja la pobreza si el PBI crece X%?',
-    badge: isEn ? 'Tier 1 — High confidence' : 'Nivel 1 — Alta confianza',
+    badge: isEn ? 'A pattern of 18 years' : 'Patrón de 18 años',
     badgeColor: TEAL,
   },
   {
@@ -87,7 +87,7 @@ const getMacroCards = (isEn: boolean) => [
     icon: '🏦',
     title: isEn ? 'Monetary Policy' : 'Política Monetaria',
     desc: isEn ? 'What happens to GDP and poverty if the BCRP raises rates?' : '¿Qué pasa con el PBI y la pobreza si el BCRP sube la tasa?',
-    badge: isEn ? 'Tier 2 — Point estimate' : 'Nivel 2 — Estimación puntual',
+    badge: isEn ? 'The data cannot pin it down' : 'Los datos no permiten precisarlo',
     badgeColor: '#d97706',
   },
   {
@@ -95,7 +95,7 @@ const getMacroCards = (isEn: boolean) => [
     icon: '💱',
     title: isEn ? 'Exchange Rate' : 'Tipo de Cambio',
     desc: isEn ? 'How much does inflation rise if the sol depreciates?' : '¿Cuánto sube la inflación si el sol se deprecia?',
-    badge: isEn ? 'Tier 2 — Significant' : 'Nivel 2 — Significativo',
+    badge: isEn ? 'Historical association' : 'Asociación histórica',
     badgeColor: '#d97706',
   },
   {
@@ -167,7 +167,7 @@ function SimPobreza({ isEn }: { isEn: boolean }) {
         </div>
         <div className="rounded-2xl p-4 space-y-1" style={{ background: '#f0fdf4', border: '1px solid #86efac' }}>
           <div className="text-xs font-bold uppercase tracking-wide text-green-800">
-            {isEn ? 'Tier 1 — High Confidence' : 'Nivel 1 — Alta Confianza'}
+            {isEn ? 'A pattern of 18 years' : 'Patrón de 18 años'}
           </div>
           <p className="text-xs text-green-700">β=−0.656, R²=0.669, N=18, p&lt;0.0001</p>
           <p className="text-xs text-green-600">{isEn ? 'Source: OLS ENAHO 2005–2024, excl. 2020–2021' : 'Fuente: MCO ENAHO 2005–2024, excl. 2020–2021'}</p>
@@ -263,7 +263,7 @@ function SimMonetaria({ isEn }: { isEn: boolean }) {
           <div className="text-center text-xs text-stone-400">bp</div>
         </div>
         <div className="rounded-2xl p-4 space-y-1" style={{ background: '#fffbeb', border: '1px solid #fcd34d' }}>
-          <div className="text-xs font-bold uppercase tracking-wide text-amber-800">{isEn ? 'Tier 2 — Point Estimate' : 'Nivel 2 — Est. Puntual'}</div>
+          <div className="text-xs font-bold uppercase tracking-wide text-amber-800">{isEn ? 'The data cannot pin it down' : 'Los datos no permiten precisarlo'}</div>
           <p className="text-xs text-amber-700">{isEn ? '90% CI includes zero at all horizons h=0..8 (T=85)' : 'IC 90% incluye cero en todos los horizontes h=0..8 (T=85)'}</p>
         </div>
       </div>
@@ -340,7 +340,7 @@ function SimFX({ isEn }: { isEn: boolean }) {
           <div className="text-center text-xs text-stone-400">%</div>
         </div>
         <div className="rounded-2xl p-4 space-y-1" style={{ background: '#f0fdf4', border: '1px solid #86efac' }}>
-          <div className="text-xs font-bold uppercase tracking-wide text-green-800">{isEn ? 'Tier 2 — Significant' : 'Nivel 2 — Significativo'}</div>
+          <div className="text-xs font-bold uppercase tracking-wide text-green-800">{isEn ? 'Historical association' : 'Asociación histórica'}</div>
           <p className="text-xs text-green-700">β=+0.237pp {isEn ? 'per 10% depreciation · LP h=1 HAC' : 'por 10% depreciación · PL h=1 HAC'}</p>
         </div>
       </div>
@@ -441,7 +441,7 @@ function TabMacro({ isEn }: { isEn: boolean }) {
               {isEn ? 'For each 1% more growth, poverty falls 0.66pp' : 'Por cada 1% más de crecimiento, la pobreza cae 0.66pp'}
             </p>
             <span className="text-xs font-semibold px-2 py-0.5 rounded-full inline-block text-white" style={{ background: TEAL }}>
-              {isEn ? 'High confidence' : 'Alta confianza'}
+              {isEn ? 'A pattern of 18 years' : 'Patrón de 18 años'}
             </span>
           </div>
           <div className="rounded-2xl p-6 space-y-2"
@@ -663,8 +663,8 @@ function TabEscenarios({ isEn }: { isEn: boolean }) {
           <p className="text-sm text-amber-900">
             <strong>{isEn ? 'What is estimated here: ' : 'Qué se estima aquí: '}</strong>
             {isEn
-              ? 'The GDP→Poverty elasticity (β=−0.656) is our Tier 1 high-confidence result. The rate→GDP elasticity (β=−0.195) is a Tier 2 point estimate — its 90% CI includes zero. Scenarios that go via rate→GDP→Poverty carry compounded uncertainty.'
-              : 'La elasticidad PBI→Pobreza (β=−0.656) es nuestro resultado Nivel 1 de alta confianza. La elasticidad tasa→PBI (β=−0.195) es una estimación puntual Nivel 2 — su IC 90% incluye cero. Los escenarios que pasan por tasa→PBI→Pobreza tienen incertidumbre compuesta.'}
+              ? 'The GDP→Poverty elasticity (β=−0.656) is a pattern of 18 years of data. The rate→GDP elasticity (β=−0.195) is a point estimate — its 90% CI includes zero. Scenarios that go via rate→GDP→Poverty carry compounded uncertainty.'
+              : 'La elasticidad PBI→Pobreza (β=−0.656) es un patrón de 18 años de datos. La elasticidad tasa→PBI (β=−0.195) es una estimación puntual — su IC 90% incluye cero. Los escenarios que pasan por tasa→PBI→Pobreza tienen incertidumbre compuesta.'}
           </p>
         </div>
       </FadeSection>
@@ -728,7 +728,7 @@ function TabEscenarios({ isEn }: { isEn: boolean }) {
         <FadeSection>
           <div className="rounded-2xl p-5 space-y-3" style={{ background: '#fffbeb', border: '2px solid #fcd34d' }}>
             <h3 className="font-semibold text-amber-900">
-              {isEn ? '⚠️ Rate → GDP (Tier 2 — CI includes zero)' : '⚠️ Tasa → PBI (Nivel 2 — IC incluye cero)'}
+              {isEn ? '⚠️ Rate → GDP (the range includes zero)' : '⚠️ Tasa → PBI (el rango incluye el cero)'}
             </h3>
             <div className="grid grid-cols-3 gap-3 text-center">
               {[
@@ -825,13 +825,13 @@ function TabEscenarios({ isEn }: { isEn: boolean }) {
           <div className="space-y-2 text-sm text-stone-600">
             <div className="flex gap-2 items-start">
               <span className="rounded-full px-3 py-0.5 text-xs font-medium whitespace-nowrap" style={{ background: '#dcfce7', color: '#166534' }}>
-                {isEn ? 'Tier 1' : 'Nivel 1'}
+                {isEn ? 'A pattern of 18 years' : 'Patrón de 18 años'}
               </span>
               <span>{isEn ? 'GDP→Poverty β=−0.656: significant (p<0.0001), stable, N=18.' : 'PBI→Pobreza β=−0.656: significativo (p<0.0001), estable, N=18.'}</span>
             </div>
             <div className="flex gap-2 items-start">
               <span className="rounded-full px-3 py-0.5 text-xs font-medium whitespace-nowrap" style={{ background: '#fef9c3', color: '#854d0e' }}>
-                {isEn ? 'Tier 2' : 'Nivel 2'}
+                {isEn ? 'Wide range' : 'Rango amplio'}
               </span>
               <span>{isEn ? 'Rate→GDP β=−0.195: 90% CI includes zero, literature-consistent.' : 'Tasa→PBI β=−0.195: IC 90% incluye cero, consistente con literatura.'}</span>
             </div>
