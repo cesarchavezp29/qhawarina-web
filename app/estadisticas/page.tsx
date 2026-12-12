@@ -11,18 +11,19 @@ const SERIF = "var(--font-serif, Georgia, serif)";
 const MONO = "var(--font-mono, ui-monospace, monospace)";
 
 type Json = Record<string, any> | null;
-interface Hub { gdp: Json; inflation: Json; tracker: Json; poverty: Json; prices: Json; wholesale: Json; sst: Json; fx: Json }
+interface Hub { gdp: Json; inflation: Json; tracker: Json; poverty: Json; prices: Json; wholesale: Json; sst: Json; fx: Json; jobs: Json; homes: Json; edition: Json }
 interface Card { href: string; title: string; value: string; caption: string; note?: string; color?: string }
 
 const FILES: Record<keyof Hub, string> = {
   gdp: "gdp_nowcast", inflation: "inflation_nowcast", tracker: "cpi_daily_tracker", poverty: "poverty_quarterly",
   prices: "daily_price_index", wholesale: "midagri_daily_index", sst: "sst_anomaly_map", fx: "fx_interventions",
+  jobs: "lima_employment", homes: "peru_households", edition: "home_edition",
 };
 
 export default function EstadisticasPage() {
   const locale = useLocale();
   const isEn = locale === "en";
-  const [d, setD] = useState<Hub>({ gdp: null, inflation: null, tracker: null, poverty: null, prices: null, wholesale: null, sst: null, fx: null });
+  const [d, setD] = useState<Hub>({ gdp: null, inflation: null, tracker: null, poverty: null, prices: null, wholesale: null, sst: null, fx: null, jobs: null, homes: null, edition: null });
 
   useEffect(() => {
     const v = new Date().toISOString().slice(0, 13);
@@ -49,6 +50,12 @@ export default function EstadisticasPage() {
   const inflMonth = d.tracker?.latest?.month ?? d.inflation?.nowcast?.target_period;
   const whole = d.wholesale?.latest?.total?.change_30d;
   const sst = d.sst?.nino12?.latest;
+  const hy = d.homes?.years as number[] | undefined;
+  const homeYear = hy ? hy[hy.length - 1] : "";
+  const homeMedian = hy ? (d.homes.income.median[hy.length - 1] as number) : null;
+  const homePoverty = hy ? (d.homes.poverty[hy.length - 1] as number) : null;
+  const dengueRaw = (d.edition?.beyond as any[] | undefined)?.find(x => x.topic === "dengue")?.big as string | undefined;
+  const dengueBig = dengueRaw ? (isEn ? dengueRaw : dengueRaw.replace(/,/g, ".")) : null;
 
   const sections: { key: string; title: string; lead: string; cards: Card[] }[] = [
     {
@@ -77,16 +84,16 @@ export default function EstadisticasPage() {
     {
       key: "economia",
       title: isEn ? "Economy" : "Economía",
-      lead: isEn ? "Activity, poverty and the foreign exchange market." : "Actividad, pobreza y mercado cambiario.",
+      lead: isEn ? "Growth, jobs and the dollar." : "Crecimiento, empleo y dólar.",
       cards: [
         { href: "/estadisticas/pbi", title: isEn ? "GDP" : "PBI",
           value: d.gdp?.nowcast?.value == null ? "—" : `${num(d.gdp.nowcast.value)}%`, color: TERRA,
           caption: isEn ? `Estimated annual growth, ${d.gdp?.nowcast?.target_period ?? ""}` : `Crecimiento anual estimado, ${(d.gdp?.nowcast?.target_period ?? "").replace("Q", "T")}`,
           note: months == null ? undefined : (isEn ? `${months} of 3 official months known` : `${months} de 3 meses oficiales conocidos`) },
-        { href: "/estadisticas/pobreza", title: isEn ? "Poverty" : "Pobreza",
-          value: lastT4 ? `${num(lastT4.poverty_rate_annualized, 1)}%` : "—", color: INK,
-          caption: lastT4 ? (isEn ? `Monetary poverty, ${String(lastT4.quarter).slice(0, 4)}` : `Pobreza monetaria, ${String(lastT4.quarter).slice(0, 4)}`) : "",
-          note: isEn ? "Official INEI figure" : "Dato oficial del INEI" },
+        { href: "/estadisticas/empleo", title: isEn ? "Employment in Lima" : "Empleo en Lima",
+          value: d.jobs?.latest?.unemployment == null ? "—" : `${num(d.jobs.latest.unemployment, 1)}%`, color: INK,
+          caption: isEn ? "Unemployment, average of the last three months" : "Desempleo, promedio de los últimos tres meses",
+          note: d.jobs?.latest?.month ? (isEn ? `Official INEI figure · ${monthName(d.jobs.latest.month)}` : `Dato oficial del INEI · ${monthName(d.jobs.latest.month)}`) : undefined },
         { href: "/estadisticas/intervenciones", title: isEn ? "FX market" : "Mercado cambiario",
           value: d.fx?.latest?.fx == null ? "—" : `S/ ${num(d.fx.latest.fx, 3)}`, color: INK,
           caption: isEn ? "Soles per US dollar" : "Soles por dólar",
@@ -97,16 +104,34 @@ export default function EstadisticasPage() {
       ],
     },
     {
+      key: "sociedad",
+      title: isEn ? "Society" : "Sociedad",
+      lead: isEn ? "How Peruvians live: income, poverty and each department." : "Cómo viven los peruanos: ingresos, pobreza y cada departamento.",
+      cards: [
+        { href: "/estadisticas/hogares", title: isEn ? "Income, inequality and spending" : "Ingresos, desigualdad y gasto",
+          value: homeMedian == null ? "—" : `S/ ${num(homeMedian, 0)}`, color: INK,
+          caption: isEn ? `Half of Peruvians live on less than this a month, per person (${homeYear})` : `La mitad de los peruanos vive con menos de esto al mes, por persona (${homeYear})`,
+          note: "INEI, ENAHO" },
+        { href: "/estadisticas/pobreza", title: isEn ? "Poverty" : "Pobreza",
+          value: homePoverty == null ? "—" : `${num(homePoverty, 1)}%`, color: INK,
+          caption: isEn ? `Monetary poverty, ${homeYear}` : `Pobreza monetaria, ${homeYear}`,
+          note: isEn ? "Official INEI figure" : "Dato oficial del INEI" },
+        { href: "/estadisticas/departamentos", title: isEn ? "Peru by department" : "Perú por departamentos",
+          value: "25", color: INK,
+          caption: isEn ? "departments on the map, with poverty, income, jobs, health and dengue" : "departamentos en el mapa, con pobreza, ingresos, empleo, salud y dengue" },
+      ],
+    },
+    {
       key: "observatorio",
       title: isEn ? "Observatory" : "Observatorio",
-      lead: isEn ? "Events outside the economy that can move it." : "Fenómenos fuera de la economía que pueden moverla.",
+      lead: isEn ? "The sea, dengue and the country seen from space." : "El mar, el dengue y el país visto desde el espacio.",
       cards: [
         { href: "/estadisticas/el-nino", title: isEn ? "El Niño and sea temperature" : "El Niño y temperatura del mar",
           value: sst == null ? "—" : `${num(sst, 1, true)} °C`, color: (sst ?? 0) >= 0 ? TERRA : "#2166AC",
           caption: isEn ? "Sea off northern Peru, against normal" : "Mar frente al norte del Perú, frente a lo normal",
           note: d.sst?.metadata?.last_date ? `NOAA · ${day(d.sst.metadata.last_date)}` : undefined },
         { href: "/estadisticas/dengue", title: isEn ? "Dengue by department" : "Dengue por departamento",
-          value: "→", color: MUTED,
+          value: dengueBig ?? "—", color: INK,
           caption: isEn ? "Weekly cases reported to the Ministry of Health" : "Casos semanales notificados al Ministerio de Salud",
           note: "CDC-MINSA" },
         { href: "/observatorio/luces-nocturnas", title: isEn ? "Nighttime lights" : "Luces nocturnas",
