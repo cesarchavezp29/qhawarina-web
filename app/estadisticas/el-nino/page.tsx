@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { motion, MotionConfig } from 'framer-motion';
 import PageSkeleton from '../../components/PageSkeleton';
+import LluviasSection from './LluviasSection';
 
 interface Frame { date: string; values: (number | null)[] }
 interface SstData {
@@ -291,6 +292,7 @@ export default function ElNinoPage() {
             </div>
           </section>
 
+
           <section className="pt-8" style={{ borderTop: `1px solid ${RULE}` }}>
             <h2 className="text-2xl mb-3" style={{ fontFamily: SERIF }}>{isEn ? 'What this map shows' : 'Qué muestra este mapa'}</h2>
             <p className="leading-relaxed max-w-2xl mb-3" style={{ color: '#4A4E5C' }}>
@@ -313,6 +315,8 @@ export default function ElNinoPage() {
               <span className="text-xs px-3 py-1.5 rounded-full font-semibold" style={{ background: '#F3EEE6', color: INK, fontFamily: MONO }}>NOAA OISST</span>
             </div>
           </section>
+
+          <div className="mt-10"><LluviasSection en={isEn} /></div>
         </div>
       </div>
     </MotionConfig>

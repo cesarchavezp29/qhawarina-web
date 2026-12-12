@@ -205,6 +205,14 @@ export const DATA_SECTIONS: DataSection[] = [
         "file": "ntl_departments.json",
         "format": "JSON",
         "rows": "Mensual"
+      },
+      {
+        "name": "Lluvias por departamento",
+        "description": "Lluvia de cada mes por departamento y lo normal para ese mes (promedio 1991-2020), desde 2015. CHIRPS.",
+        "file": "rainfall_departments.json",
+        "format": "JSON",
+        "csvFile": "lluvias_departamentos.csv",
+        "rows": "Mensual"
       }
     ],
     "title_en": "Climate, health and satellite"
