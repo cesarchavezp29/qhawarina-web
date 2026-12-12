@@ -36,6 +36,7 @@ const MENUS: Menu[] = [
     { href: "/estadisticas/calendario",        es: "Calendario económico",        en: "Economic calendar" },
   ] },
   { key: "precios", es: "Precios e inflación", en: "Prices and inflation", items: [
+    { href: "/canasta",                                 es: "Tu canasta",                en: "Your basket" },
     { href: "/estadisticas/inflacion/tiempo-real",      es: "Inflación en tiempo real",  en: "Inflation in real time" },
     { href: "/estadisticas/inflacion",                  es: "Inflación oficial",         en: "Official inflation" },
     { href: "/estadisticas/precios-diarios/mayoristas", es: "Precios mayoristas",        en: "Wholesale prices" },
