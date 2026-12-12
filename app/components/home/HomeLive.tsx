@@ -22,6 +22,8 @@ const SERIF = 'var(--font-serif, Georgia, serif)';
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
 const MEN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dShort = (iso: string, en: boolean, year = false) => {
+  const q = /^(\d{4})-Q([1-4])$/.exec(iso);                     // quarterly series: "2026-Q3"
+  if (q) return en ? `Q${q[2]} ${q[1]}` : `trim. ${q[2]} de ${q[1]}`;
   const [y, m, d] = iso.split('-').map(Number);
   if (!m) return String(y);                                    // yearly series
   if (!d) return `${(en ? MEN : MES)[m - 1]} ${y}`;            // monthly series: month and year
