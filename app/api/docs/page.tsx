@@ -5,24 +5,6 @@ import { useLocale } from 'next-intl';
 
 const ENDPOINTS = [
   {
-    path: '/assets/data/political_index_daily.json',
-    nameEn: 'Political Risk Index',
-    nameEs: 'Índice de Riesgo Político',
-    descEn: 'Daily EPU-style instability index for Peru. Classified by Claude Haiku from 11 RSS feeds · 6 sources.',
-    descEs: 'Índice diario de inestabilidad tipo EPU para Perú. Clasificado con Claude Haiku desde 11 feeds RSS · 6 fuentes.',
-    keysEn: ['metadata.generated_at', 'metadata.rss_feeds', 'current.date', 'current.score (0–1)', 'current.level', 'current.articles_total', 'daily_series[]', 'monthly_series[]', 'aggregates'],
-    update: 'Daily',
-    updateEs: 'Diario',
-    response: `{
-  "metadata": { "generated_at": "2026-03-07T03:35:00Z", "rss_feeds": 11 },
-  "current": { "date": "2026-03-06", "score": 0.34, "level": "MEDIO",
-    "articles_total": 47, "articles_political": 21, "articles_economic": 26 },
-  "aggregates": { "7d_avg": 0.31, "30d_avg": 0.29, "year_max": 0.72 },
-  "daily_series": [ { "date": "...", "score": 0.34, "n_articles": 47 } ],
-  "monthly_series": [ { "month": "2026-02", "political_avg": 0.31, "fx_level": 3.82 } ]
-}`,
-  },
-  {
     path: '/assets/data/daily_price_index.json',
     nameEn: 'Daily Price Index (BPP)',
     nameEs: 'Índice de Precios Diario (BPP)',
@@ -144,22 +126,10 @@ export default function DataAccessPage() {
           <div className="bg-gray-900 rounded-lg p-4 mb-4 overflow-x-auto">
             <pre className="text-green-400 text-sm">
               <code>{isEn
-                ? `// Fetch the political risk index
-const res = await fetch('https://qhawarina.pe/assets/data/political_index_daily.json');
-const data = await res.json();
-console.log(data.current.score);   // e.g. 0.34
-console.log(data.current.level);   // e.g. "MEDIO"
-
-// Fetch the daily price index
+                ? `// Fetch the daily price index
 const prices = await fetch('https://qhawarina.pe/assets/data/daily_price_index.json').then(r => r.json());
 console.log(prices.latest.cum_pct); // cumulative % change since base date`
-                : `// Obtener el índice de riesgo político
-const res = await fetch('https://qhawarina.pe/assets/data/political_index_daily.json');
-const data = await res.json();
-console.log(data.current.score);   // ej. 0.34
-console.log(data.current.level);   // ej. "MEDIO"
-
-// Obtener el índice de precios diario
+                : `// Obtener el índice de precios diario
 const prices = await fetch('https://qhawarina.pe/assets/data/daily_price_index.json').then(r => r.json());
 console.log(prices.latest.cum_pct); // % acumulado desde fecha base`}</code>
             </pre>

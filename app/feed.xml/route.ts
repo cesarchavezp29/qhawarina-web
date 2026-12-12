@@ -84,12 +84,6 @@ export async function GET() {
       `Estimación de pobreza monetaria nacional para ${pov.metadata?.target_year ?? 'el año actual'}: ${povVal}. Modelo GBR con NTL satelital (VIIRS).`,
       povDate,
     ),
-    item(
-      `Riesgo Político ${pol.current?.date ?? ''}: ${polScore}`,
-      `${BASE}/estadisticas/riesgo-politico`,
-      `Índice diario de riesgo político para Perú: ${polScore}. Clasificación GPT-4o de 81 feeds RSS de medios peruanos.`,
-      polDate,
-    ),
   ].sort((a, b) => {
     const da = a.match(/<pubDate>(.*?)<\/pubDate>/)?.[1] ?? '';
     const db = b.match(/<pubDate>(.*?)<\/pubDate>/)?.[1] ?? '';

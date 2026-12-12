@@ -642,14 +642,10 @@ export default function ReportesPage() {
 
   const tabs: { id: ReportType; label: string }[] = isEn ? [
     { id: 'diario-economico', label: 'Daily Economic' },
-    { id: 'diario-politico', label: 'Daily Political' },
     { id: 'mensual-economico', label: 'Monthly Economic' },
-    { id: 'mensual-politico', label: 'Monthly Political' },
   ] : [
     { id: 'diario-economico', label: 'Diario Económico' },
-    { id: 'diario-politico', label: 'Diario Político' },
     { id: 'mensual-economico', label: 'Mensual Económico' },
-    { id: 'mensual-politico', label: 'Mensual Político' },
   ];
 
   return (
@@ -692,14 +688,8 @@ export default function ReportesPage() {
             {activeTab === 'diario-economico' && (
               <DiarioEconomico fx={data.fx} dpi={data.dpi} gdp={data.gdp} inf={data.inf} isEn={isEn} />
             )}
-            {activeTab === 'diario-politico' && (
-              <DiarioPolitico pol={data.pol} isEn={isEn} />
-            )}
             {activeTab === 'mensual-economico' && (
               <MensualEconomico gdp={data.gdp} inf={data.inf} pov={data.pov} isEn={isEn} />
-            )}
-            {activeTab === 'mensual-politico' && (
-              <MensualPolitico pol={data.pol} isEn={isEn} />
             )}
           </>
         )}

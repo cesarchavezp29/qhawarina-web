@@ -17,7 +17,6 @@ export async function GET(req: NextRequest) {
       "gdp_nowcast.json",
       "inflation_nowcast.json",
       "poverty_nowcast.json",
-      "political_index_daily.json",
     ];
 
     const checks = requiredFiles.map((file) => {

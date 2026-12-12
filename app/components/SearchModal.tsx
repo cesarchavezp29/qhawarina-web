@@ -23,43 +23,41 @@ interface SearchItem {
 }
 
 const SEARCH_INDEX: SearchItemBase[] = [
-  // Main pages
-  { title_es: 'Inicio', subtitle_es: 'Dashboard principal con todos los nowcasts', title_en: 'Home', subtitle_en: 'Main dashboard with all nowcasts', href: '/', icon: '🏠', keywords: ['home', 'inicio', 'principal', 'dashboard'] },
-  { title_es: 'Datos Abiertos', subtitle_es: 'Descarga todos los datasets de Qhawarina', title_en: 'Open Data', subtitle_en: 'Download all Qhawarina datasets', href: '/datos', icon: '📥', keywords: ['datos', 'descarga', 'csv', 'json', 'data', 'download'] },
-  { title_es: 'Escenarios', subtitle_es: 'Análisis contrafactual con 10 escenarios', title_en: 'Scenarios', subtitle_en: 'Counterfactual analysis with 10 scenarios', href: '/escenarios', icon: '🎯', keywords: ['escenarios', 'contrafactual', 'recesion', 'shock', 'scenarios'] },
-  { title_es: 'Simuladores', subtitle_es: 'Calculadoras interactivas de impacto económico', title_en: 'Simulators', subtitle_en: 'Interactive economic impact calculators', href: '/simuladores', icon: '🔬', keywords: ['simuladores', 'calculadora', 'impacto', 'simulators', 'calculators'] },
-  { title_es: 'Reportes', subtitle_es: 'Reportes diarios y mensuales auto-generados', title_en: 'Reports', subtitle_en: 'Auto-generated daily and monthly reports', href: '/reportes', icon: '📄', keywords: ['reportes', 'diario', 'mensual', 'informe', 'reports', 'daily'] },
-  { title_es: 'Metodología', subtitle_es: 'Cómo funcionan los modelos de Qhawarina', title_en: 'Methodology', subtitle_en: "How Qhawarina's models work", href: '/metodologia', icon: '📖', keywords: ['metodologia', 'modelos', 'dfm', 'methodology', 'models'] },
-  { title_es: 'Sobre Nosotros', subtitle_es: 'Misión, equipo y tecnología', title_en: 'About Us', subtitle_en: 'Mission, team and technology', href: '/sobre-nosotros', icon: '💡', keywords: ['about', 'nosotros', 'contacto', 'equipo', 'team'] },
-  { title_es: 'API Docs', subtitle_es: 'Documentación de la API REST', title_en: 'API Docs', subtitle_en: 'REST API documentation', href: '/api/docs', icon: '⚙️', keywords: ['api', 'rest', 'endpoint', 'key', 'docs'] },
-  // Statistics hub
-  { title_es: 'Estadísticas', subtitle_es: 'Hub de todos los indicadores económicos', title_en: 'Statistics', subtitle_en: 'Hub of all economic indicators', href: '/estadisticas', icon: '📊', keywords: ['estadisticas', 'indicadores', 'statistics', 'indicators'] },
-  { title_es: 'Calendario de Publicaciones', subtitle_es: 'Fechas INEI, BCRP y Qhawarina 2026', title_en: 'Publications Calendar', subtitle_en: 'INEI, BCRP and Qhawarina dates for 2026', href: '/estadisticas/calendario', icon: '📅', keywords: ['calendario', 'publicaciones', 'inei', 'bcrp', 'fechas', 'calendar', 'dates'] },
-  // PBI / GDP
-  { title_es: 'PBI — Nowcast', subtitle_es: 'Nowcast trimestral del Producto Bruto Interno', title_en: 'GDP — Nowcast', subtitle_en: 'Quarterly Gross Domestic Product nowcast', href: '/estadisticas/pbi', icon: '📈', keywords: ['pbi', 'gdp', 'producto bruto', 'crecimiento', 'trimestral', 'growth'] },
-  { title_es: 'PBI — Gráficos', subtitle_es: 'Serie histórica trimestral del PBI', title_en: 'GDP — Charts', subtitle_en: 'Quarterly historical GDP series', href: '/estadisticas/pbi/graficos', icon: '📈', keywords: ['pbi', 'gdp', 'graficos', 'serie historica', 'charts'] },
-  { title_es: 'PBI — Sectores', subtitle_es: 'Desagregación por sector económico', title_en: 'GDP — Sectors', subtitle_en: 'Breakdown by economic sector', href: '/estadisticas/pbi/sectores', icon: '🏭', keywords: ['pbi', 'sectores', 'manufactura', 'mineria', 'comercio', 'sectors'] },
-  { title_es: 'PBI — Mapa Regional', subtitle_es: 'Distribución departamental con NTL', title_en: 'GDP — Regional Map', subtitle_en: 'Departmental distribution with NTL', href: '/estadisticas/pbi/mapas', icon: '🗺️', keywords: ['pbi', 'regional', 'departamental', 'mapa', 'ntl', 'map'] },
-  { title_es: 'PBI — Metodología', subtitle_es: 'Modelo DFM para nowcast del PBI', title_en: 'GDP — Methodology', subtitle_en: 'DFM model for GDP nowcast', href: '/estadisticas/pbi/metodologia', icon: '📖', keywords: ['pbi', 'metodologia', 'dfm', 'gdp', 'methodology'] },
-  // Inflación / Inflation
-  { title_es: 'Inflación — Nowcast', subtitle_es: 'Nowcast mensual del IPC', title_en: 'Inflation — Nowcast', subtitle_en: 'Monthly CPI nowcast', href: '/estadisticas/inflacion', icon: '💰', keywords: ['inflacion', 'ipc', 'precios', 'mensual', 'inflation', 'cpi'] },
-  { title_es: 'Inflación — Gráficos', subtitle_es: 'Serie histórica del IPC', title_en: 'Inflation — Charts', subtitle_en: 'Historical CPI series', href: '/estadisticas/inflacion/graficos', icon: '💰', keywords: ['inflacion', 'graficos', 'ipc', 'charts'] },
-  { title_es: 'Inflación — Categorías', subtitle_es: 'IPC por categoría analítica', title_en: 'Inflation — Categories', subtitle_en: 'CPI by analytical category', href: '/estadisticas/inflacion/categorias', icon: '🗂️', keywords: ['inflacion', 'categorias', 'alimentos', 'core', 'subyacente', 'categories'] },
-  { title_es: 'Inflación — Mapa Regional', subtitle_es: 'Inflación departamental', title_en: 'Inflation — Regional Map', subtitle_en: 'Departmental inflation', href: '/estadisticas/inflacion/mapas', icon: '🗺️', keywords: ['inflacion', 'regional', 'departamental', 'mapa', 'map'] },
-  { title_es: 'Precios Alta Frecuencia', subtitle_es: 'Índice BPP de supermercados (Plaza Vea, Metro, Wong)', title_en: 'High-Frequency Prices', subtitle_en: 'Supermarket BPP index (Plaza Vea, Metro, Wong)', href: '/estadisticas/inflacion/precios-alta-frecuencia', icon: '🛒', keywords: ['precios', 'supermercados', 'bpp', 'plaza vea', 'metro', 'wong', 'prices'] },
-  { title_es: 'Inflación — Metodología', subtitle_es: 'DFM de inflación mensual', title_en: 'Inflation — Methodology', subtitle_en: 'Monthly inflation DFM', href: '/estadisticas/inflacion/metodologia', icon: '📖', keywords: ['inflacion', 'metodologia', 'dfm', 'methodology'] },
-  // Pobreza / Poverty
-  { title_es: 'Pobreza — Nowcast', subtitle_es: 'Nowcast anual de pobreza monetaria', title_en: 'Poverty — Nowcast', subtitle_en: 'Annual monetary poverty nowcast', href: '/estadisticas/pobreza', icon: '🌡️', keywords: ['pobreza', 'monetaria', 'nowcast', 'anual', 'poverty'] },
-  { title_es: 'Pobreza — Gráficos', subtitle_es: 'Serie histórica anual de pobreza', title_en: 'Poverty — Charts', subtitle_en: 'Annual historical poverty series', href: '/estadisticas/pobreza/graficos', icon: '📊', keywords: ['pobreza', 'graficos', 'historico', 'poverty', 'charts'] },
-  { title_es: 'Pobreza — Mapa Regional', subtitle_es: 'Pobreza departamental con NTL', title_en: 'Poverty — Regional Map', subtitle_en: 'Departmental poverty with NTL', href: '/estadisticas/pobreza/mapas', icon: '🗺️', keywords: ['pobreza', 'mapa', 'departamental', 'regional', 'poverty', 'map'] },
-  { title_es: 'Pobreza — Trimestral', subtitle_es: 'Serie trimestral de pobreza departamental', title_en: 'Poverty — Quarterly', subtitle_en: 'Quarterly departmental poverty series', href: '/estadisticas/pobreza/trimestral', icon: '📉', keywords: ['pobreza', 'trimestral', 'poverty', 'quarterly'] },
-  { title_es: 'Pobreza — Distritos', subtitle_es: '~1,800 distritos con proxy NTL satelital', title_en: 'Poverty — Districts', subtitle_en: '~1,800 districts with satellite NTL proxy', href: '/estadisticas/pobreza/distritos', icon: '🏘️', keywords: ['pobreza', 'distritos', 'ubigeo', 'ntl', 'distrital', 'districts'] },
-  { title_es: 'Pobreza — Metodología', subtitle_es: 'Modelo GBR con NTL para pobreza', title_en: 'Poverty — Methodology', subtitle_en: 'GBR model with NTL for poverty', href: '/estadisticas/pobreza/metodologia', icon: '📖', keywords: ['pobreza', 'metodologia', 'gbr', 'poverty', 'methodology'] },
-  // Riesgo político / Political risk
-  // Mercado cambiario / FX
-  { title_es: 'Mercado Cambiario', subtitle_es: 'TC PEN/USD, intervenciones BCRP, bonos soberanos', title_en: 'FX Market', subtitle_en: 'PEN/USD rate, BCRP interventions, sovereign bonds', href: '/estadisticas/intervenciones', icon: '💱', keywords: ['tipo de cambio', 'tc', 'bcrp', 'intervencion', 'sol', 'usd', 'fx', 'exchange rate'] },
-  // Precios diarios / Daily prices
-  { title_es: 'Precios Diarios (BPP)', subtitle_es: 'Índice Jevons diario de 3 supermercados', title_en: 'Daily Prices (BPP)', subtitle_en: 'Daily Jevons index from 3 supermarkets', href: '/estadisticas/precios-diarios', icon: '🛒', keywords: ['precios diarios', 'bpp', 'jevons', 'supermercado', 'daily prices'] },
+  // The site's current pages, in the order of the header menu. Keep in step with Header.tsx.
+  { title_es: "Inicio", subtitle_es: "La economía peruana, día a día", title_en: "Home", subtitle_en: "Peru's economy, day by day", href: "/", icon: '', keywords: ["inicio", "home", "portada"] },
+  { title_es: "Estadísticas", subtitle_es: "Todos los indicadores en un lugar", title_en: "Statistics", subtitle_en: "All indicators in one place", href: "/estadisticas", icon: '', keywords: ["estadisticas", "indicadores", "statistics"] },
+  { title_es: "PBI y crecimiento", subtitle_es: "Cuánto crece la economía y la estimación del trimestre en curso", title_en: "GDP and growth", subtitle_en: "How fast the economy grows and the estimate for the current quarter", href: "/estadisticas/pbi", icon: '', keywords: ["pbi", "gdp", "crecimiento", "economia", "growth"] },
+  { title_es: "PBI: evolución", subtitle_es: "El crecimiento trimestre a trimestre", title_en: "GDP: over time", subtitle_en: "Growth quarter by quarter", href: "/estadisticas/pbi/graficos", icon: '', keywords: ["pbi", "serie", "historico", "evolucion"] },
+  { title_es: "PBI por sectores", subtitle_es: "Minería, construcción, pesca, comercio y los demás", title_en: "GDP by sector", subtitle_en: "Mining, construction, fishing, trade and the rest", href: "/estadisticas/pbi/sectores", icon: '', keywords: ["sectores", "mineria", "construccion", "pesca", "manufactura", "sectors"] },
+  { title_es: "Economía por departamento", subtitle_es: "Producción, electricidad, crédito e impuestos por región", title_en: "Economy by department", subtitle_en: "Output, electricity, credit and taxes by region", href: "/estadisticas/pbi/mapas", icon: '', keywords: ["regional", "departamentos", "mapa", "region"] },
+  { title_es: "Inflación oficial", subtitle_es: "La inflación del INEI y nuestra estimación del mes", title_en: "Official inflation", subtitle_en: "INEI inflation and our estimate for the month", href: "/estadisticas/inflacion", icon: '', keywords: ["inflacion", "ipc", "precios", "inflation", "cpi"] },
+  { title_es: "Inflación en tiempo real", subtitle_es: "Precios de supermercados día a día", title_en: "Inflation in real time", subtitle_en: "Supermarket prices day by day", href: "/estadisticas/inflacion/tiempo-real", icon: '', keywords: ["tiempo real", "diario", "inflacion"] },
+  { title_es: "Inflación: evolución", subtitle_es: "La inflación mes a mes desde hace años", title_en: "Inflation: over time", subtitle_en: "Inflation month by month over the years", href: "/estadisticas/inflacion/graficos", icon: '', keywords: ["inflacion", "serie", "historico"] },
+  { title_es: "Inflación por categorías", subtitle_es: "Alimentos, energía, servicios y el resto", title_en: "Inflation by category", subtitle_en: "Food, energy, services and the rest", href: "/estadisticas/inflacion/categorias", icon: '', keywords: ["categorias", "alimentos", "energia", "subyacente", "core"] },
+  { title_es: "Inflación por ciudades", subtitle_es: "Las 26 ciudades que mide el INEI", title_en: "Inflation by city", subtitle_en: "The 26 cities INEI measures", href: "/estadisticas/inflacion/mapas", icon: '', keywords: ["ciudades", "regional", "mapa", "cities"] },
+  { title_es: "Tu canasta", subtitle_es: "Cuánto cuesta lo que compras", title_en: "Your basket", subtitle_en: "What your shopping costs", href: "/canasta", icon: '', keywords: ["canasta", "compras", "basket"] },
+  { title_es: "Precios en supermercados", subtitle_es: "Índice diario de tres supermercados de Lima", title_en: "Supermarket prices", subtitle_en: "Daily index from three Lima supermarkets", href: "/estadisticas/precios-diarios", icon: '', keywords: ["supermercados", "precios diarios", "plaza vea", "metro", "wong"] },
+  { title_es: "Supermercados, producto por producto", subtitle_es: "Busca un producto y mira su precio", title_en: "Supermarkets, product by product", subtitle_en: "Look up a product and its price", href: "/precios", icon: '', keywords: ["producto", "precio", "buscar"] },
+  { title_es: "Precios mayoristas", subtitle_es: "Mercados mayoristas de Lima (MIDAGRI)", title_en: "Wholesale prices", subtitle_en: "Lima wholesale markets (MIDAGRI)", href: "/estadisticas/precios-diarios/mayoristas", icon: '', keywords: ["mayoristas", "midagri", "papa", "pollo", "limon", "wholesale"] },
+  { title_es: "Mayoristas, producto por producto", subtitle_es: "El precio de cada producto en los mercados mayoristas", title_en: "Wholesale, product by product", subtitle_en: "Each product's price in wholesale markets", href: "/estadisticas/precios-diarios/mayoristas/productos", icon: '', keywords: ["mayoristas", "producto"] },
+  { title_es: "Empleo y salarios", subtitle_es: "Empleo e ingresos en Lima", title_en: "Jobs and wages", subtitle_en: "Jobs and earnings in Lima", href: "/estadisticas/empleo", icon: '', keywords: ["empleo", "trabajo", "salarios", "ingresos", "jobs"] },
+  { title_es: "Dólar y mercados financieros", subtitle_es: "Tipo de cambio, Banco Central, tasas y bolsa", title_en: "Dollar and financial markets", subtitle_en: "Exchange rate, Central Bank, rates and stocks", href: "/estadisticas/intervenciones", icon: '', keywords: ["dolar", "tipo de cambio", "bcrp", "tasas", "bolsa", "fx"] },
+  { title_es: "Calendario económico", subtitle_es: "Qué cifras salen en los próximos meses", title_en: "Economic calendar", subtitle_en: "Which figures come out in the next months", href: "/estadisticas/calendario", icon: '', keywords: ["calendario", "fechas", "inei", "bcrp", "calendar"] },
+  { title_es: "Ingresos, desigualdad y gasto", subtitle_es: "Cómo viven los hogares según la ENAHO", title_en: "Income, inequality and spending", subtitle_en: "How households live, from ENAHO", href: "/estadisticas/hogares", icon: '', keywords: ["hogares", "ingresos", "desigualdad", "gasto", "enaho"] },
+  { title_es: "Pobreza", subtitle_es: "La pobreza medida por el INEI y nuestra estimación", title_en: "Poverty", subtitle_en: "Poverty measured by INEI and our estimate", href: "/estadisticas/pobreza", icon: '', keywords: ["pobreza", "poverty"] },
+  { title_es: "Pobreza: evolución", subtitle_es: "La pobreza trimestre a trimestre", title_en: "Poverty: over time", subtitle_en: "Poverty quarter by quarter", href: "/estadisticas/pobreza/trimestral", icon: '', keywords: ["pobreza", "trimestral", "quarterly"] },
+  { title_es: "Pobreza por departamento", subtitle_es: "Mapa de 2004 a 2025", title_en: "Poverty by department", subtitle_en: "Map from 2004 to 2025", href: "/estadisticas/pobreza/mapas", icon: '', keywords: ["pobreza", "departamentos", "mapa", "regional"] },
+  { title_es: "Pobreza por distrito", subtitle_es: "Los 1.891 distritos del país", title_en: "Poverty by district", subtitle_en: "All 1,891 districts", href: "/estadisticas/pobreza/distritos", icon: '', keywords: ["pobreza", "distritos", "distrital", "districts"] },
+  { title_es: "Perú por departamentos", subtitle_es: "Compara dos departamentos en varios temas", title_en: "Peru by department", subtitle_en: "Compare two departments across topics", href: "/estadisticas/departamentos", icon: '', keywords: ["departamentos", "regiones", "comparar"] },
+  { title_es: "El Niño y temperatura del mar", subtitle_es: "El mar frente a la costa peruana", title_en: "El Niño and sea temperature", subtitle_en: "The sea off the Peruvian coast", href: "/estadisticas/el-nino", icon: '', keywords: ["nino", "el nino", "mar", "temperatura", "enso"] },
+  { title_es: "Dengue por departamento", subtitle_es: "Casos semana a semana", title_en: "Dengue by department", subtitle_en: "Cases week by week", href: "/estadisticas/dengue", icon: '', keywords: ["dengue", "salud", "casos"] },
+  { title_es: "Luces nocturnas", subtitle_es: "Cómo se ilumina el Perú de noche, visto por satélite", title_en: "Nighttime lights", subtitle_en: "How Peru lights up at night, seen by satellite", href: "/observatorio/luces-nocturnas", icon: '', keywords: ["luces", "satelite", "nasa", "noche", "lights"] },
+  { title_es: "Simuladores", subtitle_es: "Crecimiento y pobreza, tasa de interés, dólar y precios", title_en: "Simulators", subtitle_en: "Growth and poverty, interest rate, dollar and prices", href: "/simuladores", icon: '', keywords: ["simuladores", "escenarios", "tasa", "dolar", "simulators"] },
+  { title_es: "Salario mínimo", subtitle_es: "Quiénes ganan cerca del mínimo y qué pasó con los aumentos", title_en: "Minimum wage", subtitle_en: "Who earns near the minimum and what past rises did", href: "/simuladores/salario-minimo", icon: '', keywords: ["salario minimo", "remuneracion", "sueldo", "minimum wage"] },
+  { title_es: "Notas e investigaciones", subtitle_es: "Lo que escribimos con estas cifras", title_en: "Notes and research", subtitle_en: "What we write with these figures", href: "/publicaciones", icon: '', keywords: ["publicaciones", "notas", "columnas", "investigacion"] },
+  { title_es: "Descargar datos", subtitle_es: "Las cifras en CSV y JSON, gratis", title_en: "Download data", subtitle_en: "The figures in CSV and JSON, free", href: "/datos", icon: '', keywords: ["datos", "descarga", "csv", "json", "download"] },
+  { title_es: "Metodología", subtitle_es: "Cómo se hace cada cifra", title_en: "Methodology", subtitle_en: "How each figure is made", href: "/metodologia", icon: '', keywords: ["metodologia", "metodo", "fuentes", "methodology"] },
+  { title_es: "El proyecto y contacto", subtitle_es: "Quiénes somos y cómo escribirnos", title_en: "The project and contact", subtitle_en: "Who we are and how to reach us", href: "/sobre-nosotros", icon: '', keywords: ["nosotros", "contacto", "about"] },
 ];
 
 function resolveIndex(isEn: boolean): SearchItem[] {
@@ -72,26 +70,29 @@ function resolveIndex(isEn: boolean): SearchItem[] {
   }));
 }
 
+// Accents and capitals are ignored: "inflacion" finds "Inflación".
+const fold = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
 function highlight(text: string, query: string): React.ReactNode {
   if (!query.trim()) return text;
-  const idx = text.toLowerCase().indexOf(query.toLowerCase());
+  const idx = fold(text).indexOf(fold(query.trim()));   // fold keeps one character per character, so positions match
   if (idx === -1) return text;
   return (
     <>
       {text.slice(0, idx)}
-      <mark className="bg-yellow-200 text-yellow-900 rounded px-0.5">{text.slice(idx, idx + query.length)}</mark>
-      {text.slice(idx + query.length)}
+      <mark className="rounded px-0.5" style={{ background: '#F6E7DD', color: '#2D3142' }}>{text.slice(idx, idx + query.trim().length)}</mark>
+      {text.slice(idx + query.trim().length)}
     </>
   );
 }
 
 function score(item: SearchItem, query: string): number {
-  const q = query.toLowerCase();
-  if (item.title.toLowerCase() === q) return 100;
-  if (item.title.toLowerCase().startsWith(q)) return 80;
-  if (item.title.toLowerCase().includes(q)) return 60;
-  if (item.subtitle.toLowerCase().includes(q)) return 40;
-  if (item.keywords.some(k => k.includes(q))) return 20;
+  const q = fold(query.trim()), title = fold(item.title);
+  if (title === q) return 100;
+  if (title.startsWith(q)) return 80;
+  if (title.includes(q)) return 60;
+  if (fold(item.subtitle).includes(q)) return 40;
+  if (item.keywords.some(k => fold(k).includes(q))) return 20;
   return 0;
 }
 
@@ -212,7 +213,6 @@ export default function SearchModal() {
                     onMouseEnter={() => setSelectedIdx(i)}
                     className={`w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors ${i === selectedIdx ? 'bg-blue-50' : 'hover:bg-gray-50'}`}
                   >
-                    <span className="text-xl shrink-0">{item.icon}</span>
                     <div className="min-w-0">
                       <p className={`text-sm font-medium ${i === selectedIdx ? 'text-blue-800' : 'text-gray-900'}`}>
                         {highlight(item.title, query)}
