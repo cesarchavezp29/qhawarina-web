@@ -16,7 +16,7 @@ const NAV_CARDS = [
     icon: '📉',
     title: 'Simulador de Pobreza',
     desc: '¿Cuánto sube o baja la pobreza si el PBI crece X%?',
-    badge: 'Nivel 1 — Alta confianza',
+    badge: 'Patrón de 18 años',
     badgeColor: TEAL,
   },
   {
@@ -24,7 +24,7 @@ const NAV_CARDS = [
     icon: '🏦',
     title: 'Política Monetaria',
     desc: '¿Qué pasa con el PBI y la pobreza si el BCRP sube la tasa?',
-    badge: 'Nivel 2 — Estimación puntual',
+    badge: 'Los datos no permiten precisarlo',
     badgeColor: '#d97706',
   },
   {
@@ -32,7 +32,7 @@ const NAV_CARDS = [
     icon: '💱',
     title: 'Tipo de Cambio',
     desc: '¿Cuánto sube la inflación si el sol se deprecia?',
-    badge: 'Nivel 2 — Significativo',
+    badge: 'Asociación histórica',
     badgeColor: '#d97706',
   },
   {
@@ -61,7 +61,7 @@ export default function ImpactoMacroLanding() {
       icon: '📉',
       title: isEn ? 'Poverty Simulator' : 'Simulador de Pobreza',
       desc: isEn ? 'How much does poverty rise or fall if GDP grows X%?' : '¿Cuánto sube o baja la pobreza si el PBI crece X%?',
-      badge: isEn ? 'Tier 1 — High confidence' : 'Nivel 1 — Alta confianza',
+      badge: isEn ? 'A pattern of 18 years' : 'Patrón de 18 años',
       badgeColor: TEAL,
     },
     {
@@ -69,7 +69,7 @@ export default function ImpactoMacroLanding() {
       icon: '🏦',
       title: isEn ? 'Monetary Policy' : 'Política Monetaria',
       desc: isEn ? 'What happens to GDP and poverty if the BCRP raises rates?' : '¿Qué pasa con el PBI y la pobreza si el BCRP sube la tasa?',
-      badge: isEn ? 'Tier 2 — Point estimate' : 'Nivel 2 — Estimación puntual',
+      badge: isEn ? 'The data cannot pin it down' : 'Los datos no permiten precisarlo',
       badgeColor: '#d97706',
     },
     {
@@ -77,7 +77,7 @@ export default function ImpactoMacroLanding() {
       icon: '💱',
       title: isEn ? 'Exchange Rate' : 'Tipo de Cambio',
       desc: isEn ? 'How much does inflation rise if the sol depreciates?' : '¿Cuánto sube la inflación si el sol se deprecia?',
-      badge: isEn ? 'Tier 2 — Significant' : 'Nivel 2 — Significativo',
+      badge: isEn ? 'Historical association' : 'Asociación histórica',
       badgeColor: '#d97706',
     },
     {
@@ -146,7 +146,7 @@ export default function ImpactoMacroLanding() {
               {isEn ? 'For each 1% more growth, poverty falls 0.66pp' : 'Por cada 1% más de crecimiento, la pobreza cae 0.66pp'}
             </p>
             <div className="text-xs font-semibold px-2 py-0.5 rounded-full inline-block text-white" style={{ background: TEAL }}>
-              {isEn ? 'High confidence' : 'Alta confianza'}
+              {isEn ? 'A pattern of 18 years' : 'Patrón de 18 años'}
             </div>
           </div>
 

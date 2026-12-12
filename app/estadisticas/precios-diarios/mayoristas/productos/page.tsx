@@ -115,6 +115,7 @@ export default function ProductosMayoristasPage() {
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState('');
+  const [shown, setShown] = useState(24);        // a short first screen: the search box is the way in, not the list
   const [group, setGroup] = useState<'all' | Group>('all');
   const [sort, setSort] = useState<SortKey>('name');
   const [desc, setDesc] = useState(false);
@@ -222,7 +223,7 @@ export default function ProductosMayoristasPage() {
             <button className="text-right uppercase tracking-wide" onClick={() => pickSort('change_30d')}>{isEn ? '30 days' : '30 días'}{arrow('change_30d')}</button>
           </div>
           {rows.length === 0 && <p className="px-7 py-8 text-sm" style={{ color: MUTED }}>{isEn ? 'No product matches that search.' : 'Ningún producto coincide con esa búsqueda.'}</p>}
-          {rows.map((p, i) => {
+          {rows.slice(0, shown).map((p, i) => {
             const g = gInfo(p.group);
             const isOpen = open === p.id;
             return (
@@ -258,6 +259,13 @@ export default function ProductosMayoristasPage() {
               </div>
             );
           })}
+          {rows.length > shown && (
+            <div className="px-7 py-4 flex flex-wrap items-center gap-3">
+              <span className="text-sm" style={{ color: MUTED }}>{isEn ? `Showing ${shown} of ${rows.length} products.` : `Se muestran ${shown} de ${rows.length} productos.`}</span>
+              <button onClick={() => setShown(shown + 24)} className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: '1px solid #E4DED5' }}>{isEn ? 'See more' : 'Ver más'}</button>
+              <button onClick={() => setShown(rows.length)} className="text-sm font-semibold underline underline-offset-4">{isEn ? 'See all' : 'Ver todos'}</button>
+            </div>
+          )}
         </div>
         <p className="text-xs mt-3" style={{ color: MUTED }}>
           {isEn

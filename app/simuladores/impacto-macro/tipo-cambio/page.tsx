@@ -20,6 +20,8 @@ const BASE = '/simuladores/impacto-macro';
 const CHART_DATA = Array.from({ length: 41 }, (_, i) => ({
   fx: i,
   cpi: BETA_FX * (i / 10),
+  lo: CI_FX_LO * (i / 10),       // the 90% range grows with the size of the depreciation
+  hi: CI_FX_HI * (i / 10),
 }));
 
 export default function TipoDeCambio() {
@@ -76,8 +78,8 @@ export default function TipoDeCambio() {
           style={{ background: '#d97706' }}
         >
           {isEn
-            ? 'Level 2 — Significant · LP OLS h=1 HAC · β=+0.237'
-            : 'Nivel 2 — Significativo · LP MCO h=1 HAC · β=+0.237'}
+            ? 'Historical association: a dearer dollar has gone with higher prices'
+            : 'Asociación histórica: un dólar más caro ha venido con precios más altos'}
         </div>
       </section>
 
@@ -96,8 +98,8 @@ export default function TipoDeCambio() {
               </h2>
               <p className="text-xs text-stone-400 mt-1">
                 {isEn
-                  ? 'SOL/USD from current level · reference: S/3.72 (Mar. 2026)'
-                  : 'SOL/USD desde nivel actual · referencia: S/3.72 (mar. 2026)'}
+                  ? 'Soles per dollar, from today\u2019s level. Dashed lines: the range in which the effect has fallen 9 times in 10.'
+                  : 'Soles por dólar, desde el nivel de hoy. Líneas punteadas: el rango en que ha caído el efecto 9 de cada 10 veces.'}
               </p>
             </div>
             <input
@@ -125,7 +127,7 @@ export default function TipoDeCambio() {
             style={{ background: '#fffbeb', border: `1px solid #fcd34d` }}
           >
             <div className="text-xs font-bold text-amber-800 mb-1 uppercase tracking-wide">
-              {isEn ? 'Level 2 — Significant' : 'Nivel 2 — Significativo'}
+              {isEn ? 'Historical association' : 'Asociación histórica'}
             </div>
             <p className="text-xs text-amber-700">
               {isEn
@@ -215,6 +217,8 @@ export default function TipoDeCambio() {
                 formatter={(v: any) => [`${Number(v).toFixed(3)}pp`, isEn ? 'CPI impact' : 'Impacto IPC']}
                 labelFormatter={v => `${isEn ? 'Depreciation' : 'Depreciación'}: ${v}%`}
               />
+              <Line type="monotone" dataKey="hi" stroke={AMBER} strokeWidth={1.2} strokeDasharray="5 4" dot={false} />
+              <Line type="monotone" dataKey="lo" stroke={AMBER} strokeWidth={1.2} strokeDasharray="5 4" dot={false} />
               <Line type="monotone" dataKey="cpi" stroke={AMBER} strokeWidth={2} dot={false} />
               <ReferenceLine x={fx} stroke={TERRACOTTA} strokeDasharray="4 4"
                 label={{ value: `${fx}%`, fontSize: 10, fill: TERRACOTTA }} />

@@ -130,7 +130,7 @@ export default function CrecimientoPobreza() {
             style={{ background: '#f0fdf4', border: `1px solid #86efac` }}
           >
             <div className="text-xs font-bold text-green-800 mb-1 uppercase tracking-wide">
-              {isEn ? 'Level 1 — High Confidence' : 'Nivel 1 — Alta Confianza'}
+              {isEn ? 'A pattern of 18 years' : 'Patrón de 18 años'}
             </div>
             <p className="text-xs text-green-700">
               β=−0.656, R²=0.669, N=18, p&lt;0.0001.
