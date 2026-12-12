@@ -7,7 +7,7 @@ import PageSkeleton from '../../../../components/PageSkeleton';
 
 type Group = 'tuberculos' | 'hortalizas' | 'frutas' | 'condimentos' | 'cereales' | 'aves';
 interface Product {
-  id: string; name: string; market: string; group: Group; cnpa: string | null; unit: string; in_index: boolean;
+  id: string; name: string; name_en?: string; market: string; group: Group; cnpa: string | null; unit: string; in_index: boolean;
   price: number; price_date: string; change_7d: number | null; change_30d: number | null; change_1y: number | null;
   min: number; max: number; n_quotes: number; start: number; prices: (number | null)[];
 }
@@ -130,7 +130,7 @@ export default function ProductosMayoristasPage() {
   const rows = useMemo(() => {
     if (!data) return [];
     const q = plain(query.trim());
-    const list = data.products.filter(p => (group === 'all' || p.group === group) && (!q || plain(p.name).includes(q)));
+    const list = data.products.filter(p => (group === 'all' || p.group === group) && (!q || plain(p.name).includes(q) || plain(p.name_en ?? '').includes(q)));
     const dir = desc ? -1 : 1;
     return list.sort((a, b) => {
       if (sort === 'name') return dir * a.name.localeCompare(b.name, 'es');
@@ -232,7 +232,7 @@ export default function ProductosMayoristasPage() {
                   <span className="flex items-center gap-2 min-w-0">
                     <span className="inline-block w-2 h-2 rounded-full flex-shrink-0" style={{ background: g.color }} />
                     <span className="min-w-0">
-                      <span className="block font-semibold truncate">{p.name}</span>
+                      <span className="block font-semibold truncate">{isEn ? (p.name_en ?? p.name) : p.name}</span>
                       <span className="block text-xs truncate" style={{ color: MUTED }}>
                         {isEn ? MARKET[p.market]?.en : MARKET[p.market]?.es}{stale(p) ? ` · ${isEn ? 'last quote' : 'última cotización'} ${day(p.price_date)}` : ''}
                       </span>

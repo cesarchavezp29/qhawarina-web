@@ -93,7 +93,7 @@ export default async function HomePage() {
                   <p className="text-[15px] font-bold pb-1.5" style={{ color: col.color, borderBottom: `2px solid ${col.color}` }}>{col.title}</p>
                   {col.rows.map((p: any) => (
                     <div key={p.name} className="flex items-baseline justify-between gap-2 py-2" style={{ borderBottom: `1px solid ${RULE}`, fontSize: '1.0625rem' }}>
-                      <span className="truncate">{p.name}</span>
+                      <span className="truncate">{en ? (p.name_en ?? p.name) : p.name}</span>
                       <span className="tabular-nums whitespace-nowrap">
                         <span style={{ color: SOFT }}>S/ {money(p.price)}</span>{' '}<b style={{ color: col.color }}>{pct0(p.change_7d)}</b>
                       </span>

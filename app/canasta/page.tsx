@@ -9,7 +9,7 @@ import { useLocale } from 'next-intl';
 import { LiveChart } from '../components/home/HomeLive';
 import { num } from '../lib/fmt';
 
-interface Product { id: string; name: string; group: string; price: number; price_date: string; start: number; prices: (number | null)[] }
+interface Product { id: string; name: string; name_en?: string; group: string; price: number; price_date: string; start: number; prices: (number | null)[] }
 interface Data { metadata: { last_date: string }; dates: string[]; products: Product[] }
 
 const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E', TEAL = '#1F776C', RULE = '#E4DFD6', PAPER = '#FAF8F4';
@@ -19,10 +19,10 @@ const KEY = 'qhawarina-canasta-v1';
 const DEFAULT: [string, number][] = [['Papa canchan', 2], ['Pollo eviscerado', 2], ['Huevo', 1], ['Cebolla cabeza roja', 1], ['Tomate', 1], ['Limón sutil cajon', 0.5], ['Zanahoria', 1], ['Plátano seda (selva)', 1]];
 const GROUPS: [string, string, string][] = [['', 'Todos', 'All'], ['tuberculos', 'Papas y tubérculos', 'Potatoes and tubers'], ['hortalizas', 'Verduras', 'Vegetables'], ['frutas', 'Frutas', 'Fruit'], ['aves', 'Pollo y huevo', 'Chicken and eggs'], ['cereales', 'Granos', 'Grains'], ['condimentos', 'Condimentos', 'Seasoning']];
 const PERIODS: [number, string, string][] = [[7, 'Hace una semana', 'A week ago'], [30, 'Hace un mes', 'A month ago'], [365, 'Hace un año', 'A year ago']];
-const short = (n: string) => { const b = n.split('/')[0].trim(); return b.charAt(0).toUpperCase() + b.slice(1); };
 
 export default function CanastaPage() {
   const en = useLocale() === 'en';
+  const short = (p: Product) => { if (en && p.name_en) return p.name_en; const b = p.name.split('/')[0].trim(); return b.charAt(0).toUpperCase() + b.slice(1); };
   const soles = (v: number) => `S/ ${num(en, v, 2)}`;
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
@@ -89,8 +89,8 @@ export default function CanastaPage() {
   const needle = q.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const list = data.products
     .filter(p => p.price_date === data.metadata.last_date || (qty[p.id] ?? 0) > 0)
-    .filter(p => (!group || p.group === group) && (!needle || p.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(needle)))
-    .sort((a, b) => ((qty[b.id] ?? 0) > 0 ? 1 : 0) - ((qty[a.id] ?? 0) > 0 ? 1 : 0) || a.name.localeCompare(b.name, 'es'));
+    .filter(p => (!group || p.group === group) && (!needle || `${p.name} ${p.name_en ?? ''}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(needle)))
+    .sort((a, b) => ((qty[b.id] ?? 0) > 0 ? 1 : 0) - ((qty[a.id] ?? 0) > 0 ? 1 : 0) || short(a).localeCompare(short(b), en ? 'en' : 'es'));
   const bump = (id: string, d: number) => setQty(c => { const v = Math.max(0, Math.round(((c[id] ?? 0) + d) * 2) / 2); const n = { ...c }; if (v > 0) n[id] = v; else delete n[id]; return n; });
   const chip = (on: boolean) => ({ background: on ? INK : 'white', color: on ? 'white' : INK, border: `1px solid ${on ? INK : RULE}` });
   const up = (change ?? 0) > 0;
@@ -140,7 +140,7 @@ export default function CanastaPage() {
                     <p className="text-[15px] font-semibold mb-2">{en ? 'What explains the change, in soles' : 'Qué explica el cambio, en soles'}</p>
                     {parts.slice(0, 8).map(({ p, diff }) => (
                       <div key={p.id} className="grid grid-cols-[minmax(0,150px),1fr,70px] items-center gap-2 py-1 text-[15px]">
-                        <span className="truncate">{short(p.name)}</span>
+                        <span className="truncate">{short(p)}</span>
                         <span className="relative h-4">
                           <span className="absolute top-0 bottom-0 w-px" style={{ left: '50%', background: INK, opacity: 0.4 }} />
                           <span className="absolute top-0.5 bottom-0.5 rounded-sm" style={{ background: diff >= 0 ? TERRA : TEAL, left: diff >= 0 ? '50%' : `${50 - (Math.abs(diff) / maxDiff) * 50}%`, width: `${(Math.abs(diff) / maxDiff) * 50}%`, transition: 'all .4s ease' }} />
@@ -181,14 +181,14 @@ export default function CanastaPage() {
                 return (
                   <div key={p.id} className="flex items-center justify-between gap-3 py-2.5" style={{ borderBottom: `1px solid ${RULE}`, background: n > 0 ? '#FFF6EE' : 'transparent' }}>
                     <div className="min-w-0 pl-2">
-                      <p className="text-[16px] truncate" style={{ fontWeight: n > 0 ? 700 : 400 }}>{short(p.name)}</p>
+                      <p className="text-[16px] truncate" style={{ fontWeight: n > 0 ? 700 : 400 }}>{short(p)}</p>
                       <p className="text-[13px]" style={{ color: SOFT }}>{soles(p.price)} {en ? 'a kilo' : 'el kilo'}</p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0 pr-1">
-                      <button onClick={() => bump(p.id, -0.5)} disabled={n === 0} aria-label={en ? `Less ${short(p.name)}` : `Menos ${short(p.name)}`}
+                      <button onClick={() => bump(p.id, -0.5)} disabled={n === 0} aria-label={en ? `Less ${short(p)}` : `Menos ${short(p)}`}
                         className="w-9 h-9 rounded-full text-xl leading-none" style={{ border: `1px solid ${RULE}`, background: 'white', opacity: n === 0 ? 0.35 : 1 }}>−</button>
                       <span className="w-14 text-center tabular-nums text-[15px]" style={{ fontWeight: n > 0 ? 700 : 400 }}>{num(en, n, n % 1 ? 1 : 0)} kg</span>
-                      <button onClick={() => bump(p.id, 0.5)} aria-label={en ? `More ${short(p.name)}` : `Más ${short(p.name)}`}
+                      <button onClick={() => bump(p.id, 0.5)} aria-label={en ? `More ${short(p)}` : `Más ${short(p)}`}
                         className="w-9 h-9 rounded-full text-xl leading-none" style={{ background: TERRA, color: 'white' }}>+</button>
                     </div>
                   </div>
