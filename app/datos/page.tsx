@@ -39,201 +39,165 @@ interface FileMeta {
 
 const DATA_SECTIONS: DataSection[] = [
   {
-    id: "nowcasts",
-    title: "Nowcasts",
-    icon: "📡",
-    badgeStyle: { background: '#ccfbf1', color: '#0f5e56' },
-    description: "Predicciones en tiempo real de los modelos Qhawarina. Actualizados diariamente.",
-    files: [
+    "id": "economia",
+    "title": "Economía",
+    "icon": "📈",
+    "badgeStyle": {
+      "background": "#F3EEE6",
+      "color": "#2D3142"
+    },
+    "description": "Crecimiento, empleo y mercados financieros. Se actualizan cada noche.",
+    "files": [
       {
-        name: "Nowcast PBI",
-        description: "Predicción trimestral del crecimiento del PBI. Incluye valores oficiales históricos, predicciones y métricas del modelo DFM.",
-        file: "gdp_nowcast.json",
-        format: "JSON",
-        csvFile: "pbi_nowcast.csv",
-        rows: "88 trimestres",
+        "name": "Crecimiento de la economía (PBI)",
+        "description": "Crecimiento trimestral oficial del INEI y la estimación de Qhawarina para el trimestre en curso, con el registro de aciertos.",
+        "file": "gdp_nowcast.json",
+        "format": "JSON",
+        "rows": "Trimestral"
       },
       {
-        name: "Nowcast Inflación",
-        description: "Predicción mensual de inflación (var% mensual y 12 meses). Serie histórica desde 2010.",
-        file: "inflation_nowcast.json",
-        format: "JSON",
+        "name": "Empleo en Lima",
+        "description": "Desempleo, empleo adecuado, subempleo e ingreso en Lima Metropolitana. INEI, vía Banco Central.",
+        "file": "lima_employment.json",
+        "format": "JSON",
+        "rows": "Mensual"
       },
       {
-        name: "Nowcast Pobreza Nacional",
-        description: "Predicción anual de pobreza monetaria a nivel nacional. Incluye intervalos de confianza.",
-        file: "poverty_nowcast.json",
-        format: "JSON",
-        csvFile: "pobreza_nacional.csv",
-        rows: "21 años",
+        "name": "Dólar, Banco Central, tasas y bolsa",
+        "description": "Tipo de cambio, compras y ventas de dólares del Banco Central, tasa de referencia, bonos del Estado y Bolsa de Lima.",
+        "file": "fx_interventions.json",
+        "format": "JSON",
+        "rows": "Diario y mensual desde 2020"
       },
       {
-        name: "Pobreza Departamental",
-        description: "Proyección de pobreza por departamento para 2025. 25 departamentos con cambio en pp vs 2024.",
-        file: "poverty_nowcast.json",
-        format: "JSON",
-        csvFile: "pobreza_departamental.csv",
-        rows: "25 departamentos",
-      },
-      {
-        name: "Índice de Riesgo Político (IRP) — Serie Diaria",
-        description: "IRP diario y suavizado 7 días para Perú. Incluye ambos índices IRP e IRE (dual index AI-GPR). Media = 100.",
-        file: "political_index_daily.json",
-        format: "JSON",
-        csvFile: "riesgo_politico.csv",
-        rows: "438 días",
-      },
-      {
-        name: "Índice de Riesgo Económico (IRE) — Serie Diaria",
-        description: "IRE diario y suavizado 7 días. Extraído de political_index_daily.json (economic_7d / economic_raw). Media = 100.",
-        file: "political_index_daily.json",
-        format: "JSON",
-        csvFile: "riesgo_economico.csv",
-        rows: "438 días",
-      },
-      {
-        name: "Picos Mensuales IRP / IRE",
-        description: "Tabla de picos mensuales del IRP e IRE desde ene-2025. Incluye fecha del pico, valor 7d, evento principal y 3 artículos top por dimensión.",
-        file: "risk_index_monthly_peaks.json",
-        format: "JSON",
-        csvFile: "indices_riesgo_mensual.csv",
-        rows: "15 meses",
-      },
-      {
-        name: "Mercado Cambiario / Intervenciones BCRP",
-        description: "Tipo de cambio PEN/USD, intervenciones spot y swaps del BCRP, tasa de referencia, bonos soberanos y BVL. Desde 2020, frecuencia diaria y mensual.",
-        file: "fx_interventions.json",
-        format: "JSON",
-        csvFile: "tipo_cambio.csv",
-        rows: "~500 días",
-      },
-    ],
+        "name": "Panel nacional mensual",
+        "description": "Todas las series nacionales que usa Qhawarina, en un solo archivo.",
+        "file": "panel_national_monthly.csv",
+        "format": "CSV",
+        "rows": "Mensual"
+      }
+    ]
   },
   {
-    id: "sectoral",
-    title: "Desagregaciones",
-    icon: "🏭",
-    badgeStyle: { background: '#fef3c7', color: '#92400e' },
-    description: "PBI por sector económico e inflación por categoría analítica.",
-    files: [
+    "id": "precios",
+    "title": "Precios e inflación",
+    "icon": "🛒",
+    "badgeStyle": {
+      "background": "#F6E7DD",
+      "color": "#8A3520"
+    },
+    "description": "Precios recogidos todos los días y la inflación oficial.",
+    "files": [
       {
-        name: "PBI por Sector",
-        description: "Crecimiento trimestral del PBI desagregado en 8 sectores: Agropecuario, Pesca, Minería, Manufactura, Electricidad, Construcción, Comercio y Servicios.",
-        file: "gdp_sectoral.json",
-        format: "JSON",
-        rows: "87 trimestres",
+        "name": "Inflación",
+        "description": "Inflación mensual oficial del INEI y la estimación de Qhawarina para el mes en curso.",
+        "file": "inflation_nowcast.json",
+        "format": "JSON",
+        "rows": "Mensual"
       },
       {
-        name: "Inflación por Categoría",
-        description: "IPC de Lima Metropolitana desagregado en 7 categorías: Alimentos, Sin Alimentos, Core, Subyacente, Transables, No Transables. Desde 2010.",
-        file: "inflation_categories.json",
-        format: "JSON",
-        rows: "192 meses",
+        "name": "Inflación día a día",
+        "description": "Cómo cambia la estimación de inflación del mes cada día, rubro por rubro.",
+        "file": "cpi_daily_tracker.json",
+        "format": "JSON",
+        "rows": "Diario"
       },
       {
-        name: "PBI Regional",
-        description: "Proxy de actividad económica por departamento usando Nighttime Lights (NTL) satelital.",
-        file: "gdp_regional_nowcast.json",
-        format: "JSON",
-        rows: "25 departamentos",
+        "name": "Precios en supermercados",
+        "description": "Índice diario de precios de Plaza Vea, Metro y Wong, total y por rubro.",
+        "file": "daily_price_index.json",
+        "format": "JSON",
+        "rows": "Diario"
       },
       {
-        name: "Pobreza Trimestral",
-        description: "Serie trimestral de tasa de pobreza departamental. Interpolación del modelo GBR.",
-        file: "poverty_quarterly.json",
-        format: "JSON",
+        "name": "Precios en supermercados, por mes",
+        "description": "El mismo índice, en promedios mensuales.",
+        "file": "supermarket_monthly_prices.csv",
+        "format": "CSV",
+        "rows": "Mensual"
       },
       {
-        name: "Pobreza Mensual",
-        description: "Serie mensual de pobreza por departamento. Incluye predicciones Qhawarina.",
-        file: "poverty_monthly.json",
-        format: "JSON",
-      },
-    ],
+        "name": "Precios mayoristas, producto por producto",
+        "description": "Precio por kilo de cada alimento en los mercados mayoristas de Lima. MIDAGRI.",
+        "file": "midagri_products.json",
+        "format": "JSON",
+        "rows": "Diario desde 2024"
+      }
+    ]
   },
   {
-    id: "panels",
-    title: "Paneles de Datos",
-    icon: "📊",
-    badgeStyle: { background: SURFACE, color: INK3 },
-    description: "Paneles completos de indicadores económicos en formato largo. Para análisis propios.",
-    files: [
+    "id": "sociedad",
+    "title": "Sociedad",
+    "icon": "🏘️",
+    "badgeStyle": {
+      "background": "#E3F0EE",
+      "color": "#1F776C"
+    },
+    "description": "Pobreza, ingresos y condiciones de vida, calculados con las encuestas del INEI.",
+    "files": [
       {
-        name: "Panel Nacional Mensual",
-        description: "58 series económicas nacionales en formato largo. Incluye valor bruto, desestacionalizado, log, dlog y variaciones interanuales. Fuente: BCRP, INEI, MIDAGRI, Supermercados.",
-        file: "panel_national_monthly.csv",
-        format: "CSV",
-        rows: "~25,000 obs",
+        "name": "Pobreza por trimestre",
+        "description": "Pobreza medida en la ENAHO por trimestre desde 2004 y la estimación de Qhawarina para el año en curso.",
+        "file": "poverty_quarterly.json",
+        "format": "JSON",
+        "rows": "Trimestral"
       },
       {
-        name: "Panel Departamental Mensual",
-        description: "233 series a nivel departamental (25 depts × ~10 categorías). Incluye NTL, BCRP series regionales, crédito, empleo y más.",
-        file: "panel_departmental_monthly.csv",
-        format: "CSV",
-        rows: "~250,000 obs",
+        "name": "Pobreza por departamento y año",
+        "description": "Pobreza medida en la ENAHO en cada departamento, de 2004 al último año, con su margen de error.",
+        "file": "poverty_departments.json",
+        "format": "JSON",
+        "rows": "Anual"
       },
       {
-        name: "Pobreza Distrital",
-        description: "Proxy de pobreza a nivel distrital usando Nighttime Lights. Desagregación sub-departamental.",
-        file: "poverty_districts_full.csv",
-        format: "CSV",
-        rows: "~1,800 distritos",
+        "name": "Pobreza por distrito",
+        "description": "Estimación de Qhawarina para los 1.891 distritos.",
+        "file": "poverty_districts.csv",
+        "format": "CSV",
+        "rows": "1.891 distritos"
       },
-    ],
+      {
+        "name": "Ingresos, desigualdad y gasto de los hogares",
+        "description": "Ingreso por percentil, desigualdad, entradas y salidas de la pobreza y en qué gastan los hogares.",
+        "file": "peru_households.json",
+        "format": "JSON",
+        "rows": "Anual"
+      },
+      {
+        "name": "Perfil de cada departamento",
+        "description": "Dieciséis indicadores de ingreso, empleo, educación, servicios y salud por departamento.",
+        "file": "peru_departments.json",
+        "format": "JSON",
+        "rows": "25 departamentos"
+      }
+    ]
   },
   {
-    id: "backtests",
-    title: "Backtests",
-    icon: "🔬",
-    badgeStyle: { background: '#ffedd5', color: '#9a3412' },
-    description: "Resultados de evaluación fuera de muestra de los modelos. Transparencia metodológica.",
-    files: [
+    "id": "clima",
+    "title": "Clima y salud",
+    "icon": "🌊",
+    "badgeStyle": {
+      "background": "#E6EEF5",
+      "color": "#2D3142"
+    },
+    "description": "Temperatura del mar y dengue.",
+    "files": [
       {
-        name: "Backtest PBI",
-        description: "Predicciones históricas del DFM de PBI vs valores oficiales. Incluye RMSE, errores por trimestre y comparación con benchmarks AR1 y Random Walk.",
-        file: "backtest_gdp.csv",
-        format: "CSV",
-        rows: "~80 trimestres",
+        "name": "Temperatura del mar frente al Perú",
+        "description": "Cuánto más caliente o fría está el agua frente a lo normal, día por día. NOAA.",
+        "file": "sst_anomaly_map.json",
+        "format": "JSON",
+        "rows": "Diario"
       },
       {
-        name: "Backtest Inflación",
-        description: "Predicciones históricas del DFM de inflación. Evaluación mensual fuera de muestra desde 2015.",
-        file: "backtest_inflation.csv",
-        format: "CSV",
-        rows: "~120 meses",
-      },
-      {
-        name: "Backtest Pobreza",
-        description: "Predicciones históricas del modelo GBR de pobreza departamental. Comparación con AR1.",
-        file: "backtest_poverty.csv",
-        format: "CSV",
-        rows: "~480 dept-año",
-      },
-    ],
-  },
-  {
-    id: "prices",
-    title: "Precios",
-    icon: "🛒",
-    badgeStyle: { background: '#fee2e2', color: '#991b1b' },
-    description: "Datos de precios de supermercados (BPP — Billion Prices Project para Perú).",
-    files: [
-      {
-        name: "Índice Diario de Precios (BPP)",
-        description: "Índice Jevons chain-linked diario de Plaza Vea, Metro y Wong. 42,000+ productos. Metodología Cavallo & Rigobon (MIT). Base = 100 desde 10-Feb-2026.",
-        file: "daily_price_index.json",
-        format: "JSON",
-        csvFile: "precios_diarios.csv",
-        rows: "Diario",
-      },
-      {
-        name: "Precios Supermercados Mensual",
-        description: "Agregado mensual del índice de precios de supermercados. Crece cada mes con nuevos datos scrapeados.",
-        file: "supermarket_monthly_prices.csv",
-        format: "CSV",
-      },
-    ],
-  },
+        "name": "Dengue por departamento",
+        "description": "Casos de dengue por departamento en las últimas semanas. Ministerio de Salud.",
+        "file": "dengue_map.json",
+        "format": "JSON",
+        "rows": "Semanal"
+      }
+    ]
+  }
 ];
 
 function fmtBytes(bytes: number): string {
@@ -348,7 +312,7 @@ export default function DatosPage() {
               type="text"
               value={search}
               onChange={(e) => { setSearch(e.target.value); setActiveSection(null); }}
-              placeholder={isEn ? "Search dataset..." : "Buscar dataset..."}
+              placeholder={isEn ? "Search the data..." : "Buscar en los datos..."}
               className="w-full pl-9 pr-4 py-2 rounded-lg text-sm outline-none"
               style={{ border: `1px solid ${BORDER}`, background: "#fff", color: INK }}
             />
@@ -369,8 +333,7 @@ export default function DatosPage() {
           <div className="mt-6 flex flex-wrap gap-6">
             {[
               [String(totalFiles), isEn ? "files available" : "archivos disponibles"],
-              ["490+", isEn ? "economic series" : "series económicas"],
-              ["Diario", isEn ? "update frequency" : "actualización"],
+                            ["Diario", isEn ? "update frequency" : "actualización"],
               ["CC BY 4.0", isEn ? "open license" : "licencia abierta"],
             ].map(([val, label]) => (
               <div key={val} className="flex items-center gap-2">
@@ -523,8 +486,8 @@ export default function DatosPage() {
             <div className="rounded p-3 text-xs font-mono leading-relaxed" style={{ background: BG, color: INK3 }}>
               Qhawarina ({new Date().getFullYear()}).{" "}
               {isEn
-                ? "Economic Nowcasting for Peru. Data available at qhawarina.pe/datos. License CC BY 4.0."
-                : "Nowcasting Económico para Perú. Datos disponibles en qhawarina.pe/datos. Licencia CC BY 4.0."}
+                ? "Peru's economy, day by day. Data available at qhawarina.pe/datos. License CC BY 4.0."
+                : "La economía peruana, día a día. Datos disponibles en qhawarina.pe/datos. Licencia CC BY 4.0."}
             </div>
             <p className="text-xs mt-2" style={{ color: INK3 }}>
               {isEn ? "For academic use, include the download date." : "Para uso académico, incluye la fecha de descarga."}
