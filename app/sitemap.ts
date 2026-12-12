@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/estadisticas/pbi`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/estadisticas/inflacion`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/estadisticas/precios-diarios`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${baseUrl}/estadisticas/empleo`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/estadisticas/dengue`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/precios`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
     { url: `${baseUrl}/estadisticas/precios-diarios/mayoristas`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },

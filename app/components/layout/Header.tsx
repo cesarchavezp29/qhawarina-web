@@ -28,6 +28,7 @@ type Menu = { key: string; es: string; en: string; items: Item[] };
 const MENUS: Menu[] = [
   { key: "economia", es: "Economía", en: "Economy", items: [
     { href: "/estadisticas/pbi",               es: "PBI",                         en: "GDP" },
+    { href: "/estadisticas/empleo",            es: "Empleo en Lima",              en: "Employment in Lima" },
     { href: "/estadisticas/pobreza",           es: "Pobreza",                     en: "Poverty" },
     { href: "/estadisticas/pobreza/distritos", es: "Pobreza distrital",           en: "District poverty" },
     { href: "/estadisticas/intervenciones",    es: "Mercado cambiario (BCRP)",    en: "FX market (BCRP)" },

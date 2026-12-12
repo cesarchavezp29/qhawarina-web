@@ -21,6 +21,7 @@ const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct
 const MEN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dShort = (iso: string, en: boolean, year = false) => {
   const [y, m, d] = iso.split('-').map(Number);
+  if (!d) return `${(en ? MEN : MES)[m - 1]} ${y}`;            // monthly series: month and year
   const s = en ? `${MEN[m - 1]} ${d}` : `${d} ${MES[m - 1]}`;
   return year ? `${s} ${y}` : s;
 };
@@ -30,8 +31,8 @@ const FORMAT: Record<string, { dec: number; pre: string; suf: string }> = {
 const num = (v: number, dec: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
 /* ── A chart that answers the cursor ───────────────────────────────────────── */
-export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true }:
-  { points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean }) {
+export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans }:
+  { points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][] }) {
   const [span, setSpan] = useState(0);                       // 0 = everything
   const [hi, setHi] = useState<number | null>(null);
   const ref = useRef<SVGSVGElement>(null);
@@ -58,7 +59,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
   };
   const cur = hi ?? pts.length - 1;
   const tipW = 168, tipX = Math.max(L, Math.min(W - tipW - 2, x(cur) - tipW / 2));
-  const options: [number, string][] = [[30, en ? '1 month' : '1 mes'], [90, en ? '3 months' : '3 meses'], [0, en ? 'All' : 'Todo']];
+  const options: [number, string][] = spans ?? [[30, en ? '1 month' : '1 mes'], [90, en ? '3 months' : '3 meses'], [0, en ? 'All' : 'Todo']];
 
   return (
     <div>
@@ -94,7 +95,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
             <rect x={tipX} y={2} width={tipW} height={26} rx={13} fill={INK} />
             <text x={tipX + tipW / 2} y={20} fontSize="13.5" fill="white" textAnchor="middle" fontWeight="600">{dShort(pts[cur].d, en, true)} · {fmt(pts[cur].v)}</text>
           </g>
-        ) : !bars && <text x={x(cur) + 10} y={y(pts[cur].v) - 9} fontSize="15" fontWeight="700" fill={INK}>{fmt(pts[cur].v)}</text>}
+        ) : !bars && <text x={x(cur) - 4} y={y(pts[cur].v) - 13} fontSize="15" fontWeight="700" fill={INK} textAnchor="end" stroke={PAPER} strokeWidth="4" paintOrder="stroke">{fmt(pts[cur].v)}</text>}
         {[0, Math.floor(pts.length / 2), pts.length - 1].map(i => (
           <text key={i} x={x(i)} y={H - 8} fontSize="12.5" fill={SOFT} textAnchor={i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}>{dShort(pts[i].d, en, pts.length > 200)}</text>
         ))}
