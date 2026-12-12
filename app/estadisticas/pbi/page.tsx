@@ -214,7 +214,7 @@ export default function PBIPage() {
                 />
                 <Legend wrapperStyle={{ fontSize: CHART_DEFAULTS.axisFontSize, fontFamily: CHART_DEFAULTS.axisFontFamily }} />
                 <ReferenceLine y={0} stroke={CHART_DEFAULTS.axisStroke} strokeDasharray="4 2" />
-                <Bar dataKey="Nowcast" radius={[3, 3, 0, 0]}>
+                <Bar dataKey="Nowcast" fill="#C65D3E" radius={[3, 3, 0, 0]}>
                   {trackRecord.map((entry, i) => (
                     <Cell key={i} fill={entry.isForecast ? '#C65D3E55' : '#C65D3E'} />
                   ))}
