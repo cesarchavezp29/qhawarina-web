@@ -56,8 +56,6 @@ const SEARCH_INDEX: SearchItemBase[] = [
   { title_es: 'Pobreza — Distritos', subtitle_es: '~1,800 distritos con proxy NTL satelital', title_en: 'Poverty — Districts', subtitle_en: '~1,800 districts with satellite NTL proxy', href: '/estadisticas/pobreza/distritos', icon: '🏘️', keywords: ['pobreza', 'distritos', 'ubigeo', 'ntl', 'distrital', 'districts'] },
   { title_es: 'Pobreza — Metodología', subtitle_es: 'Modelo GBR con NTL para pobreza', title_en: 'Poverty — Methodology', subtitle_en: 'GBR model with NTL for poverty', href: '/estadisticas/pobreza/metodologia', icon: '📖', keywords: ['pobreza', 'metodologia', 'gbr', 'poverty', 'methodology'] },
   // Riesgo político / Political risk
-  { title_es: 'Riesgo Político', subtitle_es: 'Índice diario de riesgo político para Perú', title_en: 'Political Risk', subtitle_en: 'Daily political risk index for Peru', href: '/estadisticas/riesgo-politico', icon: '⚡', keywords: ['riesgo', 'politico', 'indice', 'gpt', 'rss', 'diario', 'political', 'risk'] },
-  { title_es: 'Riesgo Político — Metodología', subtitle_es: 'Clasificación GPT-4o de feeds RSS', title_en: 'Political Risk — Methodology', subtitle_en: 'GPT-4o classification of RSS feeds', href: '/estadisticas/riesgo-politico/metodologia', icon: '📖', keywords: ['riesgo', 'politico', 'metodologia', 'gpt', 'nlp', 'political', 'methodology'] },
   // Mercado cambiario / FX
   { title_es: 'Mercado Cambiario', subtitle_es: 'TC PEN/USD, intervenciones BCRP, bonos soberanos', title_en: 'FX Market', subtitle_en: 'PEN/USD rate, BCRP interventions, sovereign bonds', href: '/estadisticas/intervenciones', icon: '💱', keywords: ['tipo de cambio', 'tc', 'bcrp', 'intervencion', 'sol', 'usd', 'fx', 'exchange rate'] },
   // Precios diarios / Daily prices

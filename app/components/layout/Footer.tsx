@@ -11,13 +11,15 @@ export default function Footer() {
   const investigacionLinks = isEn ? [
     ["/estadisticas/inflacion/tiempo-real", "Inflation in real time"],
     ["/estadisticas/pbi",               "Estimated GDP"],
-    ["/estadisticas/pobreza",           "Poverty"],
+    ["/estadisticas/empleo",            "Employment in Lima"],
+    ["/estadisticas/hogares",           "Income, poverty and spending"],
     ["/estadisticas/intervenciones",    "FX market"],
     ["/estadisticas/calendario",        "Economic calendar"],
   ] : [
     ["/estadisticas/inflacion/tiempo-real", "Inflación en tiempo real"],
     ["/estadisticas/pbi",               "PBI estimado"],
-    ["/estadisticas/pobreza",           "Pobreza"],
+    ["/estadisticas/empleo",            "Empleo en Lima"],
+    ["/estadisticas/hogares",           "Ingresos, pobreza y gasto"],
     ["/estadisticas/intervenciones",    "Mercado cambiario"],
     ["/estadisticas/calendario",        "Calendario económico"],
   ];
@@ -27,13 +29,13 @@ export default function Footer() {
     ["/estadisticas/precios-diarios/mayoristas/productos",   "Wholesale prices"],
     ["/estadisticas/el-nino",                                "Sea temperature"],
     ["/estadisticas/dengue",                                 "Dengue"],
-    ["/observatorio/luces-nocturnas",                        "Night lights from satellites"],
+    ["/estadisticas/departamentos",                          "Explore your department"],
   ] : [
     ["/precios",                                             "Precios en supermercados"],
     ["/estadisticas/precios-diarios/mayoristas/productos",   "Precios mayoristas"],
     ["/estadisticas/el-nino",                                "Temperatura del mar"],
     ["/estadisticas/dengue",                                 "Dengue"],
-    ["/observatorio/luces-nocturnas",                        "Luces nocturnas vistas desde satélites"],
+    ["/estadisticas/departamentos",                          "Explora tu departamento"],
   ];
 
   const datosLinks = isEn ? [
@@ -96,7 +98,7 @@ export default function Footer() {
           {/* Col 2: Investigación */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#FAF8F4" }}>
-              {isEn ? "Research" : "Investigación"}
+              {isEn ? "Economy" : "Economía"}
             </h3>
             <ul className="space-y-2">
               {investigacionLinks.map(([href, label]) => (
@@ -112,7 +114,7 @@ export default function Footer() {
           {/* Col 3: Publicaciones */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#FAF8F4" }}>
-              {isEn ? "Publications" : "Publicaciones"}
+              {isEn ? "Prices and observatory" : "Precios y observatorio"}
             </h3>
             <ul className="space-y-2">
               {publicacionesLinks.map(([href, label]) => (
@@ -144,7 +146,7 @@ export default function Footer() {
           {/* Col 5: Institucional */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#FAF8F4" }}>
-              {isEn ? "About" : "Institucional"}
+              {isEn ? "About" : "Qhawarina"}
             </h3>
             <ul className="space-y-2">
               {institucionalLinks.map(([href, label]) => (

@@ -29,6 +29,7 @@ const MENUS: Menu[] = [
   { key: "economia", es: "Economía", en: "Economy", items: [
     { href: "/estadisticas/pbi",               es: "PBI",                         en: "GDP" },
     { href: "/estadisticas/empleo",            es: "Empleo en Lima",              en: "Employment in Lima" },
+    { href: "/estadisticas/hogares",           es: "Ingresos, pobreza y gasto",   en: "Income, poverty and spending" },
     { href: "/estadisticas/pobreza",           es: "Pobreza",                     en: "Poverty" },
     { href: "/estadisticas/pobreza/distritos", es: "Pobreza distrital",           en: "District poverty" },
     { href: "/estadisticas/intervenciones",    es: "Mercado cambiario (BCRP)",    en: "FX market (BCRP)" },
@@ -43,6 +44,7 @@ const MENUS: Menu[] = [
     { href: "/estadisticas/precios-diarios/mayoristas/productos", es: "Mayoristas, producto por producto", en: "Wholesale, product by product" },
   ] },
   { key: "observatorio", es: "Observatorio", en: "Observatory", items: [
+    { href: "/estadisticas/departamentos",    es: "Explora tu departamento",       en: "Explore your department" },
     { href: "/estadisticas/el-nino",          es: "El Niño y temperatura del mar", en: "El Niño and sea temperature" },
     { href: "/estadisticas/dengue",           es: "Dengue por departamento",       en: "Dengue by department" },
     { href: "/observatorio/luces-nocturnas",  es: "Luces nocturnas",               en: "Nighttime lights" },
