@@ -56,7 +56,8 @@ export default function InflacionPage() {
   const nowcastKey = isEn ? 'Nowcast' : 'Nowcast';
   const officialKey = isEn ? 'INEI Official' : 'INEI Oficial';
 
-  const recentMonths = (data.recent_months ?? []).slice(-12).map(m => ({
+  // Only the months estimated by the model published today: the earlier model's figures are not mixed in.
+  const recentMonths = (data.recent_months ?? []).filter((m: any) => m.model && m.model !== 'earlier').slice(-12).map(m => ({
     month: m.month.slice(0, 7),
     [nowcastKey]: m.nowcast,
     [officialKey]: m.official,
@@ -125,14 +126,14 @@ export default function InflacionPage() {
                 />
                 <Legend wrapperStyle={{ fontSize: CHART_DEFAULTS.axisFontSize, fontFamily: CHART_DEFAULTS.axisFontFamily }} />
                 <ReferenceLine y={0} stroke={CHART_DEFAULTS.axisStroke} strokeDasharray="4 2" />
-                <Bar dataKey={nowcastKey} fill="#2A9D8F" radius={[3, 3, 0, 0]} />
-                <Bar dataKey={officialKey} fill="#2D3142" radius={[3, 3, 0, 0]} fillOpacity={0.6} />
+                <Bar dataKey={officialKey} fill="#2D3142" radius={[3, 3, 0, 0]} />
+                <Bar dataKey={nowcastKey} fill="#C65D3E" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
             <p className="text-xs mt-3" style={{ color: CHART_DEFAULTS.axisStroke }}>
               {isEn
-                ? 'Nowcast vs INEI official monthly CPI. Source: INEI / Qhawarina.'
-                : 'Nowcast vs IPC mensual oficial INEI. Fuente: INEI / Qhawarina.'}
+                ? 'Qhawarina estimate on the last day of each month against the official monthly CPI. Months before the current one were rebuilt with today\u2019s model and the data available on each date. Source: INEI and Qhawarina.'
+                : 'Estimación de Qhawarina al último día de cada mes frente al IPC mensual oficial. Los meses anteriores al actual se reconstruyeron con el modelo de hoy y los datos disponibles en cada fecha. Fuente: INEI y Qhawarina.'}
             </p>
           </div>
         )}
