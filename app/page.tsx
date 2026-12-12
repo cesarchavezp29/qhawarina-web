@@ -148,7 +148,7 @@ export default async function HomePage() {
             <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Climate' : 'Clima'}</p>
             <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{t(sea.headline)}</h2>
             <p className="mb-1"><span style={{ fontFamily: SERIF, fontSize: '3.25rem', lineHeight: 1, color: TERRA }}>{sea.big}</span></p>
-            <p className="max-w-md mb-4" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{en ? 'above normal in the Niño 1+2 region. The film shows the last twelve months, week by week.' : 'por encima de lo normal en la región Niño 1+2. La película muestra los últimos doce meses, semana a semana.'}</p>
+            <p className="max-w-md mb-4" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{en ? `${sea.big.startsWith('−') ? 'below' : 'above'} normal in the Niño 1+2 region. The film shows the last twelve months, week by week.` : `${sea.big.startsWith('−') ? 'por debajo' : 'por encima'} de lo normal en la región Niño 1+2. La película muestra los últimos doce meses, semana a semana.`}</p>
             <SeaLoop en={en} />
             <p className="text-[13px] mt-2 mb-3" style={{ color: SOFT }}>{t(sea.note)}</p>
             <Link href={sea.href} className="text-[15px] font-semibold underline underline-offset-4" style={{ color: TERRA }}>{t(sea.link)} →</Link>

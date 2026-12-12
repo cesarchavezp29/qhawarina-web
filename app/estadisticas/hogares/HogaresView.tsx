@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { LiveChart, CountUp } from '../../components/home/HomeLive';
+import { LiveChart } from '../../components/home/HomeLive';
 
 interface Data {
   metadata: { last_year: number };
@@ -37,7 +37,7 @@ function Picker({ years, options, en, id }: { years: number[]; options: Opt[]; e
 /* Entries and exits: two rates with different reference populations, so two series side by side, never added up. */
 function Transitions({ rows, en }: { rows: Data['transitions']; en: boolean }) {
   const [hi, setHi] = useState(rows.length - 1);
-  const W = 640, H = 280, L = 6, R = 6, T = 14, B = 30, max = Math.max(...rows.map(r => r.exit)) * 1.1;
+  const W = 640, H = 280, L = 6, R = 6, T = 14, B = 30, max = Math.max(...rows.flatMap(r => [r.exit, r.entry])) * 1.1;
   const bw = (W - L - R) / rows.length, y = (v: number) => T + (1 - v / max) * (H - T - B);
   const r = rows[hi];
   return (
@@ -47,6 +47,9 @@ function Transitions({ rows, en }: { rows: Data['transitions']; en: boolean }) {
         <span><span className="inline-block w-3 h-3 rounded-sm mr-1.5 align-[-1px]" style={{ background: TEAL }} />{en ? 'Left poverty (% of those who were poor)' : 'Salieron de la pobreza (% de quienes eran pobres)'}</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none" role="img" aria-label={en ? 'Entries into and exits from poverty by year' : 'Entradas y salidas de la pobreza por año'} onPointerLeave={() => setHi(rows.length - 1)}>
+        {[20, 40].filter(g => g < max).map(g => (
+          <g key={g}><line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke={INK} strokeOpacity="0.09" /><text x={L + 2} y={y(g) - 4} fontSize="12" fill={SOFT}>{g}%</text></g>
+        ))}
         <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={INK} strokeOpacity="0.45" />
         {rows.map((t, i) => (
           <g key={t.to} onPointerEnter={() => setHi(i)} onPointerDown={() => setHi(i)} style={{ cursor: 'pointer' }}>
@@ -100,15 +103,15 @@ export default function HogaresView({ data, en }: { data: Data; en: boolean }) {
   const n = data.years.length - 1, year = data.years[n];
   const med = data.income.median[n], pov = data.poverty[n], first = data.years[0];
   const INCOME: Opt[] = [
-    { key: 'median', es: 'El peruano del medio', en: 'The person in the middle', values: data.income.median, dec: 0, pre: 'S/ ' },
-    { key: 'p10', es: 'El 10% con menos', en: 'The poorest 10%', values: data.income.p10, dec: 0, pre: 'S/ ' },
-    { key: 'p25', es: 'El 25% con menos', en: 'The poorest 25%', values: data.income.p25, dec: 0, pre: 'S/ ' },
-    { key: 'p75', es: 'El 25% con más', en: 'The richest 25%', values: data.income.p75, dec: 0, pre: 'S/ ' },
-    { key: 'p90', es: 'El 10% con más', en: 'The richest 10%', values: data.income.p90, dec: 0, pre: 'S/ ' },
+    { key: 'median', es: 'Ingreso mediano', en: 'Median income', values: data.income.median, dec: 0, pre: 'S/ ' },
+    { key: 'p10', es: 'Percentil 10 (9 de cada 10 ganan más)', en: 'Percentile 10 (9 in 10 earn more)', values: data.income.p10, dec: 0, pre: 'S/ ' },
+    { key: 'p25', es: 'Percentil 25', en: 'Percentile 25', values: data.income.p25, dec: 0, pre: 'S/ ' },
+    { key: 'p75', es: 'Percentil 75', en: 'Percentile 75', values: data.income.p75, dec: 0, pre: 'S/ ' },
+    { key: 'p90', es: 'Percentil 90 (9 de cada 10 ganan menos)', en: 'Percentile 90 (9 in 10 earn less)', values: data.income.p90, dec: 0, pre: 'S/ ' },
     { key: 'mean', es: 'Promedio', en: 'Average', values: data.income.mean, dec: 0, pre: 'S/ ' },
   ];
   const UNEQUAL: Opt[] = [
-    { key: 'ratio', es: 'Cuántas veces gana el 10% con más frente al 10% con menos', en: 'How many times the top 10% earns against the bottom 10%', values: data.p90_p10, dec: 1 },
+    { key: 'ratio', es: 'Brecha entre los percentiles 90 y 10', en: 'Gap between percentiles 90 and 10', values: data.p90_p10, dec: 1 },
     { key: 'gini', es: 'Gini nacional', en: 'National Gini', values: data.gini.national, dec: 3 },
     { key: 'gini_u', es: 'Gini urbano', en: 'Urban Gini', values: data.gini.urban, dec: 3 },
     { key: 'gini_r', es: 'Gini rural', en: 'Rural Gini', values: data.gini.rural, dec: 3 },
@@ -128,21 +131,21 @@ export default function HogaresView({ data, en }: { data: Data; en: boolean }) {
           {en ? `Half of Peruvians live on less than S/ ${med.toLocaleString('en-US')} a month` : `La mitad de los peruanos vive con menos de S/ ${med.toLocaleString('en-US')} al mes`}
         </h1>
         <div className="flex flex-wrap items-baseline gap-x-4 mb-2">
-          <span style={{ fontFamily: SERIF, fontSize: 'clamp(3.5rem, 10vw, 6rem)', lineHeight: 1, color: TERRA }}><CountUp text={`S/ ${med}`} /></span>
+          <span style={{ fontFamily: SERIF, fontSize: 'clamp(3.5rem, 10vw, 6rem)', lineHeight: 1, color: TERRA }}>S/ {med.toLocaleString('en-US')}</span>
           <span className="text-[17px] max-w-md" style={{ color: '#3A3D4A' }}>
-            {en ? `is the monthly income per person of the Peruvian in the middle in ${year}. In ${first} it was S/ ${data.income.median[0]}, at constant prices.` : `es el ingreso mensual por persona del peruano del medio en ${year}. En ${first} era S/ ${data.income.median[0]}, a precios constantes.`}
+            {en ? `is the monthly income per person of the Peruvian in the middle in ${year}. In ${first} it was S/ ${data.income.median[0]}, in 2025 soles.` : `es el ingreso mensual por persona del peruano del medio en ${year}. En ${first} era S/ ${data.income.median[0]}, en soles de 2025.`}
           </span>
         </div>
 
         <section className="mt-12 mb-14">
           <H2>{en ? 'How much Peruvians earn' : 'Cuánto ganan los peruanos'}</H2>
-          <Sub>{en ? 'Monthly household income per person, at constant prices. Choose which Peruvian to look at.' : 'Ingreso mensual del hogar por persona, a precios constantes. Elige a qué peruano mirar.'}</Sub>
+          <Sub>{en ? 'Monthly household income per person, in 2025 soles at Lima prices. Choose which point of the distribution to look at.' : 'Ingreso mensual del hogar por persona, en soles de 2025 a precios de Lima. Elige qué punto de la distribución mirar.'}</Sub>
           <Picker years={data.years} options={INCOME} en={en} id="inc" />
         </section>
 
         <section className="mb-14">
           <H2>{en ? 'The gap between those with most and those with least' : 'La distancia entre los que más y los que menos tienen'}</H2>
-          <Sub>{en ? `In ${first} the richest 10% earned ${data.p90_p10[0].toFixed(1)} times what the poorest 10% did. In ${year}, ${data.p90_p10[n].toFixed(1)} times.` : `En ${first} el 10% con más ingresos ganaba ${data.p90_p10[0].toFixed(1)} veces lo que el 10% con menos. En ${year}, ${data.p90_p10[n].toFixed(1)} veces.`}</Sub>
+          <Sub>{en ? `In ${first} the income at percentile 90 was ${data.p90_p10[0].toFixed(1)} times the income at percentile 10. In ${year}, ${data.p90_p10[n].toFixed(1)} times.` : `En ${first} el ingreso del percentil 90 era ${data.p90_p10[0].toFixed(1)} veces el del percentil 10. En ${year}, ${data.p90_p10[n].toFixed(1)} veces.`}</Sub>
           <Picker years={data.years} options={UNEQUAL} en={en} id="gap" />
         </section>
 

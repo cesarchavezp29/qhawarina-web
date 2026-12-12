@@ -45,18 +45,20 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
   const vals = pts.map(p => p.v);
   const vmin = Math.min(...vals), vmax = Math.max(...vals);
   const lo = bars || vmin >= 0 && vmin < vmax * 0.5 ? Math.min(0, vmin) : vmin - (vmax - vmin) * 0.12;
-  const hiV = vmax + (vmax - lo) * 0.08 || 1;
-  const x = (i: number) => L + (i / (pts.length - 1)) * (W - L - R);
+  const hiV = vmax > lo ? vmax + (vmax - lo) * 0.08 : lo + 1;            // a flat series still gets a range
+  const fromZero = lo === 0;                                              // the shaded area only means something from zero
+  const bw = (W - L - R) / pts.length;
+  const x = (i: number) => bars ? L + (i + 0.5) * bw : L + (i / (pts.length - 1)) * (W - L - R);   // bars: the centre of each bar
   const y = (v: number) => T + (1 - (v - lo) / (hiV - lo)) * (H - T - B);
   const path = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
   const area = `${path} L${x(pts.length - 1).toFixed(1)},${(H - B).toFixed(1)} L${x(0).toFixed(1)},${(H - B).toFixed(1)} Z`;
-  const bw = (W - L - R) / pts.length;
   const fmt = (v: number) => `${pre}${num(v, dec)}${suf}`;
   const grid = [0.33, 0.66].map(f => lo + (vmax - lo) * f);
   const move = (e: React.PointerEvent) => {
     const r = ref.current!.getBoundingClientRect();
     const sx = ((e.clientX - r.left) / r.width) * W;
-    setHi(Math.max(0, Math.min(pts.length - 1, Math.round(((sx - L) / (W - L - R)) * (pts.length - 1)))));
+    const i = bars ? Math.floor((sx - L) / bw) : Math.round(((sx - L) / (W - L - R)) * (pts.length - 1));
+    setHi(Math.max(0, Math.min(pts.length - 1, i)));
   };
   const cur = hi ?? pts.length - 1;
   const tipW = 168, tipX = Math.max(L, Math.min(W - tipW - 2, x(cur) - tipW / 2));
@@ -73,7 +75,8 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
         </div>
       )}
       <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto touch-pan-y select-none" style={{ cursor: 'crosshair' }}
-        onPointerMove={move} onPointerDown={move} onPointerLeave={() => setHi(null)} role="img"
+        onPointerMove={move} onPointerDown={move} onPointerLeave={() => setHi(null)} role="img" tabIndex={0}
+        onKeyDown={e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); setHi(h => Math.max(0, Math.min(pts.length - 1, (h ?? pts.length - 1) + (e.key === 'ArrowLeft' ? -1 : 1)))); } }} onBlur={() => setHi(null)}
         aria-label={en ? `Chart. Latest value ${fmt(pts[pts.length - 1].v)}` : `Gráfico. Último valor ${fmt(pts[pts.length - 1].v)}`}>
         {grid.map((g, i) => (
           <g key={i}>
@@ -85,7 +88,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
         {bars
           ? pts.map((p, i) => <rect key={i} x={L + i * bw} y={y(p.v)} width={Math.max(bw - 1, 1)} height={Math.max(H - B - y(p.v), 0)} fill={color} opacity={hi === null || hi === i ? 0.9 : 0.4} />)
           : <>
-              <motion.path key={`a${id}${span}`} d={area} fill={color} initial={{ opacity: 0 }} animate={{ opacity: 0.1 }} transition={{ duration: 0.9, delay: 0.3 }} />
+              {fromZero && <motion.path key={`a${id}${span}`} d={area} fill={color} initial={{ opacity: 0 }} animate={{ opacity: 0.1 }} transition={{ duration: 0.9, delay: 0.3 }} />}
               <motion.path key={`l${id}${span}`} d={path} fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"
                 initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: 'easeOut' }} />
             </>}
@@ -108,24 +111,17 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
 /* ── The stories of the day: the first one is today's lead, the reader can turn the page ── */
 export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
   const [i, setI] = useState(0);
-  const [auto, setAuto] = useState(true);
   const t = (s: L10n) => (en ? s.en : s.es);
-  useEffect(() => {
-    if (!auto || stories.length < 2) return;
-    const id = setTimeout(() => setI(v => (v + 1) % stories.length), 9000);
-    return () => clearTimeout(id);
-  }, [i, auto, stories.length]);
   const s = stories[i], f = FORMAT[s.topic] ?? FORMAT.cpi;
 
   return (
-    <div onPointerDown={() => setAuto(false)}>
+    <div>
       <div className="flex flex-wrap gap-x-1 gap-y-2 mb-8" role="tablist" aria-label={en ? 'Stories of the day' : 'Historias del día'}>
         {stories.map((st, k) => (
-          <button key={st.key} role="tab" aria-selected={k === i} onClick={() => { setI(k); setAuto(false); }}
+          <button key={st.key} role="tab" aria-selected={k === i} onClick={() => setI(k)}
             className="relative text-[14px] font-semibold px-4 py-2 rounded-full transition-colors overflow-hidden"
             style={{ background: k === i ? INK : 'transparent', color: k === i ? 'white' : SOFT, border: `1px solid ${k === i ? INK : RULE}` }}>
             {k === 0 && <span className="mr-1.5" style={{ color: k === i ? '#F2B8A4' : TERRA }}>●</span>}{t(st.kicker)}
-            {k === i && auto && <motion.span key={i} className="absolute left-0 bottom-0 h-[3px]" style={{ background: TERRA }} initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: 9, ease: 'linear' }} />}
           </button>
         ))}
       </div>
@@ -161,7 +157,7 @@ export function PricePicker({ basket, en }: { basket: BasketItem[]; en: boolean 
   const [id, setId] = useState(basket[0]?.id);
   const p = basket.find(b => b.id === id) ?? basket[0];
   if (!p) return null;
-  const up = p.change_30d > 0;
+  const up = p.change_30d > 0, flat = Math.abs(p.change_30d) < 0.5;
   return (
     <div>
       <div className="flex flex-wrap gap-2 mb-5" role="group" aria-label={en ? 'Products' : 'Productos'}>
@@ -178,8 +174,8 @@ export function PricePicker({ basket, en }: { basket: BasketItem[]; en: boolean 
             style={{ fontFamily: SERIF, fontSize: '3rem', lineHeight: 1 }}>S/ {p.price.toFixed(2)}</motion.span>
         </AnimatePresence>
         <span className="text-[15px]" style={{ color: SOFT }}>{en ? 'per kilo, wholesale' : 'el kilo, al por mayor'}</span>
-        <span className="text-[16px] font-bold" style={{ color: up ? TERRA : TEAL }}>
-          {up ? '▲' : '▼'} {Math.abs(p.change_30d).toFixed(0)}% {en ? 'in 30 days' : 'en 30 días'}
+        <span className="text-[16px] font-bold" style={{ color: flat ? SOFT : up ? TERRA : TEAL }}>
+          {flat ? (en ? 'No change in 30 days' : 'Sin cambio en 30 días') : `${up ? '▲' : '▼'} ${Math.abs(p.change_30d).toFixed(0)}% ${en ? 'in 30 days' : 'en 30 días'}`}
         </span>
       </div>
       <LiveChart id={p.id} points={p.points} en={en} dec={2} pre="S/ " height={250} color={up ? TERRA : TEAL} />
@@ -212,6 +208,7 @@ export function DengueMap({ departments, weekFrom, weekTo, en }: { departments: 
   }, []);
   const by = useMemo(() => Object.fromEntries(departments.map(d => [d.name, d])), [departments]);
   const rank = useMemo(() => [...departments].sort((a, b) => b.incidence_recent - a.incidence_recent), [departments]);
+  if (!rank.length) return null;
   const cur = by[sel ?? rank[0].name];
   const top = rank.slice(0, 7), max = top[0].incidence_recent || 1;
   const sMax = Math.max(...cur.spark, 1);
@@ -258,26 +255,7 @@ export function DengueMap({ departments, weekFrom, weekTo, en }: { departments: 
   );
 }
 
-/* ── A number that counts up when it comes into view ───────────────────────── */
+/* Figures are written at once. (They used to count up from zero, which showed wrong values on the way.) */
 export function CountUp({ text }: { text: string }) {
-  const m = text.match(/^([^\d]*)([\d.,]+)(.*)$/);
-  const target = m ? parseFloat(m[2].replace(/,/g, '')) : 0;
-  const dec = m && m[2].includes('.') ? m[2].split('.')[1].length : 0;
-  const [v, setV] = useState(target);
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    if (!m || !ref.current) return;
-    let raf = 0, done = false;
-    const io = new IntersectionObserver(es => {
-      if (!es[0].isIntersecting || done) return;
-      done = true;
-      const t0 = performance.now();
-      const step = (t: number) => { const k = Math.min((t - t0) / 900, 1); setV(target * (1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(step); };
-      setV(0); raf = requestAnimationFrame(step);
-    }, { threshold: 0.6 });
-    io.observe(ref.current);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text]);
-  return <span ref={ref} className="tabular-nums">{m ? `${m[1]}${num(v, dec)}${m[3]}` : text}</span>;
+  return <span className="tabular-nums">{text}</span>;
 }
