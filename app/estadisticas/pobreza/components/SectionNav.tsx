@@ -7,12 +7,11 @@ const BASE = '/estadisticas/pobreza';
 const TERRA = '#C65D3E';
 
 const LINKS = [
-  { href: BASE,                    label: 'Resumen',     exact: true  },
-  { href: `${BASE}/graficos`,      label: 'Evolución',   exact: false },
-  { href: `${BASE}/mapas`,         label: 'Regional',    exact: false },
-  { href: `${BASE}/distritos`,     label: 'Distritos',   exact: false },
-  { href: `${BASE}/trimestral`,    label: 'Trimestral',  exact: false },
-  { href: `${BASE}/metodologia`,   label: 'Metodología', exact: false },
+  { href: BASE,                    label: 'Resumen',      exact: true  },
+  { href: `${BASE}/trimestral`,    label: 'Evolución',    exact: false },
+  { href: `${BASE}/mapas`,         label: 'Departamentos', exact: false },
+  { href: `${BASE}/distritos`,     label: 'Distritos',    exact: false },
+  { href: '/metodologia#pobreza',  label: 'Cómo se hace', exact: false },
 ];
 
 export default function PobrezaSectionNav() {

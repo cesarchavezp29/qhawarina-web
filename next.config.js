@@ -25,6 +25,8 @@ const nextConfig = {
       { source: '/estadisticas/inflacion/metodologia', destination: '/metodologia#inflacion', permanent: false },
       // the old reports page mixed suspended indices with superseded estimates; the statistics hub is the live summary
       { source: '/reportes', destination: '/estadisticas', permanent: false },
+      // the old evolution page drew the model's own copy of the official series, which differed from INEI's
+      { source: '/estadisticas/pobreza/graficos', destination: '/estadisticas/pobreza/trimestral', permanent: false },
     ];
   },
   async headers() {
