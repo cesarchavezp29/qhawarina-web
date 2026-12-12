@@ -100,7 +100,6 @@ function EstimatePath({ rows, fmt, isEn }: { rows: Day[]; fmt: (v: number) => st
     const px = ((clientX - box.left) / box.width) * W;
     setHover(Math.max(first, Math.min(last.d, Math.round(first + ((px - L) / (W - L - R)) * span))));
   };
-  const earlyEnd = Math.min(4, last.d);
   return (
     <div className="relative">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" tabIndex={0}
@@ -111,12 +110,6 @@ function EstimatePath({ rows, fmt, isEn }: { rows: Day[]; fmt: (v: number) => st
           if (e.key === 'ArrowRight') setHover(h => Math.min(last.d, (h ?? last.d - 1) + 1));
           if (e.key === 'ArrowLeft') setHover(h => Math.max(first, (h ?? last.d) - 1));
         }}>
-        {first <= 4 && (
-          <g>
-            <rect x={x(first) - 10} y={T - 8} width={x(earlyEnd) - x(first) + 20} height={H - T - B + 8} fill="#EFEAE2" rx="6" />
-            <text x={x(first) - 4} y={T + 6} fontSize="10.5" fill="#6B665D">{isEn ? 'Limited early information' : 'Información inicial limitada'}</text>
-          </g>
-        )}
         {ticks.map(t => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#DDD7CD" />
@@ -128,10 +121,10 @@ function EstimatePath({ rows, fmt, isEn }: { rows: Day[]; fmt: (v: number) => st
         ))}
         {segs.map((sg, i) => (
           <line key={i} x1={x(sg.a.d)} y1={y(sg.a.v)} x2={x(sg.b.d)} y2={y(sg.b.v)} stroke={TERRA} strokeWidth="2.5"
-            strokeLinecap="round" strokeDasharray={sg.live ? undefined : '5 5'} />
+            strokeLinecap="round" />
         ))}
         {pts.map(p => (
-          <circle key={p.d} cx={x(p.d)} cy={y(p.v)} r={p.live ? 5.5 : 4} fill={p.live ? TERRA : PAPER} stroke={p.fallback ? INK : TERRA} strokeWidth="2" />
+          <circle key={p.d} cx={x(p.d)} cy={y(p.v)} r="5" fill={TERRA} stroke={PAPER} strokeWidth="1.5" />
         ))}
         {!active && <text x={x(last.d) + 12} y={y(last.v) + 4} fontSize="13.5" fill={TERRA} fontWeight="700">{fmt(last.v).replace('+', '')}</text>}
         {active && <line x1={x(active.d)} x2={x(active.d)} y1={T} y2={H - B} stroke={INK} opacity="0.3" pointerEvents="none" />}
@@ -141,21 +134,11 @@ function EstimatePath({ rows, fmt, isEn }: { rows: Day[]; fmt: (v: number) => st
           style={{ left: `${(x(active.d) / W) * 100}%`, top: `${(y(active.v) / H) * 100}%`,
             transform: `translate(${x(active.d) > W * 0.6 ? '-110%' : '12px'}, -120%)`, background: PAPER, border: `1px solid ${RULE}`, color: INK }}>
           <div style={{ color: '#6B665D' }}>
-            {isEn ? `Day ${active.d}` : `Día ${active.d}`} · {active.fallback ? (isEn ? 'backup model' : 'modelo de respaldo') : active.live ? (isEn ? 'published that day' : 'publicada ese día') : (isEn ? 'rebuilt later' : 'reconstruida después')}
+            {isEn ? `Our figure on day ${active.d}` : `Nuestra cifra el día ${active.d}`}
           </div>
           <div className="text-base font-bold" style={{ color: TERRA }}>{fmt(active.v).replace('+', '')}</div>
         </div>
       )}
-      <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs mt-2 ml-11" style={{ color: '#6B665D' }}>
-        <span className="inline-flex items-center gap-1.5">
-          <svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" stroke={TERRA} strokeWidth="2.5" /><circle cx="13" cy="5" r="4" fill={TERRA} /></svg>
-          {isEn ? 'Published that day' : 'Publicada ese día'}
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" stroke={TERRA} strokeWidth="2.5" strokeDasharray="4 4" /><circle cx="13" cy="5" r="3.5" fill={PAPER} stroke={TERRA} strokeWidth="2" /></svg>
-          {isEn ? 'Rebuilt later with that day\'s prices' : 'Reconstruida después con los precios de ese día'}
-        </span>
-      </div>
     </div>
   );
 }
@@ -281,11 +264,10 @@ export default function IpcTiempoRealPage() {
   const prices = [...(L.prices ?? [])].sort((a, b) => b.change_pct - a.change_pct);
   const priceMax = Math.max(...prices.map(p => Math.abs(p.change_pct)), 1);
   const firstEst = view.current[0]?.nowcast, drift = firstEst != null ? L.nowcast - firstEst : 0;
-  const pathTitle = Math.abs(drift) < 0.03
-    ? (isEn ? `The estimate for ${month} has barely moved` : `La estimación de ${month} casi no se ha movido`)
-    : drift < 0
-      ? (isEn ? `The estimate for ${month} has come down since the start of the month` : `La estimación de ${month} bajó desde el inicio del mes`)
-      : (isEn ? `The estimate for ${month} has gone up since the start of the month` : `La estimación de ${month} subió desde el inicio del mes`);
+  const pathTitle = isEn ? `How our figure for ${month} has changed, day by day` : `Cómo ha cambiado nuestra cifra de ${month}, día a día`;
+  const pathSub = firstEst == null ? '' : isEn
+    ? `Every day we add the new prices and work out again how much prices would rise in the whole month. On day ${Number(view.current[0].date.slice(8))} the figure was ${pct(firstEst).replace('+', '')}. Today it is ${pct(L.nowcast).replace('+', '')}.`
+    : `Cada día sumamos los precios nuevos y volvemos a calcular cuánto subirían los precios en todo el mes. El día ${Number(view.current[0].date.slice(8))} la cifra era ${pct(firstEst).replace('+', '')}. Hoy es ${pct(L.nowcast).replace('+', '')}.`;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -399,7 +381,7 @@ export default function IpcTiempoRealPage() {
 
           {view.current.length > 1 && (
             <Section n="03" title={pathTitle}
-              sub={isEn ? 'Each point is the estimate for the whole month, computed that day. It is not the inflation of that day.' : 'Cada punto es la estimación para todo el mes, calculada ese día. No es la inflación de ese día.'}>
+              sub={pathSub}>
               <div className="rounded-3xl p-5 sm:p-7" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
                 <EstimatePath rows={view.current} fmt={pct} isEn={isEn} />
               </div>
