@@ -1,9 +1,9 @@
 ﻿ubigeo,departamento_codigo,provincia,distrito,pobreza_pct,poblacion_2020,anio
 010101,01,Chachapoyas,Chachapoyas,7.0,30977,2025
-010102,01,Chachapoyas,Asuncion,17.3,359,2025
+010102,01,Chachapoyas,Asunción,17.3,359,2025
 010103,01,Chachapoyas,Balsas,22.0,1445,2025
 010104,01,Chachapoyas,Cheto,13.7,773,2025
-010105,01,Chachapoyas,Chiliquin,25.4,980,2025
+010105,01,Chachapoyas,Chiliquín,25.4,980,2025
 010106,01,Chachapoyas,Chuquibamba,23.6,2205,2025
 010107,01,Chachapoyas,Granada,20.6,572,2025
 010108,01,Chachapoyas,Huancas,16.1,527,2025
@@ -22,26 +22,26 @@
 010121,01,Chachapoyas,Sonche,24.3,387,2025
 010201,01,Bagua,Bagua,11.8,27423,2025
 010202,01,Bagua,Aramango,17.5,12396,2025
-010203,01,Bagua,Copallin,16.9,5694,2025
+010203,01,Bagua,Copallín,16.9,5694,2025
 010204,01,Bagua,El Parco,15.9,1719,2025
 010205,01,Bagua,Imaza,39.7,40964,2025
 010206,01,Bagua,La Peca,12.2,9914,2025
-010301,01,Bongara,Jumbilla,17.5,1213,2025
-010302,01,Bongara,Chisquilla,18.1,526,2025
-010303,01,Bongara,Churuja,11.4,382,2025
-010304,01,Bongara,Corosha,23.5,991,2025
-010305,01,Bongara,Cuispes,22.4,827,2025
-010306,01,Bongara,Florida,11.8,6480,2025
-010307,01,Bongara,Jazan,14.6,8391,2025
-010308,01,Bongara,Recta,19.2,341,2025
-010309,01,Bongara,San Carlos,16.2,515,2025
-010310,01,Bongara,Shipasbamba,18.0,1836,2025
-010311,01,Bongara,Valera,12.6,1108,2025
-010312,01,Bongara,Yambrasbamba,25.2,6725,2025
+010301,01,Bongará,Jumbilla,17.5,1213,2025
+010302,01,Bongará,Chisquilla,18.1,526,2025
+010303,01,Bongará,Churuja,11.4,382,2025
+010304,01,Bongará,Corosha,23.5,991,2025
+010305,01,Bongará,Cuispes,22.4,827,2025
+010306,01,Bongará,Florida,11.8,6480,2025
+010307,01,Bongará,Jazán,14.6,8391,2025
+010308,01,Bongará,Recta,19.2,341,2025
+010309,01,Bongará,San Carlos,16.2,515,2025
+010310,01,Bongará,Shipasbamba,18.0,1836,2025
+010311,01,Bongará,Valera,12.6,1108,2025
+010312,01,Bongará,Yambrasbamba,25.2,6725,2025
 010401,01,Condorcanqui,Nieva,18.4,37659,2025
 010402,01,Condorcanqui,El Cenepa,40.0,18082,2025
-010403,01,Condorcanqui,Rio Santiago,45.0,20147,2025
-010501,01,Luya,Lamud,13.1,2222,2025
+010403,01,Condorcanqui,Río Santiago,45.0,20147,2025
+010501,01,Luya,Lámud,13.1,2222,2025
 010502,01,Luya,Camporredondo,21.0,6846,2025
 010503,01,Luya,Cocabamba,23.1,2326,2025
 010504,01,Luya,Colcamar,17.3,2291,2025
@@ -51,26 +51,26 @@
 010508,01,Luya,Lonya Chico,21.9,1020,2025
 010509,01,Luya,Luya,15.9,4164,2025
 010510,01,Luya,Luya Viejo,27.8,490,2025
-010511,01,Luya,Maria,24.8,1029,2025
+010511,01,Luya,María,24.8,1029,2025
 010512,01,Luya,Ocalli,18.0,3481,2025
 010513,01,Luya,Ocumal,25.3,3972,2025
 010514,01,Luya,Pisuquia,23.3,5852,2025
 010515,01,Luya,Providencia,20.8,1620,2025
-010516,01,Luya,San Cristobal,24.1,715,2025
-010517,01,Luya,San Francisco Del Yeso,22.5,792,2025
-010518,01,Luya,San Jeronimo,23.7,899,2025
+010516,01,Luya,San Cristóbal,24.1,715,2025
+010517,01,Luya,San Francisco del Yeso,22.5,792,2025
+010518,01,Luya,San Jerónimo,23.7,899,2025
 010519,01,Luya,San Juan de Lopecancha,24.5,657,2025
 010520,01,Luya,Santa Catalina,27.5,2090,2025
-010521,01,Luya,Santo Tomas,21.9,3679,2025
+010521,01,Luya,Santo Tomás,21.9,3679,2025
 010522,01,Luya,Tingo,14.1,1493,2025
 010523,01,Luya,Trita,21.2,1427,2025
-010601,01,Rodriguez de Mendoza,San Nicolas,12.4,5439,2025
+010601,01,Rodriguez de Mendoza,San Nicolás,12.4,5439,2025
 010602,01,Rodriguez de Mendoza,Chirimoto,17.4,2850,2025
 010603,01,Rodriguez de Mendoza,Cochamal,16.3,783,2025
 010604,01,Rodriguez de Mendoza,Huambo,8.6,2854,2025
 010605,01,Rodriguez de Mendoza,Limabamba,17.7,1800,2025
 010606,01,Rodriguez de Mendoza,Longar,14.2,1753,2025
-010607,01,Rodriguez de Mendoza,Mariscal Benavides,6.2,1942,2025
+010607,01,Rodriguez de Mendoza,Mariscal Benavídes,6.2,1942,2025
 010608,01,Rodriguez de Mendoza,Milpuc,15.7,743,2025
 010609,01,Rodriguez de Mendoza,Omia,14.7,10907,2025
 010610,01,Rodriguez de Mendoza,Santa Rosa,14.6,650,2025
@@ -82,7 +82,7 @@
 010704,01,Utcubamba,El Milagro,13.8,6166,2025
 010705,01,Utcubamba,Jamalca,17.7,8029,2025
 010706,01,Utcubamba,Lonya Grande,11.9,10786,2025
-010707,01,Utcubamba,Yamon,17.8,3730,2025
+010707,01,Utcubamba,Yamón,17.8,3730,2025
 020101,02,Huaraz,Huaraz,18.4,72240,2025
 020102,02,Huaraz,Cochabamba,46.7,2251,2025
 020103,02,Huaraz,Colcabamba,35.5,356,2025
@@ -97,18 +97,18 @@
 020112,02,Huaraz,Tarica,28.3,7159,2025
 020201,02,Aija,Aija,21.6,2226,2025
 020202,02,Aija,Coris,32.9,2032,2025
-020203,02,Aija,Huacllan,28.6,556,2025
+020203,02,Aija,Huacllán,28.6,556,2025
 020204,02,Aija,La Merced,34.5,2312,2025
 020205,02,Aija,Succha,25.7,896,2025
-020301,02,Antonio Raymondi,Llamellin,25.2,3182,2025
+020301,02,Antonio Raymondi,Llamellín,25.2,3182,2025
 020302,02,Antonio Raymondi,Aczo,36.0,2169,2025
 020303,02,Antonio Raymondi,Chaccho,36.9,1791,2025
 020304,02,Antonio Raymondi,Chingas,29.6,2035,2025
 020305,02,Antonio Raymondi,Mirgas,46.3,5310,2025
 020306,02,Antonio Raymondi,San Juan de Rontoy,38.1,1546,2025
-020401,02,Asuncion,Chacas,27.4,4816,2025
-020402,02,Asuncion,Acochaca,29.4,3484,2025
-020501,02,Bolognesi,Chiquian,19.5,4132,2025
+020401,02,Asunción,Chacas,27.4,4816,2025
+020402,02,Asunción,Acochaca,29.4,3484,2025
+020501,02,Bolognesi,Chiquián,19.5,4132,2025
 020502,02,Bolognesi,Abelardo Pardo Lezameta,23.7,276,2025
 020503,02,Bolognesi,Antonio Raymondi,34.0,1328,2025
 020504,02,Bolognesi,Aquia,29.9,2352,2025
@@ -117,10 +117,10 @@
 020507,02,Bolognesi,Colquioc,17.1,2068,2025
 020508,02,Bolognesi,Huallanca,26.7,6921,2025
 020509,02,Bolognesi,Huasta,34.6,1848,2025
-020510,02,Bolognesi,Huayllacayan,37.0,1263,2025
+020510,02,Bolognesi,Huayllacayán,37.0,1263,2025
 020511,02,Bolognesi,La Primavera,42.0,359,2025
 020512,02,Bolognesi,Mangas,30.2,520,2025
-020513,02,Bolognesi,Pacllon,23.9,1154,2025
+020513,02,Bolognesi,Pacllón,23.9,1154,2025
 020514,02,Bolognesi,San Miguel de Corpanqui,24.5,308,2025
 020515,02,Bolognesi,Ticllos,30.5,637,2025
 020601,02,Carhuaz,Carhuaz,21.6,16816,2025
@@ -128,60 +128,60 @@
 020603,02,Carhuaz,Amashca,33.5,1987,2025
 020604,02,Carhuaz,Anta,29.8,2988,2025
 020605,02,Carhuaz,Ataquero,38.1,2046,2025
-020606,02,Carhuaz,Marcara,32.7,11068,2025
+020606,02,Carhuaz,Marcará,32.7,11068,2025
 020607,02,Carhuaz,Pariahuanca,25.5,1704,2025
 020608,02,Carhuaz,San Miguel de Aco,45.0,2971,2025
 020609,02,Carhuaz,Shilla,29.6,4032,2025
 020610,02,Carhuaz,Tinco,28.6,3404,2025
 020611,02,Carhuaz,Yungar,29.9,3550,2025
-020701,02,Carlos Fermin Fitzcarrald,San Luis,27.5,11387,2025
-020702,02,Carlos Fermin Fitzcarrald,San Nicolas,44.0,3940,2025
-020703,02,Carlos Fermin Fitzcarrald,Yauya,34.3,5042,2025
+020701,02,Carlos Fermín Fitzcarrald,San Luis,27.5,11387,2025
+020702,02,Carlos Fermín Fitzcarrald,San Nicolás,44.0,3940,2025
+020703,02,Carlos Fermín Fitzcarrald,Yauya,34.3,5042,2025
 020801,02,Casma,Casma,24.9,36938,2025
 020802,02,Casma,Buena Vista Alta,26.7,5106,2025
 020803,02,Casma,Comandante Noel,17.4,2716,2025
-020804,02,Casma,Yautan,31.6,8967,2025
+020804,02,Casma,Yaután,31.6,8967,2025
 020901,02,Corongo,Corongo,34.7,1588,2025
 020902,02,Corongo,Aco,34.4,460,2025
 020903,02,Corongo,Bambas,45.0,530,2025
 020904,02,Corongo,Cusca,32.1,2958,2025
 020905,02,Corongo,La Pampa,27.8,1074,2025
-020906,02,Corongo,Yanac,39.1,833,2025
-020907,02,Corongo,Yupan,35.3,386,2025
+020906,02,Corongo,Yánac,39.1,833,2025
+020907,02,Corongo,Yupán,35.3,386,2025
 021001,02,Huari,Huari,24.6,9457,2025
 021002,02,Huari,Anra,36.4,2635,2025
 021003,02,Huari,Cajay,43.6,4337,2025
-021004,02,Huari,Chavin de Huantar,20.7,9545,2025
+021004,02,Huari,Chavín de Huántar,20.7,9545,2025
 021005,02,Huari,Huacachi,27.7,2689,2025
 021006,02,Huari,Huacchis,32.5,2112,2025
 021007,02,Huari,Huachis,26.7,5123,2025
-021008,02,Huari,Huantar,25.1,3206,2025
-021009,02,Huari,Masin,28.3,2005,2025
+021008,02,Huari,Huántar,25.1,3206,2025
+021009,02,Huari,Masín,28.3,2005,2025
 021010,02,Huari,Paucas,28.7,2564,2025
 021011,02,Huari,Ponto,35.4,4189,2025
 021012,02,Huari,Rahuapampa,27.2,909,2025
-021013,02,Huari,Rapayan,33.3,2163,2025
+021013,02,Huari,Rapayán,33.3,2163,2025
 021014,02,Huari,San Marcos,28.7,22473,2025
 021015,02,Huari,San Pedro de Chana,35.7,4380,2025
 021016,02,Huari,Uco,33.3,1840,2025
 021101,02,Huarmey,Huarmey,15.8,27490,2025
 021102,02,Huarmey,Cochapeti,35.7,1025,2025
 021103,02,Huarmey,Culebras,12.0,2792,2025
-021104,02,Huarmey,Huayan,23.6,950,2025
+021104,02,Huarmey,Huayán,23.6,950,2025
 021105,02,Huarmey,Malvas,29.3,924,2025
 021201,02,Huaylas,Caraz,22.7,27076,2025
 021202,02,Huaylas,Huallanca,30.5,1173,2025
 021203,02,Huaylas,Huata,34.7,1637,2025
 021204,02,Huaylas,Huaylas,28.8,1882,2025
 021205,02,Huaylas,Mato,34.7,2246,2025
-021206,02,Huaylas,Pamparomas,39.1,9422,2025
+021206,02,Huaylas,Pamparomás,39.1,9422,2025
 021207,02,Huaylas,Pueblo Libre,38.7,8590,2025
 021208,02,Huaylas,Santa Cruz,41.9,5659,2025
 021209,02,Huaylas,Santo Toribio,37.0,1248,2025
 021210,02,Huaylas,Yuracmarca,41.5,2464,2025
 021301,02,Mariscal Luzuriaga,Piscobamba,26.6,3154,2025
 021302,02,Mariscal Luzuriaga,Casca,44.3,4411,2025
-021303,02,Mariscal Luzuriaga,Eleazar Guzman Barron,40.4,1440,2025
+021303,02,Mariscal Luzuriaga,Eleazar Guzmán Barrón,40.4,1440,2025
 021304,02,Mariscal Luzuriaga,Fidel Olivas Escudero,49.7,2582,2025
 021305,02,Mariscal Luzuriaga,Llama,37.4,1251,2025
 021306,02,Mariscal Luzuriaga,Llumpa,44.6,6689,2025
@@ -194,7 +194,7 @@
 021405,02,Ocros,Cochas,22.4,1385,2025
 021406,02,Ocros,Congas,33.6,1159,2025
 021407,02,Ocros,Llipa,18.2,237,2025
-021408,02,Ocros,San Cristobal de Rajan,28.2,525,2025
+021408,02,Ocros,San Cristóbal de Raján,28.2,525,2025
 021409,02,Ocros,San Pedro,25.1,884,2025
 021410,02,Ocros,Santiago de Chilcas,30.7,408,2025
 021501,02,Pallasca,Cabana,27.2,2802,2025
@@ -209,21 +209,21 @@
 021510,02,Pallasca,Santa Rosa,37.7,990,2025
 021511,02,Pallasca,Tauca,43.6,2820,2025
 021601,02,Pomabamba,Pomabamba,24.1,15363,2025
-021602,02,Pomabamba,Huayllan,42.0,3704,2025
+021602,02,Pomabamba,Huayllán,42.0,3704,2025
 021603,02,Pomabamba,Parobamba,41.8,6851,2025
 021604,02,Pomabamba,Quinuabamba,45.7,2520,2025
 021701,02,Recuay,Recuay,18.6,6200,2025
-021702,02,Recuay,Catac,23.9,4968,2025
+021702,02,Recuay,Cátac,23.9,4968,2025
 021703,02,Recuay,Cotaparaco,24.9,688,2025
 021704,02,Recuay,Huayllapampa,36.0,872,2025
-021705,02,Recuay,Llacllin,23.8,1127,2025
+021705,02,Recuay,Llacllín,23.8,1127,2025
 021706,02,Recuay,Marca,30.8,1110,2025
 021707,02,Recuay,Pampas Chico,21.5,1143,2025
-021708,02,Recuay,Pararin,25.2,1508,2025
+021708,02,Recuay,Pararín,25.2,1508,2025
 021709,02,Recuay,Tapacocha,32.6,642,2025
 021710,02,Recuay,Ticapampa,23.2,3069,2025
 021801,02,Santa,Chimbote,13.7,248179,2025
-021802,02,Santa,Caceres Del Peru,40.6,5825,2025
+021802,02,Santa,Cáceres del Perú,40.6,5825,2025
 021803,02,Santa,Coishco,20.9,18186,2025
 021804,02,Santa,Macate,40.8,4022,2025
 021805,02,Santa,Moro,32.2,9539,2025
@@ -270,14 +270,14 @@
 030210,03,Andahuaylas,Pampachiri,30.6,2788,2025
 030211,03,Andahuaylas,Pomacocha,23.1,974,2025
 030212,03,Andahuaylas,San Antonio de Cachi,25.4,3285,2025
-030213,03,Andahuaylas,San Jeronimo,23.9,23260,2025
+030213,03,Andahuaylas,San Jerónimo,23.9,23260,2025
 030214,03,Andahuaylas,San Miguel de Chaccrampa,34.6,2265,2025
-030215,03,Andahuaylas,Santa Maria de Chicmo,25.1,10178,2025
+030215,03,Andahuaylas,Santa María de Chicmo,25.1,10178,2025
 030216,03,Andahuaylas,Talavera,13.1,21510,2025
 030217,03,Andahuaylas,Tumay Huaraca,33.4,2210,2025
 030218,03,Andahuaylas,Turpo,25.5,4522,2025
 030219,03,Andahuaylas,Kaquiabamba,29.5,2416,2025
-030220,03,Andahuaylas,Jose Maria Arguedas,24.9,4675,2025
+030220,03,Andahuaylas,José María Arguedas,24.9,4675,2025
 030301,03,Antabamba,Antabamba,13.7,3258,2025
 030302,03,Antabamba,El Oro,19.8,592,2025
 030303,03,Antabamba,Huaquirca,17.6,1821,2025
@@ -358,32 +358,32 @@
 040122,04,Arequipa,Socabaya,11.8,72877,2025
 040123,04,Arequipa,Tiabaya,7.4,20957,2025
 040124,04,Arequipa,Uchumayo,9.6,19641,2025
-040125,04,Arequipa,Vitor,15.8,3441,2025
+040125,04,Arequipa,Vítor,15.8,3441,2025
 040126,04,Arequipa,Yanahuara,0.3,36657,2025
 040127,04,Arequipa,Yarabamba,11.8,2856,2025
 040128,04,Arequipa,Yura,22.2,30599,2025
-040129,04,Arequipa,Jose Luis Bustamante y Rivero,10.5,85551,2025
-040201,04,Camana,Camana,6.9,18144,2025
-040202,04,Camana,Jose Maria Quimper,13.1,5193,2025
-040203,04,Camana,Mariano Nicolas Valcarcel,9.5,4277,2025
-040204,04,Camana,Mariscal Caceres,22.1,7655,2025
-040205,04,Camana,Nicolas de Pierola,20.1,8160,2025
-040206,04,Camana,Ocoña,25.6,4609,2025
-040207,04,Camana,Quilca,13.0,1121,2025
-040208,04,Camana,Samuel Pastor,21.4,17510,2025
-040301,04,Caraveli,Caraveli,11.8,3703,2025
-040302,04,Caraveli,Acari,12.0,4610,2025
-040303,04,Caraveli,Atico,17.1,4881,2025
-040304,04,Caraveli,Atiquipa,19.1,645,2025
-040305,04,Caraveli,Bella Union,16.4,2538,2025
-040306,04,Caraveli,Cahuacho,40.5,797,2025
-040307,04,Caraveli,Chala,16.4,7765,2025
-040308,04,Caraveli,Chaparra,15.8,2575,2025
-040309,04,Caraveli,Huanuhuanu,13.7,1855,2025
-040310,04,Caraveli,Jaqui,19.8,1649,2025
-040311,04,Caraveli,Lomas,14.9,1318,2025
-040312,04,Caraveli,Quicacha,20.4,1951,2025
-040313,04,Caraveli,Yauca,14.8,1883,2025
+040129,04,Arequipa,José Luis Bustamante y Rivero,10.5,85551,2025
+040201,04,Camaná,Camaná,6.9,18144,2025
+040202,04,Camaná,José María Quimper,13.1,5193,2025
+040203,04,Camaná,Mariano Nicolás Valcarcel,9.5,4277,2025
+040204,04,Camaná,Mariscal Cáceres,22.1,7655,2025
+040205,04,Camaná,Nicolás de Pierola,20.1,8160,2025
+040206,04,Camaná,Ocoña,25.6,4609,2025
+040207,04,Camaná,Quilca,13.0,1121,2025
+040208,04,Camaná,Samuel Pastor,21.4,17510,2025
+040301,04,Caravelí,Caravelí,11.8,3703,2025
+040302,04,Caravelí,Acarí,12.0,4610,2025
+040303,04,Caravelí,Atico,17.1,4881,2025
+040304,04,Caravelí,Atiquipa,19.1,645,2025
+040305,04,Caravelí,Bella Unión,16.4,2538,2025
+040306,04,Caravelí,Cahuacho,40.5,797,2025
+040307,04,Caravelí,Chala,16.4,7765,2025
+040308,04,Caravelí,Chaparra,15.8,2575,2025
+040309,04,Caravelí,Huanuhuanu,13.7,1855,2025
+040310,04,Caravelí,Jaqui,19.8,1649,2025
+040311,04,Caravelí,Lomas,14.9,1318,2025
+040312,04,Caravelí,Quicacha,20.4,1951,2025
+040313,04,Caravelí,Yauca,14.8,1883,2025
 040401,04,Castilla,Aplao,12.8,9989,2025
 040402,04,Castilla,Andagua,33.5,1096,2025
 040403,04,Castilla,Ayo,24.1,376,2025
@@ -394,7 +394,7 @@
 040408,04,Castilla,Machaguay,21.6,667,2025
 040409,04,Castilla,Orcopampa,23.2,5395,2025
 040410,04,Castilla,Pampacolca,25.9,2401,2025
-040411,04,Castilla,Tipan,27.1,454,2025
+040411,04,Castilla,Tipán,27.1,454,2025
 040412,04,Castilla,Uñon,26.2,221,2025
 040413,04,Castilla,Uraca,16.9,7121,2025
 040414,04,Castilla,Viraco,26.9,1367,2025
@@ -423,26 +423,26 @@
 040603,04,Condesuyos,Cayarani,39.1,3066,2025
 040604,04,Condesuyos,Chichas,31.6,703,2025
 040605,04,Condesuyos,Iray,26.5,771,2025
-040606,04,Condesuyos,Rio Grande,17.9,2580,2025
+040606,04,Condesuyos,Río Grande,17.9,2580,2025
 040607,04,Condesuyos,Salamanca,31.5,888,2025
 040608,04,Condesuyos,Yanaquihua,18.0,3861,2025
 040701,04,Islay,Mollendo,13.6,28116,2025
 040702,04,Islay,Cocachacra,12.0,10010,2025
-040703,04,Islay,Dean Valdivia,19.2,7337,2025
+040703,04,Islay,Deán Valdivia,19.2,7337,2025
 040704,04,Islay,Islay,16.4,5390,2025
-040705,04,Islay,Mejia,8.7,1505,2025
-040706,04,Islay,Punta de Bombon,13.6,7456,2025
-040801,04,La Union,Cotahuasi,31.7,2765,2025
-040802,04,La Union,Alca,36.4,2166,2025
-040803,04,La Union,Charcana,35.9,684,2025
-040804,04,La Union,Huaynacotas,38.2,2405,2025
-040805,04,La Union,Pampamarca,41.2,1732,2025
-040806,04,La Union,Puyca,47.4,3216,2025
-040807,04,La Union,Quechualla,36.2,408,2025
-040808,04,La Union,Sayla,32.0,444,2025
-040809,04,La Union,Tauria,34.3,353,2025
-040810,04,La Union,Tomepampa,30.0,766,2025
-040811,04,La Union,Toro,35.0,630,2025
+040705,04,Islay,Mejía,8.7,1505,2025
+040706,04,Islay,Punta de Bombón,13.6,7456,2025
+040801,04,La Unión,Cotahuasi,31.7,2765,2025
+040802,04,La Unión,Alca,36.4,2166,2025
+040803,04,La Unión,Charcana,35.9,684,2025
+040804,04,La Unión,Huaynacotas,38.2,2405,2025
+040805,04,La Unión,Pampamarca,41.2,1732,2025
+040806,04,La Unión,Puyca,47.4,3216,2025
+040807,04,La Unión,Quechualla,36.2,408,2025
+040808,04,La Unión,Sayla,32.0,444,2025
+040809,04,La Unión,Tauria,34.3,353,2025
+040810,04,La Unión,Tomepampa,30.0,766,2025
+040811,04,La Unión,Toro,35.0,630,2025
 050101,05,Huamanga,Ayacucho,21.8,112457,2025
 050102,05,Huamanga,Acocro,48.3,10229,2025
 050103,05,Huamanga,Acos Vinchos,40.5,5891,2025
@@ -451,18 +451,18 @@
 050106,05,Huamanga,Ocros,39.3,6686,2025
 050107,05,Huamanga,Pacaycasa,34.2,3480,2025
 050108,05,Huamanga,Quinua,29.8,6595,2025
-050109,05,Huamanga,San Jose de Ticllas,44.3,2685,2025
+050109,05,Huamanga,San José de Ticllas,44.3,2685,2025
 050110,05,Huamanga,San Juan Bautista,23.5,53554,2025
 050111,05,Huamanga,Santiago de Pischa,42.6,1700,2025
 050112,05,Huamanga,Socos,50.8,8718,2025
 050113,05,Huamanga,Tambillo,38.1,6807,2025
 050114,05,Huamanga,Vinchos,54.2,19809,2025
-050115,05,Huamanga,Jesus Nazareno,20.5,20840,2025
-050116,05,Huamanga,Andres Avelino Caceres Dorregaray,19.1,18343,2025
+050115,05,Huamanga,Jesús Nazareno,20.5,20840,2025
+050116,05,Huamanga,Andrés Avelino Cáceres Dorregaray,19.1,18343,2025
 050201,05,Cangallo,Cangallo,29.7,6390,2025
 050202,05,Cangallo,Chuschi,54.8,8230,2025
 050203,05,Cangallo,Los Morochucos,34.7,9363,2025
-050204,05,Cangallo,Maria Parado de Bellido,47.9,2401,2025
+050204,05,Cangallo,María Parado de Bellido,47.9,2401,2025
 050205,05,Cangallo,Paras,50.8,5901,2025
 050206,05,Cangallo,Totos,41.6,3910,2025
 050301,05,Huanca Sancos,Sancos,27.6,3305,2025
@@ -472,7 +472,7 @@
 050401,05,Huanta,Huanta,29.9,47242,2025
 050402,05,Huanta,Ayahuanco,44.9,2374,2025
 050403,05,Huanta,Huamanguilla,35.2,5021,2025
-050404,05,Huanta,Iguain,43.6,3932,2025
+050404,05,Huanta,Iguaín,43.6,3932,2025
 050405,05,Huanta,Luricocha,35.8,7730,2025
 050406,05,Huanta,Santillana,53.3,5785,2025
 050407,05,Huanta,Sivia,42.8,11164,2025
@@ -493,8 +493,8 @@
 050509,05,La Mar,Samugari,38.9,9444,2025
 050510,05,La Mar,Anchihuay,51.2,4425,2025
 050511,05,La Mar,Oronccoy,53.1,2401,2025
-050512,05,La Mar,Union Progreso,30.3,2401,2025
-050513,05,La Mar,Rio Magdalena,30.3,2401,2025
+050512,05,La Mar,Unión Progreso,30.3,2401,2025
+050513,05,La Mar,Río Magdalena,30.3,2401,2025
 050514,05,La Mar,Ninabamba,30.3,2401,2025
 050515,05,La Mar,Patibamba,30.3,2401,2025
 050601,05,Lucanas,Puquio,26.5,14687,2025
@@ -511,13 +511,13 @@
 050612,05,Lucanas,Ocaña,44.9,2542,2025
 050613,05,Lucanas,Otoca,29.4,1645,2025
 050614,05,Lucanas,Saisa,36.2,393,2025
-050615,05,Lucanas,San Cristobal,47.1,2216,2025
+050615,05,Lucanas,San Cristóbal,47.1,2216,2025
 050616,05,Lucanas,San Juan,28.9,698,2025
 050617,05,Lucanas,San Pedro,43.6,3441,2025
 050618,05,Lucanas,San Pedro de Palco,35.8,1265,2025
 050619,05,Lucanas,Sancos,29.9,3125,2025
 050620,05,Lucanas,Santa Ana de Huaycahuacho,31.0,539,2025
-050621,05,Lucanas,Santa Lucia,33.9,891,2025
+050621,05,Lucanas,Santa Lucía,33.9,891,2025
 050701,05,Parinacochas,Coracora,38.4,12208,2025
 050702,05,Parinacochas,Chumpi,32.4,2447,2025
 050703,05,Parinacochas,Coronel Castañeda,39.3,1034,2025
@@ -526,18 +526,18 @@
 050706,05,Parinacochas,Puyusca,33.4,2321,2025
 050707,05,Parinacochas,San Francisco de Ravacayco,35.6,1038,2025
 050708,05,Parinacochas,Upahuacho,47.6,1577,2025
-050801,05,Paucar Del Sara Sara,Pausa,21.3,2705,2025
-050802,05,Paucar Del Sara Sara,Colta,36.6,484,2025
-050803,05,Paucar Del Sara Sara,Corculla,36.2,437,2025
-050804,05,Paucar Del Sara Sara,Lampa,28.6,1938,2025
-050805,05,Paucar Del Sara Sara,Marcabamba,24.0,538,2025
-050806,05,Paucar Del Sara Sara,Oyolo,39.2,1194,2025
-050807,05,Paucar Del Sara Sara,Pararca,31.9,466,2025
-050808,05,Paucar Del Sara Sara,San Javier de Alpabamba,35.3,592,2025
-050809,05,Paucar Del Sara Sara,San Jose de Ushua,30.5,206,2025
-050810,05,Paucar Del Sara Sara,Sara Sara,30.9,573,2025
+050801,05,Paucar del Sara Sara,Pausa,21.3,2705,2025
+050802,05,Paucar del Sara Sara,Colta,36.6,484,2025
+050803,05,Paucar del Sara Sara,Corculla,36.2,437,2025
+050804,05,Paucar del Sara Sara,Lampa,28.6,1938,2025
+050805,05,Paucar del Sara Sara,Marcabamba,24.0,538,2025
+050806,05,Paucar del Sara Sara,Oyolo,39.2,1194,2025
+050807,05,Paucar del Sara Sara,Pararca,31.9,466,2025
+050808,05,Paucar del Sara Sara,San Javier de Alpabamba,35.3,592,2025
+050809,05,Paucar del Sara Sara,San José de Ushua,30.5,206,2025
+050810,05,Paucar del Sara Sara,Sara Sara,30.9,573,2025
 050901,05,Sucre,Querobamba,29.4,2608,2025
-050902,05,Sucre,Belen,40.8,296,2025
+050902,05,Sucre,Belén,40.8,296,2025
 050903,05,Sucre,Chalcos,41.1,577,2025
 050904,05,Sucre,Chilcayoc,42.1,622,2025
 050905,05,Sucre,Huacaña,35.5,428,2025
@@ -547,34 +547,34 @@
 050909,05,Sucre,San Salvador de Quije,42.0,1321,2025
 050910,05,Sucre,Santiago de Paucaray,43.6,698,2025
 050911,05,Sucre,Soras,36.9,948,2025
-051001,05,Victor Fajardo,Huancapi,29.6,2040,2025
-051002,05,Victor Fajardo,Alcamenca,45.1,1864,2025
-051003,05,Victor Fajardo,Apongo,43.5,873,2025
-051004,05,Victor Fajardo,Asquipata,38.5,467,2025
-051005,05,Victor Fajardo,Canaria,33.7,2987,2025
-051006,05,Victor Fajardo,Cayara,40.4,1258,2025
-051007,05,Victor Fajardo,Colca,38.0,1305,2025
-051008,05,Victor Fajardo,Huamanquiquia,50.0,1219,2025
-051009,05,Victor Fajardo,Huancaraylla,33.7,1716,2025
-051010,05,Victor Fajardo,Huaya,44.4,2256,2025
-051011,05,Victor Fajardo,Sarhua,54.1,3156,2025
-051012,05,Victor Fajardo,Vilcanchos,43.8,3199,2025
-051101,05,Vilcas Huaman,Vilcas Huaman,38.9,7656,2025
-051102,05,Vilcas Huaman,Accomarca,40.2,1318,2025
-051103,05,Vilcas Huaman,Carhuanca,40.4,981,2025
-051104,05,Vilcas Huaman,Concepcion,47.5,2668,2025
-051105,05,Vilcas Huaman,Huambalpa,41.9,2035,2025
-051106,05,Vilcas Huaman,Independencia,42.3,1440,2025
-051107,05,Vilcas Huaman,Saurama,48.0,1270,2025
-051108,05,Vilcas Huaman,Vischongo,37.4,4456,2025
+051001,05,Víctor Fajardo,Huancapi,29.6,2040,2025
+051002,05,Víctor Fajardo,Alcamenca,45.1,1864,2025
+051003,05,Víctor Fajardo,Apongo,43.5,873,2025
+051004,05,Víctor Fajardo,Asquipata,38.5,467,2025
+051005,05,Víctor Fajardo,Canaria,33.7,2987,2025
+051006,05,Víctor Fajardo,Cayara,40.4,1258,2025
+051007,05,Víctor Fajardo,Colca,38.0,1305,2025
+051008,05,Víctor Fajardo,Huamanquiquia,50.0,1219,2025
+051009,05,Víctor Fajardo,Huancaraylla,33.7,1716,2025
+051010,05,Víctor Fajardo,Huaya,44.4,2256,2025
+051011,05,Víctor Fajardo,Sarhua,54.1,3156,2025
+051012,05,Víctor Fajardo,Vilcanchos,43.8,3199,2025
+051101,05,Vilcas Huamán,Vilcas Huamán,38.9,7656,2025
+051102,05,Vilcas Huamán,Accomarca,40.2,1318,2025
+051103,05,Vilcas Huamán,Carhuanca,40.4,981,2025
+051104,05,Vilcas Huamán,Concepción,47.5,2668,2025
+051105,05,Vilcas Huamán,Huambalpa,41.9,2035,2025
+051106,05,Vilcas Huamán,Independencia,42.3,1440,2025
+051107,05,Vilcas Huamán,Saurama,48.0,1270,2025
+051108,05,Vilcas Huamán,Vischongo,37.4,4456,2025
 060101,06,Cajamarca,Cajamarca,20.9,246604,2025
-060102,06,Cajamarca,Asuncion,63.9,10211,2025
+060102,06,Cajamarca,Asunción,63.9,10211,2025
 060103,06,Cajamarca,Chetilla,64.8,4711,2025
-060104,06,Cajamarca,Cospan,58.9,8236,2025
+060104,06,Cajamarca,Cospán,58.9,8236,2025
 060105,06,Cajamarca,Encañada,56.8,32431,2025
-060106,06,Cajamarca,Jesus,58.9,17865,2025
+060106,06,Cajamarca,Jesús,58.9,17865,2025
 060107,06,Cajamarca,Llacanora,41.8,6229,2025
-060108,06,Cajamarca,Los Baños Del Inca,36.2,45427,2025
+060108,06,Cajamarca,Los Baños del Inca,36.2,45427,2025
 060109,06,Cajamarca,Magdalena,55.0,11200,2025
 060110,06,Cajamarca,Matara,43.3,4744,2025
 060111,06,Cajamarca,Namora,50.9,12548,2025
@@ -583,45 +583,45 @@
 060202,06,Cajabamba,Cachachi,57.6,26822,2025
 060203,06,Cajabamba,Condebamba,50.5,14272,2025
 060204,06,Cajabamba,Sitacocha,56.9,9694,2025
-060301,06,Celendin,Celendin,37.8,28668,2025
-060302,06,Celendin,Chumuch,65.0,3393,2025
-060303,06,Celendin,Cortegana,63.6,8825,2025
-060304,06,Celendin,Huasmin,59.0,13593,2025
-060305,06,Celendin,Jorge Chavez,41.8,819,2025
-060306,06,Celendin,Jose Galvez,40.3,3311,2025
-060307,06,Celendin,Miguel Iglesias,61.7,5188,2025
-060308,06,Celendin,Oxamarca,68.3,7451,2025
-060309,06,Celendin,Sorochuco,58.8,11164,2025
-060310,06,Celendin,Sucre,42.3,5906,2025
-060311,06,Celendin,Utco,51.2,1582,2025
-060312,06,Celendin,La Libertad de Pallan,56.6,8050,2025
+060301,06,Celendín,Celendín,37.8,28668,2025
+060302,06,Celendín,Chumuch,65.0,3393,2025
+060303,06,Celendín,Cortegana,63.6,8825,2025
+060304,06,Celendín,Huasmín,59.0,13593,2025
+060305,06,Celendín,Jorge Chavez,41.8,819,2025
+060306,06,Celendín,José Gálvez,40.3,3311,2025
+060307,06,Celendín,Miguel Iglesias,61.7,5188,2025
+060308,06,Celendín,Oxamarca,68.3,7451,2025
+060309,06,Celendín,Sorochuco,58.8,11164,2025
+060310,06,Celendín,Sucre,42.3,5906,2025
+060311,06,Celendín,Utco,51.2,1582,2025
+060312,06,Celendín,La Libertad de Pallán,56.6,8050,2025
 060401,06,Chota,Chota,25.7,55737,2025
 060402,06,Chota,Anguia,59.7,3907,2025
-060403,06,Chota,Chadin,53.7,4596,2025
+060403,06,Chota,Chadín,53.7,4596,2025
 060404,06,Chota,Chiguirip,56.4,4693,2025
-060405,06,Chota,Chimban,51.6,2887,2025
+060405,06,Chota,Chimbán,51.6,2887,2025
 060406,06,Chota,Choropampa,48.5,3224,2025
 060407,06,Chota,Cochabamba,52.0,6427,2025
-060408,06,Chota,Conchan,59.9,6408,2025
+060408,06,Chota,Conchán,59.9,6408,2025
 060409,06,Chota,Huambos,55.7,9270,2025
 060410,06,Chota,Lajas,46.1,14739,2025
 060411,06,Chota,Llama,44.1,6421,2025
 060412,06,Chota,Miracosta,58.9,4104,2025
 060413,06,Chota,Paccha,50.5,5649,2025
-060414,06,Chota,Pion,38.8,1643,2025
+060414,06,Chota,Pión,38.8,1643,2025
 060415,06,Chota,Querocoto,42.0,9164,2025
 060416,06,Chota,San Juan de Licupis,51.4,1239,2025
 060417,06,Chota,Tacabamba,51.5,17819,2025
 060418,06,Chota,Tocmoche,44.9,1115,2025
 060419,06,Chota,Chalamarca,42.8,11472,2025
-060501,06,Contumaza,Contumaza,42.4,8037,2025
-060502,06,Contumaza,Chilete,28.1,3133,2025
-060503,06,Contumaza,Cupisnique,51.8,1597,2025
-060504,06,Contumaza,Guzmango,55.8,2975,2025
-060505,06,Contumaza,San Benito,50.5,3346,2025
-060506,06,Contumaza,Santa Cruz de Toledo,55.0,1281,2025
-060507,06,Contumaza,Tantarica,46.6,2618,2025
-060508,06,Contumaza,Yonan,25.7,6654,2025
+060501,06,Contumazá,Contumazá,42.4,8037,2025
+060502,06,Contumazá,Chilete,28.1,3133,2025
+060503,06,Contumazá,Cupisnique,51.8,1597,2025
+060504,06,Contumazá,Guzmango,55.8,2975,2025
+060505,06,Contumazá,San Benito,50.5,3346,2025
+060506,06,Contumazá,Santa Cruz de Toledo,55.0,1281,2025
+060507,06,Contumazá,Tantarica,46.6,2618,2025
+060508,06,Contumazá,Yonán,25.7,6654,2025
 060601,06,Cutervo,Cutervo,37.8,56417,2025
 060602,06,Cutervo,Callayuc,53.7,10152,2025
 060603,06,Cutervo,Choros,46.4,3691,2025
@@ -629,45 +629,45 @@
 060605,06,Cutervo,La Ramada,57.0,4484,2025
 060606,06,Cutervo,Pimpingos,45.7,6233,2025
 060607,06,Cutervo,Querocotillo,57.0,15209,2025
-060608,06,Cutervo,San Andres de Cutervo,46.1,5166,2025
+060608,06,Cutervo,San Andrés de Cutervo,46.1,5166,2025
 060609,06,Cutervo,San Juan de Cutervo,49.4,2549,2025
 060610,06,Cutervo,San Luis de Lucma,45.7,3505,2025
 060611,06,Cutervo,Santa Cruz,53.0,3376,2025
 060612,06,Cutervo,Santo Domingo de la Capilla,53.5,6078,2025
-060613,06,Cutervo,Santo Tomas,52.8,8127,2025
+060613,06,Cutervo,Santo Tomás,52.8,8127,2025
 060614,06,Cutervo,Socota,43.3,10476,2025
 060615,06,Cutervo,Toribio Casanova,38.5,1400,2025
 060701,06,Hualgayoc,Bambamarca,45.7,79113,2025
 060702,06,Hualgayoc,Chugur,47.0,3921,2025
 060703,06,Hualgayoc,Hualgayoc,42.6,16985,2025
-060801,06,Jaen,Jaen,31.1,116937,2025
-060802,06,Jaen,Bellavista,33.0,17496,2025
-060803,06,Jaen,Chontali,40.9,11785,2025
-060804,06,Jaen,Colasay,46.0,13127,2025
-060805,06,Jaen,Huabal,44.2,10428,2025
-060806,06,Jaen,Las Pirias,40.2,6495,2025
-060807,06,Jaen,Pomahuaca,37.4,10605,2025
-060808,06,Jaen,Pucara,28.4,9088,2025
-060809,06,Jaen,Sallique,60.7,8445,2025
-060810,06,Jaen,San Felipe,55.3,5622,2025
-060811,06,Jaen,San Jose Del Alto,43.1,8842,2025
-060812,06,Jaen,Santa Rosa,43.3,12267,2025
+060801,06,Jaén,Jaén,31.1,116937,2025
+060802,06,Jaén,Bellavista,33.0,17496,2025
+060803,06,Jaén,Chontali,40.9,11785,2025
+060804,06,Jaén,Colasay,46.0,13127,2025
+060805,06,Jaén,Huabal,44.2,10428,2025
+060806,06,Jaén,Las Pirias,40.2,6495,2025
+060807,06,Jaén,Pomahuaca,37.4,10605,2025
+060808,06,Jaén,Pucará,28.4,9088,2025
+060809,06,Jaén,Sallique,60.7,8445,2025
+060810,06,Jaén,San Felipe,55.3,5622,2025
+060811,06,Jaén,San José del Alto,43.1,8842,2025
+060812,06,Jaén,Santa Rosa,43.3,12267,2025
 060901,06,San Ignacio,San Ignacio,45.3,40768,2025
 060902,06,San Ignacio,Chirinos,36.5,16922,2025
 060903,06,San Ignacio,Huarango,47.4,23080,2025
 060904,06,San Ignacio,La Coipa,40.6,23460,2025
 060905,06,San Ignacio,Namballe,51.5,11062,2025
-060906,06,San Ignacio,San Jose de Lourdes,47.6,20676,2025
+060906,06,San Ignacio,San José de Lourdes,47.6,20676,2025
 060907,06,San Ignacio,Tabaconas,45.0,21624,2025
-061001,06,San Marcos,Pedro Galvez,41.4,20794,2025
+061001,06,San Marcos,Pedro Gálvez,41.4,20794,2025
 061002,06,San Marcos,Chancay,54.9,3695,2025
 061003,06,San Marcos,Eduardo Villanueva,44.5,3008,2025
 061004,06,San Marcos,Gregorio Pita,59.3,6615,2025
-061005,06,San Marcos,Ichocan,42.8,2301,2025
-061006,06,San Marcos,Jose Manuel Quiroz,57.7,4334,2025
-061007,06,San Marcos,Jose Sabogal,68.4,17178,2025
+061005,06,San Marcos,Ichocán,42.8,2301,2025
+061006,06,San Marcos,José Manuel Quiroz,57.7,4334,2025
+061007,06,San Marcos,José Sabogal,68.4,17178,2025
 061101,06,San Miguel,San Miguel,38.7,13233,2025
-061102,06,San Miguel,Bolivar,36.6,1411,2025
+061102,06,San Miguel,Bolívar,36.6,1411,2025
 061103,06,San Miguel,Calquis,48.3,4842,2025
 061104,06,San Miguel,Catilluc,51.3,3553,2025
 061105,06,San Miguel,El Prado,45.9,3296,2025
@@ -676,36 +676,36 @@
 061108,06,San Miguel,Nanchoc,37.4,1359,2025
 061109,06,San Miguel,Niepos,46.3,3728,2025
 061110,06,San Miguel,San Gregorio,45.5,2407,2025
-061111,06,San Miguel,San Silvestre de Cochan,53.5,4521,2025
+061111,06,San Miguel,San Silvestre de Cochán,53.5,4521,2025
 061112,06,San Miguel,Tongod,44.1,3212,2025
-061113,06,San Miguel,Union Agua Blanca,49.9,3406,2025
+061113,06,San Miguel,Unión Agua Blanca,49.9,3406,2025
 061201,06,San Pablo,San Pablo,39.8,15059,2025
 061202,06,San Pablo,San Bernardino,57.1,4999,2025
 061203,06,San Pablo,San Luis,51.3,1579,2025
-061204,06,San Pablo,Tumbaden,54.5,4562,2025
+061204,06,San Pablo,Tumbadén,54.5,4562,2025
 061301,06,Santa Cruz,Santa Cruz,39.8,9499,2025
 061302,06,Santa Cruz,Andabamba,48.9,1829,2025
 061303,06,Santa Cruz,Catache,45.7,9592,2025
 061304,06,Santa Cruz,Chancaybaños,54.8,4378,2025
 061305,06,Santa Cruz,La Esperanza,44.7,2839,2025
 061306,06,Santa Cruz,Ninabamba,46.1,2919,2025
-061307,06,Santa Cruz,Pulan,48.9,4727,2025
+061307,06,Santa Cruz,Pulán,48.9,4727,2025
 061308,06,Santa Cruz,Saucepampa,47.9,2202,2025
 061309,06,Santa Cruz,Sexi,41.0,511,2025
 061310,06,Santa Cruz,Uticyacu,61.3,1512,2025
-061311,06,Santa Cruz,Yauyucan,48.9,3468,2025
+061311,06,Santa Cruz,Yauyucán,48.9,3468,2025
 070101,07,Callao,Callao,30.4,528275,2025
 070102,07,Callao,Bellavista,21.2,92189,2025
 070103,07,Callao,Carmen de la Legua Reynoso,25.1,57926,2025
 070104,07,Callao,La Perla,16.0,73066,2025
 070105,07,Callao,La Punta,13.0,7735,2025
 070106,07,Callao,Ventanilla,42.8,348390,2025
-070107,07,Callao,Mi Peru,30.1,40370,2025
+070107,07,Callao,Mi Perú,30.1,40370,2025
 080101,08,Cusco,Cusco,9.9,136698,2025
 080102,08,Cusco,Ccorca,29.6,3128,2025
 080103,08,Cusco,Poroy,16.8,7776,2025
-080104,08,Cusco,San Jeronimo,3.3,51545,2025
-080105,08,Cusco,San Sebastian,9.4,99879,2025
+080104,08,Cusco,San Jerónimo,3.3,51545,2025
+080105,08,Cusco,San Sebastián,9.4,99879,2025
 080106,08,Cusco,Santiago,6.9,112844,2025
 080107,08,Cusco,Saylla,18.3,5960,2025
 080108,08,Cusco,Wanchaq,0.3,85489,2025
@@ -714,8 +714,8 @@
 080203,08,Acomayo,Acos,25.9,2546,2025
 080204,08,Acomayo,Mosoc Llacta,27.9,1193,2025
 080205,08,Acomayo,Pomacanchi,24.5,8684,2025
-080206,08,Acomayo,Rondocan,28.3,2873,2025
-080207,08,Acomayo,Sangarara,29.1,3770,2025
+080206,08,Acomayo,Rondocán,28.3,2873,2025
+080207,08,Acomayo,Sangarará,29.1,3770,2025
 080301,08,Anta,Anta,21.0,22496,2025
 080302,08,Anta,Ancahuasi,33.3,8177,2025
 080303,08,Anta,Cachimayo,11.8,2754,2025
@@ -740,7 +740,7 @@
 080505,08,Canas,Layo,38.2,6537,2025
 080506,08,Canas,Pampamarca,26.9,1950,2025
 080507,08,Canas,Quehue,36.9,3461,2025
-080508,08,Canas,Tupac Amaru,32.0,3304,2025
+080508,08,Canas,Túpac Amaru,32.0,3304,2025
 080601,08,Canchis,Sicuani,20.7,66346,2025
 080602,08,Canchis,Checacupe,25.9,5470,2025
 080603,08,Canchis,Combapata,24.2,5534,2025
@@ -749,7 +749,7 @@
 080606,08,Canchis,San Pablo,25.1,5543,2025
 080607,08,Canchis,San Pedro,17.0,3331,2025
 080608,08,Canchis,Tinta,14.4,6075,2025
-080701,08,Chumbivilcas,Santo Tomas,32.1,23929,2025
+080701,08,Chumbivilcas,Santo Tomás,32.1,23929,2025
 080702,08,Chumbivilcas,Capacmarca,29.6,5143,2025
 080703,08,Chumbivilcas,Chamaca,27.1,7899,2025
 080704,08,Chumbivilcas,Colquemarca,30.7,10266,2025
@@ -782,7 +782,7 @@
 080915,08,La Convencion,Kumpirushiato,19.3,6373,2025
 080916,08,La Convencion,Cielo Punco,19.3,6373,2025
 080917,08,La Convencion,Manitea,19.3,6373,2025
-080918,08,La Convencion,Union Asháninka,19.3,6373,2025
+080918,08,La Convencion,Unión Asháninka,19.3,6373,2025
 081001,08,Paruro,Paruro,18.8,3649,2025
 081002,08,Paruro,Accha,26.2,3856,2025
 081003,08,Paruro,Ccapi,30.6,4210,2025
@@ -827,14 +827,14 @@
 090108,09,Huancavelica,Izcuchaca,23.0,1229,2025
 090109,09,Huancavelica,Laria,35.0,1000,2025
 090110,09,Huancavelica,Manta,38.9,1073,2025
-090111,09,Huancavelica,Mariscal Caceres,23.6,1062,2025
+090111,09,Huancavelica,Mariscal Cáceres,23.6,1062,2025
 090112,09,Huancavelica,Moya,33.3,1293,2025
 090113,09,Huancavelica,Nuevo Occoro,35.4,2197,2025
 090114,09,Huancavelica,Palca,37.2,3029,2025
 090115,09,Huancavelica,Pilchaca,41.0,685,2025
 090116,09,Huancavelica,Vilca,45.6,2408,2025
 090117,09,Huancavelica,Yauli,49.4,27367,2025
-090118,09,Huancavelica,Ascension,20.3,13181,2025
+090118,09,Huancavelica,Ascensión,20.3,13181,2025
 090119,09,Huancavelica,Huando,25.7,7729,2025
 090201,09,Acobamba,Acobamba,32.4,10540,2025
 090202,09,Acobamba,Andabamba,37.3,4147,2025
@@ -854,7 +854,7 @@
 090308,09,Angaraes,Huayllay Grande,34.2,1414,2025
 090309,09,Angaraes,Julcamarca,24.4,1244,2025
 090310,09,Angaraes,San Antonio de Antaparco,37.0,1048,2025
-090311,09,Angaraes,Santo Tomas de Pata,34.6,1464,2025
+090311,09,Angaraes,Santo Tomás de Pata,34.6,1464,2025
 090312,09,Angaraes,Secclla,36.5,3151,2025
 090401,09,Castrovirreyna,Castrovirreyna,23.8,3789,2025
 090402,09,Castrovirreyna,Arma,25.9,1591,2025
@@ -880,22 +880,22 @@
 090509,09,Churcampa,San Pedro de Coris,37.1,3234,2025
 090510,09,Churcampa,Pachamarca,36.9,2549,2025
 090511,09,Churcampa,Cosme,45.2,3708,2025
-090601,09,Huaytara,Huaytara,15.1,2214,2025
-090602,09,Huaytara,Ayavi,24.8,859,2025
-090603,09,Huaytara,Cordova,21.0,1444,2025
-090604,09,Huaytara,Huayacundo Arma,31.5,479,2025
-090605,09,Huaytara,Laramarca,23.8,696,2025
-090606,09,Huaytara,Ocoyo,25.2,1218,2025
-090607,09,Huaytara,Pilpichaca,30.8,5330,2025
-090608,09,Huaytara,Querco,32.2,957,2025
-090609,09,Huaytara,Quito-arma,32.4,946,2025
-090610,09,Huaytara,San Antonio de Cusicancha,35.2,1977,2025
-090611,09,Huaytara,San Francisco de Sangayaico,35.6,1334,2025
-090612,09,Huaytara,San Isidro,36.9,817,2025
-090613,09,Huaytara,Santiago de Chocorvos,30.8,2919,2025
-090614,09,Huaytara,Santiago de Quirahuara,26.7,796,2025
-090615,09,Huaytara,Santo Domingo de Capillas,32.0,1085,2025
-090616,09,Huaytara,Tambo,25.9,1035,2025
+090601,09,Huaytará,Huaytará,15.1,2214,2025
+090602,09,Huaytará,Ayavi,24.8,859,2025
+090603,09,Huaytará,Córdova,21.0,1444,2025
+090604,09,Huaytará,Huayacundo Arma,31.5,479,2025
+090605,09,Huaytará,Laramarca,23.8,696,2025
+090606,09,Huaytará,Ocoyo,25.2,1218,2025
+090607,09,Huaytará,Pilpichaca,30.8,5330,2025
+090608,09,Huaytará,Querco,32.2,957,2025
+090609,09,Huaytará,Quito-arma,32.4,946,2025
+090610,09,Huaytará,San Antonio de Cusicancha,35.2,1977,2025
+090611,09,Huaytará,San Francisco de Sangayaico,35.6,1334,2025
+090612,09,Huaytará,San Isidro,36.9,817,2025
+090613,09,Huaytará,Santiago de Chocorvos,30.8,2919,2025
+090614,09,Huaytará,Santiago de Quirahuara,26.7,796,2025
+090615,09,Huaytará,Santo Domingo de Capillas,32.0,1085,2025
+090616,09,Huaytará,Tambo,25.9,1035,2025
 090701,09,Tayacaja,Pampas,23.4,10604,2025
 090702,09,Tayacaja,Acostambo,45.2,4572,2025
 090703,09,Tayacaja,Acraquia,34.0,4994,2025
@@ -919,19 +919,19 @@
 090723,09,Tayacaja,Santiago de Tucuma,39.7,2408,2025
 090724,09,Tayacaja,Lambras,32.1,2408,2025
 090725,09,Tayacaja,Cochabamba,32.1,2408,2025
-100101,10,Huanuco,Huanuco,26.3,99453,2025
-100102,10,Huanuco,Amarilis,22.6,90194,2025
-100103,10,Huanuco,Chinchao,39.9,19463,2025
-100104,10,Huanuco,Churubamba,54.1,22381,2025
-100105,10,Huanuco,Margos,54.6,7506,2025
-100106,10,Huanuco,Quisqui,54.1,6163,2025
-100107,10,Huanuco,San Francisco de Cayran,44.0,5888,2025
-100108,10,Huanuco,San Pedro de Chaulan,52.8,4732,2025
-100109,10,Huanuco,Santa Maria Del Valle,54.7,24756,2025
-100110,10,Huanuco,Yarumayo,47.3,2964,2025
-100111,10,Huanuco,Pillco Marca,13.8,35516,2025
-100112,10,Huanuco,Yacus,53.7,3152,2025
-100113,10,Huanuco,San Pablo de Pillao,40.2,8524,2025
+100101,10,Huánuco,Huánuco,26.3,99453,2025
+100102,10,Huánuco,Amarilis,22.6,90194,2025
+100103,10,Huánuco,Chinchao,39.9,19463,2025
+100104,10,Huánuco,Churubamba,54.1,22381,2025
+100105,10,Huánuco,Margos,54.6,7506,2025
+100106,10,Huánuco,Quisqui,54.1,6163,2025
+100107,10,Huánuco,San Francisco de Cayrán,44.0,5888,2025
+100108,10,Huánuco,San Pedro de Chaulán,52.8,4732,2025
+100109,10,Huánuco,Santa María del Valle,54.7,24756,2025
+100110,10,Huánuco,Yarumayo,47.3,2964,2025
+100111,10,Huánuco,Pillco Marca,13.8,35516,2025
+100112,10,Huánuco,Yacus,53.7,3152,2025
+100113,10,Huánuco,San Pablo de Pillao,40.2,8524,2025
 100201,10,Ambo,Ambo,27.8,20979,2025
 100202,10,Ambo,Cayna,54.2,3943,2025
 100203,10,Ambo,Colpas,55.1,2964,2025
@@ -940,12 +940,12 @@
 100206,10,Ambo,San Francisco,44.4,2571,2025
 100207,10,Ambo,San Rafael,50.0,11903,2025
 100208,10,Ambo,Tomay Kichwa,20.9,4454,2025
-100301,10,Dos de Mayo,La Union,32.4,6078,2025
+100301,10,Dos de Mayo,La Unión,32.4,6078,2025
 100307,10,Dos de Mayo,Chuquis,47.1,4468,2025
-100311,10,Dos de Mayo,Marias,42.6,7180,2025
+100311,10,Dos de Mayo,Marías,42.6,7180,2025
 100313,10,Dos de Mayo,Pachas,46.0,7282,2025
 100316,10,Dos de Mayo,Quivilla,39.6,1301,2025
-100317,10,Dos de Mayo,Ripan,36.9,6739,2025
+100317,10,Dos de Mayo,Ripán,36.9,6739,2025
 100321,10,Dos de Mayo,Shunqui,44.3,2317,2025
 100322,10,Dos de Mayo,Sillapata,47.3,3467,2025
 100323,10,Dos de Mayo,Yanas,42.3,3123,2025
@@ -955,19 +955,19 @@
 100404,10,Huacaybamba,Pinra,61.1,7294,2025
 100501,10,Huamalies,Llata,43.8,14529,2025
 100502,10,Huamalies,Arancay,46.1,2132,2025
-100503,10,Huamalies,Chavin de Pariarca,41.2,4613,2025
+100503,10,Huamalies,Chavín de Pariarca,41.2,4613,2025
 100504,10,Huamalies,Jacas Grande,46.7,7282,2025
-100505,10,Huamalies,Jircan,49.9,1912,2025
+100505,10,Huamalies,Jircán,49.9,1912,2025
 100506,10,Huamalies,Miraflores,51.4,4013,2025
-100507,10,Huamalies,Monzon,40.5,15394,2025
+100507,10,Huamalies,Monzón,40.5,15394,2025
 100508,10,Huamalies,Punchao,43.0,2390,2025
 100509,10,Huamalies,Puños,48.9,5640,2025
 100510,10,Huamalies,Singa,44.1,3721,2025
 100511,10,Huamalies,Tantamayo,44.6,2406,2025
 100601,10,Leoncio Prado,Rupa-rupa,24.2,65370,2025
 100602,10,Leoncio Prado,Daniel Alomias Robles,34.7,8697,2025
-100603,10,Leoncio Prado,Hermilio Valdizan,38.7,4782,2025
-100604,10,Leoncio Prado,Jose Crespo y Castillo,34.2,28246,2025
+100603,10,Leoncio Prado,Hermilio Valdizán,38.7,4782,2025
+100604,10,Leoncio Prado,José Crespo y Castillo,34.2,28246,2025
 100605,10,Leoncio Prado,Luyando,21.3,10897,2025
 100606,10,Leoncio Prado,Mariano Damaso Beraun,34.4,13931,2025
 100607,10,Leoncio Prado,Pucayacu,33.4,3385,2025
@@ -975,7 +975,7 @@
 100609,10,Leoncio Prado,Pueblo Nuevo,22.9,6078,2025
 100610,10,Leoncio Prado,Santo Domingo de Anda,35.4,2414,2025
 100701,10,Marañon,Huacrachuco,44.6,16384,2025
-100702,10,Marañon,Cholon,39.6,7044,2025
+100702,10,Marañon,Cholón,39.6,7044,2025
 100703,10,Marañon,San Buenaventura,61.3,2913,2025
 100704,10,Marañon,La Morada,26.9,3043,2025
 100705,10,Marañon,Santa Rosa de Alto Yanajanca,34.6,2512,2025
@@ -984,11 +984,11 @@
 100803,10,Pachitea,Molino,41.9,14546,2025
 100804,10,Pachitea,Umari,43.5,13139,2025
 100901,10,Puerto Inca,Puerto Inca,28.7,14668,2025
-100902,10,Puerto Inca,Codo Del Pozuzo,30.8,8429,2025
+100902,10,Puerto Inca,Codo del Pozuzo,30.8,8429,2025
 100903,10,Puerto Inca,Honoria,30.7,6792,2025
 100904,10,Puerto Inca,Tournavista,34.3,6505,2025
 100905,10,Puerto Inca,Yuyapichis,35.3,7270,2025
-101001,10,Lauricocha,Jesus,31.4,5260,2025
+101001,10,Lauricocha,Jesús,31.4,5260,2025
 101002,10,Lauricocha,Baños,33.5,3259,2025
 101003,10,Lauricocha,Jivia,38.1,1943,2025
 101004,10,Lauricocha,Queropalca,35.4,882,2025
@@ -1011,20 +1011,20 @@
 110106,11,Ica,Parcona,3.5,54382,2025
 110107,11,Ica,Pueblo Nuevo,0.3,6129,2025
 110108,11,Ica,Salas,3.4,24071,2025
-110109,11,Ica,San Jose de Los Molinos,2.7,8157,2025
+110109,11,Ica,San José de los Molinos,2.7,8157,2025
 110110,11,Ica,San Juan Bautista,0.9,7787,2025
 110111,11,Ica,Santiago,2.7,27947,2025
 110112,11,Ica,Subtanjalla,3.7,28051,2025
 110113,11,Ica,Tate,6.0,5587,2025
-110114,11,Ica,Yauca Del Rosario,7.3,2517,2025
+110114,11,Ica,Yauca del Rosario,7.3,2517,2025
 110201,11,Chincha,Chincha Alta,3.3,87712,2025
-110202,11,Chincha,Alto Laran,4.7,8743,2025
-110203,11,Chincha,Chavin,11.0,3506,2025
+110202,11,Chincha,Alto Larán,4.7,8743,2025
+110203,11,Chincha,Chavín,11.0,3506,2025
 110204,11,Chincha,Chincha Baja,2.5,15336,2025
 110205,11,Chincha,El Carmen,3.4,14759,2025
 110206,11,Chincha,Grocio Prado,8.3,25941,2025
 110207,11,Chincha,Pueblo Nuevo,4.0,59541,2025
-110208,11,Chincha,San Juan de Yanac,10.5,1365,2025
+110208,11,Chincha,San Juan de Yánac,10.5,1365,2025
 110209,11,Chincha,San Pedro de Huacarpana,17.5,1538,2025
 110210,11,Chincha,Sunampe,1.8,27804,2025
 110211,11,Chincha,Tambo de Mora,8.6,5648,2025
@@ -1035,7 +1035,7 @@
 110305,11,Nazca,Vista Alegre,6.1,21971,2025
 110401,11,Palpa,Palpa,5.7,9124,2025
 110402,11,Palpa,Llipata,2.0,1888,2025
-110403,11,Palpa,Rio Grande,1.0,3257,2025
+110403,11,Palpa,Río Grande,1.0,3257,2025
 110404,11,Palpa,Santa Cruz,6.6,1378,2025
 110405,11,Palpa,Tibillo,7.6,453,2025
 110501,11,Pisco,Pisco,4.7,74608,2025
@@ -1043,9 +1043,9 @@
 110503,11,Pisco,Humay,2.6,7312,2025
 110504,11,Pisco,Independencia,5.2,14264,2025
 110505,11,Pisco,Paracas,2.6,7045,2025
-110506,11,Pisco,San Andres,2.3,18200,2025
+110506,11,Pisco,San Andrés,2.3,18200,2025
 110507,11,Pisco,San Clemente,2.5,24860,2025
-110508,11,Pisco,Tupac Amaru Inca,4.0,17492,2025
+110508,11,Pisco,Túpac Amaru Inca,4.0,17492,2025
 120101,12,Huancayo,Huancayo,6.4,148729,2025
 120104,12,Huancayo,Carhuacallanga,19.0,399,2025
 120105,12,Huancayo,Chacapampa,25.4,1163,2025
@@ -1058,42 +1058,42 @@
 120114,12,Huancayo,El Tambo,5.9,187329,2025
 120116,12,Huancayo,Huacrapuquio,16.2,1622,2025
 120117,12,Huancayo,Hualhuas,12.5,5356,2025
-120119,12,Huancayo,Huancan,9.4,19783,2025
+120119,12,Huancayo,Huancán,9.4,19783,2025
 120120,12,Huancayo,Huasicancha,25.5,936,2025
 120121,12,Huancayo,Huayucachi,17.0,11488,2025
 120122,12,Huancayo,Ingenio,13.9,2836,2025
 120124,12,Huancayo,Pariahuanca,27.7,7634,2025
 120125,12,Huancayo,Pilcomayo,6.3,21604,2025
-120126,12,Huancayo,Pucara,14.3,6415,2025
+120126,12,Huancayo,Pucará,14.3,6415,2025
 120127,12,Huancayo,Quichuay,12.3,2164,2025
 120128,12,Huancayo,Quilcas,14.9,5146,2025
-120129,12,Huancayo,San Agustin,11.0,15956,2025
-120130,12,Huancayo,San Jeronimo de Tunan,10.5,13285,2025
+120129,12,Huancayo,San Agustín,11.0,15956,2025
+120130,12,Huancayo,San Jerónimo de Tunán,10.5,13285,2025
 120132,12,Huancayo,Saño,14.5,5845,2025
 120133,12,Huancayo,Sapallanga,18.3,22072,2025
 120134,12,Huancayo,Sicaya,11.5,11274,2025
 120135,12,Huancayo,Santo Domingo de Acobamba,26.9,7069,2025
 120136,12,Huancayo,Viques,19.8,2802,2025
-120201,12,Concepcion,Concepcion,12.0,17730,2025
-120202,12,Concepcion,Aco,15.0,1885,2025
-120203,12,Concepcion,Andamarca,26.8,5898,2025
-120204,12,Concepcion,Chambara,19.5,3071,2025
-120205,12,Concepcion,Cochas,28.1,2265,2025
-120206,12,Concepcion,Comas,27.3,7514,2025
-120207,12,Concepcion,Heroinas Toledo,20.2,1434,2025
-120208,12,Concepcion,Manzanares,12.0,1746,2025
-120209,12,Concepcion,Mariscal Castilla,19.9,2064,2025
-120210,12,Concepcion,Matahuasi,12.8,5665,2025
-120211,12,Concepcion,Mito,13.2,1489,2025
-120212,12,Concepcion,Nueve de Julio,15.0,2062,2025
-120213,12,Concepcion,Orcotuna,17.7,5089,2025
-120214,12,Concepcion,San Jose de Quero,22.4,6779,2025
-120215,12,Concepcion,Santa Rosa de Ocopa,9.3,2271,2025
+120201,12,Concepción,Concepción,12.0,17730,2025
+120202,12,Concepción,Aco,15.0,1885,2025
+120203,12,Concepción,Andamarca,26.8,5898,2025
+120204,12,Concepción,Chambará,19.5,3071,2025
+120205,12,Concepción,Cochas,28.1,2265,2025
+120206,12,Concepción,Comas,27.3,7514,2025
+120207,12,Concepción,Heroinas Toledo,20.2,1434,2025
+120208,12,Concepción,Manzanares,12.0,1746,2025
+120209,12,Concepción,Mariscal Castilla,19.9,2064,2025
+120210,12,Concepción,Matahuasi,12.8,5665,2025
+120211,12,Concepción,Mito,13.2,1489,2025
+120212,12,Concepción,Nueve de Julio,15.0,2062,2025
+120213,12,Concepción,Orcotuna,17.7,5089,2025
+120214,12,Concepción,San José de Quero,22.4,6779,2025
+120215,12,Concepción,Santa Rosa de Ocopa,9.3,2271,2025
 120301,12,Chanchamayo,Chanchamayo,12.3,34700,2025
-120302,12,Chanchamayo,Perene,14.3,58542,2025
+120302,12,Chanchamayo,Perené,14.3,58542,2025
 120303,12,Chanchamayo,Pichanaqui,17.3,53888,2025
 120304,12,Chanchamayo,San Luis de Shuaro,10.3,6756,2025
-120305,12,Chanchamayo,San Ramon,10.3,28715,2025
+120305,12,Chanchamayo,San Ramón,10.3,28715,2025
 120306,12,Chanchamayo,Vitoc,10.5,2662,2025
 120401,12,Jauja,Jauja,19.9,17903,2025
 120402,12,Jauja,Acolla,19.5,7768,2025
@@ -1102,11 +1102,11 @@
 120405,12,Jauja,Canchayllo,15.7,1759,2025
 120406,12,Jauja,Curicaca,18.8,1559,2025
 120407,12,Jauja,El Mantaro,16.5,2887,2025
-120408,12,Jauja,Huamali,16.4,1909,2025
+120408,12,Jauja,Huamalí,16.4,1909,2025
 120409,12,Jauja,Huaripampa,8.3,1137,2025
 120410,12,Jauja,Huertas,13.3,2434,2025
 120411,12,Jauja,Janjaillo,19.9,849,2025
-120412,12,Jauja,Julcan,16.1,1117,2025
+120412,12,Jauja,Julcán,16.1,1117,2025
 120413,12,Jauja,Leonor Ordoñez,10.4,1722,2025
 120414,12,Jauja,Llocllapampa,10.8,1495,2025
 120415,12,Jauja,Marco,16.1,1843,2025
@@ -1118,35 +1118,35 @@
 120421,12,Jauja,Muquiyauyo,14.1,2529,2025
 120422,12,Jauja,Paca,12.1,1150,2025
 120423,12,Jauja,Paccha,22.4,2086,2025
-120424,12,Jauja,Pancan,14.4,1705,2025
+120424,12,Jauja,Pancán,14.4,1705,2025
 120425,12,Jauja,Parco,14.6,1595,2025
 120426,12,Jauja,Pomacancha,18.8,1876,2025
-120427,12,Jauja,Ricran,26.3,1648,2025
+120427,12,Jauja,Ricrán,26.3,1648,2025
 120428,12,Jauja,San Lorenzo,10.9,2598,2025
-120429,12,Jauja,San Pedro de Chunan,17.5,789,2025
+120429,12,Jauja,San Pedro de Chunán,17.5,789,2025
 120430,12,Jauja,Sausa,10.8,3041,2025
 120431,12,Jauja,Sincos,13.0,4277,2025
-120432,12,Jauja,Tunan Marca,16.7,1287,2025
+120432,12,Jauja,Tunán Marca,16.7,1287,2025
 120433,12,Jauja,Yauli,19.9,1477,2025
 120434,12,Jauja,Yauyos,12.1,9272,2025
-120501,12,Junin,Junin,15.7,11832,2025
-120502,12,Junin,Carhuamayo,18.3,6012,2025
-120503,12,Junin,Ondores,16.3,1861,2025
-120504,12,Junin,Ulcumayo,33.2,5544,2025
+120501,12,Junín,Junín,15.7,11832,2025
+120502,12,Junín,Carhuamayo,18.3,6012,2025
+120503,12,Junín,Ondores,16.3,1861,2025
+120504,12,Junín,Ulcumayo,33.2,5544,2025
 120601,12,Satipo,Satipo,16.6,44055,2025
 120602,12,Satipo,Coviriali,22.4,4887,2025
 120603,12,Satipo,Llaylla,19.1,4540,2025
 120604,12,Satipo,Mazamari,18.2,26953,2025
 120605,12,Satipo,Pampa Hermosa,27.8,4873,2025
 120606,12,Satipo,Pangoa,23.6,60717,2025
-120607,12,Satipo,Rio Negro,21.4,25144,2025
-120608,12,Satipo,Rio Tambo,23.6,32823,2025
-120609,12,Satipo,Vizcatan Del Ene,13.4,3482,2025
+120607,12,Satipo,Río Negro,21.4,25144,2025
+120608,12,Satipo,Río Tambo,23.6,32823,2025
+120609,12,Satipo,Vizcatán del Ene,13.4,3482,2025
 120701,12,Tarma,Tarma,15.6,54802,2025
 120702,12,Tarma,Acobamba,15.7,10558,2025
 120703,12,Tarma,Huaricolca,23.5,2402,2025
 120704,12,Tarma,Huasahuasi,17.6,11021,2025
-120705,12,Tarma,La Union,15.4,3526,2025
+120705,12,Tarma,La Unión,15.4,3526,2025
 120706,12,Tarma,Palca,19.0,7187,2025
 120707,12,Tarma,Palcamayo,12.6,4386,2025
 120708,12,Tarma,San Pedro de Cajas,19.3,4187,2025
@@ -1157,14 +1157,14 @@
 120804,12,Yauli,Marcapomacocha,13.1,1010,2025
 120805,12,Yauli,Morococha,9.8,4846,2025
 120806,12,Yauli,Paccha,10.5,1812,2025
-120807,12,Yauli,Santa Barbara de Carhuacayan,12.5,831,2025
+120807,12,Yauli,Santa Bárbara de Carhuacayán,12.5,831,2025
 120808,12,Yauli,Santa Rosa de Sacco,8.9,8804,2025
 120809,12,Yauli,Suitucancha,16.9,1099,2025
 120810,12,Yauli,Yauli,7.0,3720,2025
 120901,12,Chupaca,Chupaca,14.8,30333,2025
 120902,12,Chupaca,Ahuac,9.8,8023,2025
 120903,12,Chupaca,Chongos Bajo,15.7,5284,2025
-120904,12,Chupaca,Huachac,13.0,3351,2025
+120904,12,Chupaca,Huáchac,13.0,3351,2025
 120905,12,Chupaca,Huamancaca Chico,13.8,6786,2025
 120906,12,Chupaca,San Juan de Yscos,15.9,2973,2025
 120907,12,Chupaca,San Juan de Jarpa,18.2,3728,2025
@@ -1180,29 +1180,29 @@
 130108,13,Trujillo,Poroto,31.3,4610,2025
 130109,13,Trujillo,Salaverry,23.3,19489,2025
 130110,13,Trujillo,Simbal,25.0,5259,2025
-130111,13,Trujillo,Victor Larco Herrera,14.6,78364,2025
+130111,13,Trujillo,Víctor Larco Herrera,14.6,78364,2025
 130112,13,,130112,23.3,9548,2025
 130201,13,Ascope,Ascope,26.0,8741,2025
 130202,13,Ascope,Chicama,17.8,17312,2025
 130203,13,Ascope,Chocope,18.4,12601,2025
 130204,13,Ascope,Magdalena de Cao,21.5,2975,2025
-130205,13,Ascope,Paijan,34.1,28410,2025
+130205,13,Ascope,Paiján,34.1,28410,2025
 130206,13,Ascope,Razuri,19.8,8368,2025
 130207,13,Ascope,Santiago de Cao,31.9,20790,2025
 130208,13,Ascope,Casa Grande,28.4,30626,2025
-130301,13,Bolivar,Bolivar,41.8,4895,2025
-130302,13,Bolivar,Bambamarca,53.1,4222,2025
-130303,13,Bolivar,Condormarca,57.4,2453,2025
-130304,13,Bolivar,Longotea,36.5,2183,2025
-130305,13,Bolivar,Uchumarca,46.0,2658,2025
-130306,13,Bolivar,Ucuncha,40.0,1351,2025
-130401,13,Chepen,Chepen,25.7,58031,2025
-130402,13,Chepen,Pacanga,36.3,20171,2025
-130403,13,Chepen,Pueblo Nuevo,26.6,14195,2025
-130501,13,Julcan,Julcan,42.7,14771,2025
-130502,13,Julcan,Calamarca,44.9,7310,2025
-130503,13,Julcan,Carabamba,50.0,8057,2025
-130504,13,Julcan,Huaso,56.0,7121,2025
+130301,13,Bolívar,Bolívar,41.8,4895,2025
+130302,13,Bolívar,Bambamarca,53.1,4222,2025
+130303,13,Bolívar,Condormarca,57.4,2453,2025
+130304,13,Bolívar,Longotea,36.5,2183,2025
+130305,13,Bolívar,Uchumarca,46.0,2658,2025
+130306,13,Bolívar,Ucuncha,40.0,1351,2025
+130401,13,Chepén,Chepén,25.7,58031,2025
+130402,13,Chepén,Pacanga,36.3,20171,2025
+130403,13,Chepén,Pueblo Nuevo,26.6,14195,2025
+130501,13,Julcán,Julcán,42.7,14771,2025
+130502,13,Julcán,Calamarca,44.9,7310,2025
+130503,13,Julcán,Carabamba,50.0,8057,2025
+130504,13,Julcán,Huaso,56.0,7121,2025
 130601,13,Otuzco,Otuzco,32.5,32813,2025
 130602,13,Otuzco,Agallpampa,35.6,9548,2025
 130604,13,Otuzco,Charat,41.9,3035,2025
@@ -1217,31 +1217,31 @@
 130702,13,Pacasmayo,Guadalupe,25.8,40671,2025
 130703,13,Pacasmayo,Jequetepeque,36.5,4196,2025
 130704,13,Pacasmayo,Pacasmayo,18.0,32915,2025
-130705,13,Pacasmayo,San Jose,37.4,13160,2025
+130705,13,Pacasmayo,San José,37.4,13160,2025
 130801,13,Pataz,Tayabamba,41.5,16081,2025
 130802,13,Pataz,Buldibuyo,40.1,4477,2025
 130803,13,Pataz,Chillia,49.9,15213,2025
 130804,13,Pataz,Huancaspata,50.6,6590,2025
 130805,13,Pataz,Huaylillas,44.3,1361,2025
 130806,13,Pataz,Huayo,55.3,4541,2025
-130807,13,Pataz,Ongon,51.4,1878,2025
+130807,13,Pataz,Ongón,51.4,1878,2025
 130808,13,Pataz,Parcoy,23.2,16405,2025
 130809,13,Pataz,Pataz,31.3,8046,2025
 130810,13,Pataz,Pias,33.8,1736,2025
 130811,13,Pataz,Santiago de Challas,46.4,2421,2025
 130812,13,Pataz,Taurija,47.0,3149,2025
 130813,13,Pataz,Urpay,45.3,3030,2025
-130901,13,Sanchez Carrion,Huamachuco,37.4,76543,2025
-130902,13,Sanchez Carrion,Chugay,60.5,21398,2025
-130903,13,Sanchez Carrion,Cochorco,44.4,11803,2025
-130904,13,Sanchez Carrion,Curgos,48.3,9798,2025
-130905,13,Sanchez Carrion,Marcabal,59.2,14751,2025
-130906,13,Sanchez Carrion,Sanagoran,59.6,16690,2025
-130907,13,Sanchez Carrion,Sarin,52.4,11197,2025
-130908,13,Sanchez Carrion,Sartimbamba,54.3,16163,2025
+130901,13,Sánchez Carrión,Huamachuco,37.4,76543,2025
+130902,13,Sánchez Carrión,Chugay,60.5,21398,2025
+130903,13,Sánchez Carrión,Cochorco,44.4,11803,2025
+130904,13,Sánchez Carrión,Curgos,48.3,9798,2025
+130905,13,Sánchez Carrión,Marcabal,59.2,14751,2025
+130906,13,Sánchez Carrión,Sanagorán,59.6,16690,2025
+130907,13,Sánchez Carrión,Sarín,52.4,11197,2025
+130908,13,Sánchez Carrión,Sartimbamba,54.3,16163,2025
 131001,13,Santiago de Chuco,Santiago de Chuco,46.9,24799,2025
 131002,13,Santiago de Chuco,Angasmarca,42.0,5775,2025
-131003,13,Santiago de Chuco,Cachicadan,38.3,5664,2025
+131003,13,Santiago de Chuco,Cachicadán,38.3,5664,2025
 131004,13,Santiago de Chuco,Mollebamba,43.9,2122,2025
 131005,13,Santiago de Chuco,Mollepata,42.9,2646,2025
 131006,13,Santiago de Chuco,Quiruvilca,33.5,12059,2025
@@ -1251,29 +1251,29 @@
 131102,13,Gran Chimu,Lucma,44.6,5031,2025
 131103,13,Gran Chimu,Marmot,38.4,2149,2025
 131104,13,Gran Chimu,Sayapullo,37.8,7615,2025
-131201,13,Viru,Viru,28.0,64541,2025
-131202,13,Viru,Chao,32.8,35811,2025
-131203,13,Viru,Guadalupito,37.1,7265,2025
+131201,13,Virú,Virú,28.0,64541,2025
+131202,13,Virú,Chao,32.8,35811,2025
+131203,13,Virú,Guadalupito,37.1,7265,2025
 140101,14,Chiclayo,Chiclayo,9.9,349173,2025
 140102,14,Chiclayo,Chongoyape,13.2,20149,2025
-140103,14,Chiclayo,Eten,20.0,13078,2025
-140104,14,Chiclayo,Eten Puerto,6.0,2704,2025
-140105,14,Chiclayo,Jose Leonardo Ortiz,11.6,198126,2025
+140103,14,Chiclayo,Etén,20.0,13078,2025
+140104,14,Chiclayo,Etén Puerto,6.0,2704,2025
+140105,14,Chiclayo,José Leonardo Ortiz,11.6,198126,2025
 140106,14,Chiclayo,La Victoria,10.0,97953,2025
 140107,14,Chiclayo,Lagunas,13.8,10398,2025
-140108,14,Chiclayo,Monsefu,15.1,40703,2025
+140108,14,Chiclayo,Monsefú,15.1,40703,2025
 140109,14,Chiclayo,Nueva Arica,13.3,2619,2025
-140110,14,Chiclayo,Oyotun,11.4,8225,2025
+140110,14,Chiclayo,Oyotún,11.4,8225,2025
 140111,14,Chiclayo,Picsi,12.6,9430,2025
 140112,14,Chiclayo,Pimentel,7.2,32303,2025
 140113,14,Chiclayo,Reque,21.0,16250,2025
 140114,14,Chiclayo,Santa Rosa,22.5,13701,2025
 140115,14,Chiclayo,Saña,14.1,9964,2025
-140116,14,Chiclayo,Cayalti,18.0,16836,2025
+140116,14,Chiclayo,Cayaltí,18.0,16836,2025
 140117,14,Chiclayo,Patapo,17.4,23374,2025
 140118,14,Chiclayo,Pomalca,12.9,27538,2025
-140119,14,Chiclayo,Pucala,19.3,8463,2025
-140120,14,Chiclayo,Tuman,11.9,30467,2025
+140119,14,Chiclayo,Pucalá,19.3,8463,2025
+140120,14,Chiclayo,Tumán,11.9,30467,2025
 140201,14,Ferreñafe,Ferreñafe,18.2,39863,2025
 140202,14,Ferreñafe,Cañaris,43.4,16747,2025
 140203,14,Ferreñafe,Incahuasi,34.1,18674,2025
@@ -1285,15 +1285,15 @@
 140303,14,Lambayeque,Illimo,16.6,11402,2025
 140304,14,Lambayeque,Jayanca,13.5,19740,2025
 140305,14,Lambayeque,Mochumi,17.0,22047,2025
-140306,14,Lambayeque,Morrope,36.4,55308,2025
+140306,14,Lambayeque,Mórrope,36.4,55308,2025
 140307,14,Lambayeque,Motupe,14.7,32049,2025
 140308,14,Lambayeque,Olmos,15.8,50598,2025
 140309,14,Lambayeque,Pacora,28.6,8500,2025
 140310,14,Lambayeque,Salas,24.0,16925,2025
-140311,14,Lambayeque,San Jose,19.9,17650,2025
-140312,14,Lambayeque,Tucume,14.7,27521,2025
+140311,14,Lambayeque,San José,19.9,17650,2025
+140312,14,Lambayeque,Túcume,14.7,27521,2025
 150101,15,Lima,Lima,24.7,397028,2025
-150102,15,Lima,Ancon,38.6,54027,2025
+150102,15,Lima,Ancón,38.6,54027,2025
 150103,15,Lima,Ate,32.3,663149,2025
 150104,15,Lima,Barranco,16.4,54982,2025
 150105,15,Lima,Breña,8.6,132522,2025
@@ -1304,37 +1304,37 @@
 150110,15,Lima,Comas,30.5,596655,2025
 150111,15,Lima,El Agustino,31.9,232653,2025
 150112,15,Lima,Independencia,36.4,241414,2025
-150113,15,Lima,Jesus Maria,6.7,145672,2025
+150113,15,Lima,Jesús María,6.7,145672,2025
 150114,15,Lima,La Molina,1.2,211115,2025
 150115,15,Lima,La Victoria,23.3,262390,2025
 150116,15,Lima,Lince,6.1,104359,2025
 150117,15,Lima,Los Olivos,18.4,404117,2025
 150118,15,Lima,Lurigancho,32.8,199956,2025
-150119,15,Lima,Lurin,25.8,92921,2025
-150120,15,Lima,Magdalena Del Mar,1.5,88766,2025
+150119,15,Lima,Lurín,25.8,92921,2025
+150120,15,Lima,Magdalena del Mar,1.5,88766,2025
 150121,15,Lima,Pueblo Libre,5.6,118001,2025
 150122,15,Lima,Miraflores,0.2,162481,2025
-150123,15,Lima,Pachacamac,35.3,111856,2025
+150123,15,Lima,Pachacámac,35.3,111856,2025
 150124,15,Lima,Pucusana,35.1,15687,2025
 150125,15,Lima,Puente Piedra,39.2,353979,2025
 150126,15,Lima,Punta Hermosa,28.1,8625,2025
 150127,15,Lima,Punta Negra,28.1,8174,2025
-150128,15,Lima,Rimac,28.2,222981,2025
+150128,15,Lima,Rímac,28.2,222981,2025
 150129,15,Lima,San Bartolo,23.5,8583,2025
 150130,15,Lima,San Borja,0.6,151008,2025
 150131,15,Lima,San Isidro,1.8,91723,2025
 150132,15,Lima,San Juan de Lurigancho,38.8,1112394,2025
 150133,15,Lima,San Juan de Miraflores,32.4,452124,2025
 150134,15,Lima,San Luis,9.1,76335,2025
-150135,15,Lima,San Martin de Porres,32.3,711801,2025
+150135,15,Lima,San Martín de Porres,32.3,711801,2025
 150136,15,Lima,San Miguel,16.3,178264,2025
 150137,15,Lima,Santa Anita,24.8,265381,2025
-150138,15,Lima,Santa Maria Del Mar,23.9,1738,2025
+150138,15,Lima,Santa María del Mar,23.9,1738,2025
 150139,15,Lima,Santa Rosa,43.8,21775,2025
 150140,15,Lima,Santiago de Surco,12.1,421099,2025
 150141,15,Lima,Surquillo,9.4,122954,2025
 150142,15,Lima,Villa el Salvador,28.8,468762,2025
-150143,15,Lima,Villa Maria Del Triunfo,32.3,487189,2025
+150143,15,Lima,Villa María del Triunfo,32.3,487189,2025
 150201,15,Barranca,Barranca,19.0,77330,2025
 150202,15,Barranca,Paramonga,29.2,25266,2025
 150203,15,Barranca,Pativilca,28.1,20055,2025
@@ -1343,7 +1343,7 @@
 150301,15,Cajatambo,Cajatambo,43.1,2277,2025
 150302,15,Cajatambo,Copa,60.6,1039,2025
 150303,15,Cajatambo,Gorgor,53.6,1995,2025
-150304,15,Cajatambo,Huancapon,52.3,1172,2025
+150304,15,Cajatambo,Huancapón,52.3,1172,2025
 150305,15,Cajatambo,Manas,38.1,1194,2025
 150401,15,Canta,Canta,25.9,3609,2025
 150402,15,Canta,Arahuay,40.4,698,2025
@@ -1362,7 +1362,7 @@
 150508,15,Cañete,Lunahuana,25.4,4595,2025
 150509,15,Cañete,Mala,16.8,34569,2025
 150510,15,Cañete,Nuevo Imperial,27.4,24614,2025
-150511,15,Cañete,Pacaran,28.1,2020,2025
+150511,15,Cañete,Pacarán,28.1,2020,2025
 150512,15,Cañete,Quilmana,34.3,17871,2025
 150513,15,Cañete,San Antonio,22.7,4256,2025
 150514,15,Cañete,San Luis,31.5,14768,2025
@@ -1374,67 +1374,67 @@
 150604,15,Huaral,Aucallama,27.1,17692,2025
 150605,15,Huaral,Chancay,20.7,63905,2025
 150606,15,Huaral,Ihuari,44.8,2994,2025
-150607,15,Huaral,Lampian,30.0,558,2025
+150607,15,Huaral,Lampián,30.0,558,2025
 150608,15,Huaral,Pacaraos,38.8,1034,2025
 150609,15,Huaral,San Miguel de Acos,31.7,793,2025
 150610,15,Huaral,Santa Cruz de Andamarca,35.7,430,2025
 150611,15,Huaral,Sumbilca,39.2,959,2025
 150612,15,Huaral,Veintisiete de Noviembre,34.2,606,2025
-150701,15,Huarochiri,Matucana,30.7,5918,2025
-150702,15,Huarochiri,Antioquia,22.6,1824,2025
-150703,15,Huarochiri,Callahuanca,28.0,949,2025
-150704,15,Huarochiri,Carampoma,32.8,532,2025
-150705,15,Huarochiri,Chicla,28.9,2655,2025
-150706,15,Huarochiri,Cuenca,42.3,666,2025
-150707,15,Huarochiri,Huachupampa,33.9,593,2025
-150708,15,Huarochiri,Huanza,37.7,721,2025
-150709,15,Huarochiri,Huarochiri,38.2,1772,2025
-150710,15,Huarochiri,Lahuaytambo,45.8,701,2025
-150711,15,Huarochiri,Langa,50.7,1128,2025
-150712,15,Huarochiri,Laraos,37.7,372,2025
-150713,15,Huarochiri,Mariatana,47.8,1846,2025
-150714,15,Huarochiri,Ricardo Palma,18.3,8389,2025
-150715,15,Huarochiri,San Andres de Tupicocha,58.1,1941,2025
-150716,15,Huarochiri,San Antonio,41.4,43991,2025
-150717,15,Huarochiri,San Bartolome,28.5,1450,2025
-150718,15,Huarochiri,San Damian,48.8,1789,2025
-150719,15,Huarochiri,San Juan de Iris,40.5,407,2025
-150720,15,Huarochiri,San Juan de Tantaranche,49.2,441,2025
-150721,15,Huarochiri,San Lorenzo de Quinti,39.3,1448,2025
-150722,15,Huarochiri,San Mateo,29.1,5456,2025
-150723,15,Huarochiri,San Mateo de Otao,38.0,2155,2025
-150724,15,Huarochiri,San Pedro de Casta,25.5,1198,2025
-150725,15,Huarochiri,San Pedro de Huancayre,40.8,271,2025
-150726,15,Huarochiri,Sangallaya,42.8,646,2025
-150727,15,Huarochiri,Santa Cruz de Cocachacra,18.8,2667,2025
-150728,15,Huarochiri,Santa Eulalia,29.3,14642,2025
-150729,15,Huarochiri,Santiago de Anchucaya,34.9,496,2025
-150730,15,Huarochiri,Santiago de Tuna,42.4,617,2025
-150731,15,Huarochiri,Santo Domingo de Los Olleros,35.4,6038,2025
-150732,15,Huarochiri,Surco,36.1,1997,2025
+150701,15,Huarochirí,Matucana,30.7,5918,2025
+150702,15,Huarochirí,Antioquía,22.6,1824,2025
+150703,15,Huarochirí,Callahuanca,28.0,949,2025
+150704,15,Huarochirí,Carampoma,32.8,532,2025
+150705,15,Huarochirí,Chicla,28.9,2655,2025
+150706,15,Huarochirí,Cuenca,42.3,666,2025
+150707,15,Huarochirí,Huachupampa,33.9,593,2025
+150708,15,Huarochirí,Huanza,37.7,721,2025
+150709,15,Huarochirí,Huarochirí,38.2,1772,2025
+150710,15,Huarochirí,Lahuaytambo,45.8,701,2025
+150711,15,Huarochirí,Langa,50.7,1128,2025
+150712,15,Huarochirí,Laraos,37.7,372,2025
+150713,15,Huarochirí,Mariatana,47.8,1846,2025
+150714,15,Huarochirí,Ricardo Palma,18.3,8389,2025
+150715,15,Huarochirí,San Andrés de Tupicocha,58.1,1941,2025
+150716,15,Huarochirí,San Antonio,41.4,43991,2025
+150717,15,Huarochirí,San Bartolomé,28.5,1450,2025
+150718,15,Huarochirí,San Damián,48.8,1789,2025
+150719,15,Huarochirí,San Juan de Iris,40.5,407,2025
+150720,15,Huarochirí,San Juan de Tantaranche,49.2,441,2025
+150721,15,Huarochirí,San Lorenzo de Quinti,39.3,1448,2025
+150722,15,Huarochirí,San Mateo,29.1,5456,2025
+150723,15,Huarochirí,San Mateo de Otao,38.0,2155,2025
+150724,15,Huarochirí,San Pedro de Casta,25.5,1198,2025
+150725,15,Huarochirí,San Pedro de Huancayre,40.8,271,2025
+150726,15,Huarochirí,Sangallaya,42.8,646,2025
+150727,15,Huarochirí,Santa Cruz de Cocachacra,18.8,2667,2025
+150728,15,Huarochirí,Santa Eulalia,29.3,14642,2025
+150729,15,Huarochirí,Santiago de Anchucaya,34.9,496,2025
+150730,15,Huarochirí,Santiago de Tuna,42.4,617,2025
+150731,15,Huarochirí,Santo Domingo de los Olleros,35.4,6038,2025
+150732,15,Huarochirí,Surco,36.1,1997,2025
 150801,15,Huaura,Huacho,21.3,70114,2025
-150802,15,Huaura,Ambar,54.5,2531,2025
-150803,15,Huaura,Caleta de Carquin,30.3,6767,2025
+150802,15,Huaura,Ámbar,54.5,2531,2025
+150803,15,Huaura,Caleta de Carquín,30.3,6767,2025
 150804,15,Huaura,Checras,53.1,999,2025
 150805,15,Huaura,Hualmay,29.0,29260,2025
 150806,15,Huaura,Huaura,24.4,38536,2025
 150807,15,Huaura,Leoncio Prado,49.7,2438,2025
 150808,15,Huaura,Paccho,50.1,1574,2025
 150809,15,Huaura,Santa Leonor,44.0,1162,2025
-150810,15,Huaura,Santa Maria,30.9,39732,2025
-150811,15,Huaura,Sayan,20.9,25109,2025
+150810,15,Huaura,Santa María,30.9,39732,2025
+150811,15,Huaura,Sayán,20.9,25109,2025
 150812,15,Huaura,Vegueta,34.1,27154,2025
-150901,15,Oyon,Oyon,34.4,11152,2025
-150902,15,Oyon,Andajes,40.8,601,2025
-150903,15,Oyon,Caujul,40.2,621,2025
-150904,15,Oyon,Cochamarca,62.6,1806,2025
-150905,15,Oyon,Navan,41.5,953,2025
-150906,15,Oyon,Pachangara,39.9,3198,2025
+150901,15,Oyón,Oyón,34.4,11152,2025
+150902,15,Oyón,Andajes,40.8,601,2025
+150903,15,Oyón,Caujul,40.2,621,2025
+150904,15,Oyón,Cochamarca,62.6,1806,2025
+150905,15,Oyón,Naván,41.5,953,2025
+150906,15,Oyón,Pachangara,39.9,3198,2025
 151001,15,Yauyos,Yauyos,32.7,1877,2025
 151002,15,Yauyos,Alis,30.0,420,2025
 151003,15,Yauyos,Ayauca,39.1,1496,2025
 151004,15,Yauyos,Ayaviri,39.0,633,2025
-151005,15,Yauyos,Azangaro,53.8,728,2025
+151005,15,Yauyos,Azángaro,53.8,728,2025
 151006,15,Yauyos,Cacra,49.0,584,2025
 151007,15,Yauyos,Carania,44.5,247,2025
 151008,15,Yauyos,Catahuasi,31.8,1371,2025
@@ -1445,21 +1445,21 @@
 151013,15,Yauyos,Huampara,29.2,376,2025
 151014,15,Yauyos,Huancaya,31.5,517,2025
 151015,15,Yauyos,Huangascar,44.3,859,2025
-151016,15,Yauyos,Huantan,42.7,960,2025
+151016,15,Yauyos,Huantán,42.7,960,2025
 151017,15,Yauyos,Huañec,39.9,486,2025
 151018,15,Yauyos,Laraos,33.0,526,2025
 151019,15,Yauyos,Lincha,63.6,1236,2025
-151020,15,Yauyos,Madean,64.4,1037,2025
+151020,15,Yauyos,Madeán,64.4,1037,2025
 151021,15,Yauyos,Miraflores,38.2,269,2025
 151022,15,Yauyos,Omas,38.4,771,2025
 151023,15,Yauyos,Putinza,42.3,823,2025
 151024,15,Yauyos,Quinches,46.2,915,2025
 151025,15,Yauyos,Quinocay,39.7,657,2025
-151026,15,Yauyos,San Joaquin,26.0,191,2025
+151026,15,Yauyos,San Joaquín,26.0,191,2025
 151027,15,Yauyos,San Pedro de Pilas,38.0,401,2025
 151028,15,Yauyos,Tanta,39.3,694,2025
 151029,15,Yauyos,Tauripampa,37.0,786,2025
-151030,15,Yauyos,Tomas,43.5,664,2025
+151030,15,Yauyos,Tomás,43.5,664,2025
 151031,15,Yauyos,Tupe,51.4,783,2025
 151032,15,Yauyos,Viñac,54.2,2484,2025
 151033,15,Yauyos,Vitis,25.5,314,2025
@@ -1468,11 +1468,11 @@
 160103,16,Maynas,Fernando Lores,53.1,18849,2025
 160104,16,Maynas,Indiana,54.8,15162,2025
 160105,16,Maynas,Las Amazonas,59.5,12388,2025
-160106,16,Maynas,Mazan,57.9,18579,2025
+160106,16,Maynas,Mazán,57.9,18579,2025
 160107,16,Maynas,Napo,59.3,18581,2025
 160108,16,Maynas,Punchana,30.6,102139,2025
 160110,16,Maynas,Torres Causana,59.6,7556,2025
-160112,16,Maynas,Belen,30.1,80311,2025
+160112,16,Maynas,Belén,30.1,80311,2025
 160113,16,Maynas,San Juan Bautista,23.9,134481,2025
 160201,16,Alto Amazonas,Yurimaguas,38.7,96294,2025
 160202,16,Alto Amazonas,Balsapuerto,64.5,23027,2025
@@ -1485,18 +1485,18 @@
 160303,16,Loreto,Tigre,56.0,10971,2025
 160304,16,Loreto,Trompeteros,52.7,11735,2025
 160305,16,Loreto,Urarinas,60.6,16751,2025
-160401,16,Mariscal Ramon Castilla,Ramon Castilla,50.1,28037,2025
-160402,16,Mariscal Ramon Castilla,Pebas,53.1,17259,2025
-160403,16,Mariscal Ramon Castilla,Yavari,46.5,17985,2025
-160404,16,Mariscal Ramon Castilla,San Pablo,53.3,18469,2025
+160401,16,Mariscal Ramón Castilla,Ramón Castilla,50.1,28037,2025
+160402,16,Mariscal Ramón Castilla,Pebas,53.1,17259,2025
+160403,16,Mariscal Ramón Castilla,Yavari,46.5,17985,2025
+160404,16,Mariscal Ramón Castilla,San Pablo,53.3,18469,2025
 160501,16,Requena,Requena,42.6,32674,2025
 160502,16,Requena,Alto Tapiche,61.3,2245,2025
 160503,16,Requena,Capelo,56.3,3866,2025
-160504,16,Requena,Emilio San Martin,56.5,8130,2025
+160504,16,Requena,Emilio San Martín,56.5,8130,2025
 160505,16,Requena,Maquia,62.6,10024,2025
 160506,16,Requena,Puinahua,50.8,6323,2025
 160507,16,Requena,Saquena,56.3,4457,2025
-160508,16,Requena,Soplin,53.4,1087,2025
+160508,16,Requena,Soplín,53.4,1087,2025
 160509,16,Requena,Tapiche,59.1,1403,2025
 160510,16,Requena,Jenaro Herrera,59.9,5601,2025
 160511,16,Requena,Yaquerana,53.6,3481,2025
@@ -1506,12 +1506,12 @@
 160604,16,Ucayali,Pampa Hermosa,45.1,7755,2025
 160605,16,Ucayali,Sarayacu,54.6,16382,2025
 160606,16,Ucayali,Vargas Guerra,47.7,10244,2025
-160701,16,Datem Del Marañon,Barranca,39.5,19605,2025
-160702,16,Datem Del Marañon,Cahuapanas,59.2,10759,2025
-160703,16,Datem Del Marañon,Manseriche,45.4,12488,2025
-160704,16,Datem Del Marañon,Morona,57.9,11170,2025
-160705,16,Datem Del Marañon,Pastaza,52.4,10761,2025
-160706,16,Datem Del Marañon,Andoas,51.6,15023,2025
+160701,16,Datem del Marañon,Barranca,39.5,19605,2025
+160702,16,Datem del Marañon,Cahuapanas,59.2,10759,2025
+160703,16,Datem del Marañon,Manseriche,45.4,12488,2025
+160704,16,Datem del Marañon,Morona,57.9,11170,2025
+160705,16,Datem del Marañon,Pastaza,52.4,10761,2025
+160706,16,Datem del Marañon,Andoas,51.6,15023,2025
 160801,16,Putumayo,Putumayo,45.7,5571,2025
 160802,16,Putumayo,Rosa Panduro,43.3,545,2025
 160803,16,Putumayo,Teniente Manuel Clavero,45.3,3417,2025
@@ -1531,64 +1531,64 @@
 180102,18,Mariscal Nieto,Carumas,28.7,2991,2025
 180103,18,Mariscal Nieto,Cuchumbaya,18.4,1530,2025
 180104,18,Mariscal Nieto,Samegua,6.0,10022,2025
-180105,18,Mariscal Nieto,San Cristobal,23.1,3544,2025
+180105,18,Mariscal Nieto,San Cristóbal,23.1,3544,2025
 180106,18,Mariscal Nieto,Torata,7.8,8810,2025
 180107,18,,180107,6.2,2368,2025
-180201,18,General Sanchez Cerro,Omate,11.6,2811,2025
-180202,18,General Sanchez Cerro,Chojata,30.2,1080,2025
-180203,18,General Sanchez Cerro,Coalaque,12.6,1129,2025
-180204,18,General Sanchez Cerro,Ichuña,26.3,2827,2025
-180205,18,General Sanchez Cerro,La Capilla,13.4,723,2025
-180206,18,General Sanchez Cerro,Lloque,18.0,688,2025
-180207,18,General Sanchez Cerro,Matalaque,13.0,593,2025
-180208,18,General Sanchez Cerro,Puquina,16.0,2408,2025
-180209,18,General Sanchez Cerro,Quinistaquillas,10.5,559,2025
-180210,18,General Sanchez Cerro,Ubinas,23.6,2329,2025
-180211,18,General Sanchez Cerro,Yunga,26.2,740,2025
+180201,18,General Sánchez Cerro,Omate,11.6,2811,2025
+180202,18,General Sánchez Cerro,Chojata,30.2,1080,2025
+180203,18,General Sánchez Cerro,Coalaque,12.6,1129,2025
+180204,18,General Sánchez Cerro,Ichuña,26.3,2827,2025
+180205,18,General Sánchez Cerro,La Capilla,13.4,723,2025
+180206,18,General Sánchez Cerro,Lloque,18.0,688,2025
+180207,18,General Sánchez Cerro,Matalaque,13.0,593,2025
+180208,18,General Sánchez Cerro,Puquina,16.0,2408,2025
+180209,18,General Sánchez Cerro,Quinistaquillas,10.5,559,2025
+180210,18,General Sánchez Cerro,Ubinas,23.6,2329,2025
+180211,18,General Sánchez Cerro,Yunga,26.2,740,2025
 180301,18,Ilo,Ilo,5.6,77954,2025
 180302,18,Ilo,El Algarrobal,6.7,1781,2025
 180303,18,Ilo,Pacocha,0.4,5850,2025
 190101,19,Pasco,Chaupimarca,35.4,34856,2025
-190102,19,Pasco,Huachon,46.6,4793,2025
+190102,19,Pasco,Huachón,46.6,4793,2025
 190103,19,Pasco,Huariaca,36.1,7890,2025
 190104,19,Pasco,Huayllay,29.6,8577,2025
 190105,19,Pasco,Ninacaca,45.8,5377,2025
 190106,19,Pasco,Pallanchacra,39.8,2693,2025
 190107,19,Pasco,Paucartambo,49.6,14348,2025
-190108,19,Pasco,San Francisco de Asis de Yarusyacan,37.7,7092,2025
-190109,19,Pasco,Simon Bolivar,42.7,14660,2025
-190110,19,Pasco,Ticlacayan,54.0,5037,2025
+190108,19,Pasco,San Francisco de Asis de Yarusyacán,37.7,7092,2025
+190109,19,Pasco,Simón Bolívar,42.7,14660,2025
+190110,19,Pasco,Ticlacayán,54.0,5037,2025
 190111,19,Pasco,Tinyahuarco,24.2,7407,2025
 190112,19,Pasco,Vicco,38.2,4204,2025
 190113,19,Pasco,Yanacancha,22.1,29328,2025
-190201,19,Daniel Alcides Carrion,Yanahuanca,37.7,14326,2025
-190202,19,Daniel Alcides Carrion,Chacayan,53.2,2405,2025
-190203,19,Daniel Alcides Carrion,Goyllarisquizga,46.3,799,2025
-190204,19,Daniel Alcides Carrion,Paucar,50.2,2860,2025
-190205,19,Daniel Alcides Carrion,San Pedro de Pillao,46.8,1686,2025
-190206,19,Daniel Alcides Carrion,Santa Ana de Tusi,60.8,7005,2025
-190207,19,Daniel Alcides Carrion,Tapuc,49.2,2549,2025
-190208,19,Daniel Alcides Carrion,Vilcabamba,39.4,1656,2025
+190201,19,Daniel Alcides Carrión,Yanahuanca,37.7,14326,2025
+190202,19,Daniel Alcides Carrión,Chacayán,53.2,2405,2025
+190203,19,Daniel Alcides Carrión,Goyllarisquizga,46.3,799,2025
+190204,19,Daniel Alcides Carrión,Paucar,50.2,2860,2025
+190205,19,Daniel Alcides Carrión,San Pedro de Pillao,46.8,1686,2025
+190206,19,Daniel Alcides Carrión,Santa Ana de Tusi,60.8,7005,2025
+190207,19,Daniel Alcides Carrión,Tapuc,49.2,2549,2025
+190208,19,Daniel Alcides Carrión,Vilcabamba,39.4,1656,2025
 190301,19,Oxapampa,Oxapampa,22.3,18703,2025
 190302,19,Oxapampa,Chontabamba,21.9,5304,2025
 190303,19,Oxapampa,Huancabamba,38.2,7645,2025
 190304,19,Oxapampa,Palcazu,33.1,11465,2025
 190305,19,Oxapampa,Pozuzo,36.2,7624,2025
-190306,19,Oxapampa,Puerto Bermudez,44.4,26573,2025
+190306,19,Oxapampa,Puerto Bermúdez,44.4,26573,2025
 190307,19,Oxapampa,Villa Rica,29.0,19721,2025
-190308,19,Oxapampa,Constitucion,40.6,17797,2025
+190308,19,Oxapampa,Constitución,40.6,17797,2025
 200101,20,Piura,Piura,16.2,215478,2025
 200104,20,Piura,Castilla,22.7,165416,2025
 200105,20,Piura,Catacaos,30.2,82327,2025
 200107,20,Piura,Cura Mori,30.6,19804,2025
-200108,20,Piura,El Tallan,38.9,6291,2025
+200108,20,Piura,El Tallán,38.9,6291,2025
 200109,20,Piura,La Arena,43.2,43574,2025
-200110,20,Piura,La Union,36.5,45477,2025
+200110,20,Piura,La Unión,36.5,45477,2025
 200111,20,Piura,Las Lomas,34.1,33373,2025
 200114,20,Piura,Tambo Grande,23.7,117847,2025
 200115,20,Piura,Veintiseis de Octubre,18.3,130512,2025
 200201,20,Ayabaca,Ayabaca,44.9,40087,2025
-200202,20,Ayabaca,Frias,49.3,25155,2025
+200202,20,Ayabaca,Frías,49.3,25155,2025
 200203,20,Ayabaca,Jilili,45.7,3187,2025
 200204,20,Ayabaca,Lagunas,58.6,7845,2025
 200205,20,Ayabaca,Montero,35.2,7218,2025
@@ -1605,20 +1605,20 @@
 200306,20,Huancabamba,San Miguel de el Faique,39.2,10637,2025
 200307,20,Huancabamba,Sondor,47.2,8453,2025
 200308,20,Huancabamba,Sondorillo,54.2,12217,2025
-200401,20,Morropon,Chulucanas,27.4,97679,2025
-200402,20,Morropon,Buenos Aires,32.3,10158,2025
-200403,20,Morropon,Chalaco,32.6,9192,2025
-200404,20,Morropon,La Matanza,39.1,17141,2025
-200405,20,Morropon,Morropon,27.9,13997,2025
-200406,20,Morropon,Salitral,41.5,9674,2025
-200407,20,Morropon,San Juan de Bigote,40.5,7951,2025
-200408,20,Morropon,Santa Catalina de Mossa,34.1,4134,2025
-200409,20,Morropon,Santo Domingo,36.8,7563,2025
-200410,20,Morropon,Yamango,53.4,10447,2025
+200401,20,Morropón,Chulucanas,27.4,97679,2025
+200402,20,Morropón,Buenos Aires,32.3,10158,2025
+200403,20,Morropón,Chalaco,32.6,9192,2025
+200404,20,Morropón,La Matanza,39.1,17141,2025
+200405,20,Morropón,Morropón,27.9,13997,2025
+200406,20,Morropón,Salitral,41.5,9674,2025
+200407,20,Morropón,San Juan de Bigote,40.5,7951,2025
+200408,20,Morropón,Santa Catalina de Mossa,34.1,4134,2025
+200409,20,Morropón,Santo Domingo,36.8,7563,2025
+200410,20,Morropón,Yamango,53.4,10447,2025
 200501,20,Paita,Paita,20.3,94360,2025
 200502,20,Paita,Amotape,25.6,2537,2025
 200503,20,Paita,Arenal,21.3,1338,2025
-200504,20,Paita,Colan,32.4,16403,2025
+200504,20,Paita,Colán,32.4,16403,2025
 200505,20,Paita,La Huaca,24.1,13389,2025
 200506,20,Paita,Tamarindo,31.2,5326,2025
 200507,20,Paita,Vichayal,29.9,5795,2025
@@ -1634,10 +1634,10 @@
 200702,20,Talara,El Alto,17.0,9128,2025
 200703,20,Talara,La Brea,18.9,14130,2025
 200704,20,Talara,Lobitos,15.3,1537,2025
-200705,20,Talara,Los Organos,26.1,10858,2025
-200706,20,Talara,Mancora,17.9,12054,2025
+200705,20,Talara,Los Órganos,26.1,10858,2025
+200706,20,Talara,Máncora,17.9,12054,2025
 200801,20,Sechura,Sechura,22.6,46950,2025
-200802,20,Sechura,Bellavista de la Union,23.5,5270,2025
+200802,20,Sechura,Bellavista de la Unión,23.5,5270,2025
 200803,20,Sechura,Bernal,28.4,7997,2025
 200804,20,Sechura,Cristo Nos Valga,33.4,4864,2025
 200805,20,Sechura,Vice,34.9,18930,2025
@@ -1653,25 +1653,25 @@
 210109,21,Puno,Mañazo,42.2,5926,2025
 210110,21,Puno,Paucarcolla,51.6,5270,2025
 210111,21,Puno,Pichacani,48.0,6792,2025
-210112,21,Puno,Plateria,42.0,7779,2025
+210112,21,Puno,Platería,42.0,7779,2025
 210113,21,Puno,San Antonio,46.4,1527,2025
 210114,21,Puno,Tiquillaca,45.4,2718,2025
 210115,21,Puno,Vilque,45.1,3286,2025
-210201,21,Azangaro,Azangaro,40.9,36215,2025
-210202,21,Azangaro,Achaya,49.9,4357,2025
-210203,21,Azangaro,Arapa,44.3,8557,2025
-210204,21,Azangaro,Asillo,40.7,17230,2025
-210205,21,Azangaro,Caminaca,44.7,4943,2025
-210206,21,Azangaro,Chupa,44.0,8002,2025
-210207,21,Azangaro,Jose Domingo Choquehuanca,38.9,4789,2025
-210208,21,Azangaro,Muñani,45.2,7479,2025
-210209,21,Azangaro,Potoni,55.4,4183,2025
-210210,21,Azangaro,Saman,42.4,13616,2025
-210211,21,Azangaro,San Anton,39.4,8604,2025
-210212,21,Azangaro,San Jose,44.2,5564,2025
-210213,21,Azangaro,San Juan de Salinas,43.5,3832,2025
-210214,21,Azangaro,Santiago de Pupuja,36.7,5072,2025
-210215,21,Azangaro,Tirapata,42.9,3203,2025
+210201,21,Azángaro,Azángaro,40.9,36215,2025
+210202,21,Azángaro,Achaya,49.9,4357,2025
+210203,21,Azángaro,Arapa,44.3,8557,2025
+210204,21,Azángaro,Asillo,40.7,17230,2025
+210205,21,Azángaro,Caminaca,44.7,4943,2025
+210206,21,Azángaro,Chupa,44.0,8002,2025
+210207,21,Azángaro,José Domingo Choquehuanca,38.9,4789,2025
+210208,21,Azángaro,Muñani,45.2,7479,2025
+210209,21,Azángaro,Potoni,55.4,4183,2025
+210210,21,Azángaro,Samán,42.4,13616,2025
+210211,21,Azángaro,San Antón,39.4,8604,2025
+210212,21,Azángaro,San José,44.2,5564,2025
+210213,21,Azángaro,San Juan de Salinas,43.5,3832,2025
+210214,21,Azángaro,Santiago de Pupuja,36.7,5072,2025
+210215,21,Azángaro,Tirapata,42.9,3203,2025
 210301,21,Carabaya,Macusani,45.2,14629,2025
 210302,21,Carabaya,Ajoyani,45.3,2564,2025
 210303,21,Carabaya,Ayapata,42.4,6529,2025
@@ -1680,7 +1680,7 @@
 210306,21,Carabaya,Crucero,48.0,9148,2025
 210307,21,Carabaya,Ituata,50.4,6027,2025
 210308,21,Carabaya,Ollachea,50.8,6822,2025
-210309,21,Carabaya,San Gaban,37.1,6998,2025
+210309,21,Carabaya,San Gabán,37.1,6998,2025
 210310,21,Carabaya,Usicayos,53.9,3595,2025
 210401,21,Chucuito,Juli,39.2,23565,2025
 210402,21,Chucuito,Desaguadero,43.1,12575,2025
@@ -1694,14 +1694,14 @@
 210503,21,El Collao,Pilcuyo,39.6,11185,2025
 210504,21,El Collao,Santa Rosa,48.1,3758,2025
 210505,21,El Collao,Conduriri,44.2,2959,2025
-210601,21,Huancane,Huancane,50.3,23079,2025
-210602,21,Huancane,Cojata,43.2,4933,2025
-210603,21,Huancane,Huatasani,40.2,2906,2025
-210604,21,Huancane,Inchupalla,43.5,3466,2025
-210605,21,Huancane,Pusi,49.8,5483,2025
-210606,21,Huancane,Rosaspata,43.6,5809,2025
-210607,21,Huancane,Taraco,33.3,14956,2025
-210608,21,Huancane,Vilque Chico,47.8,10291,2025
+210601,21,Huancané,Huancané,50.3,23079,2025
+210602,21,Huancané,Cojata,43.2,4933,2025
+210603,21,Huancané,Huatasani,40.2,2906,2025
+210604,21,Huancané,Inchupalla,43.5,3466,2025
+210605,21,Huancané,Pusi,49.8,5483,2025
+210606,21,Huancané,Rosaspata,43.6,5809,2025
+210607,21,Huancané,Taraco,33.3,14956,2025
+210608,21,Huancané,Vilque Chico,47.8,10291,2025
 210701,21,Lampa,Lampa,38.6,13380,2025
 210702,21,Lampa,Cabanilla,46.3,6260,2025
 210703,21,Lampa,Calapuja,49.6,2174,2025
@@ -1709,8 +1709,8 @@
 210705,21,Lampa,Ocuviri,34.5,2555,2025
 210706,21,Lampa,Palca,37.6,2135,2025
 210707,21,Lampa,Paratia,37.0,2584,2025
-210708,21,Lampa,Pucara,40.5,6314,2025
-210709,21,Lampa,Santa Lucia,43.0,8039,2025
+210708,21,Lampa,Pucará,40.5,6314,2025
+210709,21,Lampa,Santa Lucía,43.0,8039,2025
 210710,21,Lampa,Vilavila,45.1,1144,2025
 210801,21,Melgar,Ayaviri,36.4,27896,2025
 210802,21,Melgar,Antauta,36.4,5845,2025
@@ -1741,7 +1741,7 @@
 211204,21,Sandia,Patambuco,48.1,5187,2025
 211205,21,Sandia,Phara,36.3,5142,2025
 211206,21,Sandia,Quiaca,42.2,2516,2025
-211207,21,Sandia,San Juan Del Oro,40.9,4289,2025
+211207,21,Sandia,San Juan del Oro,40.9,4289,2025
 211208,21,Sandia,Yanahuaya,31.0,2324,2025
 211209,21,Sandia,Alto Inambari,36.9,6335,2025
 211210,21,Sandia,San Pedro de Putina Punco,35.4,8865,2025
@@ -1764,14 +1764,14 @@
 220204,22,Bellavista,Huallaga,25.0,2969,2025
 220205,22,Bellavista,San Pablo,29.2,9873,2025
 220206,22,Bellavista,San Rafael,34.6,5934,2025
-220301,22,El Dorado,San Jose de Sisa,24.2,18228,2025
+220301,22,El Dorado,San José de Sisa,24.2,18228,2025
 220302,22,El Dorado,Agua Blanca,22.1,2698,2025
-220303,22,El Dorado,San Martin,28.0,12520,2025
+220303,22,El Dorado,San Martín,28.0,12520,2025
 220304,22,El Dorado,Santa Rosa,19.8,7933,2025
 220305,22,El Dorado,Shatoja,20.3,3294,2025
 220401,22,Huallaga,Saposoa,14.7,17177,2025
 220402,22,Huallaga,Alto Saposoa,24.7,4068,2025
-220403,22,Huallaga,El Eslabon,21.0,2941,2025
+220403,22,Huallaga,El Eslabón,21.0,2941,2025
 220404,22,Huallaga,Piscoyacu,17.5,4722,2025
 220405,22,Huallaga,Sacanche,15.4,2996,2025
 220406,22,Huallaga,Tingo de Saposoa,14.5,903,2025
@@ -1786,61 +1786,61 @@
 220509,22,Lamas,Shanao,27.1,2890,2025
 220510,22,Lamas,Tabalosos,38.7,15064,2025
 220511,22,Lamas,Zapatero,26.7,7083,2025
-220601,22,Mariscal Caceres,Juanjui,21.7,36445,2025
-220602,22,Mariscal Caceres,Campanilla,24.0,14440,2025
-220603,22,Mariscal Caceres,Huicungo,34.3,10117,2025
-220604,22,Mariscal Caceres,Pachiza,27.5,7280,2025
-220605,22,Mariscal Caceres,Pajarillo,31.3,6856,2025
+220601,22,Mariscal Cáceres,Juanjuí,21.7,36445,2025
+220602,22,Mariscal Cáceres,Campanilla,24.0,14440,2025
+220603,22,Mariscal Cáceres,Huicungo,34.3,10117,2025
+220604,22,Mariscal Cáceres,Pachiza,27.5,7280,2025
+220605,22,Mariscal Cáceres,Pajarillo,31.3,6856,2025
 220701,22,Picota,Picota,21.0,11271,2025
 220702,22,Picota,Buenos Aires,20.8,4171,2025
 220703,22,Picota,Caspisapa,13.9,2360,2025
 220704,22,Picota,Pilluana,22.9,1047,2025
 220705,22,Picota,Pucacaca,17.1,3294,2025
-220706,22,Picota,San Cristobal,17.9,1552,2025
-220707,22,Picota,San Hilarion,12.3,4290,2025
+220706,22,Picota,San Cristóbal,17.9,1552,2025
+220707,22,Picota,San Hilarión,12.3,4290,2025
 220708,22,Picota,Shamboyacu,27.0,10444,2025
 220709,22,Picota,Tingo de Ponasa,28.8,5258,2025
 220710,22,Picota,Tres Unidos,31.8,4930,2025
 220801,22,Rioja,Rioja,19.4,29623,2025
 220802,22,Rioja,Awajun,22.6,12892,2025
-220803,22,Rioja,Elias Soplin Vargas,27.8,20964,2025
+220803,22,Rioja,Elias Soplín Vargas,27.8,20964,2025
 220804,22,Rioja,Nueva Cajamarca,24.7,51722,2025
 220805,22,Rioja,Pardo Miguel,25.7,22291,2025
 220806,22,Rioja,Posic,25.4,2661,2025
 220807,22,Rioja,San Fernando,12.9,3820,2025
 220808,22,Rioja,Yorongos,24.6,3349,2025
 220809,22,Rioja,Yuracyacu,26.5,4657,2025
-220901,22,San Martin,Tarapoto,7.7,90890,2025
-220902,22,San Martin,Alberto Leveau,20.0,1175,2025
-220903,22,San Martin,Cacatachi,19.5,3995,2025
-220904,22,San Martin,Chazuta,37.8,11989,2025
-220905,22,San Martin,Chipurana,28.2,2933,2025
-220906,22,San Martin,El Porvenir,27.6,3179,2025
-220907,22,San Martin,Huimbayoc,43.1,5629,2025
-220908,22,San Martin,Juan Guerra,27.5,4132,2025
-220909,22,San Martin,La Banda de Shilcayo,17.5,45298,2025
-220910,22,San Martin,Morales,9.6,31471,2025
-220911,22,San Martin,Papaplaya,29.1,2864,2025
-220912,22,San Martin,San Antonio,15.4,1979,2025
-220913,22,San Martin,Sauce,29.8,7780,2025
-220914,22,San Martin,Shapaja,18.5,2533,2025
+220901,22,San Martín,Tarapoto,7.7,90890,2025
+220902,22,San Martín,Alberto Leveau,20.0,1175,2025
+220903,22,San Martín,Cacatachi,19.5,3995,2025
+220904,22,San Martín,Chazuta,37.8,11989,2025
+220905,22,San Martín,Chipurana,28.2,2933,2025
+220906,22,San Martín,El Porvenir,27.6,3179,2025
+220907,22,San Martín,Huimbayoc,43.1,5629,2025
+220908,22,San Martín,Juan Guerra,27.5,4132,2025
+220909,22,San Martín,La Banda de Shilcayo,17.5,45298,2025
+220910,22,San Martín,Morales,9.6,31471,2025
+220911,22,San Martín,Papaplaya,29.1,2864,2025
+220912,22,San Martín,San Antonio,15.4,1979,2025
+220913,22,San Martín,Sauce,29.8,7780,2025
+220914,22,San Martín,Shapaja,18.5,2533,2025
 221001,22,Tocache,Tocache,18.4,35177,2025
 221002,22,Tocache,Nuevo Progreso,27.7,12545,2025
-221003,22,Tocache,Polvora,16.8,12221,2025
+221003,22,Tocache,Pólvora,16.8,12221,2025
 221004,22,Tocache,Shunte,27.9,3441,2025
 221005,22,Tocache,Uchiza,12.8,22444,2025
-221006,22,Tocache,Santa Lucia,20.9,6856,2025
+221006,22,Tocache,Santa Lucía,20.9,6856,2025
 230101,23,Tacna,Tacna,10.8,130965,2025
 230102,23,Tacna,Alto de la Alianza,23.3,38758,2025
 230103,23,Tacna,Calana,14.5,4441,2025
 230104,23,Tacna,Ciudad Nueva,21.7,39968,2025
-230105,23,Tacna,Inclan,18.6,2985,2025
+230105,23,Tacna,Inclán,18.6,2985,2025
 230106,23,Tacna,Pachia,15.3,2788,2025
 230107,23,Tacna,Palca,30.1,1964,2025
 230108,23,Tacna,Pocollay,17.2,17856,2025
 230109,23,Tacna,Sama,24.0,2747,2025
-230110,23,Tacna,Coronel Gregorio Albarracin Lanchipa,20.0,104353,2025
-230111,23,Tacna,La Yarada Los Palos,22.9,6363,2025
+230110,23,Tacna,Coronel Gregorio Albarracín Lanchipa,20.0,104353,2025
+230111,23,Tacna,La Yarada los Palos,22.9,6363,2025
 230201,23,Candarave,Candarave,28.9,2637,2025
 230202,23,Candarave,Cairani,32.3,1222,2025
 230203,23,Candarave,Camilaca,30.7,1246,2025
@@ -1851,7 +1851,7 @@
 230302,23,Jorge Basadre,Ilabaya,14.1,4796,2025
 230303,23,Jorge Basadre,Ite,11.7,3393,2025
 230401,23,Tarata,Tarata,31.1,3427,2025
-230402,23,Tarata,Heroes Albarracin Chucatamani,34.3,669,2025
+230402,23,Tarata,Héroes Albarracín Chucatamani,34.3,669,2025
 230403,23,Tarata,Estique,29.7,633,2025
 230404,23,Tarata,Estique-pampa,24.9,408,2025
 230405,23,Tarata,Sitajara,30.0,381,2025
@@ -1884,9 +1884,9 @@
 250204,25,Atalaya,Yurua,49.4,2641,2025
 250301,25,Padre Abad,Padre Abad,25.5,37895,2025
 250302,25,Padre Abad,Irazola,21.7,16239,2025
-250303,25,Padre Abad,Curimana,22.9,11393,2025
+250303,25,Padre Abad,Curimaná,22.9,11393,2025
 250304,25,Padre Abad,Neshuya,16.8,8477,2025
 250305,25,Padre Abad,Alexander Von Humboldt,17.8,5372,2025
 250306,25,Padre Abad,Huipoca,19.2,16239,2025
-250307,25,Padre Abad,Boqueron,19.2,16239,2025
-250401,25,Purus,Purus,26.2,4997,2025
+250307,25,Padre Abad,Boquerón,19.2,16239,2025
+250401,25,Purús,Purús,26.2,4997,2025

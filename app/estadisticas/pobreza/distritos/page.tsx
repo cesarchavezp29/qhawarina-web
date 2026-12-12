@@ -42,9 +42,8 @@ export default function DistritosPage() {
 
   useEffect(() => {
     fetch('/assets/data/poverty_districts.json').then(r => r.json()).then(setData).catch(() => setData(null));
-    fetch('/assets/data/peru_distritos.geojson').then(r => r.json()).then(g => setShapes(
-      g.features.filter((f: any) => f.properties?.ubigeo && f.geometry?.coordinates)
-        .map((f: any) => ({ u: String(f.properties.ubigeo), rings: f.geometry.coordinates.map((poly: Ring[]) => poly[0]) })),
+    /* INEI 2025 district outlines, built by scripts/build_district_shapes.py: u = ubigeo, r = outer rings */
+    fetch('/assets/geo/distritos_2025.json').then(r => r.json()).then((g: { u: string; r: Ring[] }[]) => setShapes(g.map(s => ({ u: s.u, rings: s.r })),
     )).catch(() => setShapes([]));
   }, []);
 
