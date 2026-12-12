@@ -388,8 +388,8 @@ export default function PobrezaMapasPage() {
             <p>
               <strong>{isEn ? 'District disaggregation:' : 'Desagregación distrital:'}</strong>{' '}
               {isEn
-                ? 'Departmental rate distributed to 1,891 districts using nighttime lights (NTL VIIRS) as inverse proxy for wealth (higher NTL = lower relative poverty).'
-                : 'Tasa departamental distribuida a 1,891 distritos usando luces nocturnas (NTL VIIRS) como proxy invertido de riqueza (mayor NTL = menor pobreza relativa).'}
+                ? 'The INEI district poverty map brought up to date with the latest household surveys (ENAHO) and adjusted to the poverty measured in each department.'
+                : 'El mapa de pobreza distrital del INEI puesto al día con las últimas encuestas de hogares (ENAHO) y ajustado a la pobreza medida en cada departamento.'}
             </p>
             <p>
               <strong>{isEn ? 'Change vs 2024:' : 'Cambio vs 2024:'}</strong>{' '}
