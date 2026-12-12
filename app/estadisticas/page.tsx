@@ -52,8 +52,8 @@ export default function EstadisticasPage() {
   const sst = d.sst?.nino12?.latest;
   const hy = d.homes?.years as number[] | undefined;
   const homeYear = hy ? hy[hy.length - 1] : "";
-  const homeMedian = hy ? (d.homes.income.median[hy.length - 1] as number) : null;
-  const homePoverty = hy ? (d.homes.poverty[hy.length - 1] as number) : null;
+  const homeMedian = hy ? ((d.homes as any).income.median[hy.length - 1] as number) : null;
+  const homePoverty = hy ? ((d.homes as any).poverty[hy.length - 1] as number) : null;
   const dengueRaw = (d.edition?.beyond as any[] | undefined)?.find(x => x.topic === "dengue")?.big as string | undefined;
   const dengueBig = dengueRaw ? (isEn ? dengueRaw : dengueRaw.replace(/,/g, ".")) : null;
 
