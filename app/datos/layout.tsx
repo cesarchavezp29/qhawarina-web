@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 export const metadata: Metadata = {
-  title: 'Datos Abiertos | Qhawarina',
-  description: 'Descarga gratis todos los datasets de Qhawarina: nowcasts, paneles, backtests, precios. Licencia CC BY 4.0. Sin registro ni API key.',
+  title: 'Datos: descarga las cifras detrás de cada gráfico | Qhawarina',
+  description: 'Descarga gratis las cifras de Qhawarina sobre la economía peruana en CSV y JSON: inflación, PBI, dólar, precios, pobreza, empleo, salario mínimo y luces nocturnas. Sin registro.',
   openGraph: {
     images: [{ url: '/og-datos.png', width: 1200, height: 630 }],
   },
