@@ -56,6 +56,23 @@ export default function SobreQhawarinaPage() {
         </P>
 
         <h2 className="mt-12 mb-4 pt-6" style={{ fontFamily: SERIF, fontSize: '1.75rem', borderTop: `1px solid ${RULE}` }}>
+          {en ? 'The Observatorio de Datos del Perú' : 'El Observatorio de Datos del Perú'}
+        </h2>
+        <P>
+          {en
+            ? 'Qhawarina tells what is happening now. Its sister project, the '
+            : 'Qhawarina cuenta lo que está pasando ahora. Su proyecto hermano, el '}
+          <a href="https://peruobservatorio.onrender.com/" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4" style={{ color: TERRA }}>Observatorio de Datos del Perú</a>
+          {en
+            ? ', shows how the country has changed over two decades: income, poverty, employment, health, education and elections, with more than two hundred charts built from INEI household surveys and censuses. I built both, and the pages on '
+            : ', muestra cómo ha cambiado el país en dos décadas: ingresos, pobreza, empleo, salud, educación y elecciones, con más de doscientos gráficos hechos con las encuestas de hogares y los censos del INEI. Construí los dos, y las páginas de '}
+          <A href="/estadisticas/hogares">{en ? 'income, poverty and spending' : 'ingresos, pobreza y gasto'}</A>
+          {en ? ' and ' : ' y '}
+          <A href="/estadisticas/departamentos">{en ? 'Explore your department' : 'Explora tu departamento'}</A>
+          {en ? ' use its figures.' : ' usan sus cifras.'}
+        </P>
+
+        <h2 className="mt-12 mb-4 pt-6" style={{ fontFamily: SERIF, fontSize: '1.75rem', borderTop: `1px solid ${RULE}` }}>
           {en ? 'Data and methods' : 'Datos y metodología'}
         </h2>
         <P>

@@ -156,6 +156,35 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ── How the country has changed: the Observatorio ── */}
+      <section style={{ borderBottom: `1px solid ${RULE}` }}>
+        <div className="max-w-[1200px] mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr),minmax(0,1.1fr)] gap-10 items-center">
+          <div>
+            <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Beyond today' : 'Más allá de hoy'}</p>
+            <h2 className="text-balance mb-3" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{en ? 'How Peru has changed in twenty years' : 'Cómo ha cambiado el Perú en veinte años'}</h2>
+            <p className="max-w-lg mb-5" style={{ fontSize: '1.0625rem', lineHeight: 1.6, color: '#3A3D4A' }}>
+              {en
+                ? 'Income, poverty, employment, health and education, department by department, from INEI household surveys. The figures come from the Observatorio de Datos del Perú, Qhawarina’s sister project.'
+                : 'Ingresos, pobreza, empleo, salud y educación, departamento por departamento, con las encuestas de hogares del INEI. Las cifras vienen del Observatorio de Datos del Perú, el proyecto hermano de Qhawarina.'}
+            </p>
+            <a href="https://peruobservatorio.onrender.com/" target="_blank" rel="noopener noreferrer" className="inline-block text-[15px] px-5 py-2.5 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: INK, color: 'white' }}>
+              {en ? 'Open the Observatorio' : 'Abrir el Observatorio'} →
+            </a>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[['/estadisticas/hogares', en ? 'Income, poverty and spending' : 'Ingresos, pobreza y gasto', en ? 'How much Peruvians earn and what they spend on' : 'Cuánto ganan los peruanos y en qué gastan'],
+              ['/estadisticas/departamentos', en ? 'Explore your department' : 'Explora tu departamento', en ? 'A map and a profile of each of the 25' : 'Un mapa y el perfil de cada uno de los 25'],
+              ['/estadisticas/empleo', en ? 'Employment in Lima' : 'Empleo en Lima', en ? 'Unemployment and income since 2001' : 'Desempleo e ingresos desde 2001']].map(([href, title, text]) => (
+              <Link key={href} href={href} className="block p-5 rounded-2xl transition-transform hover:-translate-y-1" style={{ background: 'white', border: `1px solid ${RULE}` }}>
+                <p className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.25rem', lineHeight: 1.2 }}>{title}</p>
+                <p className="text-[14px] mb-3" style={{ color: SOFT, lineHeight: 1.45 }}>{text}</p>
+                <span className="text-[14px] font-semibold" style={{ color: TERRA }}>{en ? 'See' : 'Ver'} →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── The data behind the figures ── */}
       <section>
         <div className="max-w-[1200px] mx-auto px-6 py-12">
