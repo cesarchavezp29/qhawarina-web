@@ -17,10 +17,20 @@ const MAP_W = 420, MAP_H = 600, LON0 = -81.6, LON1 = -68.4, LAT0 = 0.2, LAT1 = -
 const px = (lon: number) => ((lon - LON0) / (LON1 - LON0)) * MAP_W, py = (lat: number) => ((LAT0 - lat) / (LAT0 - LAT1)) * MAP_H;
 const NICE: Record<string, string> = { ANCASH: 'Áncash', APURIMAC: 'Apurímac', HUANUCO: 'Huánuco', JUNIN: 'Junín', 'SAN MARTIN': 'San Martín', 'LA LIBERTAD': 'La Libertad', 'MADRE DE DIOS': 'Madre de Dios' };
 const nice = (n: string) => NICE[n] ?? n.charAt(0) + n.slice(1).toLowerCase();
+/* Seventeen indicators are too many to offer at once: five subjects, and inside each only its own indicators. */
+const THEMES: { key: string; es: string; en: string; keys: string[] }[] = [
+  { key: 'dinero', es: 'Pobreza e ingresos', en: 'Poverty and income', keys: ['poverty', 'income'] },
+  { key: 'trabajo', es: 'Trabajo', en: 'Work', keys: ['informality', 'farm_work', 'self_employed'] },
+  { key: 'educacion', es: 'Educación y servicios', en: 'Education and services', keys: ['schooling', 'illiteracy', 'water', 'gas'] },
+  { key: 'salud', es: 'Salud', en: 'Health', keys: ['anemia', 'stunting', 'teen_mothers', 'facility_births', 'dengue'] },
+  { key: 'gente', es: 'Población', en: 'People', keys: ['indigenous', 'elderly', 'trust'] },
+];
 
 export default function DepartamentosView({ data, dengue, dengueWeeks, en }: { data: Data; dengue: Dengue[]; dengueWeeks: [number, number]; en: boolean }) {
   const [shapes, setShapes] = useState<{ name: string; d: string }[]>([]);
   const [key, setKey] = useState('poverty');
+  const [whole, setWhole] = useState(false);          // the profile shows the chosen subject, or everything on request
+  const theme = THEMES.find(t => t.keys.includes(key)) ?? THEMES[0];
   const [picked, setPicked] = useState('LIMA');
   const [hover, setHover] = useState<string | null>(null);
   useEffect(() => {
@@ -63,8 +73,16 @@ export default function DepartamentosView({ data, dengue, dengueWeeks, en }: { d
         <p className="max-w-2xl mb-6" style={{ fontSize: '1.0625rem', lineHeight: 1.6, color: '#3A3D4A' }}>
           {en ? 'Choose what to look at and touch a department on the map. Its profile appears on the right.' : 'Elige qué quieres mirar y toca un departamento en el mapa. A la derecha aparece su perfil.'}
         </p>
+        <div className="flex flex-wrap gap-2 mb-3" role="tablist" aria-label={en ? 'Subject' : 'Tema'}>
+          {THEMES.map(t => (
+            <button key={t.key} role="tab" aria-selected={t.key === theme.key} onClick={() => setKey(t.keys.find(k => indicators.some(i => i.key === k)) ?? key)} className="text-[15px] px-4 py-2 rounded-full"
+              style={{ background: t.key === theme.key ? INK : 'white', color: t.key === theme.key ? 'white' : INK, border: `1px solid ${t.key === theme.key ? INK : RULE}`, fontWeight: t.key === theme.key ? 700 : 400 }}>
+              {en ? t.en : t.es}
+            </button>
+          ))}
+        </div>
         <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label={en ? 'Indicator' : 'Indicador'}>
-          {indicators.map(i => (
+          {indicators.filter(i => theme.keys.includes(i.key)).map(i => (
             <button key={i.key} onClick={() => setKey(i.key)} className="text-[14px] px-3.5 py-1.5 rounded-full transition-colors"
               style={{ background: i.key === key ? TERRA : 'white', color: i.key === key ? 'white' : INK, border: `1px solid ${i.key === key ? TERRA : RULE}`, fontWeight: i.key === key ? 700 : 400 }}>
               {(en ? i.name.en : i.name.es).split(':')[0]}
@@ -96,7 +114,7 @@ export default function DepartamentosView({ data, dengue, dengueWeeks, en }: { d
           <div>
             <p className="text-[13px] tracking-[0.14em] uppercase font-bold" style={{ color: SOFT }}>{en ? 'Profile' : 'Perfil'}</p>
             <h2 className="mb-4" style={{ fontFamily: SERIF, fontSize: '2.4rem', lineHeight: 1.1 }}>{nice(cur.name)}</h2>
-            {indicators.map(i => {
+            {indicators.filter(i => whole || theme.keys.includes(i.key)).map(i => {
               const v = cur.values[i.key], r = rankOf(i.key, cur.name);
               const pos = v == null || r.max === r.min ? 0 : ((v - r.min) / (r.max - r.min)) * 100;
               return (
@@ -110,6 +128,7 @@ export default function DepartamentosView({ data, dengue, dengueWeeks, en }: { d
                 </button>
               );
             })}
+            <button onClick={() => setWhole(!whole)} className="mt-3 text-[15px] font-semibold underline underline-offset-4" style={{ color: '#A9432B' }}>{whole ? (en ? `Show only ${theme.en.toLowerCase()}` : `Ver solo ${theme.es.toLowerCase()}`) : (en ? `See the whole profile of ${nice(cur.name)}` : `Ver el perfil completo de ${nice(cur.name)}`)}</button>
             <p className="text-[12px] mt-2" style={{ color: SOFT }}>{en ? 'The dot shows the size of the figure between the lowest and the highest department, not a position of well-being. Rank 1 is the highest value.' : 'El punto muestra el tamaño de la cifra entre el departamento más bajo y el más alto, no una posición de bienestar. El puesto 1 es el valor más alto.'}</p>
           </div>
 
