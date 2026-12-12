@@ -10,8 +10,8 @@ const LINKS = [
   { href: BASE,                    label: 'Resumen',     exact: true  },
   { href: `${BASE}/graficos`,      label: 'Evolución',   exact: false },
   { href: `${BASE}/sectores`,      label: 'Sectores',    exact: false },
-  { href: `${BASE}/mapas`,         label: 'Regional',    exact: false },
-  { href: `${BASE}/metodologia`,   label: 'Metodología', exact: false },
+  { href: `${BASE}/mapas`,         label: 'Departamentos', exact: false },
+  { href: '/metodologia#pbi',      label: 'Cómo se hace', exact: false },
 ];
 
 export default function PBISectionNav() {
