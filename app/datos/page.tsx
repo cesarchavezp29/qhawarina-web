@@ -466,7 +466,7 @@ export default function DatosPage() {
                         {file.description}
                       </p>
 
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2 text-xs" style={{ color: INK3 }}>
                           <span>{fileMeta?.size ?? "…"}</span>
                           {file.rows && <><span>·</span><span>{file.rows}</span></>}

@@ -179,7 +179,7 @@ function SimPobreza({ isEn }: { isEn: boolean }) {
           <h3 className="text-sm font-semibold text-stone-700">
             {isEn ? 'Poverty Impact (Δ pp)' : 'Impacto en Pobreza (Δ pp)'}
           </h3>
-          <div className="flex items-baseline gap-3">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className={`text-4xl font-black ${impact > 0 ? 'text-red-600' : 'text-emerald-700'}`}>{fmtPP(impact)}</span>
             <span className="text-sm text-stone-400">{isEn ? 'point estimate' : 'estimación puntual'}</span>
           </div>
@@ -348,7 +348,7 @@ function SimFX({ isEn }: { isEn: boolean }) {
       <div className="lg:col-span-2 space-y-4">
         <div className="rounded-2xl p-6 space-y-4" style={{ background: CARD_BG, border: `1px solid ${CARD_BORDER}` }}>
           <h3 className="text-sm font-semibold text-stone-700">{isEn ? 'CPI Impact at h=1 quarter (pp)' : 'Impacto IPC en h=1 trimestre (pp)'}</h3>
-          <div className="flex items-baseline gap-3">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="text-4xl font-black text-amber-600">{fmtPP(cpiImpact)}</span>
             <span className="text-sm text-stone-400">{isEn ? 'quarterly CPI increase' : 'alza IPC trimestral'}</span>
           </div>
@@ -536,7 +536,7 @@ function TabMacro({ isEn }: { isEn: boolean }) {
         </div>
 
         {/* Sub-tab nav */}
-        <div className="flex border-b mb-2" style={{ borderColor: CARD_BORDER }}>
+        <div className="flex flex-wrap border-b mb-2" style={{ borderColor: CARD_BORDER }}>
           {SIM_TABS.map(({ key, label_es, label_en }) => (
             <button
               key={key}
@@ -758,7 +758,7 @@ function TabEscenarios({ isEn }: { isEn: boolean }) {
           <h3 className="text-2xl font-bold text-stone-900">
             {isEn ? 'Poverty Impact' : 'Impacto en Pobreza'}
           </h3>
-          <div className="flex items-baseline gap-3">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="text-5xl font-black" style={{ color: povPoint > 0 ? '#dc2626' : TEAL }}>
               {fmtPP(povPoint)}
             </span>
