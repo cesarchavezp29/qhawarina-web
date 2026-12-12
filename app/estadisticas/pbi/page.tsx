@@ -37,7 +37,7 @@ interface GDPData {
   metadata: { generated_at: string; model?: string };
   recent_quarters: Array<{ quarter: string; official: number | null; nowcast: number | null; error?: number | null; is_forecast?: boolean }>;
   nowcast: { target_period: string; value: number };
-  backtest_metrics?: { rmse: number; mae: number; r2: number };
+  backtest_metrics?: { rmse: number; mae: number; r2?: number };
 }
 
 interface ContribData {
@@ -183,11 +183,11 @@ export default function PBIPage() {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h3 className="text-base font-semibold" style={{ color: '#1a1a1a' }}>
-                  {isEn ? 'Track Record: Nowcast vs INEI Official' : 'Desempeño: Nowcast vs INEI Oficial'}
+                  {isEn ? 'How close did we get? Our estimate and the official figure' : '¿Qué tan cerca estuvimos? Nuestra estimación y la cifra oficial'}
                 </h3>
                 {rmse && (
                   <span className="inline-block mt-1 px-2 py-0.5 rounded-full text-xs font-semibold text-white" style={{ background: '#C65D3E' }}>
-                    RMSE ±{rmse.toFixed(2)} pp
+                    {isEn ? `We are usually off by about ${(data.backtest_metrics?.mae ?? rmse).toFixed(1)} points` : `Solemos fallar por unos ${(data.backtest_metrics?.mae ?? rmse).toFixed(1).replace('.', ',')} puntos`}
                   </span>
                 )}
               </div>
@@ -225,8 +225,8 @@ export default function PBIPage() {
             {trackRecord.some(q => q.isForecast) && (
               <p className="text-xs mt-2" style={{ color: CHART_COLORS.ink3 }}>
                 {isEn
-                  ? `* Faded bar = live nowcast (no INEI official yet). RMSE ±${rmse?.toFixed(2) ?? '1.41'} pp based on backtest 2007–2025.`
-                  : `* Barra tenue = nowcast en curso (sin dato INEI aún). RMSE ±${rmse?.toFixed(2) ?? '1.41'} pp según backtesting 2007–2025.`}
+                  ? `Paler bar: the quarter in progress, with no official figure yet. Earlier quarters show what today\u2019s model would have said two weeks after each quarter closed.`
+                  : `Barra más clara: el trimestre en curso, todavía sin cifra oficial. Los trimestres anteriores muestran lo que el modelo de hoy habría dicho dos semanas después de cerrar cada trimestre.`}
               </p>
             )}
           </div>
