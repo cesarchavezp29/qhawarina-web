@@ -182,7 +182,7 @@ export default function ElNinoPage() {
   const [data, setData] = useState<SstData | null>(null);
   const [failed, setFailed] = useState(false);
   const [idx, setIdx] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [held, setHeld] = useState(false);   // the film runs by itself and stops while the reader inspects the map
 
   useEffect(() => {
     fetch(`/assets/data/sst_anomaly_map.json?v=${Date.now()}`)
@@ -192,10 +192,11 @@ export default function ElNinoPage() {
   }, []);
 
   useEffect(() => {
-    if (!playing || !data) return;
-    const t = setInterval(() => setIdx(i => { if (i >= data.frames.length - 1) { setPlaying(false); return i; } return i + 1; }), 350);
-    return () => clearInterval(t);
-  }, [playing, data]);
+    if (held || !data) return;
+    const last = data.frames.length - 1;
+    const t = setTimeout(() => setIdx(i => (i >= last ? 0 : i + 1)), idx >= last ? 3500 : 320);   // rests on today, then starts again
+    return () => clearTimeout(t);
+  }, [held, data, idx]);
 
   const nf = useMemo(() => new Intl.NumberFormat(isEn ? 'en-US' : 'es', { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'exceptZero' }), [isEn]);
   const fmt = (v: number) => nf.format(v).replace('-', '−');
@@ -267,18 +268,14 @@ export default function ElNinoPage() {
                 <span>{isEn ? 'colder than normal' : 'más frío que lo normal'}</span><span>{isEn ? 'warmer than normal' : 'más caliente que lo normal'}</span>
               </div>
             </div>
-            <div className="max-w-3xl mx-auto relative">
+            <div className="max-w-3xl mx-auto relative" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
               <SeaMap data={data} frame={frame} scale={scale} isEn={isEn} fmt={fmt} />
               <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-sm font-bold tabular-nums pointer-events-none" style={{ background: 'rgba(255,252,247,.92)', border: `1px solid ${RULE}` }}>
                 {day(frame.date, { day: 'numeric', month: 'short', year: 'numeric' })}
               </div>
             </div>
             <div className="flex items-center gap-3 mt-4 max-w-3xl mx-auto">
-              <button onClick={() => { if (idx >= data.frames.length - 1) setIdx(0); setPlaying(p => !p); }}
-                className="px-4 py-2 rounded-full text-sm font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white', minWidth: '6.5rem' }}>
-                {playing ? (isEn ? 'Pause' : 'Pausar') : (isEn ? 'Play' : 'Reproducir')}
-              </button>
-              <input type="range" min={0} max={data.frames.length - 1} value={idx} onChange={e => { setPlaying(false); setIdx(Number(e.target.value)); }}
+              <input type="range" min={0} max={data.frames.length - 1} value={idx} onChange={e => setIdx(Number(e.target.value))} onPointerDown={() => setHeld(true)} onPointerUp={() => setHeld(false)}
                 className="flex-1" style={{ accentColor: TERRA }} aria-label={isEn ? 'Day' : 'Día'} />
             </div>
           </section>

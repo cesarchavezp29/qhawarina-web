@@ -34,12 +34,12 @@ const MENUS: Menu[] = [
     { href: "/estadisticas/calendario",        es: "Calendario económico",        en: "Economic calendar" },
   ] },
   { key: "precios", es: "Precios e inflación", en: "Prices and inflation", items: [
-    { href: "/estadisticas/inflacion/tiempo-real",      es: "IPC en tiempo real",        en: "Real-time CPI" },
+    { href: "/estadisticas/inflacion/tiempo-real",      es: "Inflación en tiempo real",  en: "Inflation in real time" },
     { href: "/estadisticas/inflacion",                  es: "Inflación oficial",         en: "Official inflation" },
     { href: "/estadisticas/precios-diarios/mayoristas", es: "Precios mayoristas",        en: "Wholesale prices" },
     { href: "/estadisticas/precios-diarios",            es: "Precios en supermercados",  en: "Supermarket prices" },
-    { href: "/precios",                                 es: "Supermercados por producto", en: "Supermarkets by product" },
-    { href: "/estadisticas/precios-diarios/mayoristas/productos", es: "Mayoristas por producto", en: "Wholesale by product" },
+    { href: "/precios",                                 es: "Supermercados, producto por producto", en: "Supermarkets, product by product" },
+    { href: "/estadisticas/precios-diarios/mayoristas/productos", es: "Mayoristas, producto por producto", en: "Wholesale, product by product" },
   ] },
   { key: "observatorio", es: "Observatorio", en: "Observatory", items: [
     { href: "/estadisticas/el-nino",          es: "El Niño y temperatura del mar", en: "El Niño and sea temperature" },
@@ -47,21 +47,16 @@ const MENUS: Menu[] = [
     { href: "/observatorio/luces-nocturnas",  es: "Luces nocturnas",               en: "Nighttime lights" },
   ] },
   { key: "publicaciones", es: "Publicaciones", en: "Publications", items: [
-    { href: "/reportes",      es: "Reportes",       en: "Reports" },
-    { href: "/columnas",      es: "Columnas",       en: "Columns" },
-    { href: "/publicaciones", es: "Investigaciones", en: "Research" },
+    { href: "/columnas",      es: "Notas y análisis", en: "Notes and analysis" },
+    { href: "/publicaciones", es: "Investigaciones",  en: "Research" },
   ] },
   { key: "datos", es: "Datos", en: "Data", items: [
-    { href: "/datos",       es: "Datos abiertos", en: "Open data" },
-    { href: "/api/docs",    es: "API",            en: "API" },
-    { href: "/simuladores", es: "Simuladores",    en: "Simulators" },
-    { href: "/metodologia", es: "Metodologías",   en: "Methodology" },
+    { href: "/datos",       es: "Descargar datos", en: "Download data" },
+    { href: "/metodologia", es: "Metodología",     en: "Methodology" },
+    { href: "/simuladores", es: "Simuladores",     en: "Simulators" },
   ] },
-  { key: "nosotros", es: "Nosotros", en: "About", items: [
-    { href: "/sobre-nosotros", es: "Sobre Qhawarina",     en: "About Qhawarina" },
-    { href: "/prensa",         es: "Prensa",              en: "Press" },
-    { href: "/institucional",  es: "Para instituciones",  en: "For institutions" },
-    { href: "/pricing",        es: "Planes",              en: "Plans" },
+  { key: "nosotros", es: "Sobre Qhawarina", en: "About", items: [
+    { href: "/sobre-nosotros", es: "El proyecto y contacto", en: "The project and contact" },
   ] },
 ];
 

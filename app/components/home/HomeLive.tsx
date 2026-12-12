@@ -1,0 +1,281 @@
+'use client';
+
+/* The moving parts of the home page: charts that answer the cursor, stories that rotate,
+   a price picker and a map of Peru. All data arrive as props from the daily edition file. */
+import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
+
+export type L10n = { es: string; en: string };
+export interface Point { d: string; v: number }
+export interface Story {
+  topic: string; key: string; kicker: L10n; headline: L10n; summary: L10n; big: string; big_label: L10n;
+  href: string; link: L10n; source: L10n; chart: { unit: string; label: L10n; points: Point[]; bars?: boolean };
+}
+export interface BasketItem { id: string; name: L10n; price: number; change_30d: number; change_1y?: number | null; points: Point[] }
+export interface DengueDept { name: string; incidence_recent: number; cases_recent: number; cases_year: number; spark: number[] }
+
+const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E', TEAL = '#1F776C', RULE = '#E4DFD6', PAPER = '#FAF8F4';
+const SERIF = 'var(--font-serif, Georgia, serif)';
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
+const MEN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dShort = (iso: string, en: boolean, year = false) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  const s = en ? `${MEN[m - 1]} ${d}` : `${d} ${MES[m - 1]}`;
+  return year ? `${s} ${y}` : s;
+};
+const FORMAT: Record<string, { dec: number; pre: string; suf: string }> = {
+  wholesale: { dec: 2, pre: 'S/ ', suf: '' }, dengue: { dec: 0, pre: '', suf: '' }, sea: { dec: 1, pre: '', suf: ' °C' }, cpi: { dec: 2, pre: '', suf: '%' },
+};
+const num = (v: number, dec: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+/* ── A chart that answers the cursor ───────────────────────────────────────── */
+export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true }:
+  { points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean }) {
+  const [span, setSpan] = useState(0);                       // 0 = everything
+  const [hi, setHi] = useState<number | null>(null);
+  const ref = useRef<SVGSVGElement>(null);
+  const pts = span && points.length > span ? points.slice(-span) : points;
+  useEffect(() => setHi(null), [id, span]);
+  if (pts.length < 2) return null;
+
+  const W = 640, H = height, L = 6, R = 70, T = 34, B = 28;
+  const vals = pts.map(p => p.v);
+  const vmin = Math.min(...vals), vmax = Math.max(...vals);
+  const lo = bars || vmin >= 0 && vmin < vmax * 0.5 ? Math.min(0, vmin) : vmin - (vmax - vmin) * 0.12;
+  const hiV = vmax + (vmax - lo) * 0.08 || 1;
+  const x = (i: number) => L + (i / (pts.length - 1)) * (W - L - R);
+  const y = (v: number) => T + (1 - (v - lo) / (hiV - lo)) * (H - T - B);
+  const path = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
+  const area = `${path} L${x(pts.length - 1).toFixed(1)},${(H - B).toFixed(1)} L${x(0).toFixed(1)},${(H - B).toFixed(1)} Z`;
+  const bw = (W - L - R) / pts.length;
+  const fmt = (v: number) => `${pre}${num(v, dec)}${suf}`;
+  const grid = [0.33, 0.66].map(f => lo + (vmax - lo) * f);
+  const move = (e: React.PointerEvent) => {
+    const r = ref.current!.getBoundingClientRect();
+    const sx = ((e.clientX - r.left) / r.width) * W;
+    setHi(Math.max(0, Math.min(pts.length - 1, Math.round(((sx - L) / (W - L - R)) * (pts.length - 1)))));
+  };
+  const cur = hi ?? pts.length - 1;
+  const tipW = 168, tipX = Math.max(L, Math.min(W - tipW - 2, x(cur) - tipW / 2));
+  const options: [number, string][] = [[30, en ? '1 month' : '1 mes'], [90, en ? '3 months' : '3 meses'], [0, en ? 'All' : 'Todo']];
+
+  return (
+    <div>
+      {ranges && !bars && points.length > 45 && (
+        <div className="flex gap-1.5 mb-1" role="group" aria-label={en ? 'Period' : 'Periodo'}>
+          {options.map(([n, label]) => (
+            <button key={n} onClick={() => setSpan(n)} className="text-[13px] px-3 py-1 rounded-full font-semibold transition-colors"
+              style={{ background: span === n ? INK : 'transparent', color: span === n ? 'white' : SOFT, border: `1px solid ${span === n ? INK : RULE}` }}>{label}</button>
+          ))}
+        </div>
+      )}
+      <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto touch-pan-y select-none" style={{ cursor: 'crosshair' }}
+        onPointerMove={move} onPointerDown={move} onPointerLeave={() => setHi(null)} role="img"
+        aria-label={en ? `Chart. Latest value ${fmt(pts[pts.length - 1].v)}` : `Gráfico. Último valor ${fmt(pts[pts.length - 1].v)}`}>
+        {grid.map((g, i) => (
+          <g key={i}>
+            <line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke={INK} strokeOpacity="0.09" />
+            <text x={W - R + 8} y={y(g) + 4} fontSize="12" fill={SOFT}>{num(g, dec > 1 && g >= 100 ? 0 : dec)}</text>
+          </g>
+        ))}
+        <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={INK} strokeOpacity="0.45" />
+        {bars
+          ? pts.map((p, i) => <rect key={i} x={L + i * bw} y={y(p.v)} width={Math.max(bw - 1, 1)} height={Math.max(H - B - y(p.v), 0)} fill={color} opacity={hi === null || hi === i ? 0.9 : 0.4} />)
+          : <>
+              <motion.path key={`a${id}${span}`} d={area} fill={color} initial={{ opacity: 0 }} animate={{ opacity: 0.1 }} transition={{ duration: 0.9, delay: 0.3 }} />
+              <motion.path key={`l${id}${span}`} d={path} fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"
+                initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: 'easeOut' }} />
+            </>}
+        {hi !== null && <line x1={x(cur)} x2={x(cur)} y1={T - 4} y2={H - B} stroke={INK} strokeOpacity="0.35" strokeDasharray="3 3" />}
+        {!bars && <circle cx={x(cur)} cy={y(pts[cur].v)} r="5.5" fill={color} stroke={PAPER} strokeWidth="2.5" />}
+        {hi !== null ? (
+          <g>
+            <rect x={tipX} y={2} width={tipW} height={26} rx={13} fill={INK} />
+            <text x={tipX + tipW / 2} y={20} fontSize="13.5" fill="white" textAnchor="middle" fontWeight="600">{dShort(pts[cur].d, en, true)} · {fmt(pts[cur].v)}</text>
+          </g>
+        ) : !bars && <text x={x(cur) + 10} y={y(pts[cur].v) - 9} fontSize="15" fontWeight="700" fill={INK}>{fmt(pts[cur].v)}</text>}
+        {[0, Math.floor(pts.length / 2), pts.length - 1].map(i => (
+          <text key={i} x={x(i)} y={H - 8} fontSize="12.5" fill={SOFT} textAnchor={i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}>{dShort(pts[i].d, en, pts.length > 200)}</text>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+/* ── The stories of the day: the first one is today's lead, the reader can turn the page ── */
+export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
+  const [i, setI] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const t = (s: L10n) => (en ? s.en : s.es);
+  useEffect(() => {
+    if (!auto || stories.length < 2) return;
+    const id = setTimeout(() => setI(v => (v + 1) % stories.length), 9000);
+    return () => clearTimeout(id);
+  }, [i, auto, stories.length]);
+  const s = stories[i], f = FORMAT[s.topic] ?? FORMAT.cpi;
+
+  return (
+    <div onPointerDown={() => setAuto(false)}>
+      <div className="flex flex-wrap gap-x-1 gap-y-2 mb-8" role="tablist" aria-label={en ? 'Stories of the day' : 'Historias del día'}>
+        {stories.map((st, k) => (
+          <button key={st.key} role="tab" aria-selected={k === i} onClick={() => { setI(k); setAuto(false); }}
+            className="relative text-[14px] font-semibold px-4 py-2 rounded-full transition-colors overflow-hidden"
+            style={{ background: k === i ? INK : 'transparent', color: k === i ? 'white' : SOFT, border: `1px solid ${k === i ? INK : RULE}` }}>
+            {k === 0 && <span className="mr-1.5" style={{ color: k === i ? '#F2B8A4' : TERRA }}>●</span>}{t(st.kicker)}
+            {k === i && auto && <motion.span key={i} className="absolute left-0 bottom-0 h-[3px]" style={{ background: TERRA }} initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: 9, ease: 'linear' }} />}
+          </button>
+        ))}
+      </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={s.key} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}
+          className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr),minmax(0,1fr)] gap-10 items-center">
+          <div>
+            <h1 className="text-balance mb-5" style={{ fontFamily: SERIF, fontSize: 'clamp(2.2rem, 4.6vw, 3.25rem)', lineHeight: 1.08 }}>{t(s.headline)}</h1>
+            <p className="max-w-xl mb-6" style={{ fontSize: '1.125rem', lineHeight: 1.6, color: '#3A3D4A' }}>{t(s.summary)}</p>
+            <Link href={s.href} className="inline-block text-[15px] px-5 py-2.5 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
+              {t(s.link)} →
+            </Link>
+          </div>
+          <div>
+            <div className="flex items-baseline gap-3 mb-2">
+              <span style={{ fontFamily: SERIF, fontSize: 'clamp(3rem, 7vw, 4.75rem)', lineHeight: 1, color: TERRA }}>{s.big}</span>
+              <span className="text-[15px]" style={{ color: SOFT }}>{t(s.big_label)}</span>
+            </div>
+            <p className="text-[14px] font-semibold mb-2">{t(s.chart.label)}</p>
+            <LiveChart id={s.key} points={s.chart.points} bars={s.chart.bars} en={en} dec={f.dec} pre={f.pre} suf={f.suf} />
+            <p className="text-[13px] mt-1" style={{ color: SOFT }}>
+              {en ? 'Source' : 'Fuente'}: {t(s.source)}. {en ? 'Move over the chart to read each day.' : 'Pasa el cursor por el gráfico para leer cada día.'}
+            </p>
+          </div>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/* ── Pick a product, see its price ─────────────────────────────────────────── */
+export function PricePicker({ basket, en }: { basket: BasketItem[]; en: boolean }) {
+  const [id, setId] = useState(basket[0]?.id);
+  const p = basket.find(b => b.id === id) ?? basket[0];
+  if (!p) return null;
+  const up = p.change_30d > 0;
+  return (
+    <div>
+      <div className="flex flex-wrap gap-2 mb-5" role="group" aria-label={en ? 'Products' : 'Productos'}>
+        {basket.map(b => (
+          <button key={b.id} onClick={() => setId(b.id)} className="text-[15px] px-3.5 py-1.5 rounded-full transition-colors"
+            style={{ background: b.id === p.id ? TERRA : 'white', color: b.id === p.id ? 'white' : INK, border: `1px solid ${b.id === p.id ? TERRA : RULE}`, fontWeight: b.id === p.id ? 700 : 400 }}>
+            {en ? b.name.en : b.name.es}
+          </button>
+        ))}
+      </div>
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span key={p.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
+            style={{ fontFamily: SERIF, fontSize: '3rem', lineHeight: 1 }}>S/ {p.price.toFixed(2)}</motion.span>
+        </AnimatePresence>
+        <span className="text-[15px]" style={{ color: SOFT }}>{en ? 'per kilo, wholesale' : 'el kilo, al por mayor'}</span>
+        <span className="text-[16px] font-bold" style={{ color: up ? TERRA : TEAL }}>
+          {up ? '▲' : '▼'} {Math.abs(p.change_30d).toFixed(0)}% {en ? 'in 30 days' : 'en 30 días'}
+        </span>
+      </div>
+      <LiveChart id={p.id} points={p.points} en={en} dec={2} pre="S/ " height={250} color={up ? TERRA : TEAL} />
+    </div>
+  );
+}
+
+/* ── Peru, department by department ────────────────────────────────────────── */
+const RAMP = ['#F4ECE1', '#F0D2BC', '#E6AC8A', '#D5805B', '#B9553A', '#8E2F1B'];
+const BREAKS = [20, 100, 250, 500];
+const classOf = (v: number) => { if (v <= 0) return 0; const i = BREAKS.findIndex(b => v <= b); return i === -1 ? RAMP.length - 1 : i + 1; };
+const MAP_W = 420, MAP_H = 600, LON0 = -81.6, LON1 = -68.4, LAT0 = 0.2, LAT1 = -18.6;
+const px = (lon: number) => ((lon - LON0) / (LON1 - LON0)) * MAP_W;
+const py = (lat: number) => ((LAT0 - lat) / (LAT0 - LAT1)) * MAP_H;
+const NICE: Record<string, string> = {
+  ANCASH: 'Áncash', APURIMAC: 'Apurímac', HUANUCO: 'Huánuco', JUNIN: 'Junín', 'SAN MARTIN': 'San Martín', 'LA LIBERTAD': 'La Libertad', 'MADRE DE DIOS': 'Madre de Dios',
+};
+const nice = (n: string) => NICE[n] ?? n.charAt(0) + n.slice(1).toLowerCase();
+
+export function DengueMap({ departments, weekFrom, weekTo, en }: { departments: DengueDept[]; weekFrom: number; weekTo: number; en: boolean }) {
+  const [shapes, setShapes] = useState<{ name: string; d: string }[]>([]);
+  const [sel, setSel] = useState<string | null>(null);
+  useEffect(() => {
+    fetch('/assets/geo/peru_departamental.geojson').then(r => r.json()).then(fc => {
+      setShapes(fc.features.map((ft: any) => {
+        const polys: [number, number][][][] = ft.geometry.type === 'Polygon' ? [ft.geometry.coordinates] : ft.geometry.coordinates;
+        return { name: ft.properties.NOMBDEP as string, d: polys.map(p => p[0].map((c, i) => `${i ? 'L' : 'M'}${px(c[0]).toFixed(1)},${py(c[1]).toFixed(1)}`).join('') + 'Z').join('') };
+      }));
+    }).catch(() => setShapes([]));
+  }, []);
+  const by = useMemo(() => Object.fromEntries(departments.map(d => [d.name, d])), [departments]);
+  const rank = useMemo(() => [...departments].sort((a, b) => b.incidence_recent - a.incidence_recent), [departments]);
+  const cur = by[sel ?? rank[0].name];
+  const top = rank.slice(0, 7), max = top[0].incidence_recent || 1;
+  const sMax = Math.max(...cur.spark, 1);
+
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,300px),minmax(0,1fr)] gap-8 items-start">
+      <div>
+        <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="w-full h-auto" role="img" aria-label={en ? 'Map of dengue by department' : 'Mapa del dengue por departamento'} onPointerLeave={() => setSel(null)}>
+          {shapes.map((s, k) => {
+            const a = by[s.name], on = cur.name === s.name;
+            return <motion.path key={s.name} d={s.d} fill={a ? RAMP[classOf(a.incidence_recent)] : '#D9D5CE'} stroke={on ? INK : PAPER} strokeWidth={on ? 2.4 : 1}
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: k * 0.025, duration: 0.4 }}
+              onPointerEnter={() => setSel(s.name)} onPointerDown={() => setSel(s.name)} style={{ cursor: 'pointer' }} />;
+          })}
+        </svg>
+        <div className="flex items-center gap-1 mt-2 text-[12px]" style={{ color: SOFT }}>
+          <span>0</span>
+          {RAMP.map((c, k) => <span key={c} className="h-2.5 flex-1 rounded-sm" style={{ background: c }} title={k ? `> ${[0, ...BREAKS][k - 1]}` : '0'} />)}
+          <span>500+</span>
+        </div>
+        <p className="text-[12px] mt-1" style={{ color: SOFT }}>{en ? `Cases per 100 thousand people, weeks ${weekFrom} to ${weekTo}` : `Casos por 100 mil habitantes, semanas ${weekFrom} a ${weekTo}`}</p>
+      </div>
+      <div>
+        <div className="pb-4 mb-4" style={{ borderBottom: `1px solid ${RULE}` }}>
+          <p className="text-[13px] tracking-[0.14em] uppercase font-bold" style={{ color: SOFT }}>{nice(cur.name)}</p>
+          <p style={{ fontFamily: SERIF, fontSize: '2.5rem', lineHeight: 1.1 }}>{num(cur.cases_recent, 0)} <span className="text-[15px]" style={{ fontFamily: 'inherit', color: SOFT }}>{en ? 'cases in four weeks' : 'casos en cuatro semanas'}</span></p>
+          <p className="text-[15px] mb-2" style={{ color: '#3A3D4A' }}>{num(cur.cases_year, 0)} {en ? 'so far this year' : 'en lo que va del año'} · {num(cur.incidence_recent, 0)} {en ? 'per 100 thousand' : 'por 100 mil'}</p>
+          <svg viewBox="0 0 260 44" className="w-full max-w-[320px] h-11" aria-hidden="true">
+            {cur.spark.map((v, k) => <rect key={k} x={k * 10} y={44 - (v / sMax) * 42} width={8.5} height={(v / sMax) * 42} fill={TERRA} opacity="0.85" />)}
+          </svg>
+          <p className="text-[12px]" style={{ color: SOFT }}>{en ? 'Cases per week, last 26 weeks' : 'Casos por semana, últimas 26 semanas'}</p>
+        </div>
+        <p className="text-[14px] font-semibold mb-2">{en ? 'Where dengue is most intense now' : 'Dónde el dengue es más intenso ahora'}</p>
+        {top.map(d => (
+          <button key={d.name} onPointerEnter={() => setSel(d.name)} onFocus={() => setSel(d.name)} onClick={() => setSel(d.name)}
+            className="w-full grid grid-cols-[110px,1fr,48px] items-center gap-2 py-1 text-left text-[15px]" style={{ fontWeight: cur.name === d.name ? 700 : 400 }}>
+            <span className="truncate">{nice(d.name)}</span>
+            <span className="h-3 rounded-r" style={{ width: `${Math.max((d.incidence_recent / max) * 100, 2)}%`, background: RAMP[classOf(d.incidence_recent)], outline: cur.name === d.name ? `1.5px solid ${INK}` : 'none' }} />
+            <span className="tabular-nums text-right">{num(d.incidence_recent, 0)}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── A number that counts up when it comes into view ───────────────────────── */
+export function CountUp({ text }: { text: string }) {
+  const m = text.match(/^([^\d]*)([\d.,]+)(.*)$/);
+  const target = m ? parseFloat(m[2].replace(/,/g, '')) : 0;
+  const dec = m && m[2].includes('.') ? m[2].split('.')[1].length : 0;
+  const [v, setV] = useState(target);
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!m || !ref.current) return;
+    let raf = 0, done = false;
+    const io = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting || done) return;
+      done = true;
+      const t0 = performance.now();
+      const step = (t: number) => { const k = Math.min((t - t0) / 900, 1); setV(target * (1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(step); };
+      setV(0); raf = requestAnimationFrame(step);
+    }, { threshold: 0.6 });
+    io.observe(ref.current);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [text]);
+  return <span ref={ref} className="tabular-nums">{m ? `${m[1]}${num(v, dec)}${m[3]}` : text}</span>;
+}
