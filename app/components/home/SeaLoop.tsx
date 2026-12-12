@@ -1,0 +1,146 @@
+'use client';
+
+/* The sea off Peru as a short film: the last thirty days of sea surface temperature against normal,
+   running by itself in a loop. It stops while the cursor is on the map. Rebuilt every day by the pipeline. */
+import { useEffect, useMemo, useRef, useState } from 'react';
+
+interface Frame { date: string; values: (number | null)[] }
+interface SstData {
+  metadata: { last_date: string; generated_at: string };
+  grid: { lat_north: number; lat_south: number; lon_west: number; lon_east: number; n_lat: number; n_lon: number; step: number };
+  nino12_box: { lat: [number, number]; lon: [number, number] };
+  color_scale_max?: number;
+  frames: Frame[];
+}
+type Ring = number[][];
+const INK = '#2D3142', TERRA = '#C65D3E', RULE = '#E8E4DF', MUTED = '#6B665D', PAPER = '#FFFCF7', LAND = '#F1ECE3';
+const CITIES = [
+  { name: 'Lima', lat: -12.05, lon: -77.04 }, { name: 'Piura', lat: -5.19, lon: -80.63 },
+  { name: 'Trujillo', lat: -8.11, lon: -79.03 }, { name: 'Arequipa', lat: -16.4, lon: -71.54 },
+];
+
+// Diverging scale: cool blues below normal, warm paper at zero, reds above. One hue per side.
+const STOPS: [number, [number, number, number]][] = [
+  [-1, [33, 102, 172]], [-0.5, [146, 197, 222]], [0, [250, 246, 238]],
+  [0.25, [253, 219, 180]], [0.5, [244, 165, 110]], [0.75, [205, 84, 56]], [1, [122, 20, 28]],
+];
+function color(t: number): [number, number, number] {
+  const x = Math.max(-1, Math.min(1, t));
+  for (let i = 1; i < STOPS.length; i++) {
+    if (x <= STOPS[i][0]) {
+      const [a, ca] = STOPS[i - 1], [b, cb] = STOPS[i];
+      const f = (x - a) / (b - a);
+      return [0, 1, 2].map(k => Math.round(ca[k] + f * (cb[k] - ca[k]))) as [number, number, number];
+    }
+  }
+  return STOPS[STOPS.length - 1][1];
+}
+
+function SeaMap({ data, frame, scale, isEn, fmt }: { data: SstData; frame: Frame; scale: number; isEn: boolean; fmt: (v: number) => string }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [rings, setRings] = useState<Ring[]>([]);
+  const [hover, setHover] = useState<{ x: number; y: number; lat: number; lon: number; v: number | null } | null>(null);
+  const g = data.grid;
+  const W = 720, H = Math.round(W * (g.n_lat / g.n_lon));
+  const px = (lon: number) => ((lon - (g.lon_west - g.step / 2)) / (g.n_lon * g.step)) * W;
+  const py = (lat: number) => (((g.lat_north + g.step / 2) - lat) / (g.n_lat * g.step)) * H;
+
+  useEffect(() => {
+    Promise.all(['peru_departamental', 'peru_neighbors'].map(f => fetch(`/assets/geo/${f}.geojson`).then(r => r.ok ? r.json() : { features: [] })))
+      .then(sets => {
+        const out: Ring[] = [];
+        sets.forEach(fc => fc.features.forEach((ft: any) => {
+          const polys = ft.geometry.type === 'Polygon' ? [ft.geometry.coordinates] : ft.geometry.coordinates;
+          polys.forEach((p: Ring[]) => out.push(p[0]));
+        }));
+        setRings(out);
+      }).catch(() => setRings([]));
+  }, []);
+
+  useEffect(() => {
+    const c = canvas.current; if (!c) return;
+    const off = document.createElement('canvas'); off.width = g.n_lon; off.height = g.n_lat;
+    const octx = off.getContext('2d')!; const img = octx.createImageData(g.n_lon, g.n_lat);
+    frame.values.forEach((v, i) => {
+      const [r, gg, b] = v == null ? [241, 236, 227] : color(v / scale);
+      img.data[i * 4] = r; img.data[i * 4 + 1] = gg; img.data[i * 4 + 2] = b; img.data[i * 4 + 3] = 255;
+    });
+    octx.putImageData(img, 0, 0);
+    const ctx = c.getContext('2d')!; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.clearRect(0, 0, c.width, c.height); ctx.drawImage(off, 0, 0, c.width, c.height);
+  }, [frame, scale, g.n_lat, g.n_lon]);
+
+  const path = useMemo(() => rings.map(r => r.map((p, i) => `${i ? 'L' : 'M'}${px(p[0]).toFixed(1)},${py(p[1]).toFixed(1)}`).join('') + 'Z').join(''), [rings]); // eslint-disable-line react-hooks/exhaustive-deps
+  const box = data.nino12_box;
+  const pick = (cx: number, cy: number, el: HTMLDivElement) => {
+    const b = el.getBoundingClientRect();
+    const fx = (cx - b.left) / b.width, fy = (cy - b.top) / b.height;
+    const col = Math.max(0, Math.min(g.n_lon - 1, Math.floor(fx * g.n_lon))), row = Math.max(0, Math.min(g.n_lat - 1, Math.floor(fy * g.n_lat)));
+    setHover({ x: fx * 100, y: fy * 100, lat: g.lat_north - row * g.step, lon: g.lon_west + col * g.step, v: frame.values[row * g.n_lon + col] });
+  };
+  return (
+    <div className="relative rounded-2xl overflow-hidden touch-pan-y" style={{ border: `1px solid ${RULE}`, aspectRatio: `${W} / ${H}`, background: LAND }}
+      onMouseMove={e => pick(e.clientX, e.clientY, e.currentTarget)} onMouseLeave={() => setHover(null)}
+      onTouchStart={e => pick(e.touches[0].clientX, e.touches[0].clientY, e.currentTarget)} onTouchMove={e => pick(e.touches[0].clientX, e.touches[0].clientY, e.currentTarget)}>
+      <canvas ref={canvas} width={W} height={H} className="absolute inset-0 w-full h-full" />
+      <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 w-full h-full pointer-events-none">
+        <path d={path} fill={LAND} stroke="#B9B0A2" strokeWidth="0.6" />
+        <rect x={px(box.lon[0])} y={py(box.lat[1])} width={px(box.lon[1]) - px(box.lon[0])} height={py(box.lat[0]) - py(box.lat[1])}
+          fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="5 4" />
+        <text x={px(box.lon[0]) + 6} y={py(box.lat[1]) + 15} fontSize="12" fontWeight="700" fill={INK}>{isEn ? 'Niño 1+2 region' : 'Región Niño 1+2'}</text>
+        {CITIES.map(c => (
+          <g key={c.name}>
+            <circle cx={px(c.lon)} cy={py(c.lat)} r="3" fill={INK} stroke={PAPER} strokeWidth="1.2" />
+            <text x={px(c.lon) + 6} y={py(c.lat) + 4} fontSize="11" fill={INK} fontWeight="600">{c.name}</text>
+          </g>
+        ))}
+      </svg>
+      {hover && (
+        <>
+          <div className="absolute w-3 h-3 rounded-full pointer-events-none" style={{ left: `${hover.x}%`, top: `${hover.y}%`, transform: 'translate(-50%,-50%)', border: `2px solid ${INK}`, background: 'rgba(255,255,255,.5)' }} />
+          <div className="absolute pointer-events-none rounded-lg px-3 py-2 text-xs shadow-md"
+            style={{ left: `${hover.x}%`, top: `${hover.y}%`, transform: `translate(${hover.x > 60 ? '-108%' : '14px'}, ${hover.y > 70 ? '-110%' : '10px'})`, background: PAPER, border: `1px solid ${RULE}`, color: INK }}>
+            <div style={{ color: MUTED }}>{Math.abs(hover.lat).toFixed(1)}°{hover.lat <= 0 ? 'S' : 'N'}, {Math.abs(hover.lon).toFixed(1)}°O</div>
+            {hover.v == null
+              ? <div className="font-semibold">{isEn ? 'Land' : 'Tierra'}</div>
+              : <div className="text-base font-bold" style={{ color: hover.v >= 0 ? TERRA : '#2166AC' }}>{fmt(hover.v)} °C</div>}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+export default function SeaLoop({ en }: { en: boolean }) {
+  const [data, setData] = useState<SstData | null>(null);
+  const [idx, setIdx] = useState(0);
+  const [held, setHeld] = useState(false);
+  useEffect(() => {
+    fetch(`/assets/data/sst_anomaly_map.json?v=${new Date().toISOString().slice(0, 13)}`).then(r => r.json())
+      .then((d: SstData) => { if (d?.frames?.length) setData(d); }).catch(() => {});
+  }, []);
+  useEffect(() => {
+    if (held || !data) return;
+    const last = data.frames.length - 1;
+    const t = setTimeout(() => setIdx(i => (i >= last ? 0 : i + 1)), idx >= last ? 3500 : 320);
+    return () => clearTimeout(t);
+  }, [held, data, idx]);
+  if (!data) return <div className="rounded-2xl" style={{ aspectRatio: '101 / 89', background: LAND, border: `1px solid ${RULE}` }} />;
+  const frame = data.frames[idx], scale = data.color_scale_max ?? 8;
+  const fmt = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}`;
+  const date = new Date(`${frame.date}T12:00:00`).toLocaleDateString(en ? 'en-US' : 'es-PE', { day: 'numeric', month: 'long' });
+  return (
+    <div>
+      <div className="relative" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
+        <SeaMap data={data as any} frame={frame} scale={scale} isEn={en} fmt={fmt} />
+        <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-sm font-bold tabular-nums pointer-events-none" style={{ background: 'rgba(255,252,247,.92)', border: `1px solid ${RULE}` }}>{date}</div>
+        <div className="absolute left-0 bottom-0 h-1 rounded-r" style={{ width: `${((idx + 1) / data.frames.length) * 100}%`, background: INK, transition: 'width .3s linear' }} />
+      </div>
+      <div className="flex items-center gap-2 mt-2 text-[12px]" style={{ color: MUTED }}>
+        <span>{en ? 'colder' : 'más frío'}</span>
+        <span className="h-2.5 flex-1 rounded-sm" style={{ background: 'linear-gradient(90deg, rgb(33,102,172), rgb(146,197,222), rgb(250,246,238), rgb(244,165,110), rgb(205,84,56), rgb(122,20,28))' }} />
+        <span>{en ? `warmer (+${scale} °C)` : `más caliente (+${scale} °C)`}</span>
+      </div>
+    </div>
+  );
+}

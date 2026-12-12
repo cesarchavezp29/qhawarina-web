@@ -15,6 +15,10 @@ const nextConfig = {
       { source: '/estadisticas/riesgo-politico/:path*', destination: '/estadisticas', permanent: false },
       { source: '/estadisticas/riesgo-economico', destination: '/estadisticas', permanent: false },
       { source: '/estadisticas/riesgo-economico/:path*', destination: '/estadisticas', permanent: false },
+      // Paid plans and institutional offers were announced but do not exist as services (2026-12-12)
+      { source: '/pricing', destination: '/sobre-nosotros', permanent: false },
+      { source: '/institucional', destination: '/sobre-nosotros', permanent: false },
+      { source: '/prensa', destination: '/sobre-nosotros', permanent: false },
     ];
   },
   async headers() {

@@ -9,64 +9,52 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const investigacionLinks = isEn ? [
-    ["/estadisticas/pbi",               "GDP Nowcast"],
-    ["/estadisticas/inflacion",         "Inflation"],
-    ["/estadisticas/precios-diarios",   "Daily Prices (BPP)"],
+    ["/estadisticas/inflacion/tiempo-real", "Inflation in real time"],
+    ["/estadisticas/pbi",               "Estimated GDP"],
     ["/estadisticas/pobreza",           "Poverty"],
-    ["/estadisticas/riesgo-politico",   "Political Risk"],
-    ["/estadisticas/riesgo-economico",  "Economic Risk"],
-    ["/estadisticas/intervenciones",    "FX Market"],
-    ["/estadisticas/pobreza/distritos", "District Poverty"],
-    ["/estadisticas/calendario",        "Economic Calendar"],
-    ["/observatorio/luces-nocturnas",   "Nighttime Lights"],
+    ["/estadisticas/intervenciones",    "FX market"],
+    ["/estadisticas/calendario",        "Economic calendar"],
   ] : [
-    ["/estadisticas/pbi",               "PBI Nowcast"],
-    ["/estadisticas/inflacion",         "Inflación"],
-    ["/estadisticas/precios-diarios",   "Precios Diarios (BPP)"],
+    ["/estadisticas/inflacion/tiempo-real", "Inflación en tiempo real"],
+    ["/estadisticas/pbi",               "PBI estimado"],
     ["/estadisticas/pobreza",           "Pobreza"],
-    ["/estadisticas/riesgo-politico",   "Riesgo Político"],
-    ["/estadisticas/riesgo-economico",  "Riesgo Económico"],
-    ["/estadisticas/intervenciones",    "Mercado Cambiario"],
-    ["/estadisticas/pobreza/distritos", "Pobreza Distrital"],
-    ["/estadisticas/calendario",        "Calendario Económico"],
-    ["/observatorio/luces-nocturnas",   "Luminosidad Nocturna"],
+    ["/estadisticas/intervenciones",    "Mercado cambiario"],
+    ["/estadisticas/calendario",        "Calendario económico"],
   ];
 
   const publicacionesLinks = isEn ? [
-    ["/columnas",    "Columns"],
-    ["/reportes",    "Reports"],
-    ["/metodologia", "Methodology"],
+    ["/precios",                                             "Supermarket prices"],
+    ["/estadisticas/precios-diarios/mayoristas/productos",   "Wholesale prices"],
+    ["/estadisticas/el-nino",                                "Sea temperature"],
+    ["/estadisticas/dengue",                                 "Dengue"],
+    ["/observatorio/luces-nocturnas",                        "Night lights from satellites"],
   ] : [
-    ["/columnas",    "Columnas"],
-    ["/reportes",    "Reportes"],
-    ["/metodologia", "Metodología"],
+    ["/precios",                                             "Precios en supermercados"],
+    ["/estadisticas/precios-diarios/mayoristas/productos",   "Precios mayoristas"],
+    ["/estadisticas/el-nino",                                "Temperatura del mar"],
+    ["/estadisticas/dengue",                                 "Dengue"],
+    ["/observatorio/luces-nocturnas",                        "Luces nocturnas vistas desde satélites"],
   ];
 
   const datosLinks = isEn ? [
-    ["/datos",       "Open Data"],
-    ["/api/docs",    "API"],
-    ["/simuladores", "Simulators"],
-    ["/escenarios",  "Scenarios"],
+    ["/datos",       "Download data"],
+    ["/metodologia", "Methodology"],
+    ["/columnas",    "Notes and analysis"],
   ] : [
-    ["/datos",       "Datos Abiertos"],
-    ["/api/docs",    "API"],
-    ["/simuladores", "Simuladores"],
-    ["/escenarios",  "Escenarios"],
+    ["/datos",       "Descargar datos"],
+    ["/metodologia", "Metodología"],
+    ["/columnas",    "Notas y análisis"],
   ];
 
   const institucionalLinks = isEn ? [
     ["/sobre-nosotros", "About Qhawarina"],
-    ["/prensa",         "Press"],
-    ["/institucional",  "For Institutions"],
-    ["/feed.xml",       "RSS Feed"],
+    ["/feed.xml",       "RSS feed"],
   ] : [
     ["/sobre-nosotros", "Sobre Qhawarina"],
-    ["/prensa",         "Prensa"],
-    ["/institucional",  "Para Instituciones"],
     ["/feed.xml",       "Feed RSS"],
   ];
 
-  const linkStyle = { color: "#8D99AE" };
+  const linkStyle = { color: "#C9CEDA" };
 
   return (
     <footer style={{ background: "#2D3142", borderTop: "1px solid #3d4258", marginTop: 64 }}>
@@ -82,13 +70,13 @@ export default function Footer() {
                 QHAWARINA
               </span>
             </Link>
-            <p className="text-sm leading-relaxed mb-3" style={{ color: "#8D99AE" }}>
+            <p className="text-sm leading-relaxed mb-3" style={{ color: "#C9CEDA" }}>
               {isEn
-                ? "High-frequency economic data for Peru. Daily indicators of GDP, inflation, poverty and political risk."
-                : "Datos económicos de alta frecuencia para el Perú. Indicadores diarios de PBI, inflación, pobreza y riesgo político."}
+                ? "An independent project by Carlos César Chávez Padilla about Peru's economy, day by day."
+                : "Un proyecto independiente de Carlos César Chávez Padilla sobre la economía peruana, día a día."}
             </p>
-            <p className="text-xs mb-4" style={{ color: "#4a5068" }}>
-              {isEn ? "Data under CC BY 4.0 license" : "Datos bajo licencia CC BY 4.0"}
+            <p className="text-xs mb-4" style={{ color: "#9AA1B4" }}>
+              {isEn ? "Qhawarina's own indicators are under CC BY 4.0. Third-party data belong to their sources." : "Los indicadores propios de Qhawarina se publican bajo CC BY 4.0. Los datos de terceros pertenecen a sus fuentes."}
             </p>
             {/* Social */}
             <a
@@ -182,11 +170,11 @@ export default function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2"
           style={{ borderTop: "1px solid #3d4258" }}>
-          <p className="text-sm" style={{ color: "#4a5068" }}>
-            © {currentYear} Qhawarina — {isEn ? "Open data, transparent methodology" : "Datos abiertos, metodología transparente"}
+          <p className="text-sm" style={{ color: "#9AA1B4" }}>
+            © {currentYear} Qhawarina
           </p>
-          <p className="text-sm" style={{ color: "#4a5068" }}>
-            🇵🇪 {isEn ? "Made for Peru" : "Hecho para Perú"}
+          <p className="text-sm" style={{ color: "#9AA1B4" }}>
+            {isEn ? "Estimates are Qhawarina's own, not official figures." : "Las estimaciones son de Qhawarina, no cifras oficiales."}
           </p>
         </div>
       </div>
