@@ -1,384 +1,147 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
-import CiteButton from '../../components/CiteButton';
-import ShareButton from '../../components/ShareButton';
 
-interface Release {
-  date: string;
-  label: string;
-  label_en?: string;
-  source: string;
-  type: 'official' | 'qhawarina' | 'bcrp';
-  description: string;
-  description_en?: string;
-  frequency: 'monthly' | 'quarterly' | 'annual' | 'ad-hoc';
-  link?: string;
-}
+/* The calendar is computed from today's date with the usual publication rule of each institution, so it never runs out.
+   Rules: INEI consumer prices on day 1; INEI national production and Lima employment on day 15; BCRP policy rate on the
+   second Thursday; BCRP Inflation Report on the third Friday of March, June, September and December; INEI quarterly GDP
+   in the second half of February, May, August and November; INEI poverty in the first half of May.
+   "approx" marks the releases whose day is not fixed by a rule. */
+type Who = 'INEI' | 'BCRP';
+interface Item { date: Date; who: Who; es: string; en: string; whyEs: string; whyEn: string; href: string; approx?: boolean }
 
-const RELEASES_2026: Release[] = [
-  // ---- January 2026 ----
-  {
-    date: '2026-01-02',
-    label: 'Índice de Precios al Consumidor — Dic 2025',
-    label_en: 'Consumer Price Index — Dec 2025',
-    source: 'INEI',
-    type: 'official',
-    description: 'Variación porcentual mensual y acumulada anual del IPC de Lima Metropolitana.',
-    description_en: 'Monthly and annual cumulative percentage change of the Lima Metro CPI.',
-    frequency: 'monthly',
-    link: 'https://www.inei.gob.pe/estadisticas/indice-tematico/economia/',
-  },
-  {
-    date: '2026-01-09',
-    label: 'Nowcast Inflación actualizado',
-    label_en: 'Updated Inflation Nowcast',
-    source: 'Qhawarina',
-    type: 'qhawarina',
-    description: 'Predicción mensual del DFM incorporando dato IPC de diciembre.',
-    description_en: 'Monthly DFM prediction incorporating December CPI data.',
-    frequency: 'monthly',
-  },
-  {
-    date: '2026-01-15',
-    label: 'Reporte de Inflación — BCRP',
-    label_en: 'Inflation Report — BCRP',
-    source: 'BCRP',
-    type: 'bcrp',
-    description: 'Informe trimestral de inflación y proyecciones macroeconómicas del BCRP.',
-    description_en: 'Quarterly BCRP inflation report and macroeconomic projections.',
-    frequency: 'quarterly',
-    link: 'https://www.bcrp.gob.pe/publicaciones/reporte-de-inflacion.html',
-  },
-  // ---- February 2026 ----
-  {
-    date: '2026-02-03',
-    label: 'Índice de Precios al Consumidor — Ene 2026',
-    label_en: 'Consumer Price Index — Jan 2026',
-    source: 'INEI',
-    type: 'official',
-    description: 'Variación porcentual mensual y acumulada anual del IPC de Lima Metropolitana.',
-    description_en: 'Monthly and annual cumulative percentage change of the Lima Metro CPI.',
-    frequency: 'monthly',
-    link: 'https://www.inei.gob.pe/estadisticas/indice-tematico/economia/',
-  },
-  {
-    date: '2026-02-10',
-    label: 'Nowcast PBI Q4 2025',
-    label_en: 'GDP Nowcast Q4 2025',
-    source: 'Qhawarina',
-    type: 'qhawarina',
-    description: 'Predicción del crecimiento del PBI del cuarto trimestre de 2025.',
-    description_en: 'GDP growth prediction for the fourth quarter of 2025.',
-    frequency: 'quarterly',
-  },
-  {
-    date: '2026-02-13',
-    label: 'PBI Q3 2025 — Dato oficial',
-    label_en: 'GDP Q3 2025 — Official release',
-    source: 'INEI',
-    type: 'official',
-    description: 'Cuentas nacionales del tercer trimestre 2025. Publicación con 4 meses de rezago.',
-    description_en: 'National accounts for Q3 2025. Published with 4-month lag.',
-    frequency: 'quarterly',
-    link: 'https://www.inei.gob.pe/estadisticas/indice-tematico/economia/',
-  },
-  // ---- March 2026 ----
-  {
-    date: '2026-03-03',
-    label: 'Índice de Precios al Consumidor — Feb 2026',
-    label_en: 'Consumer Price Index — Feb 2026',
-    source: 'INEI',
-    type: 'official',
-    description: 'Variación porcentual mensual y acumulada anual del IPC de Lima Metropolitana.',
-    description_en: 'Monthly and annual cumulative percentage change of the Lima Metro CPI.',
-    frequency: 'monthly',
-    link: 'https://www.inei.gob.pe/estadisticas/indice-tematico/economia/',
-  },
-  {
-    date: '2026-03-10',
-    label: 'Nowcast Inflación actualizado',
-    label_en: 'Updated Inflation Nowcast',
-    source: 'Qhawarina',
-    type: 'qhawarina',
-    description: 'Predicción mensual del DFM incorporando dato IPC de febrero.',
-    description_en: 'Monthly DFM prediction incorporating February CPI data.',
-    frequency: 'monthly',
-  },
-  {
-    date: '2026-03-20',
-    label: 'Decisión Tasa de Referencia — BCRP',
-    label_en: 'Reference Rate Decision — BCRP',
-    source: 'BCRP',
-    type: 'bcrp',
-    description: 'Reunión del Directorio del BCRP. Decisión sobre tasa de política monetaria.',
-    description_en: 'BCRP Board meeting. Decision on monetary policy rate.',
-    frequency: 'monthly',
-    link: 'https://www.bcrp.gob.pe/politica-monetaria/programa-de-reuniones-del-directorio.html',
-  },
-  // ---- April 2026 ----
-  {
-    date: '2026-04-02',
-    label: 'Índice de Precios al Consumidor — Mar 2026',
-    label_en: 'Consumer Price Index — Mar 2026',
-    source: 'INEI',
-    type: 'official',
-    description: 'Variación porcentual mensual y acumulada anual del IPC de Lima Metropolitana.',
-    description_en: 'Monthly and annual cumulative percentage change of the Lima Metro CPI.',
-    frequency: 'monthly',
-  },
-  {
-    date: '2026-04-15',
-    label: 'PBI Q4 2025 — Dato oficial',
-    label_en: 'GDP Q4 2025 — Official release',
-    source: 'INEI',
-    type: 'official',
-    description: 'Cuentas nacionales del cuarto trimestre 2025.',
-    description_en: 'National accounts for Q4 2025.',
-    frequency: 'quarterly',
-  },
-  {
-    date: '2026-04-17',
-    label: 'Nowcast PBI Q1 2026',
-    label_en: 'GDP Nowcast Q1 2026',
-    source: 'Qhawarina',
-    type: 'qhawarina',
-    description: 'Primera estimación del crecimiento del PBI del primer trimestre 2026.',
-    description_en: 'First estimate of GDP growth for Q1 2026.',
-    frequency: 'quarterly',
-  },
-  {
-    date: '2026-04-30',
-    label: 'Informe Técnico Pobreza 2025',
-    label_en: 'Poverty Technical Report 2025',
-    source: 'INEI',
-    type: 'official',
-    description: 'Publicación anual de tasas de pobreza monetaria nacional y departamental 2025.',
-    description_en: 'Annual release of national and departmental monetary poverty rates 2025.',
-    frequency: 'annual',
-    link: 'https://www.inei.gob.pe/estadisticas/indice-tematico/condiciones-de-vida-y-pobreza-356/',
-  },
-  // ---- May 2026 ----
-  {
-    date: '2026-05-04',
-    label: 'Índice de Precios al Consumidor — Abr 2026',
-    label_en: 'Consumer Price Index — Apr 2026',
-    source: 'INEI',
-    type: 'official',
-    description: 'Variación porcentual mensual y acumulada anual del IPC de Lima Metropolitana.',
-    description_en: 'Monthly and annual cumulative percentage change of the Lima Metro CPI.',
-    frequency: 'monthly',
-  },
-  {
-    date: '2026-05-07',
-    label: 'Nowcast Pobreza 2025 actualizado',
-    label_en: 'Updated Poverty Nowcast 2025',
-    source: 'Qhawarina',
-    type: 'qhawarina',
-    description: 'Revisión del nowcast de pobreza 2025 con dato oficial INEI.',
-    description_en: 'Revision of the 2025 poverty nowcast with INEI official data.',
-    frequency: 'annual',
-  },
-  {
-    date: '2026-05-15',
-    label: 'Reporte de Inflación — BCRP',
-    label_en: 'Inflation Report — BCRP',
-    source: 'BCRP',
-    type: 'bcrp',
-    description: 'Informe trimestral de inflación y proyecciones macroeconómicas.',
-    description_en: 'Quarterly inflation report and macroeconomic projections.',
-    frequency: 'quarterly',
-    link: 'https://www.bcrp.gob.pe/publicaciones/reporte-de-inflacion.html',
-  },
-  // ---- June 2026 ----
-  {
-    date: '2026-06-02',
-    label: 'Índice de Precios al Consumidor — May 2026',
-    label_en: 'Consumer Price Index — May 2026',
-    source: 'INEI',
-    type: 'official',
-    description: 'Variación porcentual mensual y acumulada anual del IPC de Lima Metropolitana.',
-    description_en: 'Monthly and annual cumulative percentage change of the Lima Metro CPI.',
-    frequency: 'monthly',
-  },
-  {
-    date: '2026-06-12',
-    label: 'PBI Q1 2026 — Dato oficial',
-    label_en: 'GDP Q1 2026 — Official release',
-    source: 'INEI',
-    type: 'official',
-    description: 'Cuentas nacionales del primer trimestre 2026.',
-    description_en: 'National accounts for Q1 2026.',
-    frequency: 'quarterly',
-  },
-];
+const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E', RULE = '#E4DED5', LINK = '#A9432B', TEAL = '#1F776C';
+const SERIF = 'var(--font-serif, Georgia, serif)';
+const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const COLOR: Record<Who, string> = { INEI: INK, BCRP: TEAL };
 
-const MONTH_NAMES_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-const MONTH_NAMES_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-
-const TYPE_STYLES: Record<Release['type'], { bg: string; text: string; dot: string; label_es: string; label_en: string }> = {
-  official: { bg: 'bg-blue-50', text: 'text-blue-800', dot: 'bg-blue-500', label_es: 'INEI / Oficial', label_en: 'INEI / Official' },
-  qhawarina: { bg: 'bg-emerald-50', text: 'text-emerald-800', dot: 'bg-emerald-500', label_es: 'Qhawarina', label_en: 'Qhawarina' },
-  bcrp: { bg: 'bg-purple-50', text: 'text-purple-800', dot: 'bg-purple-500', label_es: 'BCRP', label_en: 'BCRP' },
+const nthWeekday = (y: number, m: number, weekday: number, n: number) => {
+  const first = new Date(y, m, 1).getDay();
+  return new Date(y, m, 1 + ((weekday - first + 7) % 7) + (n - 1) * 7);
 };
+const back = (y: number, m: number, k: number) => { const d = new Date(y, m - k, 1); return { y: d.getFullYear(), m: d.getMonth() }; };
 
-function groupByMonth(releases: Release[]) {
-  const map = new Map<string, Release[]>();
-  for (const r of releases) {
-    const key = r.date.slice(0, 7);
-    if (!map.has(key)) map.set(key, []);
-    map.get(key)!.push(r);
+function build(from: Date, months: number): Item[] {
+  const out: Item[] = [];
+  for (let k = 0; k <= months; k++) {
+    const d0 = new Date(from.getFullYear(), from.getMonth() + k, 1);
+    const y = d0.getFullYear(), m = d0.getMonth();
+    const p1 = back(y, m, 1), p2 = back(y, m, 2);
+    out.push({ date: new Date(y, m, 1), who: 'INEI', es: `Inflación de ${MES[p1.m]}`, en: `Inflation for ${MON[p1.m]}`,
+      whyEs: 'Cuánto subieron los precios en Lima y en el país durante el mes anterior.', whyEn: 'How much prices rose in Lima and in the country during the previous month.', href: '/estadisticas/inflacion' });
+    out.push({ date: nthWeekday(y, m, 4, 2), who: 'BCRP', es: 'Tasa de interés de referencia', en: 'Policy interest rate',
+      whyEs: 'El Banco Central decide si sube, baja o mantiene su tasa. Mueve el costo de los créditos y el dólar.', whyEn: 'The Central Bank decides whether to raise, cut or hold its rate. It moves the cost of credit and the dollar.', href: '/estadisticas/intervenciones' });
+    out.push({ date: new Date(y, m, 15), who: 'INEI', es: `Producción nacional de ${MES[p2.m]}`, en: `National production for ${MON[p2.m]}`,
+      whyEs: 'Cuánto creció la economía ese mes, sector por sector.', whyEn: 'How much the economy grew that month, sector by sector.', href: '/estadisticas/pbi' });
+    out.push({ date: new Date(y, m, 15), who: 'INEI', es: `Empleo en Lima hasta ${MES[p1.m]}`, en: `Employment in Lima up to ${MON[p1.m]}`,
+      whyEs: 'Desempleo, empleo adecuado e ingresos en Lima Metropolitana, en los últimos tres meses.', whyEn: 'Unemployment, adequate employment and earnings in Metropolitan Lima over the last three months.', href: '/estadisticas/empleo' });
+    if ([2, 5, 8, 11].includes(m)) out.push({ date: nthWeekday(y, m, 5, 3), who: 'BCRP', es: 'Reporte de Inflación', en: 'Inflation Report',
+      whyEs: 'Las proyecciones del Banco Central para el crecimiento, la inflación y el dólar.', whyEn: 'The Central Bank’s projections for growth, inflation and the dollar.', href: '/estadisticas/pbi' });
+    if ([1, 4, 7, 10].includes(m)) { const q = back(y, m, 2); const n = Math.floor(q.m / 3) + 1;
+      out.push({ date: new Date(y, m, 22), who: 'INEI', approx: true, es: `PBI del trimestre ${n} de ${q.y}`, en: `GDP for quarter ${n} of ${q.y}`,
+        whyEs: 'La cifra oficial de crecimiento del trimestre. Con ella se compara la estimación de Qhawarina.', whyEn: 'The official growth figure for the quarter. Qhawarina’s estimate is compared with it.', href: '/estadisticas/pbi' }); }
+    if (m === 4) out.push({ date: new Date(y, m, 9), who: 'INEI', approx: true, es: `Pobreza de ${y - 1}`, en: `Poverty in ${y - 1}`,
+      whyEs: 'Cuántas personas fueron pobres el año anterior, en el país y en cada departamento.', whyEn: 'How many people were poor the year before, in the country and in each department.', href: '/estadisticas/pobreza' });
   }
-  return map;
+  const start = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+  return out.filter(i => i.date >= start).sort((a, b) => a.date.getTime() - b.date.getTime());
 }
 
 export default function CalendarioPage() {
-  const isEn = useLocale() === 'en';
-  const today = new Date().toISOString().slice(0, 10);
-  const [filter, setFilter] = useState<'all' | Release['type']>('all');
-
-  const filtered = RELEASES_2026.filter(r => filter === 'all' || r.type === filter);
-  const grouped = groupByMonth(filtered);
-  const months = Array.from(grouped.keys()).sort();
-
-  const MONTH_NAMES = isEn ? MONTH_NAMES_EN : MONTH_NAMES_ES;
-  const dateLocale = isEn ? 'en-US' : 'es-PE';
-
-  const filterButtons = [
-    { key: 'all' as const, label: isEn ? 'All' : 'Todos', cls: 'bg-gray-200 text-gray-700' },
-    { key: 'official' as const, label: isEn ? 'INEI / Official' : 'INEI / Oficial', cls: 'bg-blue-100 text-blue-800' },
-    { key: 'qhawarina' as const, label: 'Qhawarina', cls: 'bg-emerald-100 text-emerald-800' },
-    { key: 'bcrp' as const, label: 'BCRP', cls: 'bg-purple-100 text-purple-800' },
-  ];
+  const en = useLocale() === 'en';
+  const [today, setToday] = useState<Date | null>(null);
+  const [who, setWho] = useState<Who | 'all'>('all');
+  useEffect(() => { setToday(new Date()); }, []);          // the reader's date, not the date of the last build
+  const items = useMemo(() => (today ? build(today, 3) : []), [today]);
+  const list = items.filter(i => who === 'all' || i.who === who);
+  const next = list[0];
+  const days = (d: Date) => today ? Math.round((d.getTime() - new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()) / 86400000) : 0;
+  const inDays = (n: number) => n === 0 ? (en ? 'today' : 'hoy') : n === 1 ? (en ? 'tomorrow' : 'mañana') : en ? `in ${n} days` : `en ${n} días`;
+  const groups = useMemo(() => {
+    const g: { key: string; title: string; rows: Item[] }[] = [];
+    list.forEach(i => {
+      const key = `${i.date.getFullYear()}-${i.date.getMonth()}`;
+      const title = `${(en ? MON : MES)[i.date.getMonth()]} ${i.date.getFullYear()}`;
+      if (!g.length || g[g.length - 1].key !== key) g.push({ key, title, rows: [] });
+      g[g.length - 1].rows.push(i);
+    });
+    return g;
+  }, [list, en]);
+  const chip = (on: boolean) => ({ background: on ? TERRA : 'white', color: on ? 'white' : INK, border: `1px solid ${on ? TERRA : RULE}`, fontWeight: on ? 700 : 400 });
 
   return (
-    <div className="min-h-screen py-10" style={{ backgroundColor: "#FAF8F4", backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ctext transform='rotate(-45 150 150)' x='20' y='160' font-family='sans-serif' font-size='28' font-weight='700' letter-spacing='4' fill='%232D3142' opacity='0.018'%3EQHAWARINA%3C/text%3E%3C/svg%3E")` }}>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <nav className="text-sm text-gray-500 mb-4">
-          <Link href="/estadisticas" className="hover:text-[#C65D3E]">
-            {isEn ? 'Statistics' : 'Estadísticas'}
-          </Link>
-          {' / '}
-          <span className="text-gray-900 font-medium">
-            {isEn ? 'Publications Calendar' : 'Calendario de Publicaciones'}
-          </span>
-        </nav>
-
-        <div className="flex items-start justify-between flex-wrap gap-4 mb-2">
-          <h1 className="text-4xl font-bold text-gray-900">
-            {isEn ? 'Publications Calendar' : 'Calendario de Publicaciones'}
-          </h1>
-          <div className="flex gap-2 flex-shrink-0">
-            <CiteButton indicator={isEn ? 'Economic Data Calendar' : 'Calendario de Datos Económicos'} isEn={isEn} />
-            <ShareButton
-              title={isEn ? 'Publications Calendar — Qhawarina' : 'Calendario de Publicaciones — Qhawarina'}
-              text={isEn
-                ? '📅 Peru economic data release calendar 2026 | Qhawarina\nhttps://qhawarina.pe/estadisticas/calendario'
-                : '📅 Calendario de publicaciones económicas Perú 2026 | Qhawarina\nhttps://qhawarina.pe/estadisticas/calendario'}
-            />
-          </div>
-        </div>
-        <p className="text-lg text-gray-600 mb-8">
-          {isEn
-            ? 'Release dates for official statistics and Qhawarina indicators for 2026.'
-            : 'Fechas de publicación de estadísticas oficiales e indicadores Qhawarina para 2026.'}
+    <div style={{ background: '#FAF8F4', color: INK }}>
+      <div className="max-w-[900px] mx-auto px-6 pt-10 pb-16">
+        <nav className="text-sm mb-8" style={{ color: SOFT }}><Link href="/estadisticas" className="hover:underline">{en ? 'Statistics' : 'Estadísticas'}</Link></nav>
+        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Calendar' : 'Calendario'}</p>
+        <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
+          {next
+            ? (en ? `Next: ${next.en.charAt(0).toLowerCase() + next.en.slice(1)}, ${inDays(days(next.date))}` : `Lo próximo: ${next.es.charAt(0).toLowerCase() + next.es.slice(1)}, ${inDays(days(next.date))}`)
+            : (en ? 'What comes out and when' : 'Qué dato sale y cuándo')}
+        </h1>
+        <p className="text-[17px] max-w-3xl mb-7" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+          {en ? 'The official figures of the next three months, and what each one tells.' : 'Las cifras oficiales de los próximos tres meses, y qué cuenta cada una.'}
         </p>
 
-        {/* Filter */}
-        <div className="flex flex-wrap gap-2 mb-8">
-          {filterButtons.map(({ key, label, cls }) => (
-            <button
-              key={key}
-              onClick={() => setFilter(key)}
-              className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors border-2 ${filter === key ? `${cls} border-current` : 'bg-white border-gray-200 text-gray-600 hover:border-gray-400'}`}
-            >
-              {label}
-            </button>
-          ))}
+        <div className="pt-4 pb-5 mb-9" style={{ borderTop: `3px solid ${TERRA}`, borderBottom: `1px solid ${RULE}` }}>
+          <p className="text-[15px] font-bold mb-1" style={{ color: TERRA }}>{en ? 'On Qhawarina, without waiting' : 'En Qhawarina, sin esperar'}</p>
+          <p className="text-[16px]" style={{ lineHeight: 1.55 }}>
+            {en ? 'Every night: ' : 'Cada noche: '}
+            <Link href="/estadisticas/precios-diarios" className="underline underline-offset-4" style={{ color: LINK }}>{en ? 'supermarket prices' : 'precios de supermercados'}</Link>{', '}
+            <Link href="/estadisticas/precios-diarios/mayoristas" className="underline underline-offset-4" style={{ color: LINK }}>{en ? 'wholesale markets' : 'mercados mayoristas'}</Link>{', '}
+            <Link href="/estadisticas/inflacion/tiempo-real" className="underline underline-offset-4" style={{ color: LINK }}>{en ? 'the inflation estimate' : 'la estimación de inflación'}</Link>{', '}
+            <Link href="/estadisticas/intervenciones" className="underline underline-offset-4" style={{ color: LINK }}>{en ? 'the dollar' : 'el dólar'}</Link>{en ? ' and ' : ' y '}
+            <Link href="/estadisticas/el-nino" className="underline underline-offset-4" style={{ color: LINK }}>{en ? 'sea temperature' : 'la temperatura del mar'}</Link>
+            {en ? '. Every week: ' : '. Cada semana: '}
+            <Link href="/estadisticas/dengue" className="underline underline-offset-4" style={{ color: LINK }}>dengue</Link>.
+          </p>
         </div>
 
-        {/* Timeline */}
-        <div className="space-y-10">
-          {months.map((monthKey) => {
-            const [year, monthNum] = monthKey.split('-').map(Number);
-            const monthName = MONTH_NAMES[monthNum - 1];
-            const events = grouped.get(monthKey)!.sort((a, b) => a.date.localeCompare(b.date));
+        <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label={en ? 'Institution' : 'Institución'}>
+          <button onClick={() => setWho('all')} className="text-[15px] px-3.5 py-1.5 rounded-full" style={chip(who === 'all')}>{en ? 'All' : 'Todo'}</button>
+          <button onClick={() => setWho('INEI')} className="text-[15px] px-3.5 py-1.5 rounded-full" style={chip(who === 'INEI')}>INEI</button>
+          <button onClick={() => setWho('BCRP')} className="text-[15px] px-3.5 py-1.5 rounded-full" style={chip(who === 'BCRP')}>{en ? 'Central Bank' : 'Banco Central'}</button>
+        </div>
 
-            return (
-              <div key={monthKey}>
-                <h2 className="text-lg font-bold text-gray-700 mb-4 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-gray-400 inline-block"></span>
-                  {monthName} {year}
-                </h2>
-                <div className="space-y-3 pl-4 border-l-2 border-gray-200">
-                  {events.map((release, i) => {
-                    const styles = TYPE_STYLES[release.type];
-                    const isPast = release.date < today;
-                    const isToday = release.date === today;
-                    const label = isEn ? (release.label_en ?? release.label) : release.label;
-                    const description = isEn ? (release.description_en ?? release.description) : release.description;
-
-                    return (
-                      <div
-                        key={i}
-                        className={`relative bg-white rounded-lg border p-4 transition-shadow hover:shadow-md ${isToday ? 'border-blue-400 ring-1 ring-blue-300' : isPast ? 'border-gray-200 opacity-70' : 'border-gray-200'}`}
-                      >
-                        {/* Dot on timeline */}
-                        <div className={`absolute -left-[21px] top-5 w-3 h-3 rounded-full border-2 border-white ${styles.dot}`}></div>
-
-                        <div className="flex items-start justify-between gap-4">
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 flex-wrap mb-1">
-                              <span className="text-xs text-gray-500 font-mono">
-                                {new Date(release.date + 'T12:00:00').toLocaleDateString(dateLocale, { day: '2-digit', month: 'short' })}
-                              </span>
-                              <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${styles.bg} ${styles.text}`}>
-                                {isEn ? styles.label_en : styles.label_es}
-                              </span>
-                              {isToday && (
-                                <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-blue-600 text-white">
-                                  {isEn ? 'Today' : 'Hoy'}
-                                </span>
-                              )}
-                              {isPast && !isToday && (
-                                <span className="text-xs text-gray-400">
-                                  {isEn ? 'Published' : 'Publicado'}
-                                </span>
-                              )}
-                            </div>
-                            <h3 className={`font-semibold ${isPast ? 'text-gray-500' : 'text-gray-900'}`}>
-                              {label}
-                            </h3>
-                            <p className="text-sm text-gray-500 mt-0.5">{description}</p>
-                          </div>
-                          {release.link && (
-                            <a
-                              href={release.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="shrink-0 text-sm text-[#C65D3E] hover:underline"
-                            >
-                              {isEn ? 'View →' : 'Ver →'}
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
+        {groups.map(g => (
+          <section key={g.key} className="mb-9">
+            <h2 className="mb-2 capitalize" style={{ fontFamily: SERIF, fontSize: '1.6rem' }}>{g.title}</h2>
+            {g.rows.map((i, k) => {
+              const n = days(i.date);
+              return (
+                <div key={`${g.key}-${k}`} className="grid grid-cols-[64px,1fr] gap-4 py-3.5" style={{ borderTop: `1px solid ${RULE}` }}>
+                  <div className="text-center">
+                    <p style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1, color: n <= 7 ? TERRA : INK }}>{i.approx ? '~' : ''}{i.date.getDate()}</p>
+                    <p className="text-[12px] mt-1" style={{ color: SOFT }}>{(en ? DAY : DIA)[i.date.getDay()].slice(0, 3)}</p>
+                  </div>
+                  <div>
+                    <p className="text-[17px] font-bold">
+                      {en ? i.en : i.es}
+                      <span className="ml-2 text-[12px] font-bold px-2 py-0.5 rounded-full align-middle" style={{ color: 'white', background: COLOR[i.who] }}>{i.who}</span>
+                      {n <= 14 && <span className="ml-2 text-[13px] font-normal" style={{ color: TERRA }}>{inDays(n)}</span>}
+                    </p>
+                    <p className="text-[15px] mt-0.5" style={{ color: '#3A3D4A', lineHeight: 1.5 }}>
+                      {en ? i.whyEn : i.whyEs}{i.approx ? (en ? ' The day is approximate.' : ' El día es aproximado.') : ''}{' '}
+                      <Link href={i.href} className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'See it on Qhawarina' : 'Verlo en Qhawarina'}</Link>
+                    </p>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </section>
+        ))}
 
-        {/* Disclaimer */}
-        <p className="mt-10 text-xs text-gray-400 text-center">
-          {isEn
-            ? 'Official release dates are estimates and may vary. Sources: INEI, BCRP. Qhawarina dates are internal targets.'
-            : 'Las fechas de publicaciones oficiales son estimadas y pueden variar. Fuentes: INEI, BCRP. Fechas Qhawarina son objetivos internos.'}
+        <p className="text-[14px] max-w-3xl" style={{ color: SOFT, lineHeight: 1.6 }}>
+          {en
+            ? 'Dates follow the usual rule of each institution: INEI publishes prices on day 1 and production and employment on day 15, and the Central Bank sets its rate on the second Thursday of the month. A holiday can move them. The official calendars: '
+            : 'Las fechas siguen la regla habitual de cada institución: el INEI publica precios el día 1 y producción y empleo el día 15, y el Banco Central fija su tasa el segundo jueves del mes. Un feriado puede moverlas. Los calendarios oficiales: '}
+          <a href="https://www.gob.pe/inei" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>INEI</a>{' · '}
+          <a href="https://www.bcrp.gob.pe/" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>BCRP</a>
         </p>
       </div>
     </div>
