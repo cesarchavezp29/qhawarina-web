@@ -214,9 +214,9 @@ export default function PobrezaPage() {
             {isEn ? 'Monetary Poverty' : 'Pobreza Monetaria'}
           </h1>
           <div className="flex gap-2 flex-shrink-0">
-            <CiteButton indicator={isEn ? 'Poverty Nowcast (GBR)' : 'Nowcast de Pobreza (GBR)'} isEn={isEn} />
+            <CiteButton indicator={isEn ? 'Poverty in Peru' : 'Pobreza en el Perú'} isEn={isEn} />
             <ShareButton
-              title={`${isEn ? 'Poverty Nowcast' : 'Nowcast de Pobreza'} — Qhawarina`}
+              title={`${isEn ? 'Poverty in Peru' : 'Pobreza en el Perú'} — Qhawarina`}
               text={
                 isEn
                   ? `📊 Peru Poverty Nowcast ${data.metadata.target_year} | Qhawarina\nhttps://qhawarina.pe/estadisticas/pobreza`
@@ -315,11 +315,11 @@ export default function PobrezaPage() {
               <Bar dataKey="official" name={isEn ? 'Official (INEI)' : 'Oficial (INEI)'}
                 fill={CHART_COLORS.ink} radius={[2, 2, 0, 0]} />
               {/* 2025 nowcast bar */}
-              <Bar dataKey="nowcast_25" name={`Nowcast ${data.metadata.target_year}`}
+              <Bar dataKey="nowcast_25" name={isEn ? `Qhawarina estimate ${data.metadata.target_year}` : `Estimación de Qhawarina ${data.metadata.target_year}`}
                 fill={AMBER} radius={[2, 2, 0, 0]} />
               {/* Backtest line 2012–2024 */}
               <Line type="monotone" dataKey="nowcast_bt"
-                name={isEn ? 'Model backtest' : 'Backtest modelo'}
+                name={isEn ? 'What the model would have said' : 'Lo que el modelo habría dicho'}
                 stroke={CHART_COLORS.teal} strokeWidth={1.5} strokeDasharray="4 2"
                 dot={{ r: 2.5, fill: CHART_COLORS.teal, strokeWidth: 0 }}
                 connectNulls={false} />
@@ -422,8 +422,8 @@ export default function PobrezaPage() {
               <div className="p-3 rounded-lg text-xs mt-2" style={{ background: '#FEF3C7', color: '#92400E' }}>
                 <strong>{isEn ? 'Disclaimer: ' : 'Aviso: '}</strong>
                 {isEn
-                  ? "This nowcast is an estimate, not a direct poverty measurement. The official figure comes from INEI's ENAHO survey, published annually."
-                  : 'Este nowcast es una estimación, no una medición directa de pobreza. La cifra oficial proviene de la ENAHO del INEI, publicada anualmente.'}
+                  ? "This figure is an estimate, not a direct poverty measurement. The official figure comes from INEI's ENAHO survey, published annually."
+                  : 'Esta cifra es una estimación, no una medición directa de pobreza. La cifra oficial proviene de la ENAHO del INEI, publicada anualmente.'}
               </div>
             </div>
           )}

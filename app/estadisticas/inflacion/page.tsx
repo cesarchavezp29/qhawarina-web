@@ -53,7 +53,7 @@ export default function InflacionPage() {
 
   const valStr = `${data.nowcast.value > 0 ? '+' : ''}${data.nowcast.value.toFixed(3)}%`;
 
-  const nowcastKey = isEn ? 'Nowcast' : 'Nowcast';
+  const nowcastKey = isEn ? 'Qhawarina estimate' : 'Estimación de Qhawarina';
   const officialKey = isEn ? 'INEI Official' : 'INEI Oficial';
 
   // Only the months estimated by the model published today: the earlier model's figures are not mixed in.
@@ -86,7 +86,7 @@ export default function InflacionPage() {
             {isEn ? 'Inflation' : 'Inflación'}
           </h1>
           <div className="flex gap-2 flex-shrink-0">
-            <CiteButton indicator={isEn ? 'Inflation Nowcast' : 'Nowcast de Inflación'} isEn={isEn} />
+            <CiteButton indicator={isEn ? 'Inflation in Lima' : 'Inflación de Lima'} isEn={isEn} />
             <ShareButton
               title={`${isEn ? 'Inflation' : 'Inflación'} — Qhawarina`}
               text={
@@ -98,7 +98,7 @@ export default function InflacionPage() {
           </div>
         </div>
         <p className="text-base text-gray-600 mb-1">
-          {isEn ? 'Monthly nowcast' : 'Nowcast mensual'} · {data.nowcast.target_period}:{' '}
+          {isEn ? 'Estimate for the month' : 'Estimación del mes'} · {data.nowcast.target_period}:{' '}
           <strong style={{ color: '#C65D3E' }}>{valStr}</strong>
         </p>
         <div className="mb-6">
@@ -109,7 +109,7 @@ export default function InflacionPage() {
         {recentMonths.length >= 2 && (
           <div className="rounded-xl border p-6 mb-6" style={{ background: '#FFFCF7', borderColor: '#E8E4DF' }}>
             <h2 className="text-base font-semibold mb-4" style={{ color: '#1a1a1a' }}>
-              {isEn ? 'Nowcast vs INEI Official — recent months (% monthly)' : 'Nowcast vs INEI Oficial — últimos meses (% mensual)'}
+              {isEn ? 'Qhawarina estimate and INEI official figure, recent months (% in the month)' : 'Estimación de Qhawarina y cifra oficial del INEI, últimos meses (% en el mes)'}
             </h2>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={recentMonths} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
