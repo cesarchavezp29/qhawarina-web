@@ -3,23 +3,23 @@
 
 export const CHART_COLORS = {
   terra:   '#C65D3E',
-  teal:    '#2A9D8F',
-  amber:   '#E0A458',
+  teal:    '#1F776C',
+  amber:   '#98651D',
   red:     '#9B2226',
   ink:     '#2D3142',
-  ink3:    '#8D99AE',
+  ink3:    '#5F605B',
   bg:      '#FAF8F4',
-  border:  '#E8E4DF',
+  border:  '#E4DED5',
   surface: '#EDEAE5',
 } as const;
 
 export const CHART_DEFAULTS = {
   // Grid
-  gridStroke:      '#E8E4DF',
+  gridStroke:      '#E4DED5',
   gridStrokeWidth: 0.5,
   // Axes
-  axisStroke:      '#8D99AE',
-  axisFontSize:    10,
+  axisStroke:      '#5F605B',
+  axisFontSize:    12,
   axisFontFamily:  "'Outfit', sans-serif",
   // Tooltip
   tooltipBg:       '#FAF8F4',

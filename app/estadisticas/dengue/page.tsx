@@ -149,12 +149,14 @@ export default function DenguePage() {
   const cutDate = new Date(`${M.cut_date}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
   const ratio = N.cases_last_year_same_weeks > 0 ? N.cases_year / N.cases_last_year_same_weeks : null;
   const shown = picked ? byName[picked] : N;
-  const rows = [...data.departments].sort((a, b) => b[metric] - a[metric]);
+  // The ranking keeps one order (the latest four weeks) so that bars grow and shrink in place while the film runs.
   const filmIdx = data.weeks.length - FILM_WEEKS + wk;
   const cases4 = (a: Area) => a.weekly.slice(Math.max(filmIdx - 3, 0), filmIdx + 1).reduce((x, y) => x + y, 0);
   const valueOf = (a: Area) => film ? (a.population ? (cases4(a) / a.population) * 1e5 : 0) : a[metric];
   const colorOf = (name: string) => { const a = byName[name]; return a ? RAMP[classOf(valueOf(a), film ? BREAKS.incidence_recent : breaks)] : NO_DATA; };
   const filmDate = new Date(`${data.week_start[filmIdx]}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'short', year: 'numeric' });
+  const rows = [...data.departments].sort((a, b) => (film ? b.incidence_recent - a.incidence_recent : b[metric] - a[metric]));
+  const barMax = Math.max(...data.departments.map(d => (film ? Math.max(d.incidence_recent, valueOf(d)) : d[metric])), 1);
   const h = hover ? byName[hover.name] : null;
   const metricLabel = metric === 'incidence_recent'
     ? (isEn ? `Cases per 100 thousand inhabitants, weeks ${M.recent_first_week} to ${M.recent_last_week}` : `Casos por 100 mil habitantes, semanas ${M.recent_first_week} a ${M.recent_last_week}`)
@@ -259,24 +261,20 @@ export default function DenguePage() {
               </div>
             </div>
             <div className="rounded-3xl overflow-hidden self-start" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
-              <div className="grid grid-cols-[1fr,5rem,5rem] gap-3 px-5 py-2.5 text-[11px] uppercase tracking-wide" style={{ color: MUTED, borderBottom: `1px solid ${RULE}` }}>
-                <span>{isEn ? 'Department' : 'Departamento'}</span>
-                <span className="text-right">{isEn ? 'Per 100k' : 'Por 100 mil'}</span>
-                <span className="text-right">{isEn ? 'Cases' : 'Casos'}</span>
-              </div>
+              <p className="px-5 pt-4 pb-2 text-sm font-semibold">{isEn ? 'Cases per 100 thousand inhabitants, by department' : 'Casos por 100 mil habitantes, por departamento'}{film ? ` · ${filmDate}` : ''}</p>
               <div style={{ maxHeight: '34rem', overflowY: 'auto' }}>
-                {rows.map((d, i) => (
-                  <button key={d.name} onClick={() => setPicked(picked === d.name ? null : d.name)}
-                    className="w-full grid grid-cols-[1fr,5rem,5rem] gap-3 px-5 py-2 text-left text-sm hover:bg-[#FBF6EE]"
-                    style={{ borderTop: i ? `1px solid ${RULE}` : undefined, background: picked === d.name ? '#FBF6EE' : undefined }}>
-                    <span className="flex items-center gap-2 min-w-0">
-                      <span className="inline-block w-2.5 h-2.5 rounded-sm flex-shrink-0" style={{ background: RAMP[classOf(d[metric], breaks)], border: `1px solid ${RULE}` }} />
-                      <span className="font-semibold truncate">{nice(d.name)}</span>
-                    </span>
-                    <span className="text-right tabular-nums font-bold">{nf(d[metric], 1)}</span>
-                    <span className="text-right tabular-nums" style={{ color: MUTED }}>{nf(metric === 'incidence_recent' ? d.cases_recent : d.cases_year)}</span>
-                  </button>
-                ))}
+                {rows.map(d => {
+                  const v = valueOf(d);
+                  return (
+                    <button key={d.name} onClick={() => setPicked(picked === d.name ? null : d.name)}
+                      className="w-full grid grid-cols-[7.5rem,1fr,3.5rem] items-center gap-3 px-5 py-1.5 text-left text-sm hover:bg-[#FBF6EE]"
+                      style={{ background: picked === d.name ? '#FBF6EE' : undefined }}>
+                      <span className="truncate" style={{ fontWeight: picked === d.name ? 700 : 500 }}>{nice(d.name)}</span>
+                      <span className="h-3.5 rounded-r" style={{ width: `${Math.max((v / barMax) * 100, 0.8)}%`, background: RAMP[classOf(v, film ? BREAKS.incidence_recent : breaks)], border: `1px solid ${RULE}`, transition: 'width .2s linear, background .2s linear' }} />
+                      <span className="text-right tabular-nums font-bold">{nf(v, 0)}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>

@@ -16,7 +16,7 @@ import households from '../../../public/assets/data/peru_households.json';
 
 const WATERMARK = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ctext transform='rotate(-45 150 150)' x='20' y='160' font-family='sans-serif' font-size='28' font-weight='700' letter-spacing='4' fill='%232D3142' opacity='0.018'%3EQHAWARINA%3C/text%3E%3C/svg%3E")`;
 
-const AMBER = '#D97706';
+const AMBER = '#C65D3E';   // Qhawarina's estimates are terracotta on every page
 
 // Known-good department names (JSON has double-UTF8 encoding bugs for some)
 const DEPT_NAMES: Record<string, string> = {
@@ -167,6 +167,7 @@ export default function PobrezaPage() {
   const officialSpan = `${_H.years[0]}–${_H.years[_H.years.length - 1]}`;
   const _ti = (_H.years as number[]).indexOf(data.metadata.target_year);
   const officialTarget: number | null = _ti >= 0 ? _H.poverty[_ti] : null;
+  const officialPrev: number | null = _ti > 0 ? _H.poverty[_ti - 1] : null;
   const changePP    = official2024 != null ? nat.poverty_rate - official2024 : null;
   const changeColor = changePP == null ? '#8D99AE' : changePP < 0 ? '#2A9D8F' : changePP > 0 ? '#9B2226' : '#8D99AE';
   const ciHalf      = ((nat.upper_bound - nat.lower_bound) / 2).toFixed(1);
@@ -227,29 +228,43 @@ export default function PobrezaPage() {
         {/* ── Hero cards ──────────────────────────────────────────────────── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
 
-          {/* Nowcast card */}
-          <div className="rounded-xl p-6 flex flex-col"
-            style={{ background: '#FFFCF7', border: `1px solid ${AMBER}55` }}>
-            <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: '#8D99AE' }}>
-              {isEn ? `Poverty Nowcast ${data.metadata.target_year}` : `Pobreza Proyectada ${data.metadata.target_year}`}
-            </p>
-            <p className="text-6xl font-bold leading-none mt-3 mb-2" style={{ color: AMBER }}>
-              {nat.poverty_rate.toFixed(1)}%
-            </p>
-            {changePP != null && (
-              <p className="text-xl font-semibold mb-1" style={{ color: changeColor }}>
-                {changePP > 0 ? '+' : ''}{changePP.toFixed(1)} pp vs {data.metadata.last_official_enaho_year}
-              </p>
+          {/* The official figure leads. Qhawarina's projection is shown for what it was: an estimate made before the survey came out. */}
+          <div className="rounded-xl p-6 flex flex-col" style={{ background: '#FFFDFA', border: '1px solid #E4DED5' }}>
+            {officialTarget != null ? (
+              <>
+                <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: '#5F605B' }}>
+                  {isEn ? `Monetary poverty ${data.metadata.target_year} · official` : `Pobreza monetaria ${data.metadata.target_year} · cifra oficial`}
+                </p>
+                <p className="text-6xl font-bold leading-none mt-3 mb-2" style={{ color: '#2D3142' }}>
+                  {officialTarget.toFixed(1).replace('.', isEn ? '.' : ',')}%
+                </p>
+                <p className="text-lg mb-1" style={{ color: '#2D3142' }}>
+                  {isEn ? `About ${Math.round(100 / officialTarget) === 4 ? 'one in four' : `${officialTarget.toFixed(0)} in 100`} Peruvians live in poverty.`
+                        : `${Math.round(100 / officialTarget) === 4 ? 'Uno de cada cuatro peruanos vive' : `${officialTarget.toFixed(0)} de cada 100 peruanos viven`} en situación de pobreza.`}
+                </p>
+                {officialPrev != null && (
+                  <p className="text-base font-semibold mb-3" style={{ color: '#2D3142' }}>
+                    {isEn ? `${Math.abs(officialTarget - officialPrev).toFixed(1)} points ${officialTarget < officialPrev ? 'less' : 'more'} than in ${data.metadata.target_year - 1} (${officialPrev.toFixed(1)}%).`
+                          : `${Math.abs(officialTarget - officialPrev).toFixed(1).replace('.', ',')} puntos ${officialTarget < officialPrev ? 'menos' : 'más'} que en ${data.metadata.target_year - 1} (${officialPrev.toFixed(1).replace('.', ',')}%).`}
+                  </p>
+                )}
+                <p className="text-sm mt-auto pt-3" style={{ borderTop: '1px solid #E4DED5', color: '#5F605B' }}>
+                  {isEn ? `Source: INEI, ENAHO ${data.metadata.target_year}. Before the survey came out, Qhawarina had projected ${nat.poverty_rate.toFixed(1)}%: ${Math.abs(nat.poverty_rate - officialTarget).toFixed(1)} points ${nat.poverty_rate < officialTarget ? 'below' : 'above'} the official figure.`
+                        : `Fuente: INEI, ENAHO ${data.metadata.target_year}. Antes de que saliera la encuesta, Qhawarina había proyectado ${nat.poverty_rate.toFixed(1).replace('.', ',')}%: ${Math.abs(nat.poverty_rate - officialTarget).toFixed(1).replace('.', ',')} puntos ${nat.poverty_rate < officialTarget ? 'por debajo' : 'por encima'} de la cifra oficial.`}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: '#5F605B' }}>
+                  {isEn ? `Projected poverty ${data.metadata.target_year} · Qhawarina estimate` : `Pobreza proyectada ${data.metadata.target_year} · estimación de Qhawarina`}
+                </p>
+                <p className="text-6xl font-bold leading-none mt-3 mb-2" style={{ color: AMBER }}>{nat.poverty_rate.toFixed(1)}%</p>
+                <p className="text-sm mt-auto pt-3" style={{ borderTop: '1px solid #E4DED5', color: '#5F605B' }}>
+                  {isEn ? `It could be between ${nat.lower_bound.toFixed(1)}% and ${nat.upper_bound.toFixed(1)}%. It is not a measurement: the official figure comes from INEI's survey.`
+                        : `Podría estar entre ${nat.lower_bound.toFixed(1)}% y ${nat.upper_bound.toFixed(1)}%. No es una medición: la cifra oficial sale de la encuesta del INEI.`}
+                </p>
+              </>
             )}
-            <p className="text-sm mb-4" style={{ color: '#8D99AE' }}>
-              {isEn ? `Uncertainty: ±${ciHalf} pp  ·  CI 95%: [${nat.lower_bound.toFixed(1)}%–${nat.upper_bound.toFixed(1)}%]`
-                     : `Incertidumbre: ±${ciHalf} pp  ·  IC 95%: [${nat.lower_bound.toFixed(1)}%–${nat.upper_bound.toFixed(1)}%]`}
-            </p>
-            <p className="text-xs mt-auto pt-3" style={{ borderTop: '1px solid #E8E4DF', color: '#8D99AE' }}>
-              {isEn
-                ? 'Based on departmental economic indicators. Not a direct poverty measurement.'
-                : 'Basado en indicadores económicos departamentales. No es una medición directa.'}
-            </p>
           </div>
 
           {/* Extreme departments */}
