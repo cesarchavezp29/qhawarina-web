@@ -3,8 +3,8 @@ import { getLocale } from 'next-intl/server';
 // The daily edition is written by the pipeline (scripts/build_home_edition.py in the data repository)
 // and bundled at build time: the page arrives with its content, no loading state.
 import edition from '../public/assets/data/home_edition.json';
-import { StoryDeck, PricePicker, DengueMap, CountUp } from './components/home/HomeLive';
-import SeaLoop from './components/home/SeaLoop';
+import { StoryDeck, PricePicker, DengueMap, LiveChart } from './components/home/HomeLive';
+import { num, loc } from './lib/fmt';
 
 type L10n = { es: string; en: string };
 
@@ -26,8 +26,9 @@ export default async function HomePage() {
   const en = (await getLocale()) === 'en';
   const t = (s: L10n) => (en ? s.en : s.es);
   const e = edition as any;
+  const seaStory = e.stories.find((x: any) => x.topic === 'sea');
   const sea = e.beyond.find((x: any) => x.topic === 'sea'), dengue = e.beyond.find((x: any) => x.topic === 'dengue');
-  const money = (v: number) => v.toFixed(2);
+  const money = (v: number) => num(en, v, 2);
   const pct0 = (v: number) => `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(0)}%`;
 
   return (
@@ -51,8 +52,8 @@ export default async function HomePage() {
               <h2 className="mb-3" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{en ? 'What does it cost today?' : '¿Cuánto cuesta hoy?'}</h2>
               <p style={{ fontSize: '1.0625rem', lineHeight: 1.6, color: '#3A3D4A' }}>
                 {en
-                  ? `Look up the price of ${e.supermarket.n_products.toLocaleString('en-US')} products at Plaza Vea, Metro and Wong, read on ${longDate(e.supermarket.date, true)}.`
-                  : `Busca el precio de ${e.supermarket.n_products.toLocaleString('en-US')} productos de Plaza Vea, Metro y Wong, leídos el ${longDate(e.supermarket.date, false)}.`}
+                  ? `Look up the price of ${num(en, e.supermarket.n_products)} products at Plaza Vea, Metro and Wong, read on ${longDate(e.supermarket.date, true)}.`
+                  : `Busca el precio de ${num(en, e.supermarket.n_products)} productos de Plaza Vea, Metro y Wong, leídos el ${longDate(e.supermarket.date, false)}.`}
               </p>
             </div>
             <div>
@@ -124,7 +125,7 @@ export default async function HomePage() {
             {(e.economy as any[]).map(x => (
               <div key={x.topic} className="pt-4" style={{ borderTop: `3px solid ${INK}` }}>
                 <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: SOFT }}>{t(x.kicker)}</p>
-                <p className="mb-2" style={{ fontFamily: SERIF, fontSize: '3.25rem', lineHeight: 1 }}><CountUp text={x.big} /></p>
+                <p className="mb-2" style={{ fontFamily: SERIF, fontSize: '3.25rem', lineHeight: 1 }}>{loc(en, x.big)}</p>
                 <p className="max-w-md mb-2" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{t(x.text)}</p>
                 <p className="text-[13px] mb-3" style={{ color: SOFT }}>{t(x.note)}. {en ? 'Not an official figure.' : 'No es una cifra oficial.'}</p>
                 <Link href={x.href} className="text-[15px] font-semibold underline underline-offset-4" style={{ color: TERRA }}>{t(x.link)} →</Link>
@@ -141,7 +142,7 @@ export default async function HomePage() {
             <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Health' : 'Salud'}</p>
             <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{t(dengue.headline)}</h2>
             <p className="max-w-xl mb-6" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>
-              <b><CountUp text={dengue.big} /></b> {en ? `confirmed and probable cases this year. Touch a department.` : `casos confirmados y probables este año. Toca un departamento.`}
+              <b>{loc(en, dengue.big)}</b> {en ? `confirmed and probable cases this year. Touch a department.` : `casos confirmados y probables este año. Toca un departamento.`}
             </p>
             <DengueMap departments={e.dengue_map.departments} weekFrom={e.dengue_map.week_from} weekTo={e.dengue_map.week_to} en={en} />
             <p className="text-[13px] mt-4 mb-3" style={{ color: SOFT }}>{t(dengue.note)}</p>
@@ -150,9 +151,9 @@ export default async function HomePage() {
           <div>
             <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Climate' : 'Clima'}</p>
             <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{t(sea.headline)}</h2>
-            <p className="mb-1"><span style={{ fontFamily: SERIF, fontSize: '3.25rem', lineHeight: 1, color: TERRA }}>{sea.big}</span></p>
-            <p className="max-w-md mb-4" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{en ? `${sea.big.startsWith('−') ? 'below' : 'above'} normal in the Niño 1+2 region. The film shows the last twelve months, week by week.` : `${sea.big.startsWith('−') ? 'por debajo' : 'por encima'} de lo normal en la región Niño 1+2. La película muestra los últimos doce meses, semana a semana.`}</p>
-            <SeaLoop en={en} />
+            <p className="mb-1"><span style={{ fontFamily: SERIF, fontSize: '3.25rem', lineHeight: 1, color: TERRA }}>{loc(en, sea.big)}</span></p>
+            <p className="max-w-md mb-4" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{en ? `${sea.big.startsWith('−') ? 'below' : 'above'} normal in the Niño 1+2 region. The line shows the last twelve months, day by day.` : `${sea.big.startsWith('−') ? 'por debajo' : 'por encima'} de lo normal en la región Niño 1+2. La línea muestra los últimos doce meses, día a día.`}</p>
+            {seaStory && <LiveChart id="sea-home" points={seaStory.chart.points} en={en} dec={1} suf=" °C" height={260} />}
             <p className="text-[13px] mt-2 mb-3" style={{ color: SOFT }}>{t(sea.note)}</p>
             <Link href={sea.href} className="text-[15px] font-semibold underline underline-offset-4" style={{ color: TERRA }}>{t(sea.link)} →</Link>
           </div>

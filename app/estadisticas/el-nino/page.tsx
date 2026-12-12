@@ -43,6 +43,7 @@ function color(t: number): [number, number, number] {
   return STOPS[STOPS.length - 1][1];
 }
 
+const RELIEF = { lat_north: 2.5167, lat_south: -20.5167, lon_west: -95.5167, lon_east: -67.9833 };   // box of /assets/geo/relief_peru.png (scripts/build_relief.py)
 function SeaMap({ data, frame, scale, isEn, fmt }: { data: SstData; frame: Frame; scale: number; isEn: boolean; fmt: (v: number) => string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [rings, setRings] = useState<Ring[]>([]);
@@ -91,7 +92,9 @@ function SeaMap({ data, frame, scale, isEn, fmt }: { data: SstData; frame: Frame
       onTouchStart={e => pick(e.touches[0].clientX, e.touches[0].clientY, e.currentTarget)} onTouchMove={e => pick(e.touches[0].clientX, e.touches[0].clientY, e.currentTarget)}>
       <canvas ref={canvas} width={W} height={H} className="absolute inset-0 w-full h-full" />
       <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 w-full h-full pointer-events-none">
-        <path d={path} fill={LAND} stroke="#B9B0A2" strokeWidth="0.6" />
+        <image href="/assets/geo/relief_peru.png" x={px(RELIEF.lon_west)} y={py(RELIEF.lat_north)} width={px(RELIEF.lon_east) - px(RELIEF.lon_west)} height={py(RELIEF.lat_south) - py(RELIEF.lat_north)} preserveAspectRatio="none" />
+        <path d={path} fill="none" stroke="#8F8676" strokeWidth="0.7" />
+        <text x={W - 10} y={H - 12} fontSize="14" fontWeight="700" fill="#C65D3E" textAnchor="end" stroke="#FFFCF7" strokeWidth="3" paintOrder="stroke">qhawarina.pe</text>
         <rect x={px(box.lon[0])} y={py(box.lat[1])} width={px(box.lon[1]) - px(box.lon[0])} height={py(box.lat[0]) - py(box.lat[1])}
           fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="5 4" />
         <text x={px(box.lon[0]) + 6} y={py(box.lat[1]) + 15} fontSize="12" fontWeight="700" fill={INK}>{isEn ? 'Niño 1+2 region' : 'Región Niño 1+2'}</text>

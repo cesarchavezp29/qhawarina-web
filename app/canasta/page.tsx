@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { LiveChart } from '../components/home/HomeLive';
+import { num } from '../lib/fmt';
 
 interface Product { id: string; name: string; group: string; price: number; price_date: string; start: number; prices: (number | null)[] }
 interface Data { metadata: { last_date: string }; dates: string[]; products: Product[] }
@@ -19,10 +20,10 @@ const DEFAULT: [string, number][] = [['Papa canchan', 2], ['Pollo eviscerado', 2
 const GROUPS: [string, string, string][] = [['', 'Todos', 'All'], ['tuberculos', 'Papas y tubérculos', 'Potatoes and tubers'], ['hortalizas', 'Verduras', 'Vegetables'], ['frutas', 'Frutas', 'Fruit'], ['aves', 'Pollo y huevo', 'Chicken and eggs'], ['cereales', 'Granos', 'Grains'], ['condimentos', 'Condimentos', 'Seasoning']];
 const PERIODS: [number, string, string][] = [[7, 'Hace una semana', 'A week ago'], [30, 'Hace un mes', 'A month ago'], [365, 'Hace un año', 'A year ago']];
 const short = (n: string) => { const b = n.split('/')[0].trim(); return b.charAt(0).toUpperCase() + b.slice(1); };
-const soles = (v: number) => `S/ ${v.toFixed(2)}`;
 
 export default function CanastaPage() {
   const en = useLocale() === 'en';
+  const soles = (v: number) => `S/ ${num(en, v, 2)}`;
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
   const [qty, setQty] = useState<Record<string, number>>({});
@@ -130,7 +131,7 @@ export default function CanastaPage() {
                 {change != null && (
                   <p className="mb-6" style={{ fontSize: '1.25rem', lineHeight: 1.45 }}>
                     {en ? 'The same basket costs ' : 'La misma canasta cuesta '}
-                    <b style={{ color: Math.abs(change) < 0.05 ? INK : up ? TERRA : TEAL, fontSize: '1.6rem' }}>{Math.abs(change) < 0.05 ? (en ? 'the same' : 'lo mismo') : `${Math.abs(change).toFixed(1)}% ${up ? (en ? 'more' : 'más') : (en ? 'less' : 'menos')}`}</b>
+                    <b style={{ color: Math.abs(change) < 0.05 ? INK : up ? TERRA : TEAL, fontSize: '1.6rem' }}>{Math.abs(change) < 0.05 ? (en ? 'the same' : 'lo mismo') : `${num(en, Math.abs(change), 1)}% ${up ? (en ? 'more' : 'más') : (en ? 'less' : 'menos')}`}</b>
                     {Math.abs(change) >= 0.05 && then != null && <> ({up ? '+' : '−'}{soles(Math.abs(now - then))})</>}.
                   </p>
                 )}
@@ -144,7 +145,7 @@ export default function CanastaPage() {
                           <span className="absolute top-0 bottom-0 w-px" style={{ left: '50%', background: INK, opacity: 0.4 }} />
                           <span className="absolute top-0.5 bottom-0.5 rounded-sm" style={{ background: diff >= 0 ? TERRA : TEAL, left: diff >= 0 ? '50%' : `${50 - (Math.abs(diff) / maxDiff) * 50}%`, width: `${(Math.abs(diff) / maxDiff) * 50}%`, transition: 'all .4s ease' }} />
                         </span>
-                        <span className="tabular-nums text-right font-semibold">{diff >= 0 ? '+' : '−'}{Math.abs(diff).toFixed(2)}</span>
+                        <span className="tabular-nums text-right font-semibold">{diff >= 0 ? '+' : '−'}{num(en, Math.abs(diff), 2)}</span>
                       </div>
                     ))}
                   </div>
@@ -186,7 +187,7 @@ export default function CanastaPage() {
                     <div className="flex items-center gap-2 shrink-0 pr-1">
                       <button onClick={() => bump(p.id, -0.5)} disabled={n === 0} aria-label={en ? `Less ${short(p.name)}` : `Menos ${short(p.name)}`}
                         className="w-9 h-9 rounded-full text-xl leading-none" style={{ border: `1px solid ${RULE}`, background: 'white', opacity: n === 0 ? 0.35 : 1 }}>−</button>
-                      <span className="w-14 text-center tabular-nums text-[15px]" style={{ fontWeight: n > 0 ? 700 : 400 }}>{n} kg</span>
+                      <span className="w-14 text-center tabular-nums text-[15px]" style={{ fontWeight: n > 0 ? 700 : 400 }}>{num(en, n, n % 1 ? 1 : 0)} kg</span>
                       <button onClick={() => bump(p.id, 0.5)} aria-label={en ? `More ${short(p.name)}` : `Más ${short(p.name)}`}
                         className="w-9 h-9 rounded-full text-xl leading-none" style={{ background: TERRA, color: 'white' }}>+</button>
                     </div>

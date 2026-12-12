@@ -256,8 +256,8 @@ export default function PobrezaTrimestralPage() {
           <div className="prose prose-sm max-w-none" style={{ color: CHART_COLORS.ink }}>
             <p className="mb-4">
               {isEn
-                ? 'This indicator uses temporal disaggregation (Chow-Lin method) to distribute INEI annual poverty rates to quarterly frequency.'
-                : 'Este indicador utiliza desagregación temporal (método Chow-Lin) para distribuir las tasas anuales de pobreza publicadas por INEI a frecuencia trimestral.'}
+                ? 'Quarterly rates are measured directly in the ENAHO household survey, by quarter of interview, with the official INEI poverty classification. Their yearly average reproduces the official annual rate. The monthly view is a temporal disaggregation (Chow-Lin method) of the annual rates.'
+                : 'Las tasas trimestrales se miden directamente en la encuesta de hogares ENAHO, por trimestre de entrevista, con la clasificación oficial de pobreza del INEI. Su promedio anual reproduce la tasa anual oficial. La vista mensual es una desagregación temporal (método Chow-Lin) de las tasas anuales.'}
             </p>
 
             <h4 className="text-base font-semibold mt-6 mb-2" style={{ color: CHART_COLORS.ink }}>
@@ -296,8 +296,8 @@ export default function PobrezaTrimestralPage() {
               <p className="text-sm" style={{ color: CHART_COLORS.ink }}>
                 <strong>{isEn ? 'Note:' : 'Nota:'}</strong>{' '}
                 {isEn
-                  ? 'Quarterly values are estimates based on the intra-annual distribution of indicators. Official annual INEI values are maintained as reference.'
-                  : 'Los valores trimestrales son estimaciones basadas en la distribución intra-anual de los indicadores. Los valores anuales oficiales de INEI se mantienen como referencia.'}
+                  ? 'Each quarter rests on about 8,000 households, so a quarterly rate carries a sampling error near one percentage point. Monthly values are estimates. Official annual INEI values are maintained as reference.'
+                  : 'Cada trimestre se apoya en unos 8,000 hogares, por lo que la tasa trimestral tiene un error de muestreo cercano a un punto porcentual. Los valores mensuales son estimaciones. Los valores anuales oficiales del INEI se mantienen como referencia.'}
               </p>
             </div>
           </div>

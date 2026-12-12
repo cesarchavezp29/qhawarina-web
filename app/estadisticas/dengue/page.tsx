@@ -238,6 +238,7 @@ export default function DenguePage() {
                     style={{ cursor: 'pointer', transition: 'fill .2s linear' }} onClick={() => setPicked(picked === s.name ? null : s.name)}
                     onMouseMove={e => { const b = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect(); setHover({ name: s.name, x: ((e.clientX - b.left) / b.width) * 100, y: ((e.clientY - b.top) / b.height) * 100 }); }} />
                 ))}
+                <text x={MAP_W - 6} y={MAP_H - 10} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.75" textAnchor="end">qhawarina.pe</text>
                 {picked && shapes.filter(s => s.name === picked).map(s => <path key="sel" d={s.d} fill="none" stroke={INK} strokeWidth="2" pointerEvents="none" />)}
               </svg>
               {hover && h && (

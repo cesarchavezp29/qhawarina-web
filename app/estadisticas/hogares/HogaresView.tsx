@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { LiveChart } from '../../components/home/HomeLive';
+import { num } from '../../lib/fmt';
 
 interface Data {
   metadata: { last_year: number };
@@ -51,6 +52,7 @@ function Transitions({ rows, en }: { rows: Data['transitions']; en: boolean }) {
           <g key={g}><line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke={INK} strokeOpacity="0.09" /><text x={L + 2} y={y(g) - 4} fontSize="12" fill={SOFT}>{g}%</text></g>
         ))}
         <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={INK} strokeOpacity="0.45" />
+        <text x={W - R - 4} y={T + 6} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.75" textAnchor="end" style={{ letterSpacing: '0.02em' }}>qhawarina.pe</text>
         {rows.map((t, i) => (
           <g key={t.to} onPointerEnter={() => setHi(i)} onPointerDown={() => setHi(i)} style={{ cursor: 'pointer' }}>
             <rect x={L + i * bw} y={T} width={bw} height={H - T - B} fill={i === hi ? INK : 'transparent'} opacity="0.05" />
@@ -62,8 +64,8 @@ function Transitions({ rows, en }: { rows: Data['transitions']; en: boolean }) {
       </svg>
       <p className="text-[16px] mt-2" style={{ lineHeight: 1.5 }}>
         {en
-          ? <>Between <b>{r.from}</b> and <b>{r.to}</b>, <b style={{ color: TERRA }}>{r.entry}%</b> of people who were not poor fell into poverty, and <b style={{ color: TEAL }}>{r.exit}%</b> of those who were poor left it.</>
-          : <>Entre <b>{r.from}</b> y <b>{r.to}</b>, <b style={{ color: TERRA }}>{r.entry}%</b> de quienes no eran pobres cayó en la pobreza, y <b style={{ color: TEAL }}>{r.exit}%</b> de quienes eran pobres salió de ella.</>}
+          ? <>Between <b>{r.from}</b> and <b>{r.to}</b>, <b style={{ color: TERRA }}>{num(en, r.entry, 1)}%</b> of people who were not poor fell into poverty, and <b style={{ color: TEAL }}>{num(en, r.exit, 1)}%</b> of those who were poor left it.</>
+          : <>Entre <b>{r.from}</b> y <b>{r.to}</b>, <b style={{ color: TERRA }}>{num(en, r.entry, 1)}%</b> de quienes no eran pobres cayó en la pobreza, y <b style={{ color: TEAL }}>{num(en, r.exit, 1)}%</b> de quienes eran pobres salió de ella.</>}
       </p>
     </div>
   );
@@ -91,7 +93,7 @@ function Budget({ data, en }: { data: Data; en: boolean }) {
         <div key={g.code} className="grid grid-cols-[minmax(0,230px),1fr,56px] items-center gap-3 py-1.5 text-[16px]">
           <span className="truncate">{en ? g.name.en : g.name.es}</span>
           <span className="h-5 rounded-r" style={{ width: `${(g.share[i] / max) * 100}%`, background: g.code === 1 ? TERRA : '#D9A892', transition: 'width .55s ease' }} />
-          <span className="tabular-nums text-right font-semibold">{g.share[i].toFixed(1)}%</span>
+          <span className="tabular-nums text-right font-semibold">{num(en, g.share[i], 1)}%</span>
         </div>
       ))}
       <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'Share of household spending. The eight groups add up to 100%.' : 'Porcentaje del gasto del hogar. Los ocho grupos suman 100%.'}</p>
@@ -128,10 +130,10 @@ export default function HogaresView({ data, en }: { data: Data; en: boolean }) {
         <nav className="text-sm mb-8" style={{ color: SOFT }}><Link href="/estadisticas" className="hover:underline">{en ? 'Statistics' : 'Estadísticas'}</Link></nav>
         <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'How Peruvians live' : 'Cómo viven los peruanos'}</p>
         <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
-          {en ? `Half of Peruvians live on less than S/ ${med.toLocaleString('en-US')} a month` : `La mitad de los peruanos vive con menos de S/ ${med.toLocaleString('en-US')} al mes`}
+          {en ? `Half of Peruvians live on less than S/ ${num(en, med)} a month` : `La mitad de los peruanos vive con menos de S/ ${num(en, med)} al mes`}
         </h1>
         <div className="flex flex-wrap items-baseline gap-x-4 mb-2">
-          <span style={{ fontFamily: SERIF, fontSize: 'clamp(3.5rem, 10vw, 6rem)', lineHeight: 1, color: TERRA }}>S/ {med.toLocaleString('en-US')}</span>
+          <span style={{ fontFamily: SERIF, fontSize: 'clamp(3.5rem, 10vw, 6rem)', lineHeight: 1, color: TERRA }}>S/ {num(en, med)}</span>
           <span className="text-[17px] max-w-md" style={{ color: '#3A3D4A' }}>
             {en ? `is the monthly income per person of the Peruvian in the middle in ${year}. In ${first} it was S/ ${data.income.median[0]}, in 2025 soles.` : `es el ingreso mensual por persona del peruano del medio en ${year}. En ${first} era S/ ${data.income.median[0]}, en soles de 2025.`}
           </span>
@@ -145,13 +147,13 @@ export default function HogaresView({ data, en }: { data: Data; en: boolean }) {
 
         <section className="mb-14">
           <H2>{en ? 'The gap between those with most and those with least' : 'La distancia entre los que más y los que menos tienen'}</H2>
-          <Sub>{en ? `In ${first} the income at percentile 90 was ${data.p90_p10[0].toFixed(1)} times the income at percentile 10. In ${year}, ${data.p90_p10[n].toFixed(1)} times.` : `En ${first} el ingreso del percentil 90 era ${data.p90_p10[0].toFixed(1)} veces el del percentil 10. En ${year}, ${data.p90_p10[n].toFixed(1)} veces.`}</Sub>
+          <Sub>{en ? `In ${first} the income at percentile 90 was ${num(en, data.p90_p10[0], 1)} times the income at percentile 10. In ${year}, ${num(en, data.p90_p10[n], 1)} times.` : `En ${first} el ingreso del percentil 90 era ${num(en, data.p90_p10[0], 1)} veces el del percentil 10. En ${year}, ${num(en, data.p90_p10[n], 1)} veces.`}</Sub>
           <Picker years={data.years} options={UNEQUAL} en={en} id="gap" />
         </section>
 
         <section className="mb-14">
-          <H2>{en ? `${pov}% of Peruvians are poor` : `El ${pov}% de los peruanos es pobre`}</H2>
-          <Sub>{en ? `Official monetary poverty. Before the pandemic, in 2019, it was ${data.poverty[data.years.indexOf(2019)]}%.` : `Pobreza monetaria oficial. Antes de la pandemia, en 2019, era ${data.poverty[data.years.indexOf(2019)]}%.`}</Sub>
+          <H2>{en ? `${num(en, pov, 1)}% of Peruvians are poor` : `El ${num(en, pov, 1)}% de los peruanos es pobre`}</H2>
+          <Sub>{en ? `Official monetary poverty. Before the pandemic, in 2019, it was ${num(en, data.poverty[data.years.indexOf(2019)], 1)}%.` : `Pobreza monetaria oficial. Antes de la pandemia, en 2019, era ${num(en, data.poverty[data.years.indexOf(2019)], 1)}%.`}</Sub>
           <Picker years={data.years} options={POVERTY} en={en} id="pov" />
         </section>
 

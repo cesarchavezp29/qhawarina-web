@@ -54,8 +54,8 @@ export const axisTickStyle = {
 } as const;
 
 /** Standard watermark background for all chart/data pages. Import instead of copy-pasting. */
-// The repeated QHAWARINA watermark was removed (2026-12-12): it made an open-data site look copy-protected.
-export const WATERMARK = 'none';
+/** Standard watermark background for all chart/data pages. Import instead of copy-pasting. */
+export const WATERMARK = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ctext transform='rotate(-45 150 150)' x='20' y='160' font-family='sans-serif' font-size='28' font-weight='700' letter-spacing='4' fill='%232D3142' opacity='0.018'%3EQHAWARINA%3C/text%3E%3C/svg%3E")`;
 
 /** Category colors for inflation/precios-diarios — keyed by category label. */
 export const CAT_COLORS: Record<string, string> = {

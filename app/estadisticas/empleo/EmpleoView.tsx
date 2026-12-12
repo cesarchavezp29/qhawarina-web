@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { LiveChart } from '../../components/home/HomeLive';
+import { num } from '../../lib/fmt';
 
 interface Data {
   metadata: { source: string; definition: string };
@@ -52,6 +53,7 @@ function Picker({ data, options, en, id }: { data: Data; options: Opt[]; en: boo
 
 export default function EmpleoView({ data, en }: { data: Data; en: boolean }) {
   const L = data.latest;
+  const n = (v: number, d = 1) => num(en, v, d);
   const [y, m] = L.month.split('-').map(Number);
   const names = en ? MEN : MES;
   const quarter = m >= 3 ? `${names[m - 3]}–${names[m - 1]} ${en ? '' : 'de '}${y}`       // the three months of the moving average
@@ -59,14 +61,14 @@ export default function EmpleoView({ data, en }: { data: Data; en: boolean }) {
   const same = L.unemployment === L.unemployment_year_ago;
   const down = L.unemployment < L.unemployment_year_ago;
   const tiles = [
-    { big: `${(L.employed / 1000).toFixed(2)}`, unit: en ? 'million people in work' : 'millones de personas con empleo',
+    { big: n(L.employed / 1000, 2), unit: en ? 'million people in work' : 'millones de personas con empleo',
       note: en ? `${L.employed_change_1y > 0 ? '+' : '−'}${Math.abs(L.employed_change_1y).toFixed(0)} thousand in a year` : `${L.employed_change_1y > 0 ? '+' : '−'}${Math.abs(L.employed_change_1y).toFixed(0)} mil en un año` },
-    { big: `S/ ${Math.round(L.income).toLocaleString('en-US')}`, unit: en ? 'average monthly income' : 'ingreso mensual promedio',
-      note: en ? `${L.income_change_1y_pct > 0 ? '+' : '−'}${Math.abs(L.income_change_1y_pct)}% in a year, before inflation` : `${L.income_change_1y_pct > 0 ? '+' : '−'}${Math.abs(L.income_change_1y_pct)}% en un año, sin descontar la inflación` },
-    { big: `${L.underemployment_share}%`, unit: en ? 'of workers are underemployed' : 'de quienes trabajan está subempleado',
-      note: en ? `${L.underemployment_share_year_ago}% a year ago` : `${L.underemployment_share_year_ago}% hace un año` },
-    { big: `${L.unemployment_14_24}%`, unit: en ? 'unemployment among those aged 14 to 24' : 'de desempleo entre jóvenes de 14 a 24',
-      note: en ? `Against ${L.unemployment}% for all ages` : `Frente a ${L.unemployment}% en todas las edades` },
+    { big: `S/ ${n(Math.round(L.income), 0)}`, unit: en ? 'average monthly income' : 'ingreso mensual promedio',
+      note: en ? `${L.income_change_1y_pct > 0 ? '+' : '−'}${n(Math.abs(L.income_change_1y_pct))}% in a year, before inflation` : `${L.income_change_1y_pct > 0 ? '+' : '−'}${n(Math.abs(L.income_change_1y_pct))}% en un año, sin descontar la inflación` },
+    { big: `${n(L.underemployment_share)}%`, unit: en ? 'of workers are underemployed' : 'de quienes trabajan está subempleado',
+      note: en ? `${n(L.underemployment_share_year_ago)}% a year ago` : `${n(L.underemployment_share_year_ago)}% hace un año` },
+    { big: `${n(L.unemployment_14_24)}%`, unit: en ? 'unemployment among those aged 14 to 24' : 'de desempleo entre jóvenes de 14 a 24',
+      note: en ? `Against ${n(L.unemployment)}% for all ages` : `Frente a ${n(L.unemployment)}% en todas las edades` },
   ];
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
@@ -79,9 +81,9 @@ export default function EmpleoView({ data, en }: { data: Data; en: boolean }) {
             : (same ? 'El desempleo en Lima es igual que hace un año' : down ? 'El desempleo en Lima es menor que hace un año' : 'El desempleo en Lima es mayor que hace un año')}
         </h1>
         <div className="flex flex-wrap items-baseline gap-x-4 mb-2">
-          <span style={{ fontFamily: SERIF, fontSize: 'clamp(3.5rem, 10vw, 6rem)', lineHeight: 1, color: down ? TEAL : TERRA }}>{L.unemployment}%</span>
+          <span style={{ fontFamily: SERIF, fontSize: 'clamp(3.5rem, 10vw, 6rem)', lineHeight: 1, color: down ? TEAL : TERRA }}>{n(L.unemployment)}%</span>
           <span className="text-[17px]" style={{ color: '#3A3D4A' }}>
-            {en ? `unemployed: out of every 100 people in Lima who work or look for work, about ${Math.round(L.unemployment)} have no job. A year ago it was ${L.unemployment_year_ago}%.` : `de desempleo: de cada 100 personas que trabajan o buscan trabajo en Lima, unas ${Math.round(L.unemployment)} no tienen empleo. Hace un año era ${L.unemployment_year_ago}%.`}
+            {en ? `unemployed: out of every 100 people in Lima who work or look for work, about ${Math.round(L.unemployment)} have no job. A year ago it was ${n(L.unemployment_year_ago)}%.` : `de desempleo: de cada 100 personas que trabajan o buscan trabajo en Lima, unas ${Math.round(L.unemployment)} no tienen empleo. Hace un año era ${n(L.unemployment_year_ago)}%.`}
           </span>
         </div>
         <p className="text-[14px] mb-10" style={{ color: SOFT }}>{en ? `Official figure for ${quarter}.` : `Cifra oficial del trimestre ${quarter}.`}</p>
