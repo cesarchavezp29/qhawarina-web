@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import { publicNames } from '../../../../components/publicName';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import PageSkeleton from '../../../../components/PageSkeleton';
@@ -120,6 +121,7 @@ export default function ProductosMayoristasPage() {
   const [sort, setSort] = useState<SortKey>('name');
   const [desc, setDesc] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
+  const names = useMemo(() => (data ? publicNames(data.products) : {}), [data]);
 
   useEffect(() => {
     fetch(`/assets/data/midagri_products.json?v=${Date.now()}`)
@@ -240,9 +242,9 @@ export default function ProductosMayoristasPage() {
                   <span className="flex items-center gap-2 min-w-0">
                     <span className="inline-block w-2 h-2 rounded-full flex-shrink-0" style={{ background: g.color }} />
                     <span className="min-w-0">
-                      <span className="block font-semibold truncate">{isEn ? (p.name_en ?? p.name) : p.name}</span>
+                      <span className="block font-semibold truncate">{isEn ? (p.name_en ?? p.name) : names[p.id] ?? p.name}</span>
                       <span className="block text-xs truncate" style={{ color: MUTED }}>
-                        {isEn ? MARKET[p.market]?.en : MARKET[p.market]?.es}{stale(p) ? ` · ${isEn ? 'last quote' : 'última cotización'} ${day(p.price_date)}` : ''}
+                        {isEn ? MARKET[p.market]?.en : MARKET[p.market]?.es}{!isEn && names[p.id] && names[p.id] !== p.name ? ` · MIDAGRI: ${p.name}` : ''}{stale(p) ? ` · ${isEn ? 'last quote' : 'última cotización'} ${day(p.price_date)}` : ''}
                       </span>
                     </span>
                   </span>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import { publicName } from '../../../components/publicName';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { motion, MotionConfig } from 'framer-motion';
@@ -234,7 +235,7 @@ export default function PreciosMayoristasPage() {
                     className="grid grid-cols-[1fr,auto,4.5rem] sm:grid-cols-[1fr,6rem,10rem,4.5rem] items-center gap-3 px-5 sm:px-7 py-2.5 transition-colors hover:bg-[#fdf3f0]">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="inline-block w-2 h-2 rounded-full flex-shrink-0" style={{ background: GROUPS.find(g => g.key === p.group)?.color ?? '#7A5C9A' }} />
-                      <span className="font-semibold truncate underline decoration-dotted underline-offset-4" style={{ textDecorationColor: RULE }}>{p.name}</span>
+                      <span className="font-semibold truncate underline decoration-dotted underline-offset-4" style={{ textDecorationColor: RULE }}>{publicName(p.name)}</span>
                     </div>
                     <div className="text-right tabular-nums">S/ {nf.money.format(p.price)}</div>
                     <div className="hidden sm:block relative h-2 rounded" style={{ background: '#F0ECE6' }}>

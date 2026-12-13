@@ -3,13 +3,14 @@
 /* Your basket: the reader chooses products and kilos, and the page prices the same basket today and on an earlier date.
    Quantities are held fixed, so the change is the change in prices: 100 * (sum q*p_today / sum q*p_then - 1).
    Nothing leaves the browser: the basket is kept in localStorage. */
+import { publicNames } from '../components/publicName';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { LiveChart } from '../components/home/HomeLive';
 import { num } from '../lib/fmt';
 
-interface Product { id: string; name: string; name_en?: string; group: string; price: number; price_date: string; start: number; prices: (number | null)[] }
+interface Product { id: string; name: string; name_en?: string; market?: string; group: string; price: number; price_date: string; start: number; prices: (number | null)[] }
 interface Data { metadata: { last_date: string }; dates: string[]; products: Product[] }
 
 const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E', TEAL = '#1F776C', RULE = '#E4DFD6', PAPER = '#FAF8F4';
@@ -22,7 +23,6 @@ const PERIODS: [number, string, string][] = [[7, 'Hace una semana', 'A week ago'
 
 export default function CanastaPage() {
   const en = useLocale() === 'en';
-  const short = (p: Product) => { if (en && p.name_en) return p.name_en; const b = p.name.split('/')[0].trim(); return b.charAt(0).toUpperCase() + b.slice(1); };
   const soles = (v: number) => `S/ ${num(en, v, 2)}`;
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
@@ -30,6 +30,8 @@ export default function CanastaPage() {
   const [days, setDays] = useState(30);
   const [group, setGroup] = useState('');
   const [q, setQ] = useState('');
+  const names = useMemo(() => (data ? publicNames(data.products) : {}), [data]);
+  const short = (p: Product) => (en && p.name_en ? p.name_en : names[p.id] ?? p.name);
 
   useEffect(() => {
     fetch(`/assets/data/midagri_products.json?v=${new Date().toISOString().slice(0, 10)}`)
@@ -98,12 +100,13 @@ export default function CanastaPage() {
   return (
     <div style={{ background: PAPER, color: INK }}>
       <div className="max-w-[1200px] mx-auto px-6 pt-10 pb-16">
-        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Your basket' : 'Tu canasta'}</p>
+        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Prices and inflation' : 'Precios e inflación'}</p>
         <h1 className="text-balance mb-3" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
-          {en ? 'How much has your shopping changed in price?' : '¿Cuánto ha cambiado el precio de lo que compras?'}
+          {en ? 'Basket calculator' : 'Calculadora de canasta'}
         </h1>
         <p className="max-w-2xl mb-8" style={{ fontSize: '1.0625rem', lineHeight: 1.6, color: '#3A3D4A' }}>
-          {en ? 'Choose the products and the kilos. The page prices the same basket today and on an earlier date, with the prices MIDAGRI records in Lima every day.' : 'Elige los productos y los kilos. La página calcula cuánto cuesta esa misma canasta hoy y en una fecha anterior, con los precios que el MIDAGRI registra cada día en Lima.'}
+          {en ? 'Choose your foods and quantities to compare the cost of your basket.' : 'Elige tus alimentos y cantidades para comparar el costo de tu canasta.'}<br />
+          <span className="text-[14px]" style={{ color: SOFT }}>{en ? 'Lima wholesale prices, except chicken, which uses retail market prices. Source: MIDAGRI.' : 'Precios mayoristas de Lima, excepto el pollo, que usa precios de mercados minoristas. Fuente: MIDAGRI.'}</span>
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr),minmax(0,1.05fr)] gap-12 items-start">
@@ -158,7 +161,7 @@ export default function CanastaPage() {
                   </>
                 )}
                 <p className="text-[13px] mt-3" style={{ color: SOFT, lineHeight: 1.5 }}>
-                  {en ? 'Prices in soles per kilo from MIDAGRI: wholesale for fruit, vegetables, tubers and eggs, and market prices for dressed chicken. They are not what a household pays at a shop. Quantities stay fixed, so the change is the change in prices. If a product has no price on a date, the basket is not priced for that date. Your basket is kept only in this browser.' : 'Precios en soles por kilo del MIDAGRI: mayoristas para frutas, verduras, tubérculos y huevo, y de mercados para el pollo eviscerado. No son lo que paga una familia en la bodega. Las cantidades se mantienen fijas, así que el cambio es el de los precios. Si un producto no tiene precio en una fecha, la canasta no se calcula para esa fecha. Tu canasta se guarda solo en este navegador.'}
+                  {en ? 'Quantities stay fixed in the comparison. If a price is missing, that day is not priced. Your selection is kept in this browser.' : 'Las cantidades se mantienen fijas en la comparación. Si falta un precio, ese día no se calcula. Tu selección se guarda en este navegador.'}
                 </p>
               </>
             )}
