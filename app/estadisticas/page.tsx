@@ -110,7 +110,7 @@ export default function EstadisticasPage() {
       cards: [
         { href: "/estadisticas/hogares", title: isEn ? "Income, inequality and spending" : "Ingresos, desigualdad y gasto",
           value: homeMedian == null ? "—" : `S/ ${num(homeMedian, 0)}`, color: INK,
-          caption: isEn ? `Half of Peruvians live on less than this a month, per person (${homeYear})` : `La mitad de los peruanos vive con menos de esto al mes, por persona (${homeYear})`,
+          caption: isEn ? `Household income per member, monthly: half of Peruvians are below it (${homeYear})` : `Ingreso del hogar por miembro, al mes: la mitad de los peruanos está por debajo (${homeYear})`,
           note: "INEI, ENAHO" },
         { href: "/estadisticas/pobreza", title: isEn ? "Poverty" : "Pobreza",
           value: homePoverty == null ? "—" : `${num(homePoverty, 1)}%`, color: INK,
