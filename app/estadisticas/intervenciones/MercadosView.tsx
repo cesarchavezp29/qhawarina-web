@@ -39,16 +39,25 @@ const EXPS: { key: Exp; es: string; en: string; whatEs: string; whatEn: string; 
   { key: 'exp_gdp_12m', es: 'Crecimiento que esperan', en: 'Expected growth', whatEs: 'El crecimiento de la economía que esperan para los próximos 12 meses quienes responden la encuesta del Banco Central.', whatEn: 'The growth of the economy expected over the next 12 months by those who answer the Central Bank survey.', suf: '%', pre: '', dec: 1, monthly: true },
   { key: 'exp_fx_12m', es: 'Dólar que esperan dentro de un año', en: 'Dollar expected in a year', whatEs: 'Cuántos soles esperan que cueste el dólar dentro de 12 meses quienes responden la encuesta del Banco Central.', whatEn: 'How many soles the dollar is expected to cost in 12 months by those who answer the Central Bank survey.', suf: '', pre: 'S/ ', dec: 2, monthly: true },
 ];
+export type View = 'dolar' | 'tasas' | 'bolsa' | 'expectativas';
+/* One page per financial topic (organization spec, Economía > Finanzas); they share this view. */
+const VIEWS: Record<View, { tabs: Tab[]; href: string; es: string; en: string; subEs: string; subEn: string }> = {
+  dolar: { tabs: ['dolar', 'banco'], href: '/estadisticas/intervenciones', es: 'Dólar y tipo de cambio', en: 'Dollar and exchange rate', subEs: 'Precio diario del dólar y operaciones del BCRP.', subEn: 'Daily dollar price and Central Bank operations.' },
+  tasas: { tabs: ['tasas'], href: '/estadisticas/tasas', es: 'Tasas de interés', en: 'Interest rates', subEs: 'Tasa del BCRP y tasas de los bonos públicos.', subEn: 'Central Bank rate and government bond yields.' },
+  bolsa: { tabs: ['bolsa'], href: '/estadisticas/bolsa', es: 'Bolsa de Lima', en: 'Lima stock exchange', subEs: 'Evolución del índice bursátil.', subEn: 'The stock index over time.' },
+  expectativas: { tabs: ['expectativas'], href: '/estadisticas/expectativas', es: 'Expectativas económicas', en: 'Economic expectations', subEs: 'Previsiones de inflación, crecimiento y tipo de cambio.', subEn: 'Forecasts of inflation, growth and the exchange rate.' },
+};
 const MSPANS = (en: boolean): [number, string][] => [[13, en ? '1 year' : '1 año'], [61, en ? '5 years' : '5 años'], [0, en ? 'Since 2002' : 'Desde 2002']];
 
-export default function MercadosView({ data, extra, last, en }: { data: Data; extra: Record<string, Pts>; last: Record<string, string>; en: boolean }) {
-  const [tab, setTab] = useState<Tab>('dolar');
+export default function MercadosView({ data, extra, last, en, view = 'dolar' }: { data: Data; extra: Record<string, Pts>; last: Record<string, string>; en: boolean; view?: View }) {
+  const V = VIEWS[view];
+  const [tab, setTab] = useState<Tab>(V.tabs[0]);
   const [rate, setRate] = useState<Rate>('reference_rate');
   const [exp, setExp] = useState<Exp>('exp_inflation_12m');
   const [hi, setHi] = useState<number | null>(null);
   /* Each compartment has its own address (#dolar, #banco, #tasas, #bolsa) so that it can be linked. */
   useEffect(() => {
-    const read = () => { const h = window.location.hash.slice(1) as Tab; if (TABS.some(t => t.key === h)) setTab(h); };
+    const read = () => { const h = window.location.hash.slice(1) as Tab; if (V.tabs.includes(h)) setTab(h); };
     read();
     window.addEventListener('hashchange', read);
     return () => window.removeEventListener('hashchange', read);
@@ -93,20 +102,28 @@ export default function MercadosView({ data, extra, last, en }: { data: Data; ex
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
       <div className="max-w-[1000px] mx-auto px-6 pt-10 pb-16">
-        <nav className="text-sm mb-8" style={{ color: SOFT }}><Link href="/estadisticas" className="hover:underline">{en ? 'Statistics' : 'Estadísticas'}</Link></nav>
-        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Dollar and financial markets' : 'Dólar y mercados financieros'}</p>
-        <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
-          {en ? `The dollar is at S/ ${num(en, fxL.v, 3)}` : `El dólar está en S/ ${num(en, fxL.v, 3)}`}
-        </h1>
-        <p className="text-[17px] max-w-3xl mb-7" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
-          {en
-            ? `A year ago it cost S/ ${num(en, fxA.v, 3)}: it ${moved(fxP, ['', 'rose'], ['', 'fell'])}. Bank-to-bank rate, ${day(fxL.d)}.`
-            : `Hace un año costaba S/ ${num(en, fxA.v, 3)}: ${moved(fxP, ['subió', ''], ['bajó', ''])}. Tipo de cambio entre bancos, ${day(fxL.d)}.`}
-        </p>
-
-        <div className="flex flex-wrap gap-2 mb-8" role="tablist">
-          {TABS.map(t => <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => go(t.key)} className="text-[15px] px-4 py-2 rounded-full" style={chip(tab === t.key)}>{en ? t.en : t.es}</button>)}
+        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Economy · Finance' : 'Economía · Finanzas'}</p>
+        <h1 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>{en ? V.en : V.es}</h1>
+        <p className="text-[17px] max-w-3xl mb-2" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>{en ? V.subEn : V.subEs}</p>
+        {view === 'dolar' && (
+          <p className="text-[15px] max-w-3xl mb-2" style={{ color: SOFT }}>
+            {en
+              ? `S/ ${num(en, fxL.v, 3)} per dollar on ${day(fxL.d)}. A year ago, S/ ${num(en, fxA.v, 3)}: it ${moved(fxP, ['', 'rose'], ['', 'fell'])}.`
+              : `S/ ${num(en, fxL.v, 3)} por dólar al ${day(fxL.d)}. Hace un año, S/ ${num(en, fxA.v, 3)}: ${moved(fxP, ['subió', ''], ['bajó', ''])}.`}
+          </p>
+        )}
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-[14px] mb-7" style={{ color: SOFT }}>
+          <span>{en ? 'See also:' : 'Ver también:'}</span>
+          {(Object.keys(VIEWS) as View[]).filter(k => k !== view).map(k => (
+            <Link key={k} href={VIEWS[k].href} className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? VIEWS[k].en : VIEWS[k].es}</Link>
+          ))}
         </div>
+
+        {V.tabs.length > 1 && (
+          <div className="flex flex-wrap gap-2 mb-8" role="tablist">
+            {TABS.filter(t => V.tabs.includes(t.key)).map(t => <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => go(t.key)} className="text-[15px] px-4 py-2 rounded-full" style={chip(tab === t.key)}>{en ? t.en : t.es}</button>)}
+          </div>
+        )}
 
         {tab === 'dolar' && (
           <section>

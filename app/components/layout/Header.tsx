@@ -42,8 +42,14 @@ const MENUS: Menu[] = [
         noteEs: "Desempleo, ocupación e ingresos en Lima", noteEn: "Unemployment, jobs and earnings in Lima" },
     ] },
     { es: "Finanzas", en: "Finance", items: [
-      { href: "/estadisticas/intervenciones", es: "Dólar, tasas y expectativas", en: "Dollar, rates and expectations",
-        noteEs: "Tipo de cambio, tasas del BCRP y bolsa", noteEn: "Exchange rate, central bank and markets" },
+      { href: "/estadisticas/intervenciones", es: "Dólar y tipo de cambio", en: "Dollar and exchange rate",
+        noteEs: "Precio del dólar y operaciones del BCRP", noteEn: "The dollar and Central Bank operations" },
+      { href: "/estadisticas/tasas", es: "Tasas de interés", en: "Interest rates",
+        noteEs: "Tasa del BCRP y bonos del Estado", noteEn: "Central Bank rate and government bonds" },
+      { href: "/estadisticas/bolsa", es: "Bolsa de Lima", en: "Lima stock exchange",
+        noteEs: "Evolución del índice bursátil", noteEn: "The stock index over time" },
+      { href: "/estadisticas/expectativas", es: "Expectativas económicas", en: "Economic expectations",
+        noteEs: "Inflación, crecimiento y dólar esperados", noteEn: "Expected inflation, growth and dollar" },
     ] },
     { es: "Agenda", en: "Agenda", items: [
       { href: "/estadisticas/calendario", es: "Calendario económico", en: "Economic calendar",

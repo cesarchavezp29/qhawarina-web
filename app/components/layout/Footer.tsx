@@ -11,14 +11,14 @@ export default function Footer() {
   const investigacionLinks = isEn ? [
     ["/estadisticas/pbi",               "Economic growth"],
     ["/estadisticas/empleo",            "Jobs and earnings"],
-    ["/estadisticas/intervenciones",    "Dollar, rates and expectations"],
+    ["/estadisticas/intervenciones",    "Dollar and exchange rate"],
     ["/estadisticas/pobreza",           "Poverty in Peru"],
     ["/estadisticas/departamentos",     "Peru by department"],
     ["/estadisticas/calendario",        "Economic calendar"],
   ] : [
     ["/estadisticas/pbi",               "Crecimiento económico"],
     ["/estadisticas/empleo",            "Empleo e ingresos laborales"],
-    ["/estadisticas/intervenciones",    "Dólar, tasas y expectativas"],
+    ["/estadisticas/intervenciones",    "Dólar y tipo de cambio"],
     ["/estadisticas/pobreza",           "Pobreza en el Perú"],
     ["/estadisticas/departamentos",     "Perú por departamentos"],
     ["/estadisticas/calendario",        "Calendario económico"],
