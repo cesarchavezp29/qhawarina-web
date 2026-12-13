@@ -216,8 +216,13 @@ export default function PreciosPage() {
           </h1>
           <p className="text-base max-w-2xl" style={{ color: '#4A4E5C' }}>
             {isEn
-              ? `The shelf price of ${nf(data.metadata.n_products)} products at Plaza Vea, Metro and Wong, read every day from their websites. Prices as of ${day(data.metadata.last_date)}.`
-              : `El precio de góndola de ${nf(data.metadata.n_products)} productos en Plaza Vea, Metro y Wong, leído cada día de sus sitios web. Precios al ${day(data.metadata.last_date)}.`}
+              ? `The online price of ${nf(data.metadata.n_products)} products sold directly by Plaza Vea, Metro and Wong, read every day from their websites. Prices as of ${day(data.metadata.last_date)}.`
+              : `El precio en línea de ${nf(data.metadata.n_products)} productos vendidos directamente por Plaza Vea, Metro y Wong, leído cada día de sus sitios web. Precios al ${day(data.metadata.last_date)}.`}
+          </p>
+          <p className="text-sm max-w-2xl mt-2" style={{ color: '#6B6F7B' }}>
+            {isEn
+              ? 'Since 13 December 2026 the page leaves out products that are out of stock and offers from other sellers on the supermarket websites (marketplace). The price index was revised the same way. The original data and the earlier version of the index are kept.'
+              : 'Desde el 13 de diciembre de 2026 la página no muestra productos agotados ni ofertas de otros vendedores dentro de las webs de los supermercados (marketplace). El índice de precios se revisó con el mismo criterio. Los datos originales y la versión anterior del índice se conservan.'}
           </p>
         </header>
 
