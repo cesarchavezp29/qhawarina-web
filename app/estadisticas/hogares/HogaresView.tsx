@@ -157,7 +157,7 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
           <div className="flex flex-wrap items-baseline gap-x-4 my-4">
             <span style={{ fontFamily: SERIF, fontSize: 'clamp(3rem, 9vw, 5rem)', lineHeight: 1, color: TERRA }}>S/ {num(en, med)}</span>
             <span className="text-[16px] max-w-md" style={{ color: '#3A3D4A' }}>
-              {en ? `median monthly income per person in ${year}. In ${first}, S/ ${data.income.median[0]}, in 2025 soles.` : `ingreso mensual mediano por persona en ${year}. En ${first}, S/ ${data.income.median[0]}, en soles de 2025.`}
+              {en ? `a month per person: household income divided among all its members, children included. Half of Peruvians live in households below this level (${year}). In ${first}, S/ ${data.income.median[0]}, in 2025 soles. It is not a wage.` : `al mes por persona: el ingreso del hogar dividido entre todos sus miembros, niños incluidos. La mitad de los peruanos vive en hogares por debajo de este nivel (${year}). En ${first} era S/ ${data.income.median[0]}, en soles de 2025. No es un sueldo.`}
             </span>
           </div>
         )}
@@ -171,7 +171,7 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
 
         {tab === 'ingresos' && <section className="mb-14">
           <H2>{en ? 'What Peruvians live on' : 'Con cuánto viven los peruanos'}</H2>
-          <Sub>{en ? 'Monthly household income per person, in 2025 soles at Lima prices. Choose which point of the distribution to look at.' : 'Ingreso mensual del hogar por persona, en soles de 2025 a precios de Lima. Elige qué punto de la distribución mirar.'}</Sub>
+          <Sub>{en ? 'Monthly household income divided among its members, in 2025 soles at Lima prices. It includes wages, business income, pensions, transfers and home production. Choose which point of the distribution to look at.' : 'Ingreso mensual del hogar dividido entre sus miembros, en soles de 2025 a precios de Lima. Incluye sueldos, ganancias de negocios, pensiones, transferencias y producción para consumo propio. Elige qué punto de la distribución mirar.'}</Sub>
           <Picker years={data.years} options={INCOME} en={en} id="inc" />
         </section>}
 
