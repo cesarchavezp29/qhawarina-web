@@ -9,42 +9,44 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const investigacionLinks = isEn ? [
-    ["/estadisticas/inflacion/tiempo-real", "Inflation in real time"],
-    ["/estadisticas/pbi",               "Estimated GDP"],
-    ["/estadisticas/empleo",            "Employment in Lima"],
-    ["/estadisticas/hogares",           "Income, poverty and spending"],
-    ["/estadisticas/intervenciones",    "FX market"],
+    ["/estadisticas/pbi",               "Economic growth"],
+    ["/estadisticas/empleo",            "Jobs and earnings"],
+    ["/estadisticas/intervenciones",    "Dollar, rates and expectations"],
+    ["/estadisticas/pobreza",           "Poverty in Peru"],
+    ["/estadisticas/departamentos",     "Peru by department"],
     ["/estadisticas/calendario",        "Economic calendar"],
   ] : [
-    ["/estadisticas/inflacion/tiempo-real", "Inflación en tiempo real"],
-    ["/estadisticas/pbi",               "PBI estimado"],
-    ["/estadisticas/empleo",            "Empleo en Lima"],
-    ["/estadisticas/hogares",           "Ingresos, pobreza y gasto"],
-    ["/estadisticas/intervenciones",    "Mercado cambiario"],
+    ["/estadisticas/pbi",               "Crecimiento económico"],
+    ["/estadisticas/empleo",            "Empleo e ingresos laborales"],
+    ["/estadisticas/intervenciones",    "Dólar, tasas y expectativas"],
+    ["/estadisticas/pobreza",           "Pobreza en el Perú"],
+    ["/estadisticas/departamentos",     "Perú por departamentos"],
     ["/estadisticas/calendario",        "Calendario económico"],
   ];
 
   const publicacionesLinks = isEn ? [
-    ["/precios",                                             "Supermarket prices"],
-    ["/estadisticas/precios-diarios/mayoristas/productos",   "Wholesale prices"],
-    ["/estadisticas/el-nino",                                "Sea temperature"],
-    ["/estadisticas/dengue",                                 "Dengue"],
-    ["/estadisticas/departamentos",                          "Explore your department"],
+    ["/estadisticas/inflacion/tiempo-real",          "This month's inflation"],
+    ["/estadisticas/inflacion",                      "Official inflation"],
+    ["/estadisticas/precios-diarios",                "Supermarket prices"],
+    ["/estadisticas/precios-diarios/mayoristas",     "Wholesale market prices"],
+    ["/estadisticas/el-nino",                        "El Niño"],
+    ["/estadisticas/dengue",                         "Dengue in Peru"],
   ] : [
-    ["/precios",                                             "Precios en supermercados"],
-    ["/estadisticas/precios-diarios/mayoristas/productos",   "Precios mayoristas"],
-    ["/estadisticas/el-nino",                                "Temperatura del mar"],
-    ["/estadisticas/dengue",                                 "Dengue"],
-    ["/estadisticas/departamentos",                          "Explora tu departamento"],
+    ["/estadisticas/inflacion/tiempo-real",          "Inflación de este mes"],
+    ["/estadisticas/inflacion",                      "Inflación oficial"],
+    ["/estadisticas/precios-diarios",                "Precios en supermercados"],
+    ["/estadisticas/precios-diarios/mayoristas",     "Precios en mercados mayoristas"],
+    ["/estadisticas/el-nino",                        "Fenómeno El Niño"],
+    ["/estadisticas/dengue",                         "Dengue en el Perú"],
   ];
 
   const datosLinks = isEn ? [
     ["/datos",       "Download data"],
-    ["/metodologia", "Methodology"],
+    ["/metodologia", "Sources and methods"],
     ["/publicaciones", "Notes and research"],
   ] : [
     ["/datos",       "Descargar datos"],
-    ["/metodologia", "Metodología"],
+    ["/metodologia", "Fuentes y metodología"],
     ["/publicaciones", "Notas e investigaciones"],
   ];
 
@@ -102,7 +104,7 @@ export default function Footer() {
           {/* Col 2: Investigación */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#FAF8F4" }}>
-              {isEn ? "Economy" : "Economía"}
+              {isEn ? "Economy and society" : "Economía y sociedad"}
             </h3>
             <ul className="space-y-2">
               {investigacionLinks.map(([href, label]) => (
@@ -118,7 +120,7 @@ export default function Footer() {
           {/* Col 3: Publicaciones */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#FAF8F4" }}>
-              {isEn ? "Prices and observatory" : "Precios y observatorio"}
+              {isEn ? "Prices, climate and health" : "Precios, clima y salud"}
             </h3>
             <ul className="space-y-2">
               {publicacionesLinks.map(([href, label]) => (
