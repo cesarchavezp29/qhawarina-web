@@ -2,7 +2,7 @@
 
 /* The sea off Peru as a short film: the last year of sea surface temperature against normal, week by week,
    running by itself in a loop. Peru's land shows the rain of the 30 days that end each week against normal
-   (rain_anomaly_film.json, CHIRPS v3), brown drier and teal wetter. It stops while the cursor is on the map.
+   (rain_anomaly_film.json, CHIRPS v3), brown drier and green wetter. It stops while the cursor is on the map.
    Rebuilt every day by the pipeline. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 
@@ -21,9 +21,9 @@ interface RainData {
   grid: { lat_north: number; lon_west: number; step: number; n_lat: number; n_lon: number };   // edges of the grid, not centres
   cells: number[]; color_scale_max: number; frames: RainFrame[];
 }
-// Rain: brown below normal, white at normal, teal above. Drawn with 'multiply' over the relief, so white leaves the
+// Rain: brown below normal, white at normal, green above. Drawn with 'multiply' over the relief, so white leaves the
 // land as it is and the shading of the Andes shows through the colours.
-const RAIN_STOPS: [number, [number, number, number]][] = [[-1, [150, 98, 45]], [-0.5, [222, 190, 140]], [0, [255, 255, 255]], [0.5, [140, 200, 180]], [1, [31, 111, 99]]];
+const RAIN_STOPS: [number, [number, number, number]][] = [[-1, [150, 98, 45]], [-0.5, [222, 190, 140]], [0, [255, 255, 255]], [0.5, [156, 199, 154]], [1, [46, 125, 79]]];
 function rainColor(t: number): [number, number, number] {
   const x = Math.max(-1, Math.min(1, t));
   for (let i = 1; i < RAIN_STOPS.length; i++) {
@@ -156,7 +156,7 @@ function SeaMap({ data, frame, scale, isEn, fmt, rain, rainFrame }: { data: SstD
             {hover.v != null
               ? <div className="text-base font-bold" style={{ color: hover.v >= 0 ? TERRA : '#2166AC' }}>{fmt(hover.v)} °C</div>
               : hover.mm != null
-                ? <div><div className="text-base font-bold" style={{ color: hover.mm >= 0 ? '#1F6F63' : '#8A5A2B' }}>{hover.mm > 0 ? '+' : hover.mm < 0 ? '−' : ''}{Math.abs(hover.mm)} mm</div><div style={{ color: MUTED }}>{isEn ? 'rain in 30 days vs normal' : 'lluvia en 30 días vs lo normal'}</div></div>
+                ? <div><div className="text-base font-bold" style={{ color: hover.mm >= 0 ? '#2E7D4F' : '#8A5A2B' }}>{hover.mm > 0 ? '+' : hover.mm < 0 ? '−' : ''}{Math.abs(hover.mm)} mm</div><div style={{ color: MUTED }}>{isEn ? 'rain in 30 days vs normal' : 'lluvia en 30 días vs lo normal'}</div></div>
                 : <div className="font-semibold">{isEn ? 'Land' : 'Tierra'}</div>}
           </div>
         </>
@@ -213,7 +213,7 @@ export default function SeaLoop({ en }: { en: boolean }) {
         role="button" tabIndex={0} onKeyDown={e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setStill(v => !v); } }}
         aria-label={en ? 'Film of the sea temperature. Press to stop or resume' : 'Película de la temperatura del mar. Pulsa para detener o reanudar'}>
         <SeaMap data={data as any} frame={frame} scale={scale} isEn={en} fmt={fmt} rain={rain} rainFrame={rainFrame} />
-        <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-sm font-bold tabular-nums pointer-events-none" style={{ background: 'rgba(255,252,247,.92)', border: `1px solid ${RULE}` }}>{date}{frame.nino12 != null && <span style={{ color: TERRA }}> · {fmt(frame.nino12)} °C</span>}{rainFrame && <span style={{ color: rainFrame.piura_mm >= 0 ? '#1F6F63' : '#8A5A2B' }}> · Piura {rainFrame.piura_mm > 0 ? '+' : rainFrame.piura_mm < 0 ? '−' : ''}{Math.abs(Math.round(rainFrame.piura_mm))} mm</span>}</div>
+        <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full text-sm font-bold tabular-nums pointer-events-none" style={{ background: 'rgba(255,252,247,.92)', border: `1px solid ${RULE}` }}>{date}{frame.nino12 != null && <span style={{ color: TERRA }}> · {fmt(frame.nino12)} °C</span>}{rainFrame && <span style={{ color: rainFrame.piura_mm >= 0 ? '#2E7D4F' : '#8A5A2B' }}> · Piura {rainFrame.piura_mm > 0 ? '+' : rainFrame.piura_mm < 0 ? '−' : ''}{Math.abs(Math.round(rainFrame.piura_mm))} mm</span>}</div>
         <div className="absolute left-0 bottom-0 h-1 rounded-r" style={{ width: `${((idx + 1) / data.frames.length) * 100}%`, background: INK, transition: 'width .19s linear' }} />
       </div>
       <p className="text-[12px] mt-1.5" style={{ color: MUTED }}>{still ? (en ? 'Stopped. Click the map to resume.' : 'Detenida. Haz clic en el mapa para reanudar.') : (en ? 'Click the map to stop it.' : 'Haz clic en el mapa para detenerla.')}</p>
@@ -226,7 +226,7 @@ export default function SeaLoop({ en }: { en: boolean }) {
         <>
           <div className="flex items-center gap-2 mt-1.5 text-[12px]" style={{ color: MUTED }}>
             <span>{en ? `drier (−${rain.color_scale_max} mm)` : `más seco (−${rain.color_scale_max} mm)`}</span>
-            <span className="h-2.5 flex-1 rounded-sm" style={{ background: 'linear-gradient(90deg, rgb(150,98,45) 0%, rgb(222,190,140) 25%, rgb(241,236,227) 50%, rgb(140,200,180) 75%, rgb(31,111,99) 100%)' }} />
+            <span className="h-2.5 flex-1 rounded-sm" style={{ background: 'linear-gradient(90deg, rgb(150,98,45) 0%, rgb(222,190,140) 25%, rgb(241,236,227) 50%, rgb(156,199,154) 75%, rgb(46,125,79) 100%)' }} />
             <span>{en ? `wetter (+${rain.color_scale_max} mm)` : `más lluvioso (+${rain.color_scale_max} mm)`}</span>
           </div>
           <p className="text-[12px] mt-1.5" style={{ color: MUTED }}>

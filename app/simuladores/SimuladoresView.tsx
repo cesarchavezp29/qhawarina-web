@@ -128,8 +128,8 @@ export default function SimuladoresView({ en }: { en: boolean }) {
               <div className="flex justify-between text-[13px]" style={{ color: SOFT }}><span>{en ? 'Cut of 2 points' : 'Baja de 2 puntos'}</span><span>{en ? 'Rise of 2 points' : 'Alza de 2 puntos'}</span></div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-              <Tile big={`${pts(dG, 2)} ${en ? 'points' : 'puntos'}`} color={INK}>{en ? 'Central estimate of the change in growth at its strongest, about three quarters later.' : 'Estimación central del cambio en el crecimiento en su punto más fuerte, unos tres trimestres después.'}</Tile>
-              <Tile big={`${pts(gLo, 2)} ${en ? 'to' : 'a'} ${pts(gHi, 2)}`} color={INK}>{bp === 0 ? (en ? 'No change in the rate.' : 'Sin cambio en la tasa.') : (en ? 'Range nine times in ten. It includes zero: growth could fall, stay the same or rise.' : 'Rango nueve de cada diez veces. Incluye el cero: el crecimiento podría bajar, quedar igual o subir.')}</Tile>
+              <Tile big={`${pts(dG, 2)} ${en ? 'points' : 'puntos'}`} color={INK}>{en ? 'Central estimate in the quarter where it falls most, about three quarters later. The interval beside it is for that quarter.' : 'Estimación central en el trimestre en que más cae, unos tres trimestres después. El intervalo de al lado es el de ese trimestre.'}</Tile>
+              <Tile big={`${pts(gLo, 2)} ${en ? 'to' : 'a'} ${pts(gHi, 2)}`} color={INK}>{bp === 0 ? (en ? 'No change in the rate.' : 'Sin cambio en la tasa.') : (en ? '90% confidence interval. The data cannot rule out that growth does not respond at all.' : 'Intervalo de confianza del 90%. Los datos no permiten descartar que el crecimiento no responda.')}</Tile>
             </div>
             <h3 className="text-[16px] font-bold mb-2">{en ? 'Central estimate and range, quarter by quarter after the change' : 'Estimación central y rango, trimestre a trimestre después del cambio'}</h3>
             <svg viewBox="0 0 820 262" className="w-full h-auto" style={{ maxWidth: W }} role="img" aria-label={en ? 'Estimated change in growth in each of the eight quarters after the rate change' : 'Cambio estimado del crecimiento en cada uno de los ocho trimestres después del cambio de tasa'}>
@@ -149,7 +149,7 @@ export default function SimuladoresView({ en }: { en: boolean }) {
                 );
               })}
             </svg>
-            <p className="text-[13px] mt-1 max-w-3xl" style={{ color: SOFT }}>{en ? 'Change in growth, in points, in each quarter after the rate moves. The bar is the central estimate and the grey line its range nine times in ten. In every quarter the range includes zero, so the shape is indicative.' : 'Cambio del crecimiento, en puntos, en cada trimestre después de que se mueve la tasa. La barra es la estimación central y la línea gris, su rango nueve de cada diez veces. En todos los trimestres el rango incluye el cero, así que la forma es referencial.'}</p>
+            <p className="text-[13px] mt-1 max-w-3xl" style={{ color: SOFT }}>{en ? 'Change in growth, in points, in each quarter after the rate moves. The bar is the central estimate and the grey line its 90% confidence interval. In every quarter the interval includes zero, so the shape is indicative. The exercise is a one-off surprise in the rate, after which the rate and the economy follow their past relations: it is not a rate held one point higher for two years.' : 'Cambio del crecimiento, en puntos, en cada trimestre después de que se mueve la tasa. La barra es la estimación central y la línea gris, su intervalo de confianza del 90%. En todos los trimestres el intervalo incluye el cero, así que la forma es referencial. El ejercicio es una sorpresa puntual en la tasa, después de la cual la tasa y la economía siguen sus relaciones pasadas: no es una tasa mantenida un punto más alta durante dos años.'}</p>
           </section>
         )}
 
@@ -166,7 +166,7 @@ export default function SimuladoresView({ en }: { en: boolean }) {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
               <Tile big={`${pts(dI, 2)} ${en ? 'points' : 'puntos'}`} color={TERRA}>{en ? 'More inflation in the following quarter, central estimate.' : 'Más inflación en el trimestre siguiente, estimación central.'}</Tile>
-              <Tile big={`${pts(iLo, 2)} ${en ? 'to' : 'a'} ${pts(iHi, 2)}`} color={INK}>{en ? 'Range nine times in ten. It widens with the size of the rise.' : 'Rango nueve de cada diez veces. Se ensancha con el tamaño del alza.'}</Tile>
+              <Tile big={`${pts(iLo, 2)} ${en ? 'to' : 'a'} ${pts(iHi, 2)}`} color={INK}>{en ? '90% confidence interval. It widens with the size of the rise.' : 'Intervalo de confianza del 90%. Se ensancha con el tamaño del alza.'}</Tile>
             </div>
             <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth: W }} role="img" aria-label={en ? 'Rise of the dollar and added inflation' : 'Alza del dólar e inflación adicional'}>
               <text x={L} y={12} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.8">qhawarina.pe</text>
