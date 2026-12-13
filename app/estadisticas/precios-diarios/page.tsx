@@ -98,6 +98,7 @@ export default function PreciosSupermercadosPage() {
   const [failed, setFailed] = useState(false);
   const [range, setRange] = useState<Range>('90');
   const [catRange, setCatRange] = useState<Range>('30');
+  const [sel, setSel] = useState<string | null>(null);
 
   useEffect(() => {
     fetch(`/assets/data/daily_price_index.json?v=${new Date().toISOString().slice(0, 13)}`)
@@ -145,19 +146,22 @@ export default function PreciosSupermercadosPage() {
 
           <motion.header initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE }} className="mb-10">
             <span className="text-xs tracking-[0.18em] uppercase font-semibold" style={{ color: TERRA, fontFamily: MONO }}>
-              {isEn ? 'Qhawarina · Supermarket prices' : 'Qhawarina · Precios en supermercados'}
+              {isEn ? 'Prices and inflation' : 'Precios e inflación'}
             </span>
             <h1 className="text-3xl sm:text-4xl mt-3 mb-2 text-balance" style={{ fontFamily: SERIF }}>
-              {isEn ? 'How are shelf prices moving?' : '¿Cómo se mueven los precios de góndola?'}
+              {isEn ? 'Supermarket prices' : 'Precios en supermercados'}
             </h1>
-            <div className="leading-none my-3" style={{ fontFamily: SERIF, fontSize: 'clamp(4rem, 13vw, 7.5rem)', color: m30 >= 0 ? TERRA : TEAL_TEXT, letterSpacing: '-0.02em' }}>
+            <div className="leading-none my-3" style={{ fontFamily: SERIF, fontSize: 'clamp(2.75rem, 9vw, 5rem)', color: m30 >= 0 ? TERRA : TEAL_TEXT, letterSpacing: '-0.02em' }}>
               {pct(chg('index_all', '30'))}
             </div>
             <p className="text-base max-w-2xl" style={{ color: '#4A4E5C' }}>
-              {isEn
-                ? `Change in the last 30 days of the prices of the same products at ${data.metadata.stores.join(', ')}, as of ${asOf}.`
-                : `Variación en los últimos 30 días de los precios de los mismos productos en ${data.metadata.stores.join(', ')}, al ${asOf}.`}
-              {nProducts ? (isEn ? ` ${nProducts.toLocaleString('en-US')} products enter today's comparison: those with a price both today and yesterday in the same store.` : ` ${nProducts.toLocaleString('es-PE')} productos entran en la comparación de hoy: los que tienen precio hoy y ayer en la misma tienda.`) : ''}
+              {isEn ? 'Change in online supermarket prices over the last 30 days.' : 'Variación de precios en supermercados en línea durante los últimos 30 días.'}
+            </p>
+            <p className="text-sm font-semibold mt-1" style={{ color: INK }}>
+              {isEn ? 'This index is not the official INEI inflation.' : 'Este índice no equivale a la inflación oficial del INEI.'}
+            </p>
+            <p className="text-xs mt-1" style={{ color: MUTED }}>
+              {[data.metadata.stores.join(', '), nProducts ? (isEn ? `${nProducts.toLocaleString('en-US')} products in the comparison` : `${nProducts.toLocaleString('es-PE')} productos en la comparación`) : null, asOf].filter(Boolean).join(' · ')}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-px mt-6 rounded-2xl overflow-hidden" style={{ background: RULE, border: `1px solid ${RULE}` }}>
               {[
@@ -174,11 +178,11 @@ export default function PreciosSupermercadosPage() {
             </div>
           </motion.header>
 
-          <section className="mb-10">
+          <section id="evolucion" className="mb-10 scroll-mt-24">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
               <div>
-                <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'Food and everything else' : 'Alimentos y todo lo demás'}</h2>
-                <p className="text-sm" style={{ color: MUTED }}>{isEn ? 'Cumulative change of shelf prices in the window chosen.' : 'Variación acumulada de los precios de góndola en el periodo elegido.'}</p>
+                <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'Price changes' : 'Evolución de precios'}</h2>
+                <p className="text-sm" style={{ color: MUTED }}>{isEn ? 'Cumulative change over the selected period.' : 'Variación acumulada durante el periodo seleccionado.'}</p>
               </div>
               <div className="flex gap-1.5">
                 {(['30', '90', 'all'] as Range[]).map(k => (
@@ -192,15 +196,21 @@ export default function PreciosSupermercadosPage() {
                 { name: isEn ? 'All' : 'Total', color: TERRA, bold: true, points: line('index_all') },
                 { name: isEn ? 'Food' : 'Alimentos', color: '#C9922E', points: line('index_food') },
                 { name: isEn ? 'Non-food' : 'No alimentos', color: '#4A7C8C', points: line('index_nonfood') },
+                ...(sel && data.categories[sel] ? [{ name: isEn ? data.categories[sel].label_en : data.categories[sel].label_es, color: INK, bold: true, points: line(`index_${sel}`) }] : []),
               ]} />
+              {sel && data.categories[sel] && (
+                <button onClick={() => setSel(null)} className="mt-3 text-xs px-3 py-1 rounded-full" style={{ border: `1px solid ${RULE}`, color: INK }}>
+                  {isEn ? `Remove ${data.categories[sel].label_en}` : `Quitar ${data.categories[sel].label_es}`} ×
+                </button>
+              )}
             </div>
           </section>
 
           <section className="mb-10">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
               <div>
-                <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'By category' : 'Por categoría'}</h2>
-                <p className="text-sm" style={{ color: MUTED }}>{isEn ? 'Which shelves got more expensive and which got cheaper.' : 'Qué góndolas se encarecieron y cuáles se abarataron.'}</p>
+                <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'Prices by category' : 'Precios por categoría'}</h2>
+                <p className="text-sm" style={{ color: MUTED }}>{isEn ? 'Select a category to see its price series.' : 'Selecciona una categoría para consultar su evolución.'}</p>
               </div>
               <div className="flex gap-1.5">
                 {(['7', '30', 'all'] as Range[]).map(k => (
@@ -211,43 +221,44 @@ export default function PreciosSupermercadosPage() {
             </div>
             <div className="rounded-3xl overflow-hidden" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
               {cats.map((c, i) => (
-                <motion.div key={c.key} layout transition={{ duration: 0.3 }}
-                  className="grid grid-cols-[1fr,4.5rem] sm:grid-cols-[14rem,1fr,4.5rem] items-center gap-3 px-5 sm:px-7 py-2.5" style={{ borderTop: i ? `1px solid ${RULE}` : undefined }}>
-                  <span className="font-semibold">{c.name}</span>
+                <motion.button key={c.key} layout transition={{ duration: 0.3 }}
+                  onClick={() => { setSel(c.key); document.getElementById('evolucion')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+                  aria-pressed={sel === c.key}
+                  className="w-full text-left grid grid-cols-[1fr,4.5rem] sm:grid-cols-[14rem,1fr,4.5rem] items-center gap-3 px-5 sm:px-7 py-2.5 transition-colors hover:bg-[#fdf3f0]"
+                  style={{ borderTop: i ? `1px solid ${RULE}` : undefined, background: sel === c.key ? '#fdf3f0' : undefined }}>
+                  <span className="font-semibold underline decoration-dotted underline-offset-4" style={{ textDecorationColor: RULE }}>{c.name}</span>
                   <div className="hidden sm:block relative h-5">
                     <div className="absolute inset-y-0 left-1/2 w-px" style={{ background: INK, opacity: 0.5 }} />
                     <div className="absolute inset-y-1 rounded" style={{ background: (c.v as number) >= 0 ? TERRA : TEAL, width: `${(Math.abs(c.v as number) / catMax) * 50}%`, ...((c.v as number) >= 0 ? { left: '50%' } : { right: '50%' }) }} />
                   </div>
                   <span className="text-right tabular-nums font-bold" style={{ color: (c.v as number) >= 0 ? TERRA : TEAL_TEXT }}>{pct(c.v)}</span>
-                </motion.div>
+                </motion.button>
               ))}
             </div>
           </section>
 
           <section className="pt-8" style={{ borderTop: `1px solid ${RULE}` }}>
-            <h2 className="text-2xl mb-3" style={{ fontFamily: SERIF }}>{isEn ? 'What this index is, and what it is not' : 'Qué es este índice, y qué no es'}</h2>
-            <p className="leading-relaxed max-w-2xl mb-3" style={{ color: '#4A4E5C' }}>
-              {isEn
-                ? 'Every day we record the online price of the products sold by three supermarket chains and compare each product with itself from one day to the next. Categories are combined with the weight they have in the consumer price index. Promotions are included, so the index moves with discount campaigns.'
-                : 'Cada día registramos el precio en línea de los productos de tres cadenas de supermercados y comparamos cada producto consigo mismo de un día al siguiente. Las categorías se combinan con el peso que tienen en el índice de precios al consumidor. Las promociones están incluidas, así que el índice se mueve con las campañas de descuento.'}
-            </p>
+            <h2 className="text-2xl mb-3" style={{ fontFamily: SERIF }}>{isEn ? 'About the index' : 'Sobre el índice'}</h2>
             <p className="leading-relaxed max-w-2xl mb-5" style={{ color: '#4A4E5C' }}>
               {isEn
-                ? 'It is not a measure of inflation. Supermarkets are a small part of what Lima households buy, and in our own comparison this index has not followed the official CPI. For inflation, see the real-time CPI.'
-                : 'No es una medida de inflación. Los supermercados son una parte pequeña de lo que compran los hogares de Lima, y en nuestra propia comparación este índice no ha seguido al IPC oficial. Para la inflación, mira el IPC en tiempo real.'}
+                ? `The index follows the daily prices of the products sold in the online stores of ${data.metadata.stores.join(', ')}. Published promotions and discounts are included.`
+                : `El índice sigue los precios diarios de los productos vendidos en las tiendas en línea de ${data.metadata.stores.join(', ')}. Incluye las promociones y descuentos publicados.`}
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <Link href="/estadisticas/inflacion/tiempo-real" className="text-sm px-4 py-2 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
-                {isEn ? 'Real-time CPI' : 'IPC en tiempo real'}
+                {isEn ? "This month's inflation" : 'Inflación de este mes'}
               </Link>
               <Link href="/estadisticas/precios-diarios/mayoristas" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
-                {isEn ? 'Wholesale prices' : 'Precios mayoristas'}
+                {isEn ? 'Wholesale market prices' : 'Precios en mercados mayoristas'}
               </Link>
               <a href="/assets/data/daily_price_index.json" download className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
                 {isEn ? 'Download the data' : 'Descargar los datos'}
               </a>
               <Link href="/precios" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
-                {isEn ? 'Every product' : 'Todos los productos'}
+                {isEn ? 'Supermarket products' : 'Productos de supermercado'}
+              </Link>
+              <Link href="/metodologia" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
+                {isEn ? 'Sources and methods' : 'Fuentes y metodología'}
               </Link>
             </div>
           </section>
