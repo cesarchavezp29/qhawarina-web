@@ -44,10 +44,12 @@ export default function Footer() {
     ["/datos",       "Download data"],
     ["/metodologia", "Sources and methods"],
     ["/publicaciones", "Notes and research"],
+    ["/correcciones", "Corrections"],
   ] : [
     ["/datos",       "Descargar datos"],
     ["/metodologia", "Fuentes y metodología"],
     ["/publicaciones", "Notas e investigaciones"],
+    ["/correcciones", "Correcciones"],
   ];
 
   const institucionalLinks = isEn ? [
