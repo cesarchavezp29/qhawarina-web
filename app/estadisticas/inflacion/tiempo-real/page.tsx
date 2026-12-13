@@ -264,10 +264,9 @@ export default function IpcTiempoRealPage() {
   const prices = [...(L.prices ?? [])].sort((a, b) => b.change_pct - a.change_pct);
   const priceMax = Math.max(...prices.map(p => Math.abs(p.change_pct)), 1);
   const firstEst = view.current[0]?.nowcast, drift = firstEst != null ? L.nowcast - firstEst : 0;
-  const pathTitle = isEn ? `How our figure for ${month} has changed, day by day` : `Cómo ha cambiado nuestra cifra de ${month}, día a día`;
   const pathSub = firstEst == null ? '' : isEn
-    ? `Every day we add the new prices and work out again how much prices would rise in the whole month. On day ${Number(view.current[0].date.slice(8))} the figure was ${pct(firstEst).replace('+', '')}. Today it is ${pct(L.nowcast).replace('+', '')}.`
-    : `Cada día sumamos los precios nuevos y volvemos a calcular cuánto subirían los precios en todo el mes. El día ${Number(view.current[0].date.slice(8))} la cifra era ${pct(firstEst).replace('+', '')}. Hoy es ${pct(L.nowcast).replace('+', '')}.`;
+    ? `On day ${Number(view.current[0].date.slice(8))} it was ${pct(firstEst).replace('+', '')}, today ${pct(L.nowcast).replace('+', '')}.`
+    : `El día ${Number(view.current[0].date.slice(8))} era ${pct(firstEst).replace('+', '')}, hoy ${pct(L.nowcast).replace('+', '')}.`;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -290,18 +289,18 @@ export default function IpcTiempoRealPage() {
                 </span>
               )}
               <span className="text-xs tracking-[0.18em] uppercase font-semibold" style={{ color: TERRA, fontFamily: MONO }}>
-                {isEn ? 'Qhawarina · Inflation in Lima' : 'Qhawarina · Inflación en Lima'}
+                {isEn ? `Prices and inflation · ${month}` : `Precios e inflación · ${month}`}
               </span>
             </div>
             <h1 className="text-3xl sm:text-4xl mb-2 text-balance" style={{ fontFamily: SERIF }}>
-              {isEn ? `How much will prices ${up ? 'rise' : 'fall'} in ${month}?` : `¿Cuánto ${up ? 'subirán' : 'bajarán'} los precios en ${month}?`}
+              {isEn ? "This month's inflation" : 'Inflación de este mes'}
             </h1>
             <div className="leading-none my-3" style={{ fontFamily: SERIF, fontSize: 'clamp(4.5rem, 14vw, 8rem)', color: TERRA, letterSpacing: '-0.02em' }}>
               {level(L.nowcast)}
             </div>
             <p className="text-base" style={{ color: '#4A4E5C' }}>
-              {isEn ? `Estimate of the monthly inflation as of ${asOf}.` : `Estimación de la inflación mensual al ${asOf}.`}{' '}
-              <span style={{ color: MUTED }}>{isEn ? 'Preliminary figure by Qhawarina, not an official INEI figure.' : 'Cifra preliminar de Qhawarina, no es una cifra oficial del INEI.'}</span>
+              {isEn ? `Qhawarina estimate · ${asOf}.` : `Estimación de Qhawarina · ${asOf}.`}{' '}
+              <span style={{ color: MUTED }}>{isEn ? 'Not an official INEI figure.' : 'No es una cifra oficial del INEI.'}</span>
             </p>
             {L.model === 'random_walk' && (
               <p className="text-sm mt-2 font-semibold" style={{ color: '#8A6218' }}>
@@ -329,10 +328,17 @@ export default function IpcTiempoRealPage() {
             </p>
           </motion.header>
 
-          <Section n="01" title={top && top[1] > 0
-              ? (isEn ? `${className(top[0])} lead the price rise of ${month}` : `${className(top[0])} lideran el aumento de precios de ${month}`)
-              : (isEn ? `Why prices are ${up ? 'rising' : 'falling'}` : `¿Por qué ${up ? 'suben' : 'bajan'} los precios?`)}
-            sub={isEn ? 'Contribution of each group to the monthly inflation, in percentage points.' : 'Aporte de cada rubro a la inflación del mes, en puntos porcentuales.'}>
+          {view.current.length > 1 && (
+            <Section n="01" title={isEn ? 'How the estimate has moved' : 'Evolución de la estimación'}
+              sub={<>{isEn ? 'Estimates published during the month.' : 'Estimaciones publicadas durante el mes.'} {pathSub}</>}>
+              <div className="rounded-3xl p-5 sm:p-7" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+                <EstimatePath rows={view.current} fmt={pct} isEn={isEn} />
+              </div>
+            </Section>
+          )}
+
+          <Section n="02" title={isEn ? 'Contributions by category' : 'Aportes por rubro'}
+            sub={isEn ? 'Contribution to the estimated monthly change, in percentage points.' : 'Aporte al cambio mensual estimado, en puntos porcentuales.'}>
             <div className="rounded-3xl p-5 sm:p-7" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
               {view.bars.map(([code, v], i) => (
                 <div key={code} className="grid grid-cols-1 sm:grid-cols-[13rem,1fr,3.5rem] items-center gap-x-3 gap-y-1 py-1.5">
@@ -355,7 +361,7 @@ export default function IpcTiempoRealPage() {
           </Section>
 
           {prices.length > 0 && (
-            <Section n="02" title={isEn ? 'Prices that are moving the most' : 'Los precios que más se mueven'}
+            <Section n="03" title={isEn ? 'Prices by product' : 'Precios por producto'}
               sub={isEn ? `Latest price and change so far in ${month} against the same days of the previous month.` : `Último precio y cambio en lo que va de ${month} frente a los mismos días del mes anterior.`}>
               <div className="rounded-3xl overflow-hidden" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
                 {prices.map((p, i) => (
@@ -379,17 +385,8 @@ export default function IpcTiempoRealPage() {
             </Section>
           )}
 
-          {view.current.length > 1 && (
-            <Section n="03" title={pathTitle}
-              sub={pathSub}>
-              <div className="rounded-3xl p-5 sm:p-7" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
-                <EstimatePath rows={view.current} fmt={pct} isEn={isEn} />
-              </div>
-            </Section>
-          )}
-
           {view.past.length > 0 && (
-            <Section n="04" title={isEn ? 'How close did we get to the official figure?' : '¿Qué tan cerca estuvimos del dato oficial?'}
+            <Section n="04" title={isEn ? 'Comparison with INEI' : 'Comparación con el INEI'}
               sub={isEn ? 'Our estimate at the end of each month against the figure INEI published afterwards.' : 'Nuestra estimación al cierre de cada mes frente a la cifra que el INEI publicó después.'}>
               <div className="rounded-3xl p-5 sm:p-7" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
                 <div className="flex flex-wrap items-end justify-between gap-4 mb-2">
@@ -414,7 +411,7 @@ export default function IpcTiempoRealPage() {
             </Section>
           )}
 
-          <Section n="05" title={isEn ? 'How we build the estimate' : 'Cómo se construye nuestra estimación'}>
+          <Section n="05" title={isEn ? 'Sources and downloads' : 'Fuente y descargas'}>
             <div className="ml-8">
               <p className="leading-relaxed max-w-2xl mb-3" style={{ color: '#4A4E5C' }}>
                 {isEn
@@ -433,7 +430,7 @@ export default function IpcTiempoRealPage() {
                   {isEn ? 'Download the record of estimates' : 'Descargar el registro de estimaciones'}
                 </a>
                 <Link href="/estadisticas/inflacion/metodologia" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
-                  {isEn ? 'Methodology' : 'Metodología'}
+                  {isEn ? 'Sources and methods' : 'Fuentes y metodología'}
                 </Link>
                 {['INEI', 'MIDAGRI', 'Osinergmin'].map(s => (
                   <span key={s} className="text-xs px-3 py-1.5 rounded-full font-semibold" style={{ background: '#F3EEE6', color: INK, fontFamily: MONO }}>{s}</span>
