@@ -6,6 +6,7 @@ import { useLocale } from 'next-intl';
 import { motion, MotionConfig } from 'framer-motion';
 import PageSkeleton from '../../components/PageSkeleton';
 import LluviasSection from './LluviasSection';
+import SeaLoop from '../../components/home/SeaLoop';
 
 interface Frame { date: string; values: (number | null)[] }
 interface SstData {
@@ -290,6 +291,12 @@ export default function ElNinoPage() {
             <div className="rounded-3xl p-5 sm:p-7" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
               <SeriesChart series={n.series} loc={loc} fmt={fmt} isEn={isEn} />
             </div>
+          </section>
+
+          <section className="mb-10">
+            <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'The last year, week by week: sea and rain' : 'El último año, semana a semana: el mar y la lluvia'}</h2>
+            <p className="text-sm mb-4" style={{ color: MUTED }}>{isEn ? 'The sea against normal for each week and, on Peru’s land, the rain of the previous 30 days against normal.' : 'El mar respecto a lo normal en cada semana y, sobre el Perú, la lluvia de los 30 días anteriores respecto a lo normal.'}</p>
+            <div className="max-w-3xl"><SeaLoop en={isEn} /></div>
           </section>
 
 
