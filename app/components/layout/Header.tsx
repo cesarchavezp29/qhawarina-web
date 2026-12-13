@@ -21,51 +21,125 @@ const dropdownStyle = {
   border: "1px solid #E8E4DC",
 };
 
-type Item = { href: string; es: string; en: string };
-type Menu = { key: string; es: string; en: string; items: Item[] };
+type Item = { href: string; es: string; en: string; noteEs?: string; noteEn?: string };
+type Group = { es: string; en: string; items: Item[] };
+type Menu = { key: string; es: string; en: string; groups: Group[] };
 
 // Site architecture: content first. Routes are unchanged; only the navigation is organised here.
+// Each menu is split into groups with a plain heading; each link says in a few words what it shows.
 const MENUS: Menu[] = [
-  { key: "economia", es: "Economía", en: "Economy", items: [
-    { href: "/estadisticas/pbi",               es: "PBI y crecimiento",           en: "GDP and growth" },
-    { href: "/estadisticas/empleo",            es: "Empleo y salarios",           en: "Jobs and wages" },
-    { href: "/estadisticas/intervenciones",    es: "Dólar y mercados financieros", en: "Dollar and financial markets" },
-    { href: "/estadisticas/calendario",        es: "Calendario económico",        en: "Economic calendar" },
+  { key: "economia", es: "Economía", en: "Economy", groups: [
+    { es: "Crecimiento", en: "Growth", items: [
+      { href: "/estadisticas/pbi", es: "Crecimiento económico", en: "Economic growth",
+        noteEs: "Cuánto crece la economía peruana", noteEn: "How fast Peru's economy grows" },
+      { href: "/estadisticas/pbi/sectores", es: "Crecimiento por sectores", en: "Growth by sector",
+        noteEs: "Minería, agro, comercio, construcción y más", noteEn: "Mining, farming, trade, construction" },
+      { href: "/estadisticas/pbi/mapas", es: "Crecimiento por departamentos", en: "Growth by department",
+        noteEs: "Mapa del crecimiento regional", noteEn: "Map of regional growth" },
+    ] },
+    { es: "Trabajo", en: "Work", items: [
+      { href: "/estadisticas/empleo", es: "Empleo e ingresos laborales", en: "Jobs and earnings",
+        noteEs: "Desempleo, ocupación e ingresos en Lima", noteEn: "Unemployment, jobs and earnings in Lima" },
+    ] },
+    { es: "Finanzas", en: "Finance", items: [
+      { href: "/estadisticas/intervenciones", es: "Dólar, tasas y expectativas", en: "Dollar, rates and expectations",
+        noteEs: "Tipo de cambio, tasas del BCRP y bolsa", noteEn: "Exchange rate, central bank and markets" },
+    ] },
+    { es: "Agenda", en: "Agenda", items: [
+      { href: "/estadisticas/calendario", es: "Calendario económico", en: "Economic calendar",
+        noteEs: "Fechas de publicación de las cifras", noteEn: "Release dates of the figures" },
+    ] },
   ] },
-  { key: "precios", es: "Precios e inflación", en: "Prices and inflation", items: [
-    { href: "/canasta",                                 es: "Tu canasta",                en: "Your basket" },
-    { href: "/estadisticas/inflacion/tiempo-real",      es: "Inflación en tiempo real",  en: "Inflation in real time" },
-    { href: "/estadisticas/inflacion",                  es: "Inflación oficial",         en: "Official inflation" },
-    { href: "/estadisticas/precios-diarios/mayoristas", es: "Precios mayoristas",        en: "Wholesale prices" },
-    { href: "/estadisticas/precios-diarios",            es: "Precios en supermercados",  en: "Supermarket prices" },
-    { href: "/precios",                                 es: "Supermercados, producto por producto", en: "Supermarkets, product by product" },
-    { href: "/estadisticas/precios-diarios/mayoristas/productos", es: "Mayoristas, producto por producto", en: "Wholesale, product by product" },
+  { key: "precios", es: "Precios e inflación", en: "Prices and inflation", groups: [
+    { es: "Inflación", en: "Inflation", items: [
+      { href: "/estadisticas/inflacion/tiempo-real", es: "Inflación de este mes", en: "This month's inflation",
+        noteEs: "Estimación diaria en Lima", noteEn: "Daily estimate for Lima" },
+      { href: "/estadisticas/inflacion", es: "Inflación oficial", en: "Official inflation",
+        noteEs: "Cifras publicadas por el INEI", noteEn: "Figures published by INEI" },
+      { href: "/estadisticas/inflacion/categorias", es: "Inflación por rubros", en: "Inflation by category",
+        noteEs: "Las doce divisiones de consumo", noteEn: "The twelve consumption divisions" },
+      { href: "/estadisticas/inflacion/mapas", es: "Inflación por ciudades", en: "Inflation by city",
+        noteEs: "Compara las ciudades del Perú", noteEn: "Compare Peru's cities" },
+    ] },
+    { es: "Supermercados", en: "Supermarkets", items: [
+      { href: "/estadisticas/precios-diarios", es: "Precios en supermercados", en: "Supermarket prices",
+        noteEs: "Evolución de precios por categoría", noteEn: "Price changes by category" },
+      { href: "/precios", es: "Productos de supermercado", en: "Supermarket products",
+        noteEs: "Busca productos, marcas y precios", noteEn: "Search products, brands and prices" },
+    ] },
+    { es: "Mercados", en: "Markets", items: [
+      { href: "/estadisticas/precios-diarios/mayoristas", es: "Precios en mercados mayoristas", en: "Wholesale market prices",
+        noteEs: "Evolución de precios de alimentos", noteEn: "Food price changes" },
+      { href: "/estadisticas/precios-diarios/mayoristas/productos", es: "Productos de mercados mayoristas", en: "Wholesale market products",
+        noteEs: "Precios diarios por alimento", noteEn: "Daily prices by food" },
+      { href: "/canasta", es: "Calculadora de canasta", en: "Basket calculator",
+        noteEs: "Personaliza y compara tu canasta", noteEn: "Build and compare your basket" },
+    ] },
   ] },
-  { key: "sociedad", es: "Sociedad", en: "Society", items: [
-    { href: "/estadisticas/hogares",           es: "Ingresos, desigualdad y gasto", en: "Income, inequality and spending" },
-    { href: "/estadisticas/pobreza",           es: "Pobreza",                       en: "Poverty" },
-    { href: "/estadisticas/departamentos",     es: "Perú por departamentos",        en: "Peru by department" },
+  { key: "sociedad", es: "Sociedad", en: "Society", groups: [
+    { es: "Pobreza", en: "Poverty", items: [
+      { href: "/estadisticas/pobreza", es: "Pobreza en el Perú", en: "Poverty in Peru",
+        noteEs: "Evolución anual y estimación del año", noteEn: "Yearly series and this year's estimate" },
+      { href: "/estadisticas/pobreza/trimestral", es: "Pobreza por trimestre", en: "Poverty by quarter",
+        noteEs: "Evolución trimestral de la pobreza", noteEn: "Quarterly poverty series" },
+      { href: "/estadisticas/pobreza/mapas", es: "Pobreza por departamentos", en: "Poverty by department",
+        noteEs: "Compara las tasas entre departamentos", noteEn: "Compare rates across departments" },
+      { href: "/estadisticas/pobreza/distritos", es: "Pobreza por distritos", en: "Poverty by district",
+        noteEs: "Busca la tasa estimada de tu distrito", noteEn: "Find your district's estimated rate" },
+    ] },
+    { es: "Hogares", en: "Households", items: [
+      { href: "/estadisticas/hogares", es: "Ingresos, gasto y desigualdad", en: "Income, spending and inequality",
+        noteEs: "Ingresos y gasto de los hogares", noteEn: "Household income and spending" },
+    ] },
+    { es: "Territorio", en: "Territory", items: [
+      { href: "/estadisticas/departamentos", es: "Perú por departamentos", en: "Peru by department",
+        noteEs: "Indicadores de cada departamento", noteEn: "Indicators for each department" },
+      { href: "/observatorio/luces-nocturnas", es: "Luces nocturnas", en: "Nighttime lights",
+        noteEs: "Iluminación nocturna vista por satélite", noteEn: "Night lighting seen by satellite" },
+    ] },
   ] },
-  { key: "observatorio", es: "Observatorio", en: "Observatory", items: [
-    { href: "/estadisticas/el-nino",          es: "El Niño y temperatura del mar", en: "El Niño and sea temperature" },
-    { href: "/estadisticas/dengue",           es: "Dengue por departamento",       en: "Dengue by department" },
-    { href: "/observatorio/luces-nocturnas",  es: "Luces nocturnas",               en: "Nighttime lights" },
+  { key: "observatorio", es: "Clima y salud", en: "Climate and health", groups: [
+    { es: "Clima", en: "Climate", items: [
+      { href: "/estadisticas/el-nino", es: "Fenómeno El Niño", en: "El Niño",
+        noteEs: "Temperatura del mar frente al Perú", noteEn: "Sea temperature off Peru" },
+    ] },
+    { es: "Salud", en: "Health", items: [
+      { href: "/estadisticas/dengue", es: "Dengue en el Perú", en: "Dengue in Peru",
+        noteEs: "Casos semanales por departamento", noteEn: "Weekly cases by department" },
+    ] },
   ] },
-  { key: "publicaciones", es: "Publicaciones", en: "Publications", items: [
-    { href: "/publicaciones", es: "Notas e investigaciones", en: "Notes and research" },
-    { href: "/simuladores/salario-minimo", es: "Salario mínimo", en: "Minimum wage" },
+  { key: "publicaciones", es: "Publicaciones", en: "Publications", groups: [
+    { es: "Publicaciones", en: "Publications", items: [
+      { href: "/publicaciones", es: "Notas e investigaciones", en: "Notes and research" },
+      { href: "/simuladores/salario-minimo", es: "Salario mínimo", en: "Minimum wage",
+        noteEs: "Qué pasa si sube el sueldo mínimo", noteEn: "What happens if the minimum wage rises" },
+    ] },
   ] },
-  { key: "datos", es: "Datos", en: "Data", items: [
-    { href: "/datos",       es: "Descargar datos", en: "Download data" },
-    { href: "/metodologia", es: "Metodología",     en: "Methodology" },
-    { href: "/simuladores", es: "Simuladores",     en: "Simulators" },
+  { key: "datos", es: "Datos", en: "Data", groups: [
+    { es: "Datos", en: "Data", items: [
+      { href: "/datos",       es: "Descargar datos", en: "Download data" },
+      { href: "/metodologia", es: "Cómo calculamos", en: "How we calculate" },
+      { href: "/simuladores", es: "Simuladores",     en: "Simulators" },
+    ] },
   ] },
-  { key: "nosotros", es: "Sobre Qhawarina", en: "About", items: [
-    { href: "/sobre-nosotros", es: "El proyecto y contacto", en: "The project and contact" },
+  { key: "nosotros", es: "Sobre Qhawarina", en: "About", groups: [
+    { es: "Qhawarina", en: "Qhawarina", items: [
+      { href: "/sobre-nosotros", es: "El proyecto y contacto", en: "The project and contact" },
+    ] },
   ] },
 ];
 
+const itemsOf = (m: Menu) => m.groups.flatMap(g => g.items);
+
 export default function Header() {
+  // a dropdown with several columns can be wider than the space to the right of its button: shift it left so it stays on screen
+  const keepInView = (el: HTMLDivElement | null) => {
+    if (!el) return;
+    el.style.left = "0px";
+    const over = el.getBoundingClientRect().right - (window.innerWidth - 12);
+    if (over > 0) el.style.left = `${-over}px`;
+  };
+
   const isEn = useLocale() === "en";
   const pathname = usePathname();
   const [open, setOpen] = useState<string | null>(null);
@@ -81,7 +155,7 @@ export default function Header() {
 
   // The current page belongs to the item with the longest matching route.
   const matches = (href: string) => pathname === href || pathname.startsWith(href + "/");
-  const current = MENUS.flatMap(m => m.items).filter(i => matches(i.href)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const current = MENUS.flatMap(itemsOf).filter(i => matches(i.href)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
   const label = (x: { es: string; en: string }) => (isEn ? x.en : x.es);
 
   return (
@@ -106,7 +180,7 @@ export default function Header() {
           <nav className="hidden lg:flex items-center space-x-1">
             {MENUS.map(menu => {
               const isOpen = open === menu.key;
-              const inMenu = menu.items.some(i => i.href === current);
+              const inMenu = itemsOf(menu).some(i => i.href === current);
               return (
                 <div key={menu.key} className="relative" onMouseEnter={() => setOpen(menu.key)} onMouseLeave={() => setOpen(null)}>
                   <button onClick={() => setOpen(isOpen ? null : menu.key)} className={navBtn} style={inMenu ? active : ink}
@@ -115,13 +189,26 @@ export default function Header() {
                     {chevron(isOpen)}
                   </button>
                   {isOpen && (
-                    <div className="absolute left-0 mt-0 w-64 rounded-md shadow-lg z-50 py-1" style={dropdownStyle}>
-                      {menu.items.map(item => (
-                        <Link key={item.href} href={item.href} onClick={closeMobile}
-                          className="block px-4 py-2 text-sm transition-colors hover:bg-[#fdf3f0]"
-                          style={item.href === current ? { ...active, background: "#fdf3f0" } : ink}>
-                          {label(item)}
-                        </Link>
+                    <div ref={keepInView} className={`absolute left-0 mt-0 rounded-md shadow-lg z-50 py-2 ${menu.groups.length > 1 ? "flex" : "w-72"}`}
+                      style={dropdownStyle}>
+                      {menu.groups.map((g, gi) => (
+                        <div key={g.es} style={{ width: menu.groups.length > 2 ? 224 : 256, ...(gi ? { borderLeft: "1px solid #F0ECE4" } : {}) }}>
+                          {menu.groups.length > 1 && (
+                            <div className="px-4 pt-1.5 pb-0.5 text-[11px] font-semibold uppercase tracking-wide" style={{ color: "#8D99AE" }}>
+                              {label(g)}
+                            </div>
+                          )}
+                          {g.items.map(item => (
+                            <Link key={item.href} href={item.href} onClick={closeMobile}
+                              className="block px-4 py-1.5 transition-colors hover:bg-[#fdf3f0]"
+                              style={item.href === current ? { background: "#fdf3f0" } : undefined}>
+                              <span className="block text-sm" style={item.href === current ? active : ink}>{label(item)}</span>
+                              {item.noteEs && (
+                                <span className="block text-xs" style={{ color: "#6B7280" }}>{isEn ? item.noteEn : item.noteEs}</span>
+                              )}
+                            </Link>
+                          ))}
+                        </div>
                       ))}
                     </div>
                   )}
@@ -165,19 +252,28 @@ export default function Header() {
                   <button
                     onClick={() => setMobileOpen(isOpen ? null : menu.key)}
                     className="w-full flex items-center justify-between px-3 py-2 text-sm font-medium rounded-sm hover:bg-[#fdf3f0] transition-colors"
-                    style={menu.items.some(i => i.href === current) ? active : ink}
+                    style={itemsOf(menu).some(i => i.href === current) ? active : ink}
                   >
                     {label(menu)}
                     {chevron(isOpen)}
                   </button>
                   {isOpen && (
                     <div className="pl-4 mt-1 space-y-0.5">
-                      {menu.items.map(item => (
-                        <Link key={item.href} href={item.href} onClick={closeMobile}
-                          className="block px-3 py-1.5 text-sm rounded-sm hover:bg-[#fdf3f0] transition-colors"
-                          style={item.href === current ? active : ink}>
-                          {label(item)}
-                        </Link>
+                      {menu.groups.map(g => (
+                        <div key={g.es}>
+                          {menu.groups.length > 1 && (
+                            <div className="px-3 pt-2 text-[11px] font-semibold uppercase tracking-wide" style={{ color: "#8D99AE" }}>
+                              {label(g)}
+                            </div>
+                          )}
+                          {g.items.map(item => (
+                            <Link key={item.href} href={item.href} onClick={closeMobile}
+                              className="block px-3 py-1.5 text-sm rounded-sm hover:bg-[#fdf3f0] transition-colors"
+                              style={item.href === current ? active : ink}>
+                              {label(item)}
+                            </Link>
+                          ))}
+                        </div>
                       ))}
                     </div>
                   )}
