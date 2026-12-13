@@ -68,6 +68,11 @@ export const PI_LOWER = X_RANGE.map(x => ({
   lower: ALPHA_POV + BETA_POV * x - 1.645 * RMSE * Math.sqrt(1 + 1 / N_OBS + Math.pow(x - X_MEAN, 2) / SXX),
 }));
 
-// ── Central estimate of the change in GDP growth, in points, in each of the eight quarters after a rise of one
-//    point in the policy rate (Cholesky VAR). No interval per quarter is available on the site.
+// ── Change in GDP growth, in points, in each of the eight quarters after a rise of one point in the policy rate
+//    (Cholesky VAR), with the 90% bootstrap band of each quarter (paper/compute_paper_tables.py GDP_CI90_*).
+//    Bands checked 2026-12-13 by an independent rebuild (Nexus scripts/rate_response_bands.py, recursive bootstrap,
+//    2,000 draws): within 0.04 points in every quarter. The bootstrap table in estimation/full_audit_output.txt is
+//    not used: its intervals leave out the point estimate from the fourth quarter on.
 export const RATE_PATH = [-0.055, -0.194, -0.195, -0.172, -0.138, -0.104, -0.076, -0.054];
+export const RATE_PATH_LO = [-1.287, -0.946, -0.702, -0.520, -0.387, -0.285, -0.207, -0.147];
+export const RATE_PATH_HI = [0.903, 0.438, 0.298, 0.189, 0.130, 0.090, 0.064, 0.045];

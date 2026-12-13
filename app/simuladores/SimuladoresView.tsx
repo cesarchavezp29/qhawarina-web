@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { num } from '../lib/fmt';
 import {
   ALPHA_POV, BETA_POV, RMSE, N_OBS, X_MEAN, SXX, X_MIN_OBS, X_MAX_OBS, SCATTER_DATA,
-  BETA_RATE, CI_RATE_LO, CI_RATE_HI, BETA_FX, CI_FX_LO, CI_FX_HI, RATE_PATH,
+  BETA_RATE, CI_RATE_LO, CI_RATE_HI, BETA_FX, CI_FX_LO, CI_FX_HI, RATE_PATH, RATE_PATH_LO, RATE_PATH_HI,
 } from './macroData';
 
 /* Three exercises on what has tended to go with what in Peru's economy. They describe past patterns: they are not
@@ -58,7 +58,7 @@ export default function SimuladoresView({ en }: { en: boolean }) {
   /* 2. interest rate and growth */
   const k = bp / 100;
   const dG = BETA_RATE * k, gLo = Math.min(CI_RATE_LO * k, CI_RATE_HI * k), gHi = Math.max(CI_RATE_LO * k, CI_RATE_HI * k);
-  const pmax = Math.max(...RATE_PATH.map(v => Math.abs(v * k)), 0.05);
+  const pmax = Math.max(...RATE_PATH_LO.map(v => Math.abs(v * k)), ...RATE_PATH_HI.map(v => Math.abs(v * k)), 0.05);
 
   /* 3. dollar and prices */
   const dI = BETA_FX * dep / 10, iLo = CI_FX_LO * dep / 10, iHi = CI_FX_HI * dep / 10;
@@ -131,22 +131,25 @@ export default function SimuladoresView({ en }: { en: boolean }) {
               <Tile big={`${pts(dG, 2)} ${en ? 'points' : 'puntos'}`} color={INK}>{en ? 'Central estimate of the change in growth at its strongest, about three quarters later.' : 'Estimación central del cambio en el crecimiento en su punto más fuerte, unos tres trimestres después.'}</Tile>
               <Tile big={`${pts(gLo, 2)} ${en ? 'to' : 'a'} ${pts(gHi, 2)}`} color={INK}>{bp === 0 ? (en ? 'No change in the rate.' : 'Sin cambio en la tasa.') : (en ? 'Range nine times in ten. It includes zero: growth could fall, stay the same or rise.' : 'Rango nueve de cada diez veces. Incluye el cero: el crecimiento podría bajar, quedar igual o subir.')}</Tile>
             </div>
-            <h3 className="text-[16px] font-bold mb-2">{en ? 'Central estimate, quarter by quarter after the change' : 'Estimación central, trimestre a trimestre después del cambio'}</h3>
-            <svg viewBox="0 0 820 240" className="w-full h-auto" style={{ maxWidth: W }} role="img" aria-label={en ? 'Estimated change in growth in each of the eight quarters after the rate change' : 'Cambio estimado del crecimiento en cada uno de los ocho trimestres después del cambio de tasa'}>
+            <h3 className="text-[16px] font-bold mb-2">{en ? 'Central estimate and range, quarter by quarter after the change' : 'Estimación central y rango, trimestre a trimestre después del cambio'}</h3>
+            <svg viewBox="0 0 820 262" className="w-full h-auto" style={{ maxWidth: W }} role="img" aria-label={en ? 'Estimated change in growth in each of the eight quarters after the rate change' : 'Cambio estimado del crecimiento en cada uno de los ocho trimestres después del cambio de tasa'}>
               <text x={8} y={12} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.8">qhawarina.pe</text>
-              <line x1={8} x2={812} y1={120} y2={120} stroke={INK} strokeOpacity="0.45" />
+              <line x1={8} x2={812} y1={136} y2={136} stroke={INK} strokeOpacity="0.45" />
               {RATE_PATH.map((v0, i) => {
-                const v = v0 * k, gw = 804 / RATE_PATH.length, cx = 8 + i * gw + gw / 2, hgt = (Math.abs(v) / pmax) * 78;
+                const v = v0 * k, a = RATE_PATH_LO[i] * k, b = RATE_PATH_HI[i] * k;
+                const lo = Math.min(a, b), hi = Math.max(a, b);
+                const gw = 804 / RATE_PATH.length, cx = 8 + i * gw + gw / 2, y = (x: number) => 136 - (x / pmax) * 96;
                 return (
                   <g key={i}>
-                    <rect x={cx - gw * 0.3} width={gw * 0.6} y={v >= 0 ? 120 - hgt : 120} height={Math.max(hgt, 1)} fill={v < 0 ? TEAL : TERRA} rx="2" />
-                    <text x={cx} y={v >= 0 ? 120 - hgt - 6 : 120 + hgt + 15} fontSize="12" fontWeight="700" fill={INK} textAnchor="middle">{pts(v, 2)}</text>
-                    <text x={cx} y={232} fontSize="12" fill={SOFT} textAnchor="middle">{en ? `Quarter ${i + 1}` : `Trimestre ${i + 1}`}</text>
+                    <rect x={cx - 3} width={6} y={y(hi)} height={Math.max(y(lo) - y(hi), 1)} fill="#A8A399" opacity="0.45" rx="3" />
+                    <rect x={cx - gw * 0.22} width={gw * 0.44} y={Math.min(y(v), 136)} height={Math.max(Math.abs(y(v) - 136), 1)} fill={v < 0 ? TEAL : TERRA} rx="2" />
+                    <text x={cx} y={30} fontSize="12.5" fontWeight="700" fill={INK} textAnchor="middle">{pts(v, 2)}</text>
+                    <text x={cx} y={254} fontSize="12" fill={SOFT} textAnchor="middle">{en ? `Quarter ${i + 1}` : `Trimestre ${i + 1}`}</text>
                   </g>
                 );
               })}
             </svg>
-            <p className="text-[13px] mt-1 max-w-3xl" style={{ color: SOFT }}>{en ? 'Change in growth, in points, in each quarter after the rate moves. Only the central estimate is drawn: in every quarter its range includes zero, so the shape is indicative.' : 'Cambio del crecimiento, en puntos, en cada trimestre después de que se mueve la tasa. Solo se dibuja la estimación central: en todos los trimestres su rango incluye el cero, así que la forma es referencial.'}</p>
+            <p className="text-[13px] mt-1 max-w-3xl" style={{ color: SOFT }}>{en ? 'Change in growth, in points, in each quarter after the rate moves. The bar is the central estimate and the grey line its range nine times in ten. In every quarter the range includes zero, so the shape is indicative.' : 'Cambio del crecimiento, en puntos, en cada trimestre después de que se mueve la tasa. La barra es la estimación central y la línea gris, su rango nueve de cada diez veces. En todos los trimestres el rango incluye el cero, así que la forma es referencial.'}</p>
           </section>
         )}
 
