@@ -2,7 +2,7 @@
  * Poverty Nowcast API Endpoint
  *
  * GET /api/nowcast/poverty
- * Returns latest national poverty rate nowcast
+ * Returns the current national poverty estimate (poverty_quarterly.json)
  */
 
 import { NextRequest } from "next/server";
@@ -12,49 +12,37 @@ import path from "path";
 
 async function handler(req: NextRequest, context: { tier: string }) {
   try {
-    // Read poverty nowcast data
-    const dataPath = path.join(process.cwd(), "public", "assets", "data", "poverty_nowcast.json");
+    // Current estimate: measured ENAHO quarters plus the Qhawarina estimate of the quarters not yet measured
+    const dataPath = path.join(process.cwd(), "public", "assets", "data", "poverty_quarterly.json");
 
     if (!fs.existsSync(dataPath)) {
-      return errorResponse("Poverty nowcast data not available", "DATA_NOT_FOUND", 404);
+      return errorResponse("Poverty estimate not available", "DATA_NOT_FOUND", 404);
     }
 
-    const rawData = fs.readFileSync(dataPath, "utf-8");
-    const data = JSON.parse(rawData);
+    const data = JSON.parse(fs.readFileSync(dataPath, "utf-8"));
+    const quarters: any[] = data.nowcast ?? [];
+    const yearEnd = quarters.filter(q => String(q.quarter).endsWith("T4")).slice(-1)[0];
 
-    const isPro = context.tier === "pro" || context.tier === "enterprise";
-
-    // Format response
     const response = {
       indicator: "poverty",
       nowcast: {
-        national: {
-          poverty_rate: data.national.poverty_rate,
-          extreme_poverty_rate: data.national.extreme_poverty_rate,
-          target_year: data.national.target_year,
+        national: yearEnd ? {
+          poverty_rate: yearEnd.nowcast,
+          lower: yearEnd.lower,
+          upper: yearEnd.upper,
+          target_year: Number(String(yearEnd.quarter).slice(0, 4)),
           unit: "% of population",
-        },
-        urban: data.urban ? {
-          poverty_rate: data.urban.poverty_rate,
-          extreme_poverty_rate: data.urban.extreme_poverty_rate,
+          note: "Four-quarter rate at the fourth quarter, equal to the calendar-year rate",
         } : undefined,
-        rural: data.rural ? {
-          poverty_rate: data.rural.poverty_rate,
-          extreme_poverty_rate: data.rural.extreme_poverty_rate,
-        } : undefined,
+        quarters,
       },
-      model: {
-        name: data.model?.name || "GBR Panel",
-        method: data.model?.method || "Gradient Boosting",
-        approach: "Change prediction",
-      },
-      backtest_metrics: data.backtest_metrics,
+      last_measured: data.last_quarter,
+      model: { name: "Quarterly blend", method: data.metadata?.model },
+      backtest_rmse_by_quarter_pp: data.metadata?.pseudo_oos_rmse_by_quarter_pp,
       metadata: {
-        generated_at: data.metadata.generated_at,
-        source: "INEI ENAHO, NTL Satelital",
-        coverage: "25 departamentos",
+        source: data.metadata?.source,
+        measured_through: data.metadata?.measured_through,
       },
-      ...(isPro && data.departmental ? { departmental: data.departmental } : {}),
     };
 
     return successResponse(response, {

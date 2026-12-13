@@ -36,13 +36,9 @@ export async function GET() {
     nowcast?: { target_period?: string; value?: number };
     metadata?: { generated_at?: string };
   };
-  const pov = readJson('poverty_nowcast.json') as {
-    metadata?: { generated_at?: string; target_year?: number };
-    national?: { poverty_rate_nowcast?: number };
-  };
-  const pol = readJson('political_index_daily.json') as {
-    current?: { date?: string; score?: number; level?: string };
-    metadata?: { generated_at?: string };
+  const pov = readJson('poverty_quarterly.json') as {
+    metadata?: { generated_at?: string; measured_through?: string };
+    nowcast?: Array<{ quarter?: string; nowcast?: number; lower?: number; upper?: number }>;
   };
 
   const now = new Date().toUTCString();
@@ -50,38 +46,37 @@ export async function GET() {
   const gdpDate = gdp.metadata?.generated_at ?? new Date().toISOString();
   const infDate = inf.metadata?.generated_at ?? new Date().toISOString();
   const povDate = pov.metadata?.generated_at ?? new Date().toISOString();
-  const polDate = pol.metadata?.generated_at ?? new Date().toISOString();
 
+  const comma = (v: number, d: number) => v.toFixed(d).replace('.', ',');
   const gdpVal = gdp.nowcast?.value != null
-    ? `${gdp.nowcast.value > 0 ? '+' : ''}${Number(gdp.nowcast.value).toFixed(2)}%`
+    ? `${gdp.nowcast.value > 0 ? '+' : ''}${comma(Number(gdp.nowcast.value), 1)}%`
     : 'N/D';
   const infVal = inf.nowcast?.value != null
-    ? `${Number(inf.nowcast.value).toFixed(3)}% mensual`
+    ? `${comma(Number(inf.nowcast.value), 2)}% en el mes`
     : 'N/D';
-  const povVal = pov.national
-    ? `${(Number((pov.national as Record<string, unknown>).poverty_rate_nowcast ?? 0) * 100).toFixed(1)}%`
-    : 'N/D';
-  const polScore = pol.current?.score != null
-    ? `${Number(pol.current.score).toFixed(3)} (${pol.current.level ?? ''})`
-    : 'N/D';
+  // the poverty estimate of the current year is its fourth quarter: the four-quarter rate equals the calendar year
+  const povLast = (pov.nowcast ?? []).filter(q => q.quarter?.endsWith('T4')).slice(-1)[0];
+  const povYear = povLast?.quarter?.slice(0, 4) ?? '';
+  const povVal = povLast?.nowcast != null ? `${comma(povLast.nowcast, 1)}%` : 'N/D';
+  const povRange = povLast?.lower != null && povLast?.upper != null ? ` (entre ${comma(povLast.lower, 1)}% y ${comma(povLast.upper, 1)}%)` : '';
 
   const items = [
     item(
-      `Nowcast PBI ${gdp.nowcast?.target_period ?? ''}: ${gdpVal}`,
+      `Estimación del PBI ${gdp.nowcast?.target_period ?? ''}: ${gdpVal}`,
       `${BASE}/estadisticas/pbi`,
-      `Qhawarina actualiza su predicción del crecimiento del PBI para ${gdp.nowcast?.target_period ?? 'el período actual'}: ${gdpVal} interanual. Modelo DFM con 34 indicadores líderes.`,
+      `Crecimiento del PBI estimado por Qhawarina para ${gdp.nowcast?.target_period ?? 'el trimestre actual'}: ${gdpVal} frente al mismo trimestre del año anterior. Se calcula con los datos mensuales que el INEI y el BCRP ya publicaron.`,
       gdpDate,
     ),
     item(
-      `Nowcast Inflación ${inf.nowcast?.target_period ?? ''}: ${infVal}`,
+      `Estimación de la inflación ${inf.nowcast?.target_period ?? ''}: ${infVal}`,
       `${BASE}/estadisticas/inflacion`,
-      `Predicción de inflación mensual para ${inf.nowcast?.target_period ?? 'el período actual'}: ${infVal}. Modelo DFM + índice BPP de supermercados.`,
+      `Inflación de Lima estimada por Qhawarina para ${inf.nowcast?.target_period ?? 'el mes actual'}: ${infVal}. Suma las clases del IPC con los pesos del INEI y usa precios diarios de mercados, supermercados y combustibles.`,
       infDate,
     ),
     item(
-      `Nowcast Pobreza ${pov.metadata?.target_year ?? ''}: ${povVal}`,
+      `Estimación de la pobreza ${povYear}: ${povVal}`,
       `${BASE}/estadisticas/pobreza`,
-      `Estimación de pobreza monetaria nacional para ${pov.metadata?.target_year ?? 'el año actual'}: ${povVal}. Modelo GBR con NTL satelital (VIIRS).`,
+      `Pobreza monetaria nacional estimada por Qhawarina para ${povYear || 'el año actual'}: ${povVal}${povRange}. El último dato medido por el INEI (ENAHO) llega a ${pov.metadata?.measured_through ?? 'su último trimestre'}.`,
       povDate,
     ),
   ].sort((a, b) => {
@@ -93,9 +88,9 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>Qhawarina — Nowcasting Económico para Perú</title>
+  <title>Qhawarina: datos de la economía peruana</title>
   <link>${BASE}</link>
-  <description>Predicciones diarias de PBI, inflación, pobreza y riesgo político para Perú usando modelos de factores dinámicos.</description>
+  <description>Estimaciones de PBI, inflación y pobreza del Perú, actualizadas cada día con datos oficiales y precios diarios.</description>
   <language>es-PE</language>
   <lastBuildDate>${now}</lastBuildDate>
   <atom:link href="${BASE}/feed.xml" rel="self" type="application/rss+xml"/>
