@@ -8,8 +8,10 @@ import { num } from '../../lib/fmt';
 interface Day { date: string; fx: number | null; reference_rate: number | null; bond_sol_10y: number | null; bond_usd_10y: number | null; bvl: number | null }
 interface Month { month: string; spot_net_purchases: number | null; swaps_net: number | null }
 interface Data { latest: { date: string }; daily_series: Day[]; monthly_series: Month[] }
-type Tab = 'dolar' | 'banco' | 'tasas' | 'bolsa';
-type Rate = 'reference_rate' | 'bond_sol_10y' | 'bond_usd_10y';
+type Tab = 'dolar' | 'banco' | 'tasas' | 'expectativas' | 'bolsa';
+type Rate = 'reference_rate' | 'interbank_rate' | 'sbs_soles_2y' | 'bond_sol_10y' | 'bond_usd_10y';
+type Exp = 'exp_inflation_12m' | 'sbs_breakeven_2y' | 'sbs_breakeven_5y' | 'exp_gdp_12m' | 'exp_fx_12m';
+type Pts = { d: string; v: number }[];
 
 const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E', TEAL = '#1F776C', RULE = '#E4DED5', LINK = '#A9432B';
 const SERIF = 'var(--font-serif, Georgia, serif)';
@@ -19,17 +21,30 @@ const TABS: { key: Tab; es: string; en: string }[] = [
   { key: 'dolar', es: 'El dólar', en: 'The dollar' },
   { key: 'banco', es: 'Compras del Banco Central', en: 'Central Bank purchases' },
   { key: 'tasas', es: 'Tasas y bonos', en: 'Rates and bonds' },
+  { key: 'expectativas', es: 'Expectativas', en: 'Expectations' },
   { key: 'bolsa', es: 'Bolsa de Lima', en: 'Lima stock exchange' },
 ];
 const RATES: { key: Rate; es: string; en: string; whatEs: string; whatEn: string }[] = [
   { key: 'reference_rate', es: 'Tasa del Banco Central', en: 'Central Bank rate', whatEs: 'La tasa que fija el Banco Central. Cuando baja, los créditos tienden a abaratarse.', whatEn: 'The rate set by the Central Bank. When it falls, credit tends to get cheaper.' },
+  { key: 'interbank_rate', es: 'Tasa entre bancos', en: 'Interbank rate', whatEs: 'Lo que se cobran los bancos entre sí por prestarse soles de un día para otro. Sigue de cerca a la tasa del Banco Central.', whatEn: 'What banks charge each other to lend soles overnight. It closely follows the Central Bank rate.' },
+  { key: 'sbs_soles_2y', es: 'Bono del Estado a 2 años, en soles', en: '2-year government bond, in soles', whatEs: 'Lo que rinde al año prestarle al Estado por dos años en soles, según la curva que calcula la SBS. Se mueve con lo que el mercado espera de la tasa del Banco Central.', whatEn: 'The yearly return of lending to the government for two years in soles, from the curve computed by the SBS. It moves with what the market expects of the Central Bank rate.' },
   { key: 'bond_sol_10y', es: 'Bono del Estado a 10 años, en soles', en: '10-year government bond, in soles', whatEs: 'Lo que el Estado paga al año por endeudarse a diez años en soles. Sube cuando los inversionistas ven más riesgo.', whatEn: 'What the government pays per year to borrow for ten years in soles. It rises when investors see more risk.' },
   { key: 'bond_usd_10y', es: 'Bono del Estado a 10 años, en dólares', en: '10-year government bond, in dollars', whatEs: 'Lo que el Estado paga al año por endeudarse a diez años en dólares.', whatEn: 'What the government pays per year to borrow for ten years in dollars.' },
 ];
 
-export default function MercadosView({ data, en }: { data: Data; en: boolean }) {
+const EXPS: { key: Exp; es: string; en: string; whatEs: string; whatEn: string; suf: string; pre: string; dec: number; monthly: boolean }[] = [
+  { key: 'exp_inflation_12m', es: 'Inflación que esperan analistas y empresas', en: 'Inflation expected by analysts and firms', whatEs: 'La inflación que esperan para los próximos 12 meses los analistas, los bancos y las empresas que encuesta el Banco Central cada mes. La meta del Banco Central es 2%, con un rango de 1% a 3%.', whatEn: 'The inflation expected over the next 12 months by the analysts, banks and firms the Central Bank surveys every month. The Central Bank target is 2%, within a 1% to 3% range.', suf: '%', pre: '', dec: 2, monthly: true },
+  { key: 'sbs_breakeven_2y', es: 'Inflación que descuentan los bonos, 2 años', en: 'Inflation priced in bonds, 2 years', whatEs: 'La diferencia entre lo que rinde un bono del Estado en soles y uno que se ajusta por inflación, a dos años. Es la inflación anual que esperan los inversionistas, más un pequeño margen por riesgo.', whatEn: 'The gap between the yield of a government bond in soles and one adjusted for inflation, at two years. It is the yearly inflation investors expect, plus a small risk margin.', suf: '%', pre: '', dec: 2, monthly: false },
+  { key: 'sbs_breakeven_5y', es: 'Inflación que descuentan los bonos, 5 años', en: 'Inflation priced in bonds, 5 years', whatEs: 'Lo mismo a cinco años: la inflación anual promedio que esperan los inversionistas para los próximos cinco años, más un margen por riesgo.', whatEn: 'The same at five years: the average yearly inflation investors expect over the next five years, plus a risk margin.', suf: '%', pre: '', dec: 2, monthly: false },
+  { key: 'exp_gdp_12m', es: 'Crecimiento que esperan', en: 'Expected growth', whatEs: 'El crecimiento de la economía que esperan para los próximos 12 meses quienes responden la encuesta del Banco Central.', whatEn: 'The growth of the economy expected over the next 12 months by those who answer the Central Bank survey.', suf: '%', pre: '', dec: 1, monthly: true },
+  { key: 'exp_fx_12m', es: 'Dólar que esperan dentro de un año', en: 'Dollar expected in a year', whatEs: 'Cuántos soles esperan que cueste el dólar dentro de 12 meses quienes responden la encuesta del Banco Central.', whatEn: 'How many soles the dollar is expected to cost in 12 months by those who answer the Central Bank survey.', suf: '', pre: 'S/ ', dec: 2, monthly: true },
+];
+const MSPANS = (en: boolean): [number, string][] => [[13, en ? '1 year' : '1 año'], [61, en ? '5 years' : '5 años'], [0, en ? 'Since 2002' : 'Desde 2002']];
+
+export default function MercadosView({ data, extra, last, en }: { data: Data; extra: Record<string, Pts>; last: Record<string, string>; en: boolean }) {
   const [tab, setTab] = useState<Tab>('dolar');
   const [rate, setRate] = useState<Rate>('reference_rate');
+  const [exp, setExp] = useState<Exp>('exp_inflation_12m');
   const [hi, setHi] = useState<number | null>(null);
   /* Each compartment has its own address (#dolar, #banco, #tasas, #bolsa) so that it can be linked. */
   useEffect(() => {
@@ -44,7 +59,10 @@ export default function MercadosView({ data, en }: { data: Data; en: boolean }) 
   const series = (k: keyof Day) => days.filter(d => d[k] != null).map(d => ({ d: d.date, v: d[k] as number }));
   const fx = useMemo(() => series('fx'), [days]);
   const bvl = useMemo(() => series('bvl'), [days]);
-  const rates = useMemo(() => series(rate), [days, rate]);
+  const rates = useMemo(() => (rate in extra ? extra[rate] : series(rate as keyof Day)), [days, rate, extra]);
+  const exps = extra[exp] ?? [];
+  const eDef = EXPS.find(x => x.key === exp)!;
+  const eL = exps[exps.length - 1];
   const ago = (pts: { d: string; v: number }[]) => {            // the value one year before the latest one
     const last = pts[pts.length - 1];
     const cut = `${Number(last.d.slice(0, 4)) - 1}${last.d.slice(4)}`;
@@ -143,6 +161,20 @@ export default function MercadosView({ data, en }: { data: Data; en: boolean }) 
           </section>
         )}
 
+        {tab === 'expectativas' && eL && (
+          <section>
+            <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? eDef.en : eDef.es}: {eDef.pre}{num(en, eL.v, eDef.dec)}{eDef.suf}</h2>
+            <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+              {en ? eDef.whatEn : eDef.whatEs} {eDef.monthly ? (en ? `Latest survey: ${month(eL.d.slice(0, 7))}.` : `Última encuesta: ${month(eL.d.slice(0, 7))}.`) : (en ? `Data of ${day(eL.d)}.` : `Dato del ${day(eL.d)}.`)}
+            </p>
+            <div className="flex flex-wrap gap-2 mb-4">
+              {EXPS.map(x => <button key={x.key} onClick={() => setExp(x.key)} aria-pressed={exp === x.key} className="text-[14px] px-3 py-1.5 rounded-full" style={chip(exp === x.key)}>{en ? x.en : x.es}</button>)}
+            </div>
+            <LiveChart id={`exp-${exp}`} points={exps} en={en} dec={eDef.dec} pre={eDef.pre} suf={eDef.suf} height={330} color={INK} spans={eDef.monthly ? MSPANS(en) : SPANS} />
+            <p className="text-[13px] mt-1" style={{ color: SOFT }}>{eDef.monthly ? (en ? 'Central Bank survey of macroeconomic expectations, median, monthly.' : 'Encuesta de expectativas macroeconómicas del Banco Central, mediana, mensual.') : (en ? 'Soles zero-coupon rate minus inflation-adjusted (VAC) zero-coupon rate, SBS curves, daily.' : 'Tasa cupón cero en soles menos tasa cupón cero ajustada por inflación (VAC), curvas de la SBS, diaria.')}</p>
+          </section>
+        )}
+
         {tab === 'bolsa' && (
           <section>
             <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>
@@ -156,8 +188,9 @@ export default function MercadosView({ data, en }: { data: Data; en: boolean }) 
         )}
 
         <p className="text-[14px] max-w-3xl mt-10" style={{ color: SOFT, lineHeight: 1.6 }}>
-          {en ? 'Source: Central Reserve Bank of Peru (BCRP), daily series. Updated every night. ' : 'Fuente: Banco Central de Reserva del Perú (BCRP), series diarias. Se actualiza cada noche. '}
-          <a href="/assets/data/fx_interventions.json" download className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Download the data' : 'Descargar los datos'}</a>
+          {en ? 'Sources: Central Reserve Bank of Peru (BCRP), daily series and monthly expectations survey; Superintendence of Banking (SBS), zero-coupon government bond curves. Updated every night. ' : 'Fuentes: Banco Central de Reserva del Perú (BCRP), series diarias y encuesta mensual de expectativas; Superintendencia de Banca y Seguros (SBS), curvas cupón cero de bonos del Estado. Se actualiza cada noche. '}
+          <a href="/assets/data/fx_interventions.json" download className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Download the data' : 'Descargar los datos'}</a>{' · '}
+          <a href="/assets/data/markets_extended.json" download className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Download curves and expectations' : 'Descargar curvas y expectativas'}</a>
         </p>
       </div>
     </div>
