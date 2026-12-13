@@ -35,6 +35,7 @@ export default async function PobrezaPage() {
       dEs: tie ? `${nice(top.name)} y ${nice(second.name)} tienen las tasas más altas (${n(top.rates[String(lastY)])}% y ${n(second.rates[String(lastY)])}%). ${nice(low.name)}, la más baja: ${n(low.rates[String(lastY)])}%.` : `${nice(top.name)} tiene la tasa más alta, ${n(top.rates[String(lastY)])}%. ${nice(low.name)}, la más baja: ${n(low.rates[String(lastY)])}%.`,
       dEn: tie ? `${nice(top.name)} and ${nice(second.name)} have the highest rates (${n(top.rates[String(lastY)])}% and ${n(second.rates[String(lastY)])}%). ${nice(low.name)} has the lowest: ${n(low.rates[String(lastY)])}%.` : `${nice(top.name)} has the highest rate, ${n(top.rates[String(lastY)])}%. ${nice(low.name)} has the lowest: ${n(low.rates[String(lastY)])}%.` },
     { href: '/estadisticas/pobreza/distritos', es: 'Por distrito', en: 'By district', dEs: 'Una estimación aproximada para cada distrito, con buscador y mapa.', dEn: 'A rough estimate for each district, with search and map.' },
+    { href: '/estadisticas/hogares/movilidad', es: 'Entradas y salidas', en: 'Moving in and out', dEs: 'Cuántas personas salen o caen en la pobreza cada año.', dEn: 'How many people leave or fall into poverty each year.' },
   ];
 
   return (
@@ -72,7 +73,7 @@ export default async function PobrezaPage() {
           <LiveChart id="pov-annual" points={points} en={en} dec={1} suf="%" height={340} color={INK} ranges={false} estimateFrom={est && estYear! > lastY ? String(estYear) : undefined} estimateColor={TERRA} />
         </section>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {cards.map(c => (
             <Link key={c.href} href={c.href} className="block pt-4" style={{ borderTop: `3px solid ${INK}` }}>
               <p className="text-[18px] font-bold underline underline-offset-4" style={{ color: LINK }}>{en ? c.en : c.es}</p>
