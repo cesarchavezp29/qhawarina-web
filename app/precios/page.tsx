@@ -23,6 +23,8 @@ const STORES: Record<string, { label: string; color: string }> = {
   plazavea: { label: 'Plaza Vea', color: '#C65D3E' },
   metro: { label: 'Metro', color: '#C9922E' },
   wong: { label: 'Wong', color: '#2A9D8F' },
+  tottus: { label: 'Tottus', color: '#5B7F3A' },
+  makro: { label: 'Makro', color: '#6B5B95' },
 };
 const CATS: Record<string, { es: string; en: string }> = {
   aceites_grasas: { es: 'Aceites y grasas', en: 'Oils and fats' },
@@ -216,8 +218,8 @@ export default function PreciosPage() {
           </h1>
           <p className="text-base max-w-2xl" style={{ color: '#4A4E5C' }}>
             {isEn
-              ? `The online price of ${nf(data.metadata.n_products)} products sold directly by Plaza Vea, Metro and Wong, read every day from their websites. Prices as of ${day(data.metadata.last_date)}.`
-              : `El precio en línea de ${nf(data.metadata.n_products)} productos vendidos directamente por Plaza Vea, Metro y Wong, leído cada día de sus sitios web. Precios al ${day(data.metadata.last_date)}.`}
+              ? `The online price of ${nf(data.metadata.n_products)} products sold directly by Plaza Vea, Metro, Wong, Makro and Tottus, read every day from their websites. Prices as of ${day(data.metadata.last_date)}.`
+              : `El precio en línea de ${nf(data.metadata.n_products)} productos vendidos directamente por Plaza Vea, Metro, Wong, Makro y Tottus, leído cada día de sus sitios web. Precios al ${day(data.metadata.last_date)}.`}
           </p>
           <p className="text-sm max-w-2xl mt-2" style={{ color: '#6B6F7B' }}>
             {isEn

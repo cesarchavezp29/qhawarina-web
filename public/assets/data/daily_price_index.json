@@ -2,11 +2,11 @@
   "metadata": {
     "methodology": "Weighted Jevons bilateral price index (CPI expenditure weights), chain-linked daily",
     "methodology_note": "Category Jevons indexes from SKUs matched on (store, sku_id) with stable unit and EAN; index_all, index_food and index_nonfood are CPI-weighted geometric means of the same category indexes. Links failing coverage checks are skipped; days without a valid link are filled log-linearly for display and flagged interpolated.",
-    "classification_version": "2026-12-10.v2",
+    "classification_version": "2026-12-13.v3",
     "base_date": "2026-02-10",
     "base_value": 100,
-    "last_date": "2026-12-12",
-    "n_days": 306,
+    "last_date": "2026-12-13",
+    "n_days": 307,
     "stores": [
       "Plaza Vea",
       "Metro",
@@ -8972,88 +8972,119 @@
       "index_cuidado_personal": 99.82770000000002,
       "index_alcohol_tabaco": 100.12139999999997,
       "index_other": 103.5574
+    },
+    {
+      "date": "2026-12-13",
+      "index_all": 101.14936625183944,
+      "index_all_unweighted": null,
+      "index_food": 101.70262105938711,
+      "index_nonfood": 99.4000835164789,
+      "var_all": 0.0476,
+      "var_food": 0.0591,
+      "cum_pct": 1.1494,
+      "yoy_inflation": null,
+      "mom_inflation": 1.1314,
+      "interpolated": false,
+      "n_matched": 22874,
+      "status": "observed",
+      "index_arroz_cereales": 99.0224,
+      "index_pan_harinas": 101.04159999999999,
+      "index_carnes": 97.69090000000001,
+      "index_pescados_mariscos": 99.9065,
+      "index_lacteos": 103.389,
+      "index_frutas": 106.98509999999997,
+      "index_verduras": 107.06679999999996,
+      "index_aceites_grasas": 105.34740000000002,
+      "index_azucar_dulces": 100.94490000000003,
+      "index_bebidas": 100.30009999999999,
+      "index_limpieza": 97.20430000000005,
+      "index_cuidado_personal": 99.84600000000003,
+      "index_alcohol_tabaco": 100.12139999999997,
+      "index_other": 103.5574
     }
   ],
   "latest": {
-    "date": "2026-12-12",
-    "index_all": 101.10128241121811,
-    "index_food": 101.64253650920516,
-    "cum_pct": 1.1013,
-    "var_all": -0.1858,
+    "date": "2026-12-13",
+    "index_all": 101.14936625183944,
+    "index_food": 101.70262105938711,
+    "cum_pct": 1.1494,
+    "var_all": 0.0476,
     "yoy_inflation": null,
-    "mom_inflation": 1.1637,
-    "n_products_today": 20517,
+    "mom_inflation": 1.1314,
+    "n_products_today": 22874,
     "top_movers": [
-      {
-        "category": "carnes",
-        "label_es": "Carnes",
-        "label_en": "Meat",
-        "var": -0.59
-      },
       {
         "category": "pescados_mariscos",
         "label_es": "Pescados y Mariscos",
         "label_en": "Fish & Seafood",
-        "var": -0.47
+        "var": 0.32
       },
       {
-        "category": "lacteos",
-        "label_es": "Lácteos y Huevos",
-        "label_en": "Dairy & Eggs",
-        "var": -0.21
+        "category": "frutas",
+        "label_es": "Frutas",
+        "label_en": "Fruits",
+        "var": 0.16
       },
       {
-        "category": "arroz_cereales",
-        "label_es": "Arroz y Cereales",
-        "label_en": "Rice & Cereals",
-        "var": -0.16
+        "category": "carnes",
+        "label_es": "Carnes",
+        "label_en": "Meat",
+        "var": 0.09
+      },
+      {
+        "category": "aceites_grasas",
+        "label_es": "Aceites y Grasas",
+        "label_en": "Oils & Fats",
+        "var": 0.06
       }
     ],
     "product_movers": [
       {
-        "name": "Limón x kg",
-        "store": "wong",
-        "category": "frutas",
-        "var": 83.61
-      },
-      {
-        "name": "Cocona x kg",
+        "name": "Carambola x kg",
         "store": "wong",
         "category": "frutas",
         "var": 83.47
       },
       {
-        "name": "Toronjil Fresco Ecologic 30g",
+        "name": "Alfajorcitos de Maicena Denky 18un",
         "store": "metro",
-        "category": "verduras",
-        "var": 68.0
+        "category": "pan_harinas",
+        "var": 66.67
       },
       {
-        "name": "Lechuga Crespa Deshojada Manantiales ...",
+        "name": "Bife de Chorizo Wong Premium x kg",
         "store": "metro",
-        "category": "verduras",
-        "var": 65.62
+        "category": "carnes",
+        "var": 32.94
+      },
+      {
+        "name": "Filete de Lenguado x kg",
+        "store": "wong",
+        "category": "pescados_mariscos",
+        "var": 25.58
       }
     ],
     "stores_coverage": {
-      "metro": 9039,
-      "plazavea": 8937,
-      "wong": 8533
+      "makro": 5182,
+      "metro": 8030,
+      "plazavea": 7866,
+      "tottus": 5127,
+      "wong": 15156
     },
     "categories_coverage": {
-      "aceites_grasas": 309,
-      "alcohol_tabaco": 1623,
-      "arroz_cereales": 836,
-      "azucar_dulces": 2583,
-      "bebidas": 2928,
-      "carnes": 1895,
-      "cuidado_personal": 2822,
-      "frutas": 743,
-      "lacteos": 2506,
-      "limpieza": 1073,
-      "pan_harinas": 2706,
-      "pescados_mariscos": 469,
-      "verduras": 1136
+      "aceites_grasas": 611,
+      "alcohol_tabaco": 6080,
+      "arroz_cereales": 901,
+      "azucar_dulces": 3844,
+      "bebidas": 2382,
+      "carnes": 2971,
+      "cuidado_personal": 4472,
+      "frutas": 693,
+      "lacteos": 3432,
+      "limpieza": 1665,
+      "pan_harinas": 4091,
+      "pescados_mariscos": 724,
+      "verduras": 1338
     }
   }
 }
