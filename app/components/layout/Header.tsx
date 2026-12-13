@@ -92,10 +92,16 @@ const MENUS: Menu[] = [
         noteEs: "Compara las tasas entre departamentos", noteEn: "Compare rates across departments" },
       { href: "/estadisticas/pobreza/distritos", es: "Pobreza por distritos", en: "Poverty by district",
         noteEs: "Busca la tasa estimada de tu distrito", noteEn: "Find your district's estimated rate" },
+      { href: "/estadisticas/hogares/movilidad", es: "Entradas y salidas de la pobreza", en: "Moving in and out of poverty",
+        noteEs: "Quiénes salen o caen cada año", noteEn: "Who leaves or falls in each year" },
     ] },
     { es: "Hogares", en: "Households", items: [
-      { href: "/estadisticas/hogares", es: "Ingresos, gasto y desigualdad", en: "Income, spending and inequality",
-        noteEs: "Ingresos y gasto de los hogares", noteEn: "Household income and spending" },
+      { href: "/estadisticas/hogares", es: "Ingresos de los hogares", en: "Household income",
+        noteEs: "Cuánto dinero reciben los hogares", noteEn: "How much households receive" },
+      { href: "/estadisticas/hogares/desigualdad", es: "Desigualdad de ingresos", en: "Income inequality",
+        noteEs: "Cómo se reparten los ingresos", noteEn: "How income is distributed" },
+      { href: "/estadisticas/hogares/gasto", es: "Gasto de los hogares", en: "Household spending",
+        noteEs: "En qué gastan las familias", noteEn: "What families spend on" },
     ] },
     { es: "Territorio", en: "Territory", items: [
       { href: "/estadisticas/departamentos", es: "Perú por departamentos", en: "Peru by department",

@@ -107,16 +107,24 @@ const TABS: { key: Tab; es: string; en: string }[] = [
   { key: 'pobreza', es: 'Pobreza y movilidad', en: 'Poverty and mobility' }, { key: 'gasto', es: 'En qué se gasta', en: 'What it is spent on' },
 ];
 
-export default function HogaresView({ data, en }: { data: Data; en: boolean }) {
-  // one subject at a time, each with its own address (#ingresos, #desigualdad, #pobreza, #gasto)
-  const [tab, setTab] = useState<Tab>('ingresos');
+/* One page per subject (organization spec, Sociedad > Hogares); old #hash links land on the right page. */
+const VIEWS: Record<Tab, { href: string; es: string; en: string; subEs: string; subEn: string }> = {
+  ingresos: { href: '/estadisticas/hogares', es: 'Ingresos de los hogares', en: 'Household income', subEs: 'Cuánto dinero reciben los hogares peruanos.', subEn: 'How much money Peruvian households receive.' },
+  desigualdad: { href: '/estadisticas/hogares/desigualdad', es: 'Desigualdad de ingresos', en: 'Income inequality', subEs: 'Cómo se distribuyen los ingresos en el Perú.', subEn: 'How income is distributed in Peru.' },
+  gasto: { href: '/estadisticas/hogares/gasto', es: 'Gasto de los hogares', en: 'Household spending', subEs: 'En qué gastan su dinero las familias.', subEn: 'What families spend their money on.' },
+  pobreza: { href: '/estadisticas/hogares/movilidad', es: 'Entradas y salidas de la pobreza', en: 'Moving in and out of poverty', subEs: 'Cuántas personas salen o caen en la pobreza cada año.', subEn: 'How many people leave or fall into poverty each year.' },
+};
+export type HogaresTab = Tab;
+
+export default function HogaresView({ data, en, view = 'ingresos' }: { data: Data; en: boolean; view?: Tab }) {
+  const V = VIEWS[view];
+  const tab = view;
   useEffect(() => {
-    const read = () => { const h = window.location.hash.slice(1) as Tab; if (TABS.some(t => t.key === h)) setTab(h); };
+    const read = () => { const h = window.location.hash.slice(1) as Tab; if (h !== view && VIEWS[h]) window.location.replace(VIEWS[h].href); };
     read();
     window.addEventListener('hashchange', read);
     return () => window.removeEventListener('hashchange', read);
   }, []);
-  const go = (t: Tab) => { setTab(t); window.history.replaceState(null, '', `#${t}`); };
   const n = data.years.length - 1, year = data.years[n];
   const med = data.income.median[n], pov = data.poverty[n], first = data.years[0];
   const INCOME: Opt[] = [
@@ -142,21 +150,23 @@ export default function HogaresView({ data, en }: { data: Data; en: boolean }) {
   return (
     <div style={{ background: PAPER, color: INK }}>
       <div className="max-w-[1000px] mx-auto px-6 pt-10 pb-16">
-        <nav className="text-sm mb-8" style={{ color: SOFT }}><Link href="/estadisticas" className="hover:underline">{en ? 'Statistics' : 'Estadísticas'}</Link></nav>
-        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'How Peruvians live' : 'Cómo viven los peruanos'}</p>
-        <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
-          {en ? `Half of Peruvians live on less than S/ ${num(en, med)} a month` : `La mitad de los peruanos vive con menos de S/ ${num(en, med)} al mes`}
-        </h1>
-        <div className="flex flex-wrap items-baseline gap-x-4 mb-2">
-          <span style={{ fontFamily: SERIF, fontSize: 'clamp(3.5rem, 10vw, 6rem)', lineHeight: 1, color: TERRA }}>S/ {num(en, med)}</span>
-          <span className="text-[17px] max-w-md" style={{ color: '#3A3D4A' }}>
-            {en ? `is the monthly income per person of the Peruvian in the middle in ${year}. In ${first} it was S/ ${data.income.median[0]}, in 2025 soles.` : `es el ingreso mensual por persona del peruano del medio en ${year}. En ${first} era S/ ${data.income.median[0]}, en soles de 2025.`}
-          </span>
-        </div>
-
-        <div className="flex flex-wrap gap-2 mt-10 mb-8" role="tablist">
-          {TABS.map(t => <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => go(t.key)} className="text-[15px] px-4 py-2 rounded-full"
-            style={{ background: tab === t.key ? TERRA : 'white', color: tab === t.key ? 'white' : INK, border: `1px solid ${tab === t.key ? TERRA : '#E4DED5'}`, fontWeight: tab === t.key ? 700 : 400 }}>{en ? t.en : t.es}</button>)}
+        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Society · Households' : 'Sociedad · Hogares'}</p>
+        <h1 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>{en ? V.en : V.es}</h1>
+        <p className="text-[17px] max-w-3xl mb-2" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>{en ? V.subEn : V.subEs}</p>
+        {view === 'ingresos' && (
+          <div className="flex flex-wrap items-baseline gap-x-4 my-4">
+            <span style={{ fontFamily: SERIF, fontSize: 'clamp(3rem, 9vw, 5rem)', lineHeight: 1, color: TERRA }}>S/ {num(en, med)}</span>
+            <span className="text-[16px] max-w-md" style={{ color: '#3A3D4A' }}>
+              {en ? `median monthly income per person in ${year}. In ${first}, S/ ${data.income.median[0]}, in 2025 soles.` : `ingreso mensual mediano por persona en ${year}. En ${first}, S/ ${data.income.median[0]}, en soles de 2025.`}
+            </span>
+          </div>
+        )}
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-[14px] mb-8" style={{ color: SOFT }}>
+          <span>{en ? 'See also:' : 'Ver también:'}</span>
+          {(Object.keys(VIEWS) as Tab[]).filter(k => k !== view).map(k => (
+            <Link key={k} href={VIEWS[k].href} className="font-semibold underline underline-offset-4" style={{ color: TERRA }}>{en ? VIEWS[k].en : VIEWS[k].es}</Link>
+          ))}
+          <Link href="/estadisticas/pobreza" className="font-semibold underline underline-offset-4" style={{ color: TERRA }}>{en ? 'Poverty in Peru' : 'Pobreza en el Perú'}</Link>
         </div>
 
         {tab === 'ingresos' && <section className="mb-14">
