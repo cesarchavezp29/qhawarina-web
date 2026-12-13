@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { motion, MotionConfig } from 'framer-motion';
 import PageSkeleton from '../../components/PageSkeleton';
-import LluviasSection from './LluviasSection';
 import SeaLoop from '../../components/home/SeaLoop';
 
 interface Frame { date: string; values: (number | null)[] }
@@ -316,6 +315,9 @@ export default function ElNinoPage() {
               <a href="/assets/data/sst_anomaly_map.json" download className="text-sm px-4 py-2 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
                 {isEn ? 'Download the data' : 'Descargar los datos'}
               </a>
+              <Link href="/estadisticas/lluvias" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
+                {isEn ? 'Rainfall by department' : 'Lluvias por departamentos'}
+              </Link>
               <Link href="/estadisticas/precios-diarios/mayoristas" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
                 {isEn ? 'Wholesale food prices' : 'Precios mayoristas de alimentos'}
               </Link>
@@ -323,7 +325,6 @@ export default function ElNinoPage() {
             </div>
           </section>
 
-          <div className="mt-10"><LluviasSection en={isEn} /></div>
         </div>
       </div>
     </MotionConfig>

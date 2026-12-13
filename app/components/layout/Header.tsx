@@ -102,6 +102,8 @@ const MENUS: Menu[] = [
     { es: "Clima", en: "Climate", items: [
       { href: "/estadisticas/el-nino", es: "Fenómeno El Niño", en: "El Niño",
         noteEs: "Temperatura del mar frente al Perú", noteEn: "Sea temperature off Peru" },
+      { href: "/estadisticas/lluvias", es: "Lluvias por departamentos", en: "Rainfall by department",
+        noteEs: "Lluvias del mes frente a lo normal", noteEn: "Monthly rainfall against normal" },
     ] },
     { es: "Salud", en: "Health", items: [
       { href: "/estadisticas/dengue", es: "Dengue en el Perú", en: "Dengue in Peru",
