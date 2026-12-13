@@ -47,11 +47,11 @@ export default function CategoriasView({ data, en }: { data: Data; en: boolean }
       <div className="max-w-[1000px] mx-auto px-6 pt-10 pb-16">
         <nav className="text-sm mb-8" style={{ color: SOFT }}>
           <Link href="/estadisticas" className="hover:underline">{en ? 'Statistics' : 'Estadísticas'}</Link>
-          {' / '}<Link href="/estadisticas/inflacion" className="hover:underline">{en ? 'Inflation' : 'Inflación'}</Link>
+          {' / '}<Link href="/estadisticas/inflacion/categorias" className="hover:underline">{en ? 'Inflation by category' : 'Inflación por rubros'}</Link>
         </nav>
-        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'What is rising' : 'Qué está subiendo'}</p>
+        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Prices and inflation' : 'Precios e inflación'}</p>
         <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
-          {food && total && (en ? `Food rose ${num(en, food.v, 1)}% in a year, all prices ${num(en, total.v, 1)}%` : `Los alimentos subieron ${num(en, food.v, 1)}% en un año, el total ${num(en, total.v, 1)}%`)}
+          {en ? 'Other inflation measures' : 'Otros indicadores de inflación'}
         </h1>
         <p className="text-[17px] max-w-3xl mb-7" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
           {en ? `Lima consumer prices by group, official figures up to ${label(data.metadata.last_update)}.` : `Precios al consumidor de Lima por grupo, cifras oficiales hasta ${label(data.metadata.last_update)}.`}
