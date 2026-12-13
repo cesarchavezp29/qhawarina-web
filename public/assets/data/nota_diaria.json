@@ -1,35 +1,35 @@
 {
-  "date": "2026-12-11",
-  "headline_es": "Precios supermercado +1.01% desde febrero · Nowcast PBI +3.05%",
-  "headline_en": "Supermarket prices +1.01% since February · GDP nowcast +3.05%",
+  "date": "2026-12-12",
+  "headline_es": "Precios supermercado +0.82% desde febrero · Nowcast PBI +3.14%",
+  "headline_en": "Supermarket prices +0.82% since February · GDP nowcast +3.14%",
   "body_es": "Datos de alta frecuencia actualizados. Revisa las páginas de estadísticas para el detalle completo.",
   "body_en": "High-frequency data updated. Visit the statistics pages for full detail.",
   "highlights": [
     {
       "icon": "🛒",
-      "text_es": "Precios de supermercado subió 1.01% desde febrero.",
-      "text_en": "Supermarket prices rose 1.01% since February."
+      "text_es": "Precios de supermercado subió 0.82% desde febrero.",
+      "text_en": "Supermarket prices rose 0.82% since February."
     },
     {
       "icon": "📉",
-      "text_es": "Aceites y Grasas: -1.5% hoy.",
-      "text_en": "Oils & Fats: -1.5% today."
+      "text_es": "Carnes: -0.6% hoy.",
+      "text_en": "Meat: -0.6% today."
     },
     {
       "icon": "📉",
-      "text_es": "Limpieza: -0.7% hoy.",
-      "text_en": "Cleaning: -0.7% today."
+      "text_es": "Pescados y Mariscos: -0.5% hoy.",
+      "text_en": "Fish & Seafood: -0.5% today."
     },
     {
       "icon": "📊",
-      "text_es": "Nowcast PBI 2026-Q4: +3.05% (variación anual estimada).",
-      "text_en": "GDP nowcast 2026-Q4: +3.05% (estimated year-on-year)."
+      "text_es": "Nowcast PBI 2026-Q4: +3.14% (variación anual estimada).",
+      "text_en": "GDP nowcast 2026-Q4: +3.14% (estimated year-on-year)."
     },
     {
       "icon": "💹",
-      "text_es": "Nowcast inflación mensual: +0.88% (IPC mensual estimado).",
-      "text_en": "Monthly inflation nowcast: +0.88% (estimated monthly CPI)."
+      "text_es": "Nowcast inflación mensual: +0.84% (IPC mensual estimado).",
+      "text_en": "Monthly inflation nowcast: +0.84% (estimated monthly CPI)."
     }
   ],
-  "updated_at": "2026-12-12T01:17:46.429867+00:00"
+  "updated_at": "2026-12-13T02:16:13.918143+00:00"
 }

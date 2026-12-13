@@ -7,9 +7,9 @@
   "end_of_month_rmse_pp": 0.45,
   "months_evaluated": 9,
   "record": "Cada día se calcula una sola vez y no se revisa. live = calculado ese mismo día; backfill = reconstruido después con los boletines fechados hasta ese día",
-  "live_days": 2,
+  "live_days": 3,
   "fallback_days": 0,
-  "generated_at": "2026-12-11T20:14:20"
+  "generated_at": "2026-12-12T21:11:56"
  },
  "daily": [
   {
@@ -2585,31 +2585,40 @@
    "vintage": "live",
    "model": "class_bottom_up",
    "early": false
+  },
+  {
+   "date": "2026-12-12",
+   "month": "2026-12",
+   "nowcast": 0.844,
+   "official": null,
+   "vintage": "live",
+   "model": "class_bottom_up",
+   "early": false
   }
  ],
  "latest": {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "month": "2026-12",
-  "nowcast": 0.878,
+  "nowcast": 0.844,
   "vintage": "live",
   "model": "class_bottom_up",
   "contributions": {
-   "01.1.7": 0.5277,
+   "01.1.7": 0.4966,
    "07.3.2": 0.1666,
-   "01.1.2": 0.1606,
+   "01.1.2": 0.1646,
    "08.3": -0.1024,
-   "07.2.2": -0.0912,
+   "07.2.2": -0.0923,
    "07.3.3": 0.0648,
-   "01.1.4": -0.0528,
+   "01.1.3": -0.0611,
    "11.1.1": 0.0528
   },
   "contributions_all": {
    "01.1.1": 0.0255,
-   "01.1.2": 0.1606,
-   "01.1.3": -0.0408,
-   "01.1.4": -0.0528,
-   "01.1.6": 0.0092,
-   "01.1.7": 0.5277,
+   "01.1.2": 0.1646,
+   "01.1.3": -0.0611,
+   "01.1.4": -0.0511,
+   "01.1.6": 0.0229,
+   "01.1.7": 0.4966,
    "01.1.8": 0.0088,
    "01.1.9": 0.0175,
    "01.2.1": 0.0016,
@@ -2624,7 +2633,7 @@
    "04.3": 0.0001,
    "04.4*": 0.0066,
    "04.5.1": -0.0032,
-   "04.5.2": 0.0266,
+   "04.5.2": 0.0257,
    "05.2": 0.0002,
    "05.3": 0.0015,
    "05.5": -0.0003,
@@ -2639,7 +2648,7 @@
    "07.1*": -0.0004,
    "07.1.1": 0.0116,
    "07.2*": 0.0001,
-   "07.2.2": -0.0912,
+   "07.2.2": -0.0923,
    "07.3*": -0.0005,
    "07.3.2": 0.1666,
    "07.3.3": 0.0648,
@@ -2742,10 +2751,23 @@
    "12.7": "OTROS SERVICIOS NO ESPECIFICADOS"
   },
   "change_since_previous_day": {
-   "total": 0.022,
-   "drivers": []
+   "total": -0.034,
+   "drivers": [
+    {
+     "code": "01.1.7",
+     "change": -0.0311
+    },
+    {
+     "code": "01.1.3",
+     "change": -0.0203
+    },
+    {
+     "code": "01.1.6",
+     "change": 0.0137
+    }
+   ]
   },
-  "implied_12m": 6.96,
+  "implied_12m": 6.92,
   "last_official": {
    "month": "2026-11",
    "value": 1.08
@@ -2757,7 +2779,7 @@
     "source": "MIDAGRI",
     "price": 3.48,
     "price_date": "2026-12-11",
-    "change_pct": 102.0
+    "change_pct": 97.2
    },
    {
     "name": "Papa amarilla",
@@ -2765,7 +2787,7 @@
     "source": "MIDAGRI",
     "price": 5.43,
     "price_date": "2026-12-11",
-    "change_pct": 7.1
+    "change_pct": 4.5
    },
    {
     "name": "Cebolla roja",
@@ -2773,7 +2795,7 @@
     "source": "MIDAGRI",
     "price": 3.38,
     "price_date": "2026-12-11",
-    "change_pct": 26.8
+    "change_pct": 27.4
    },
    {
     "name": "Tomate",
@@ -2781,7 +2803,7 @@
     "source": "MIDAGRI",
     "price": 3.24,
     "price_date": "2026-12-11",
-    "change_pct": 10.9
+    "change_pct": 11.1
    },
    {
     "name": "Limón",
@@ -2789,7 +2811,7 @@
     "source": "MIDAGRI",
     "price": 1.66,
     "price_date": "2026-12-11",
-    "change_pct": 12.1
+    "change_pct": 13.1
    },
    {
     "name": "Zanahoria",
@@ -2797,7 +2819,7 @@
     "source": "MIDAGRI",
     "price": 2.23,
     "price_date": "2026-12-11",
-    "change_pct": -5.5
+    "change_pct": -5.8
    },
    {
     "name": "Pollo",
@@ -2805,7 +2827,7 @@
     "source": "MIDAGRI",
     "price": 11.47,
     "price_date": "2026-12-11",
-    "change_pct": 13.3
+    "change_pct": 13.5
    },
    {
     "name": "Huevo",
@@ -2813,30 +2835,30 @@
     "source": "MIDAGRI",
     "price": 4.7,
     "price_date": "2026-12-11",
-    "change_pct": -12.5
+    "change_pct": -12.1
    },
    {
     "name": "Balón de gas de 10 kg",
     "unit": "S/ por balón",
     "source": "Osinergmin",
-    "price": 59.1,
-    "price_date": "2026-12-10",
-    "change_pct": 3.5
+    "price": 59.0,
+    "price_date": "2026-12-11",
+    "change_pct": 3.3
    },
    {
     "name": "Gasohol regular",
     "unit": "S/ por galón",
     "source": "Osinergmin",
     "price": 18.99,
-    "price_date": "2026-12-10",
-    "change_pct": -9.9
+    "price_date": "2026-12-11",
+    "change_pct": -9.8
    },
    {
     "name": "Diésel",
     "unit": "S/ por galón",
     "source": "Osinergmin",
-    "price": 22.99,
-    "price_date": "2026-12-10",
+    "price": 22.95,
+    "price_date": "2026-12-11",
     "change_pct": -7.2
    }
   ]

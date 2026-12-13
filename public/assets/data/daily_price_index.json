@@ -5,8 +5,8 @@
     "classification_version": "2026-12-10.v2",
     "base_date": "2026-02-10",
     "base_value": 100,
-    "last_date": "2026-12-11",
-    "n_days": 305,
+    "last_date": "2026-12-12",
+    "n_days": 306,
     "stores": [
       "Plaza Vea",
       "Metro",
@@ -16,7 +16,7 @@
     "ratio_filter": "0.5 < ratio < 2.0",
     "inflation_window": "30-day rolling average (yoy_inflation, mom_inflation)",
     "reference": "Cavallo & Rigobon (2016), Billion Prices Project, MIT",
-    "updated": "2026-12-11"
+    "updated": "2026-12-12"
   },
   "categories": {
     "arroz_cereales": {
@@ -8943,88 +8943,117 @@
       "index_cuidado_personal": 100.15690000000001,
       "index_alcohol_tabaco": 93.14280000000001,
       "index_other": 103.4718
+    },
+    {
+      "date": "2026-12-12",
+      "index_all": 100.8241172243579,
+      "index_all_unweighted": null,
+      "index_food": 101.76599450740633,
+      "index_nonfood": 97.86995287790286,
+      "var_all": -0.1852,
+      "var_food": -0.2317,
+      "cum_pct": 0.8241,
+      "yoy_inflation": null,
+      "mom_inflation": 1.1104,
+      "interpolated": false,
+      "n_matched": 22223,
+      "status": "observed",
+      "index_arroz_cereales": 99.73320000000004,
+      "index_pan_harinas": 100.97899999999997,
+      "index_carnes": 97.59869999999998,
+      "index_pescados_mariscos": 99.58980000000001,
+      "index_lacteos": 103.351,
+      "index_frutas": 106.81069999999998,
+      "index_verduras": 107.09009999999999,
+      "index_aceites_grasas": 107.25919999999999,
+      "index_azucar_dulces": 100.96680000000003,
+      "index_bebidas": 100.33060000000002,
+      "index_limpieza": 97.01350000000004,
+      "index_cuidado_personal": 100.14689999999997,
+      "index_alcohol_tabaco": 93.10700000000003,
+      "index_other": 103.54869999999997
     }
   ],
   "latest": {
-    "date": "2026-12-11",
-    "index_all": 101.01114768165877,
-    "index_food": 102.00229437836954,
-    "cum_pct": 1.0111,
-    "var_all": -0.1785,
+    "date": "2026-12-12",
+    "index_all": 100.8241172243579,
+    "index_food": 101.76599450740633,
+    "cum_pct": 0.8241,
+    "var_all": -0.1852,
     "yoy_inflation": null,
-    "mom_inflation": 1.1403,
-    "n_products_today": 19342,
+    "mom_inflation": 1.1104,
+    "n_products_today": 22223,
     "top_movers": [
       {
-        "category": "aceites_grasas",
-        "label_es": "Aceites y Grasas",
-        "label_en": "Oils & Fats",
-        "var": -1.48
+        "category": "carnes",
+        "label_es": "Carnes",
+        "label_en": "Meat",
+        "var": -0.59
       },
       {
-        "category": "limpieza",
-        "label_es": "Limpieza",
-        "label_en": "Cleaning",
-        "var": -0.74
+        "category": "pescados_mariscos",
+        "label_es": "Pescados y Mariscos",
+        "label_en": "Fish & Seafood",
+        "var": -0.47
       },
       {
-        "category": "pan_harinas",
-        "label_es": "Pan y Harinas",
-        "label_en": "Bread & Flour",
-        "var": -0.45
+        "category": "lacteos",
+        "label_es": "Lácteos y Huevos",
+        "label_en": "Dairy & Eggs",
+        "var": -0.21
       },
       {
         "category": "arroz_cereales",
         "label_es": "Arroz y Cereales",
         "label_en": "Rice & Cereals",
-        "var": -0.38
+        "var": -0.16
       }
     ],
     "product_movers": [
       {
-        "name": "Papa Negra Andina Procesada Metro x kg",
-        "store": "metro",
-        "category": "verduras",
-        "var": 95.24
+        "name": "Limón x kg",
+        "store": "wong",
+        "category": "frutas",
+        "var": 83.61
       },
       {
-        "name": "Apio x atado",
-        "store": "metro",
-        "category": "verduras",
-        "var": 91.98
+        "name": "Cocona x kg",
+        "store": "wong",
+        "category": "frutas",
+        "var": 83.47
       },
       {
-        "name": "Cebollita Perla La Huerta Wong Bandej...",
+        "name": "Toronjil Fresco Ecologic 30g",
         "store": "metro",
         "category": "verduras",
-        "var": 84.44
+        "var": 68.0
       },
       {
-        "name": "Cebolla China x atado",
-        "store": "metro",
-        "category": "verduras",
-        "var": 71.63
+        "name": "MULTIGROOM PHILIPS ALL-IN-ONE 3000 SE...",
+        "store": "plazavea",
+        "category": "other",
+        "var": 67.23
       }
     ],
     "stores_coverage": {
-      "metro": 9587,
-      "plazavea": 8024,
-      "wong": 13890
+      "metro": 9039,
+      "plazavea": 10929,
+      "wong": 8533
     },
     "categories_coverage": {
-      "aceites_grasas": 191,
-      "alcohol_tabaco": 5571,
-      "arroz_cereales": 795,
-      "azucar_dulces": 2041,
-      "bebidas": 3037,
-      "carnes": 1865,
-      "cuidado_personal": 5323,
-      "frutas": 716,
-      "lacteos": 2075,
+      "aceites_grasas": 324,
+      "alcohol_tabaco": 1769,
+      "arroz_cereales": 850,
+      "azucar_dulces": 2733,
+      "bebidas": 3039,
+      "carnes": 1895,
+      "cuidado_personal": 3214,
+      "frutas": 743,
+      "lacteos": 2506,
       "limpieza": 1073,
-      "pan_harinas": 2357,
-      "pescados_mariscos": 374,
-      "verduras": 1048
+      "pan_harinas": 2729,
+      "pescados_mariscos": 469,
+      "verduras": 1141
     }
   }
 }

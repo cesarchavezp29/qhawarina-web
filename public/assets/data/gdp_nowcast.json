@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-11T20:16:09.147999",
+    "generated_at": "2026-12-12T21:14:11.806438",
     "methodology": "Monthly bridge. Quarterly GDP growth is the mean of INEI monthly GDP growth; months not yet published are predicted from the released indicators: with none or one official month of the quarter, as the mean of the last three official months plus a predicted change; with two official months, by a regression in levels",
     "model": "MonthlyGDPBridge",
     "model_used": "monthly_bridge_plus_sectoral",
@@ -15,10 +15,10 @@
     "last_official_quarter": 3.134439185328523,
     "bridge_spec": "changes",
     "bridge_aggregate": 3.0343962615488675,
-    "sector_bridge": 3.0604478309808947,
+    "sector_bridge": 3.2362168665990287,
     "sector_weight": 0.5,
     "sector_growth": {
-      "2026-10|agro": -0.13,
+      "2026-10|agro": 3.1,
       "2026-10|pesca": -28.68,
       "2026-10|mineria": -2.22,
       "2026-10|manufactura": -1.39,
@@ -27,7 +27,7 @@
       "2026-10|comercio": 6.8,
       "2026-10|servicios": 3.11,
       "2026-10|impuestos": 6.83,
-      "2026-11|agro": -0.13,
+      "2026-11|agro": 3.09,
       "2026-11|pesca": -59.77,
       "2026-11|mineria": -2.22,
       "2026-11|manufactura": -1.69,
@@ -36,11 +36,11 @@
       "2026-11|comercio": 6.66,
       "2026-11|servicios": 3.45,
       "2026-11|impuestos": 6.97,
-      "2026-12|agro": -0.13,
+      "2026-12|agro": 3.09,
       "2026-12|pesca": -13.98,
       "2026-12|mineria": -2.22,
-      "2026-12|manufactura": 0.72,
-      "2026-12|electricidad": 7.11,
+      "2026-12|manufactura": 0.52,
+      "2026-12|electricidad": 7.37,
       "2026-12|construccion": 9.69,
       "2026-12|comercio": 6.66,
       "2026-12|servicios": 3.45,
@@ -61,16 +61,17 @@
     "last_official_gdp": {
       "quarter": "2026-Q3",
       "official": 3.13,
-      "nowcast": null,
+      "nowcast": 3.27,
       "nowcast_full": null,
-      "error": null
+      "error": 0.14,
+      "model": "current"
     },
     "data_vintage": "2026-09",
     "series_coverage": "36/36"
   },
   "nowcast": {
     "target_period": "2026-Q4",
-    "value": 3.05,
+    "value": 3.14,
     "unit": "percent_yoy",
     "bridge_r2": 0.357
   },
@@ -1105,7 +1106,7 @@
     {
       "quarter": "2026-Q4",
       "official": null,
-      "nowcast": 3.05,
+      "nowcast": 3.14,
       "error": null,
       "is_forecast": true
     }

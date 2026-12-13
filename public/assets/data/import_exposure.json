@@ -1,0 +1,54 @@
+{
+ "source": "MIDAGRI, El Agro en Cifras diciembre 2025 (C.18, C.51, C.84). Promedio 2024-2025, toneladas",
+ "commodities": {
+  "wheat": {
+   "name": "Trigo",
+   "imports": 652480,
+   "production": 201594,
+   "note": "grano",
+   "share": 0.764
+  },
+  "maize": {
+   "name": "Maíz amarillo duro",
+   "imports": 1058028,
+   "production": 1319115,
+   "note": "grano, principal alimento de pollos y gallinas",
+   "share": 0.445
+  },
+  "rice": {
+   "name": "Arroz",
+   "imports": 117743,
+   "production": 2454653,
+   "note": "arroz pilado: cáscara x 0,69",
+   "share": 0.046
+  },
+  "sugar": {
+   "name": "Azúcar",
+   "imports": 161587,
+   "production": 1131594,
+   "note": "azúcar comercial",
+   "share": 0.125
+  },
+  "apple": {
+   "name": "Manzana",
+   "imports": 49174,
+   "production": 119587,
+   "note": "fruta fresca",
+   "share": 0.291
+  },
+  "oil": {
+   "name": "Aceite vegetal",
+   "imports": 730325,
+   "production": 298748,
+   "note": "aceite de soya, girasol y colza importado (más 18% del grano de soya) frente a aceite de palma nacional (20% del racimo)",
+   "share": 0.71
+  },
+  "domestic": {
+   "name": "Frescos peruanos",
+   "imports": 0,
+   "production": null,
+   "share": 0.0,
+   "note": "papa, cebolla, tomate, zanahoria, limón, plátano y otros frescos nacionales"
+  }
+ }
+}
