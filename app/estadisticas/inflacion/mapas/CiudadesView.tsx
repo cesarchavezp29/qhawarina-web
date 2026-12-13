@@ -44,7 +44,7 @@ export default function CiudadesView({ data, en }: { data: Data; en: boolean }) 
   const [shapes, setShapes] = useState<{ name: string; d: string }[]>([]);
   const [key, setKey] = useState<Key>('twelve_months');
   const [i, setI] = useState(months.length - 1);
-  const [held, setHeld] = useState(false);
+  const [held, setHeld] = useState(true);   /* opens on the latest official month; the animation runs on request */
   const [picked, setPicked] = useState('Lima Metropolitana');
   const [hover, setHover] = useState<string | null>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -94,7 +94,7 @@ export default function CiudadesView({ data, en }: { data: Data; en: boolean }) 
   const cur = data.cities.find(c => c.name === picked)!;
   const shownCity = hover ? (data.cities.find(c => c.name === hover) ?? cur) : cur;
   const max = Math.max(...data.cities.flatMap(c => months.map(mm => Math.abs(c[key][mm] ?? 0))), 0.1);
-  const line = useMemo(() => months.filter(mm => cur.twelve_months[mm] != null).map(mm => ({ d: mm, v: cur.twelve_months[mm] })), [cur, months]);
+  const line = useMemo(() => months.filter(mm => cur[key][mm] != null).map(mm => ({ d: mm, v: cur[key][mm] })), [cur, months, key]);
   const chip = (on: boolean) => ({ background: on ? TERRA : 'white', color: on ? 'white' : INK, border: `1px solid ${on ? TERRA : RULE}`, fontWeight: on ? 700 : 400 });
   const cuts = CUTS[key];
 
@@ -105,14 +105,13 @@ export default function CiudadesView({ data, en }: { data: Data; en: boolean }) 
           <Link href="/estadisticas" className="hover:underline">{en ? 'Statistics' : 'Estadísticas'}</Link>
           {' / '}<Link href="/estadisticas/inflacion" className="hover:underline">{en ? 'Inflation' : 'Inflación'}</Link>
         </nav>
-        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Inflation city by city' : 'Inflación ciudad por ciudad'}</p>
+        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Prices and inflation' : 'Precios e inflación'}</p>
         <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
-          {en ? `Prices rose most in ${top.name}: ${num(en, top.twelve_months[lastM], 1)}% in a year` : `Donde más subieron los precios: ${top.name}, ${num(en, top.twelve_months[lastM], 1)}% en un año`}
+          {en ? 'Inflation by city' : 'Inflación por ciudades'}
         </h1>
         <p className="text-[17px] max-w-3xl mb-8" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
-          {en
-            ? `And least in ${low.name}, ${num(en, low.twelve_months[lastM], 1)}%. In the country as a whole: ${num(en, data.national.twelve_months[lastM], 1)}%. Official INEI figures for 26 cities, up to ${label(lastM)}.`
-            : `Y donde menos, ${low.name}: ${num(en, low.twelve_months[lastM], 1)}%. En todo el país: ${num(en, data.national.twelve_months[lastM], 1)}%. Cifras oficiales del INEI para 26 ciudades, hasta ${label(lastM)}.`}
+          {en ? "Official INEI inflation in Peru's cities." : 'Inflación oficial del INEI en las ciudades del Perú.'}{' '}
+          <span style={{ color: SOFT }}>{en ? `Highest in the year: ${top.name}, ${num(en, top.twelve_months[lastM], 1)}%. Lowest: ${low.name}, ${num(en, low.twelve_months[lastM], 1)}%. ${label(lastM)}.` : `Mayor alza en el año: ${top.name}, ${num(en, top.twelve_months[lastM], 1)}%. Menor: ${low.name}, ${num(en, low.twelve_months[lastM], 1)}%. ${label(lastM).replace(/^./, c => c.toUpperCase())}.`}</span>
         </p>
 
         <section className="mb-12" ref={box}>
@@ -130,8 +129,8 @@ export default function CiudadesView({ data, en }: { data: Data; en: boolean }) 
                 onChange={e => { setHeld(true); setI(Number(e.target.value)); }} />
               <div className="flex justify-between text-[13px]" style={{ color: SOFT }}>
                 <span>{label(months[0])}</span>
-                {held ? <button onClick={() => setHeld(false)} className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Run again' : 'Volver a correr'}</button>
-                  : <span>{en ? 'Move to stop on a month' : 'Mueve para detenerte en un mes'}</span>}
+                {held ? <button onClick={() => setHeld(false)} className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Play the months' : 'Ver mes a mes'}</button>
+                  : <span>{en ? 'Move to stop on a month' : 'Mueve para elegir un mes'}</span>}
                 <span>{label(lastM)}</span>
               </div>
             </div>
@@ -186,15 +185,16 @@ export default function CiudadesView({ data, en }: { data: Data; en: boolean }) 
         </section>
 
         <section className="mb-12">
-          <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{cur.name}: {num(en, cur.twelve_months[lastM], 1)}% {en ? 'in a year' : 'en un año'}</h2>
-          <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
-            {en ? `Price rise over the previous twelve months, month by month. In ${label(lastM)} alone prices changed ${num(en, cur.monthly[lastM], 2)}%.` : `Alza de precios frente a doce meses antes, mes a mes. Solo en ${label(lastM)} los precios cambiaron ${num(en, cur.monthly[lastM], 2)}%.`}
+          <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? `${cur.name} over time` : `Evolución de ${cur.name}`}: {n(cur[key][lastM])}%</h2>
+          <p className="text-[15px] mb-4 max-w-3xl" style={{ color: SOFT }}>
+            {key === 'monthly' ? (en ? 'Monthly change.' : 'Variación mensual.') : (en ? 'Change over the last twelve months.' : 'Variación de los últimos doce meses.')}{' '}
+            {en ? 'Peru' : 'Perú'}: {n(data.national[key][lastM])}%.
           </p>
-          <LiveChart id={`city-${cur.name}`} points={line} en={en} dec={1} suf="%" height={300} color={INK} ranges={false} />
+          <LiveChart id={`city-${cur.name}-${key}`} points={line} en={en} dec={key === 'monthly' ? 2 : 1} suf="%" height={300} color={INK} ranges={false} />
         </section>
 
         <p className="text-[14px] max-w-3xl" style={{ color: SOFT, lineHeight: 1.6 }}>
-          {en ? 'Source: INEI, monthly price report (consumer price index, national and main cities). Qhawarina copies the figures without changes. ' : 'Fuente: INEI, informe mensual de precios (índice de precios al consumidor nacional y de principales ciudades). Qhawarina copia las cifras sin cambios. '}
+          {en ? 'Source: INEI, monthly price report. The figures are for cities, not departments. ' : 'Fuente: INEI, informe técnico de precios. Las cifras corresponden a ciudades, no a departamentos. '}
           <a href="/assets/data/inflation_cities.json" download className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Download the data' : 'Descargar los datos'}</a>
         </p>
       </div>
