@@ -137,6 +137,7 @@ export default function PreciosPage() {
 
   const searchText = useMemo(() => data ? data.rows.map(r => plain(`${r[2]} ${r[3]}`)) : [], [data]);
 
+  const key = (s: string) => s.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/, '');
   const rows = useMemo(() => {
     if (!data) return [];
     const words = plain(query).split(/\s+/).filter(Boolean);
@@ -150,7 +151,7 @@ export default function PreciosPage() {
       list.push(r);
     });
     return list.sort((a, b) => {
-      if (sort === 'name') return dir * a[2].localeCompare(b[2], 'es');
+      if (sort === 'name') return dir * key(a[2]).localeCompare(key(b[2]), 'es');
       const va = a[col] as number | null, vb = b[col] as number | null;
       if (va == null) return 1;
       if (vb == null) return -1;
@@ -211,20 +212,20 @@ export default function PreciosPage() {
 
         <header className="mb-8">
           <span className="text-xs tracking-[0.18em] uppercase font-semibold" style={{ color: TERRA, fontFamily: MONO }}>
-            {isEn ? 'Qhawarina · Supermarkets' : 'Qhawarina · Supermercados'}
+            {isEn ? 'Prices and inflation' : 'Precios e inflación'}
           </span>
           <h1 className="text-3xl sm:text-4xl mt-3 mb-3 text-balance" style={{ fontFamily: SERIF }}>
-            {isEn ? 'Every supermarket price, product by product' : 'Todos los precios de supermercado, producto por producto'}
+            {isEn ? 'Supermarket products' : 'Productos de supermercado'}
           </h1>
           <p className="text-base max-w-2xl" style={{ color: '#4A4E5C' }}>
             {isEn
-              ? `The online price of ${nf(data.metadata.n_products)} products sold directly by Plaza Vea, Metro, Wong, Makro and Tottus, read every day from their websites. Prices as of ${day(data.metadata.last_date)}.`
-              : `El precio en línea de ${nf(data.metadata.n_products)} productos vendidos directamente por Plaza Vea, Metro, Wong, Makro y Tottus, leído cada día de sus sitios web. Precios al ${day(data.metadata.last_date)}.`}
+              ? `Online prices by product, brand and supermarket. ${nf(data.metadata.n_products)} products · ${data.stores.map((_, i) => storeInfo(i).label).join(', ')} · ${day(data.metadata.last_date)}.`
+              : `Consulta precios en línea por producto, marca y supermercado. ${nf(data.metadata.n_products)} productos · ${data.stores.map((_, i) => storeInfo(i).label).join(', ')} · ${day(data.metadata.last_date)}.`}
           </p>
           <p className="text-sm max-w-2xl mt-2" style={{ color: '#6B6F7B' }}>
             {isEn
-              ? 'Since 13 December 2026 the page leaves out products that are out of stock and offers from other sellers on the supermarket websites (marketplace). The price index was revised the same way. The original data and the earlier version of the index are kept.'
-              : 'Desde el 13 de diciembre de 2026 la página no muestra productos agotados ni ofertas de otros vendedores dentro de las webs de los supermercados (marketplace). El índice de precios se revisó con el mismo criterio. Los datos originales y la versión anterior del índice se conservan.'}
+              ? 'Since 13 December 2026, out-of-stock products and other sellers (marketplace) are not shown.'
+              : 'Desde el 13 de diciembre de 2026 no se muestran productos agotados ni de otros vendedores (marketplace).'}
           </p>
         </header>
 
@@ -236,6 +237,12 @@ export default function PreciosPage() {
           <button onClick={downloadCsv} className="text-sm px-4 py-2.5 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
             {isEn ? `Download these ${nf(rows.length)} (CSV)` : `Descargar estos ${nf(rows.length)} (CSV)`}
           </button>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5 mb-3">
+          <span className="text-xs mr-1" style={{ color: MUTED }}>{isEn ? 'Common searches:' : 'Búsquedas frecuentes:'}</span>
+          {(isEn ? ['arroz', 'leche', 'aceite', 'huevos', 'pollo', 'azúcar', 'atún', 'fideos'] : ['arroz', 'leche', 'aceite', 'huevos', 'pollo', 'azúcar', 'atún', 'fideos']).map(w => (
+            <button key={w} onClick={() => setQuery(w)} className="px-3 py-1 rounded-full text-xs" style={chip(plain(query) === plain(w))}>{w.charAt(0).toUpperCase() + w.slice(1)}</button>
+          ))}
         </div>
         <div className="flex flex-wrap gap-1.5 mb-2">
           <button onClick={() => setStore(-1)} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(store === -1)}>{isEn ? 'All stores' : 'Todas las tiendas'}</button>
@@ -314,23 +321,23 @@ export default function PreciosPage() {
         </div>
 
         <section className="pt-8 mt-10" style={{ borderTop: `1px solid ${RULE}` }}>
-          <h2 className="text-2xl mb-3" style={{ fontFamily: SERIF }}>{isEn ? 'Where these prices come from' : 'De dónde salen estos precios'}</h2>
+          <h2 className="text-2xl mb-3" style={{ fontFamily: SERIF }}>{isEn ? 'About the prices' : 'Sobre los precios'}</h2>
           <p className="leading-relaxed max-w-2xl mb-3" style={{ color: '#4A4E5C' }}>
             {isEn
-              ? `Qhawarina reads the online catalogue of the three chains every day since ${day(data.metadata.first_date)} and keeps the price published for each product. It is the regular shelf price shown on the website: it can differ from the price in a given store and it does not include card or loyalty discounts.`
-              : `Qhawarina lee cada día el catálogo en línea de las tres cadenas desde el ${day(data.metadata.first_date)} y guarda el precio publicado de cada producto. Es el precio de góndola que muestra el sitio web: puede diferir del de una tienda en particular y no incluye descuentos con tarjeta ni de programas de puntos.`}
+              ? `Prices published on each chain's website, read every day since ${day(data.metadata.first_date)}. They can differ from a physical store. Published promotions are included, card and loyalty discounts are not.`
+              : `Precios publicados en la web de cada cadena, leídos cada día desde el ${day(data.metadata.first_date)}. Pueden diferir de los de una tienda física. Se incluyen las promociones publicadas, no los descuentos con tarjeta ni de programas de puntos.`}
           </p>
           <p className="leading-relaxed max-w-2xl mb-5" style={{ color: '#4A4E5C' }}>
             {isEn
-              ? 'The list has the products on sale today, whether or not they enter our price index, grouped by the section where each store sells them. The variation compares today with the price 7 or 30 days ago. A promotion that ends shows up as an increase.'
-              : 'La lista tiene los productos en venta hoy, entren o no en nuestro índice de precios, agrupados según la sección en que cada tienda los vende. La variación compara el precio de hoy con el de hace 7 o 30 días. Una promoción que termina aparece como un aumento.'}
+              ? 'The change compares today with 7 or 30 days ago. A promotion that ends shows up as an increase.'
+              : 'La variación compara el precio de hoy con el de hace 7 o 30 días. Una promoción que termina aparece como un aumento.'}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Link href="/estadisticas/precios-diarios" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
-              {isEn ? 'Supermarket price index' : 'Índice de precios de supermercados'}
+              {isEn ? 'Supermarket prices' : 'Precios en supermercados'}
             </Link>
             <Link href="/estadisticas/precios-diarios/mayoristas/productos" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
-              {isEn ? 'Wholesale prices by product' : 'Precios mayoristas por producto'}
+              {isEn ? 'Wholesale market products' : 'Productos de mercados mayoristas'}
             </Link>
             <a href="/assets/data/supermarket_products.json" download className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>JSON</a>
           </div>
