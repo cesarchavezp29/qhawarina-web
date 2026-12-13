@@ -124,7 +124,14 @@ export default function ProductosMayoristasPage() {
   useEffect(() => {
     fetch(`/assets/data/midagri_products.json?v=${Date.now()}`)
       .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-      .then((d: Data) => { if (!d?.products?.length || !d.dates?.length) throw new Error('shape'); setData(d); })
+      .then((d: Data) => {
+        if (!d?.products?.length || !d.dates?.length) throw new Error('shape');
+        setData(d);
+        // ?p=<name> from the wholesale index page: open that product's chart
+        const want = new URLSearchParams(window.location.search).get('p')?.toLowerCase();
+        const hit = want ? d.products.find(p => p.name.toLowerCase() === want) ?? d.products.find(p => p.name.toLowerCase().startsWith(want)) : undefined;
+        if (hit) { setQuery(hit.name.split('(')[0].trim()); setOpen(hit.id); }
+      })
       .catch(() => setFailed(true));
   }, []);
 
@@ -181,15 +188,15 @@ export default function ProductosMayoristasPage() {
 
         <header className="mb-8">
           <span className="text-xs tracking-[0.18em] uppercase font-semibold" style={{ color: TERRA, fontFamily: MONO }}>
-            {isEn ? 'Qhawarina · Lima wholesale markets' : 'Qhawarina · Mercados mayoristas de Lima'}
+            {isEn ? 'Prices and inflation' : 'Precios e inflación'}
           </span>
           <h1 className="text-3xl sm:text-4xl mt-3 mb-3 text-balance" style={{ fontFamily: SERIF }}>
-            {isEn ? 'Every wholesale price, product by product' : 'Todos los precios mayoristas, producto por producto'}
+            {isEn ? 'Wholesale market products' : 'Productos de mercados mayoristas'}
           </h1>
           <p className="text-base max-w-2xl" style={{ color: '#4A4E5C' }}>
             {isEn
-              ? `The ${data.metadata.n_products} products that MIDAGRI quotes every day in Lima, in soles per kilo, as of ${day(data.metadata.last_date, true)}. The list includes the products that are not part of our index or of the inflation estimate.`
-              : `Los ${data.metadata.n_products} productos que el MIDAGRI cotiza cada día en Lima, en soles por kilo, al ${day(data.metadata.last_date, true)}. La lista incluye los productos que no entran en nuestro índice ni en la estimación de inflación.`}
+              ? `Daily food prices in Lima's markets, in soles per kilo. ${data.metadata.n_products} products · MIDAGRI · ${day(data.metadata.last_date, true)}.`
+              : `Precios diarios de alimentos en los mercados de Lima, en soles por kilo. ${data.metadata.n_products} productos · MIDAGRI · ${day(data.metadata.last_date, true)}.`}
           </p>
         </header>
 

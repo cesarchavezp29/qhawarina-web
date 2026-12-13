@@ -87,6 +87,8 @@ export default function PreciosMayoristasPage() {
   const [range, setRange] = useState<'30' | '90' | '365' | 'all'>('365');
   const [filter, setFilter] = useState<'all' | Product['group']>('all');
   const [horizon, setHorizon] = useState<'change_7d' | 'change_30d'>('change_30d');
+  const [sel, setSel] = useState<GroupKey>('total');
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     fetch(`/assets/data/midagri_daily_index.json?v=${Date.now()}`)
@@ -121,7 +123,6 @@ export default function PreciosMayoristasPage() {
   const win = Object.fromEntries(GROUPS.map(g => [g.key, cut.map(pt => ({ date: pt.date, v: 100 * (pt[g.key] / cut[0][g.key] - 1) }))])) as Record<GroupKey, { date: string; v: number }[]>;
   const baseMonth = new Date(`${data.metadata.base_date}T12:00:00`).toLocaleDateString(loc, { month: 'long', year: 'numeric' });
   const rangeText = range === 'all' ? (isEn ? `since ${baseMonth}` : `desde ${baseMonth}`) : range === '365' ? (isEn ? 'in one year' : 'en un año') : (isEn ? `in ${range} days` : `en ${range} días`);
-  const lead = [...GROUPS.slice(1)].sort((a, b) => Math.abs(L[b.key].change_30d ?? 0) - Math.abs(L[a.key].change_30d ?? 0))[0];
 
   return (
     <MotionConfig reducedMotion="user">
@@ -135,22 +136,26 @@ export default function PreciosMayoristasPage() {
 
           <motion.header initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: EASE }} className="mb-10">
             <span className="text-xs tracking-[0.18em] uppercase font-semibold" style={{ color: TERRA, fontFamily: MONO }}>
-              {isEn ? 'Qhawarina · Lima wholesale markets' : 'Qhawarina · Mercados mayoristas de Lima'}
+              {isEn ? 'Prices and inflation' : 'Precios e inflación'}
             </span>
             <h1 className="text-3xl sm:text-4xl mt-3 mb-2 text-balance" style={{ fontFamily: SERIF }}>
-              {isEn ? 'How much does fresh food cost at the wholesale market?' : '¿Cuánto cuestan los alimentos frescos en el mercado mayorista?'}
+              {isEn ? 'Wholesale market prices' : 'Precios en mercados mayoristas'}
             </h1>
-            <div className="leading-none my-3" style={{ fontFamily: SERIF, fontSize: 'clamp(4rem, 13vw, 7.5rem)', color: m30 >= 0 ? TERRA : TEAL_TEXT, letterSpacing: '-0.02em' }}>
+            <div className="leading-none my-3" style={{ fontFamily: SERIF, fontSize: 'clamp(2.75rem, 9vw, 5rem)', color: m30 >= 0 ? TERRA : TEAL_TEXT, letterSpacing: '-0.02em' }}>
               {pct(L.total.change_30d)}
             </div>
             <p className="text-base max-w-2xl" style={{ color: '#4A4E5C' }}>
-              {isEn
-                ? `Change of wholesale prices of tubers, vegetables and fruit in the last 30 days, as of ${asOf}. ${label(lead.key)} moved the most: ${pct(L[lead.key].change_30d)}.`
-                : `Variación de los precios mayoristas de tubérculos, hortalizas y frutas en los últimos 30 días, al ${asOf}. Lo que más se movió: ${label(lead.key).toLowerCase()}, ${pct(L[lead.key].change_30d)}.`}
+              {isEn ? 'Change in the wholesale prices of fruit, vegetables and tubers in Lima over the last 30 days.' : 'Variación de precios de frutas, hortalizas y tubérculos en Lima durante los últimos 30 días.'}
             </p>
+            <p className="text-sm font-semibold mt-1" style={{ color: INK }}>
+              {isEn ? 'This wholesale price index is not the official INEI inflation.' : 'Este índice de precios mayoristas no equivale a la inflación oficial del INEI.'}
+            </p>
+            <p className="text-xs mt-1" style={{ color: MUTED }}>MIDAGRI · {asOf}</p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-px mt-6 rounded-2xl overflow-hidden" style={{ background: RULE, border: `1px solid ${RULE}` }}>
               {GROUPS.map(g => (
-                <div key={g.key} className="px-4 py-3" style={{ background: PAPER }}>
+                <button key={g.key} aria-pressed={sel === g.key} className="px-4 py-3 text-left transition-colors hover:bg-[#fdf3f0]"
+                  onClick={() => { setSel(g.key); setFilter(g.key === 'total' ? 'all' : g.key as Product['group']); document.getElementById('evolucion')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+                  style={{ background: sel === g.key ? '#fdf3f0' : PAPER, boxShadow: sel === g.key ? `inset 0 -3px 0 ${g.color}` : undefined }}>
                   <div className="text-[11px] uppercase tracking-wide mb-1 flex items-center gap-1.5" style={{ color: MUTED }}>
                     <span className="inline-block w-2 h-2 rounded-full" style={{ background: g.color }} />{label(g.key)}
                   </div>
@@ -158,18 +163,19 @@ export default function PreciosMayoristasPage() {
                   <div className="text-xs tabular-nums" style={{ color: MUTED }}>
                     {isEn ? 'in 30 days' : 'en 30 días'} · {pct(L[g.key].change_7d)} {isEn ? 'in 7' : 'en 7'}
                   </div>
-                </div>
+                  <div className="text-xs mt-1 underline underline-offset-2" style={{ color: TERRA }}>{isEn ? 'See series' : 'Ver evolución'}</div>
+                </button>
               ))}
             </div>
           </motion.header>
 
-          <section className="mb-10">
+          <section id="evolucion" className="mb-10 scroll-mt-24">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
               <div>
                 <h2 className="text-2xl mb-1 text-balance" style={{ fontFamily: SERIF }}>
-                  {isEn ? `Fresh food is ${pct(win.total[win.total.length - 1].v)} ${rangeText}` : `Los alimentos frescos: ${pct(win.total[win.total.length - 1].v)} ${rangeText}`}
+                  {isEn ? `Price changes: ${label(sel).toLowerCase()}` : `Evolución de precios: ${label(sel).toLowerCase()}`}
                 </h2>
-                <p className="text-sm" style={{ color: MUTED }}>{isEn ? 'Cumulative change of wholesale prices.' : 'Variación acumulada de los precios mayoristas.'}</p>
+                <p className="text-sm" style={{ color: MUTED }}>{isEn ? `Cumulative change over the selected period: ${pct(win[sel][win[sel].length - 1].v)} ${rangeText}.` : `Variación acumulada durante el periodo seleccionado: ${pct(win[sel][win[sel].length - 1].v)} ${rangeText}.`}</p>
               </div>
               <div className="flex gap-1.5">
                 {([['30', isEn ? '30 days' : '30 días'], ['90', isEn ? '90 days' : '90 días'], ['365', isEn ? 'One year' : 'Un año'], ['all', isEn ? `Since ${baseMonth}` : `Desde ${baseMonth}`]] as const).map(([k, t]) => (
@@ -179,17 +185,18 @@ export default function PreciosMayoristasPage() {
               </div>
             </div>
             <div className="rounded-3xl p-5 sm:p-7 mb-4" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
-              <ChangeChart points={win.total} color={TERRA} height={260} loc={loc} big />
+              <ChangeChart points={win[sel]} color={sel === 'total' ? TERRA : GROUPS.find(g => g.key === sel)!.color} height={260} loc={loc} big />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {GROUPS.slice(1).map(g => (
-                <div key={g.key} className="rounded-2xl p-4" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+                <button key={g.key} onClick={() => { setSel(g.key); setFilter(g.key as Product['group']); }} aria-pressed={sel === g.key}
+                  className="rounded-2xl p-4 text-left transition-colors hover:bg-[#fdf3f0]" style={{ background: sel === g.key ? '#fdf3f0' : PAPER, border: `1px solid ${sel === g.key ? g.color : RULE}` }}>
                   <div className="flex items-baseline justify-between mb-1">
                     <span className="text-base" style={{ fontFamily: SERIF }}>{label(g.key)}</span>
                     <span className="text-lg font-bold tabular-nums" style={{ color: g.color }}>{pct(win[g.key][win[g.key].length - 1].v)}</span>
                   </div>
                   <ChangeChart points={win[g.key]} color={g.color} height={170} loc={loc} />
-                </div>
+                </button>
               ))}
             </div>
             <p className="text-xs mt-3" style={{ color: MUTED }}>
@@ -200,8 +207,8 @@ export default function PreciosMayoristasPage() {
           <section className="mb-10">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
               <div>
-                <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'Product by product' : 'Producto por producto'}</h2>
-                <p className="text-sm" style={{ color: MUTED }}>{isEn ? 'Price in soles per kilo and its change. Chicken and eggs are not part of the index.' : 'Precio en soles por kilo y su variación. El pollo y el huevo no entran en el índice.'}</p>
+                <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'Prices by food' : 'Precios por alimento'}</h2>
+                <p className="text-sm" style={{ color: MUTED }}>{isEn ? 'Soles per kilo and recent changes. Select a food to see its daily price. Chicken and eggs are not part of the index.' : 'Precios por kilo y variaciones recientes. Selecciona un alimento para ver su precio diario. El pollo y los huevos no forman parte del índice.'}</p>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {([['change_7d', isEn ? '7 days' : '7 días'], ['change_30d', isEn ? '30 days' : '30 días']] as const).map(([k, t]) => (
@@ -218,25 +225,32 @@ export default function PreciosMayoristasPage() {
               </div>
             </div>
             <div className="rounded-3xl overflow-hidden" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
-              {rows.map((p, i) => {
+              {(showAll ? rows : rows.slice(0, 10)).map((p, i) => {
                 const v = p[horizon] as number;
                 return (
                   <motion.div key={p.name} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}
-                    className="grid grid-cols-[1fr,auto,4.5rem] sm:grid-cols-[1fr,6rem,10rem,4.5rem] items-center gap-3 px-5 sm:px-7 py-2.5"
                     style={{ borderTop: i ? `1px solid ${RULE}` : undefined }}>
+                  <Link href={`/estadisticas/precios-diarios/mayoristas/productos?p=${encodeURIComponent(p.name)}`}
+                    className="grid grid-cols-[1fr,auto,4.5rem] sm:grid-cols-[1fr,6rem,10rem,4.5rem] items-center gap-3 px-5 sm:px-7 py-2.5 transition-colors hover:bg-[#fdf3f0]">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="inline-block w-2 h-2 rounded-full flex-shrink-0" style={{ background: GROUPS.find(g => g.key === p.group)?.color ?? '#7A5C9A' }} />
-                      <span className="font-semibold truncate">{p.name}</span>
+                      <span className="font-semibold truncate underline decoration-dotted underline-offset-4" style={{ textDecorationColor: RULE }}>{p.name}</span>
                     </div>
                     <div className="text-right tabular-nums">S/ {nf.money.format(p.price)}</div>
                     <div className="hidden sm:block relative h-2 rounded" style={{ background: '#F0ECE6' }}>
                       <div className="absolute inset-y-0 rounded" style={{ width: `${(Math.abs(v) / maxAbs) * 100}%`, background: v >= 0 ? TERRA : TEAL }} />
                     </div>
                     <div className="text-right tabular-nums font-bold" style={{ color: v >= 0 ? TERRA : TEAL_TEXT }}>{pct(v)}</div>
+                  </Link>
                   </motion.div>
                 );
               })}
             </div>
+            {rows.length > 10 && (
+              <button onClick={() => setShowAll(!showAll)} className="mt-3 text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
+                {showAll ? (isEn ? 'Show the first 10' : 'Ver los 10 primeros') : (isEn ? `Show all ${rows.length}` : `Ver los ${rows.length}`)}
+              </button>
+            )}
             <p className="text-sm mt-4">
               <Link href="/estadisticas/precios-diarios/mayoristas/productos" className="font-semibold hover:underline" style={{ color: TERRA }}>
                 {isEn ? 'See the price of every product in the bulletin, including those outside the index →' : 'Ver el precio de todos los productos del boletín, también los que no entran en el índice →'}
@@ -245,29 +259,24 @@ export default function PreciosMayoristasPage() {
           </section>
 
           <section className="pt-8" style={{ borderTop: `1px solid ${RULE}` }}>
-            <h2 className="text-2xl mb-3" style={{ fontFamily: SERIF }}>{isEn ? 'What this index is' : 'Qué es este índice'}</h2>
+            <h2 className="text-2xl mb-3" style={{ fontFamily: SERIF }}>{isEn ? 'About the index' : 'Sobre el índice'}</h2>
             <p className="leading-relaxed max-w-2xl mb-3" style={{ color: '#4A4E5C' }}>
               {isEn
-                ? `It follows the wholesale prices of ${data.metadata.n_products} fresh products that MIDAGRI reports every day for the Gran Mercado Mayorista de Lima and the Mercado Mayorista de Frutas. Each product is compared with itself from one day to the next, and products are combined with the weights that tubers, vegetables and fruit have in the consumer price index.`
-                : `Sigue los precios mayoristas de ${data.metadata.n_products} productos frescos que el MIDAGRI reporta cada día para el Gran Mercado Mayorista de Lima y el Mercado Mayorista de Frutas. Cada producto se compara consigo mismo de un día al siguiente, y los productos se combinan con el peso que tubérculos, hortalizas y frutas tienen en el índice de precios al consumidor.`}
-            </p>
-            <p className="leading-relaxed max-w-2xl mb-5" style={{ color: '#4A4E5C' }}>
-              {isEn
-                ? 'These are wholesale prices: they move much more than what families pay at the market, where roughly half of each change arrives. It is a separate measure from the supermarket price index.'
-                : 'Son precios mayoristas: se mueven mucho más que lo que pagan las familias en el mercado, adonde llega cerca de la mitad de cada cambio. Es una medida distinta del índice de precios de supermercados.'}
+                ? `The index follows the wholesale prices of ${data.metadata.n_products} fruits, vegetables and tubers in Lima. Source: MIDAGRI daily bulletins for the Gran Mercado Mayorista de Lima and the Mercado Mayorista de Frutas.`
+                : `El índice sigue los precios mayoristas de ${data.metadata.n_products} frutas, hortalizas y tubérculos en Lima. Fuente: boletines diarios del MIDAGRI para el Gran Mercado Mayorista de Lima y el Mercado Mayorista de Frutas.`}
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <a href="/assets/data/midagri_daily_index.json" download className="text-sm px-4 py-2 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
                 {isEn ? 'Download the data' : 'Descargar los datos'}
               </a>
               <Link href="/estadisticas/precios-diarios/mayoristas/productos" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
-                {isEn ? 'Every product' : 'Todos los productos'}
+                {isEn ? 'Wholesale market products' : 'Productos de mercados mayoristas'}
               </Link>
               <Link href="/estadisticas/precios-diarios" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
-                {isEn ? 'Supermarket prices' : 'Precios de supermercados'}
+                {isEn ? 'Supermarket prices' : 'Precios en supermercados'}
               </Link>
               <Link href="/estadisticas/inflacion/tiempo-real" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
-                {isEn ? 'Real-time CPI' : 'IPC en tiempo real'}
+                {isEn ? "This month's inflation" : 'Inflación de este mes'}
               </Link>
               <span className="text-xs px-3 py-1.5 rounded-full font-semibold" style={{ background: '#F3EEE6', color: INK, fontFamily: MONO }}>MIDAGRI</span>
             </div>
