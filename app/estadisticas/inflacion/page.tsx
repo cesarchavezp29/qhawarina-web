@@ -24,56 +24,54 @@ export default async function InflacionPage() {
   const recent = (d.recent_months as { month: string; official: number | null; nowcast: number | null; model?: string }[]).filter(r => r.model !== 'earlier').slice(-12);
   const rows = recent.map(r => ({ label: `${(en ? SHORT_EN : SHORT_ES)[Number(r.month.slice(5)) - 1]} ${r.month.slice(2, 4)}`, official: r.official, estimate: r.nowcast, pending: r.official == null }));
   const n = (v: number, dec = 2) => num(en, v, dec);
-  const up = (v: number, e: boolean) => v >= 0 ? (e ? 'rose' : 'subieron') : (e ? 'fell' : 'bajaron');
   const cards = [
-    { href: '/estadisticas/inflacion/tiempo-real', es: 'Día a día', en: 'Day by day', dEs: 'Cómo cambia la estimación del mes cada día y qué productos la mueven.', dEn: 'How this month\u2019s estimate changes every day and which products move it.' },
-    { href: '/estadisticas/inflacion/graficos', es: 'Evolución', en: 'Over time', dEs: 'La inflación de Lima desde 2004, mes a mes y frente a un año antes.', dEn: 'Lima inflation since 2004, month by month and against a year before.' },
-    { href: '/estadisticas/inflacion/categorias', es: 'Qué sube', en: 'What is rising', dEs: 'Alimentos, el resto de la canasta y las medidas de tendencia.', dEn: 'Food, the rest of the basket and the trend measures.' },
-    { href: '/estadisticas/inflacion/mapas', es: 'Ciudades', en: 'Cities', dEs: 'La inflación oficial en 26 ciudades del país.', dEn: 'Official inflation in 26 cities.' },
+    { href: '/estadisticas/inflacion/graficos', es: 'Serie histórica', en: 'Long series', dEs: 'Inflación de Lima desde 2004, mensual y anual.', dEn: 'Lima inflation since 2004, monthly and yearly.' },
+    { href: '/estadisticas/inflacion/categorias', es: 'Inflación por rubros', en: 'Inflation by category', dEs: 'Las doce divisiones de consumo.', dEn: 'The twelve consumption divisions.' },
+    { href: '/estadisticas/inflacion/mapas', es: 'Inflación por ciudades', en: 'Inflation by city', dEs: 'Compara la inflación entre ciudades.', dEn: 'Compare inflation across cities.' },
+    { href: '/estadisticas/inflacion/tiempo-real', es: 'Inflación de este mes', en: "This month's inflation", dEs: 'Estimación diaria de Qhawarina.', dEn: "Qhawarina's daily estimate." },
   ];
 
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
       <div className="max-w-[1000px] mx-auto px-6 pt-10 pb-16">
         <nav className="text-sm mb-8" style={{ color: SOFT }}><Link href="/estadisticas" className="hover:underline">{en ? 'Statistics' : 'Estadísticas'}</Link></nav>
-        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Inflation in Lima' : 'Inflación en Lima'}</p>
-        <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
-          {pending
-            ? (en ? `Prices in Lima would rise ${n(est)}% in ${mName(target, true)}` : `Los precios en Lima subirían ${n(est)}% en ${mName(target, false)}`)
-            : (en ? `Prices in Lima ${up(last.official, true)} ${n(Math.abs(last.official))}% in ${mName(last.month, true)}` : `Los precios en Lima ${up(last.official, false)} ${n(Math.abs(last.official))}% en ${mName(last.month, false)}`)}
+        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Prices and inflation' : 'Precios e inflación'}</p>
+        <h1 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
+          {en ? 'Official inflation' : 'Inflación oficial'}
         </h1>
-        <p className="text-[17px] max-w-3xl mb-8" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
-          {en
-            ? `In ${mName(last.month, true)} they ${up(last.official, true)} ${n(Math.abs(last.official))}%, according to INEI. Over twelve months: ${n(yearly, 1)}%.`
-            : `En ${mName(last.month, false)} ${up(last.official, false)} ${n(Math.abs(last.official))}%, según el INEI. En doce meses: ${n(yearly, 1)}%.`}
+        <p className="text-[17px] max-w-3xl mb-1" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+          {en ? 'Change in consumer prices published by INEI.' : 'Variación de precios al consumidor publicada por el INEI.'}
+        </p>
+        <p className="text-[13px] tracking-[0.1em] uppercase mb-8" style={{ color: SOFT }}>
+          {en ? `Metropolitan Lima · ${mName(last.month, true)} ${last.month.slice(0, 4)}` : `Lima Metropolitana · ${mName(last.month, false)} de ${last.month.slice(0, 4)}`}
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
-          {pending && (
-            <div className="pt-4" style={{ borderTop: `3px solid ${TERRA}` }}>
-              <p style={{ fontFamily: SERIF, fontSize: '3rem', lineHeight: 1, color: TERRA }}>{n(est)}%</p>
-              <p className="text-[15px] mt-2">{en ? `Qhawarina's estimate for ${mName(target, true)}, with prices up to today.` : `Estimación de Qhawarina para ${mName(target, false)}, con los precios hasta hoy.`}</p>
-              <p className="text-[13px] mt-1" style={{ color: SOFT }}>{en ? 'Not official. INEI publishes its figure on day 1.' : 'No es oficial. El INEI publica su cifra el día 1.'}</p>
-            </div>
-          )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4 max-w-2xl">
           <div className="pt-4" style={{ borderTop: `3px solid ${INK}` }}>
             <p style={{ fontFamily: SERIF, fontSize: '3rem', lineHeight: 1 }}>{n(last.official)}%</p>
-            <p className="text-[15px] mt-2">{en ? `Official figure for ${mName(last.month, true)} ${last.month.slice(0, 4)}.` : `Cifra oficial de ${mName(last.month, false)} de ${last.month.slice(0, 4)}.`}</p>
-            <p className="text-[13px] mt-1" style={{ color: SOFT }}>INEI</p>
+            <p className="text-[15px] mt-2">{en ? `Inflation in ${mName(last.month, true)}` : `Inflación de ${mName(last.month, false)}`}</p>
+            <p className="text-[13px] mt-1" style={{ color: SOFT }}>{en ? 'Official figure · INEI' : 'Cifra oficial · INEI'}</p>
           </div>
           <div className="pt-4" style={{ borderTop: `3px solid ${INK}` }}>
             <p style={{ fontFamily: SERIF, fontSize: '3rem', lineHeight: 1 }}>{n(yearly, 1)}%</p>
-            <p className="text-[15px] mt-2">{en ? `Rise in the twelve months to ${mName(last.month, true)}.` : `Alza en los doce meses hasta ${mName(last.month, false)}.`}</p>
-            <p className="text-[13px] mt-1" style={{ color: SOFT }}>INEI</p>
+            <p className="text-[15px] mt-2">{en ? `Twelve months to ${mName(last.month, true)}` : `Doce meses hasta ${mName(last.month, false)}`}</p>
+            <p className="text-[13px] mt-1" style={{ color: SOFT }}>{en ? 'Official figure · INEI' : 'Cifra oficial · INEI'}</p>
           </div>
         </div>
+        {pending && (
+          <p className="text-[15px] mb-10">
+            {en ? `Qhawarina's estimate for ${mName(target, true)}: ` : `Estimación de Qhawarina para ${mName(target, false)}: `}
+            <span className="font-bold" style={{ color: TERRA }}>{n(est)}%</span>{' · '}
+            <Link href="/estadisticas/inflacion/tiempo-real" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? "This month's inflation" : 'Inflación de este mes'}</Link>
+          </p>
+        )}
 
         <section className="mb-12">
-          <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? 'The last twelve months' : 'Los últimos doce meses'}</h2>
+          <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? `Official and estimated, ${rows[0].label} to ${rows[rows.length - 1].label}` : `Cifra oficial y estimación, ${rows[0].label} a ${rows[rows.length - 1].label}`}</h2>
           <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
             {en
-              ? 'Price change in each month. For past months the estimate is what the current method would have said at the end of the month: a reconstruction, not a record of what was published then. For the month in course it is today\u2019s estimate, with the month still unfinished.'
-              : 'Cambio de precios en cada mes. Para los meses pasados, la estimación es lo que el método actual habría dicho al cierre del mes: una reconstrucción, no un registro de lo publicado entonces. Para el mes en curso es la estimación de hoy, con el mes todavía sin terminar.'}
+              ? 'For past months the estimate is a reconstruction with the current method, not what was published then.'
+              : 'Para los meses pasados, la estimación es una reconstrucción con el método actual, no lo publicado entonces.'}
           </p>
           <PairBars rows={rows} en={en} dec={2} aria={en ? 'Official monthly inflation and Qhawarina estimate, last twelve months' : 'Inflación mensual oficial y estimación de Qhawarina, últimos doce meses'} />
         </section>
@@ -89,7 +87,7 @@ export default async function InflacionPage() {
 
         <p className="text-[14px] max-w-3xl" style={{ color: SOFT, lineHeight: 1.6 }}>
           {en ? 'Source: INEI, consumer price index for Metropolitan Lima. Estimate: Qhawarina. ' : 'Fuente: INEI, índice de precios al consumidor de Lima Metropolitana. Estimación: Qhawarina. '}
-          <Link href="/metodologia#inflacion" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'How it is made' : 'Cómo se hace'}</Link>{' · '}
+          <Link href="/metodologia#inflacion" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Sources and methods' : 'Fuentes y metodología'}</Link>{' · '}
           <a href="/assets/data/inflacion_mensual.csv" download className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Download the data' : 'Descargar los datos'}</a>
         </p>
       </div>

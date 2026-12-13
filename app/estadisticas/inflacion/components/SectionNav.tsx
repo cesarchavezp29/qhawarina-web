@@ -7,12 +7,11 @@ const BASE = '/estadisticas/inflacion';
 const TERRA = '#C65D3E';
 
 const LINKS = [
-  { href: BASE,                                    label: 'Resumen',      exact: true  },
-  { href: `${BASE}/tiempo-real`,                   label: 'Tiempo real',  exact: false },
-  { href: `${BASE}/graficos`,                      label: 'Evolución',    exact: false },
-  { href: `${BASE}/categorias`,                    label: 'Qué sube',     exact: false },
-  { href: `${BASE}/mapas`,                         label: 'Ciudades',     exact: false },
-  { href: '/metodologia#inflacion',                 label: 'Cómo se hace', exact: false },
+  { href: `${BASE}/tiempo-real`,                   label: 'Inflación de este mes', exact: false },
+  { href: BASE,                                    label: 'Inflación oficial',     exact: true  },
+  { href: `${BASE}/graficos`,                      label: 'Serie histórica',       exact: false },
+  { href: `${BASE}/categorias`,                    label: 'Por rubros',            exact: false },
+  { href: `${BASE}/mapas`,                         label: 'Por ciudades',          exact: false },
 ];
 
 export default function InflacionSectionNav() {
