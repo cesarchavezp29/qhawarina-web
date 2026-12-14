@@ -24,10 +24,11 @@ export default function MultiLineChart({ x, series, en, dec = 0, pre = '', suf =
   const n = xs.length;
 
   const W = 640, H = height, L = 6, R = 150, T = 18, B = 28;
-  const all = ser.flatMap(s => s.v.filter((v): v is number => v != null));
+  const all = ser.flatMap(s => s.v.filter((v): v is number => v != null && Number.isFinite(v)));
   const vmin = Math.min(...all), vmax = Math.max(...all);
   const lo = vmin >= 0 && vmin < vmax * 0.4 ? 0 : vmin - (vmax - vmin) * 0.08;
-  const top = vmax + (vmax - lo) * 0.06 || lo + 1;
+  const top0 = vmax + (vmax - lo) * 0.06;
+  const top = top0 > lo ? top0 : lo + Math.max(1, Math.abs(lo) * 0.1); // a flat series still gets a positive range
   const X = (i: number) => L + (i / (n - 1)) * (W - L - R);
   const Y = (v: number) => T + (1 - (v - lo) / (top - lo)) * (H - T - B);
   const fmt = (v: number) => `${pre}${num(en, v, dec)}${suf}`;

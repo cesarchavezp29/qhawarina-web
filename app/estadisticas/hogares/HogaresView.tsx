@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { LiveChart } from '../../components/home/HomeLive';
 import MultiLineChart from '../../components/MultiLineChart';
+import LaborExplorer from './LaborExplorer';
 import { num } from '../../lib/fmt';
 
 interface Data {
@@ -178,15 +179,6 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
       { key: 'mw', es: 'Sueldo mínimo (para comparar)', en: 'Minimum wage (to compare)', short: { es: 'Sueldo mínimo', en: 'Minimum wage' }, color: SOFT, dashed: true, values: data.min_wage_real, dec: 0, pre: 'S/ ' },
     ] : []),
   ];
-  const lab = data.labor;
-  const LABOR: IOpt[] = lab ? [
-    { key: 'median_worker', es: 'Mediana por trabajador', en: 'Median per worker', short: { es: 'Med. trabajador', en: 'Median worker' }, color: '#f47230', values: lab.median_worker, dec: 0, pre: 'S/ ' },
-    { key: 'mean_worker', es: 'Promedio por trabajador', en: 'Average per worker', short: { es: 'Prom. trabajador', en: 'Mean worker' }, color: '#6a4ce2', values: lab.mean_worker, dec: 0, pre: 'S/ ' },
-    { key: 'mean_pet', es: 'Promedio por persona de 14 años o más', en: 'Average per person aged 14+', short: { es: 'Prom. 14+', en: 'Mean 14+' }, color: '#257de0', values: lab.mean_pet, dec: 0, pre: 'S/ ' },
-    { key: 'median_pet', es: 'Mediana por persona de 14 años o más', en: 'Median per person aged 14+', short: { es: 'Med. 14+', en: 'Median 14+' }, color: '#00b894', values: lab.median_pet, dec: 0, pre: 'S/ ' },
-    ...(data.min_wage_real ? [{ key: 'mw', es: 'Sueldo mínimo (para comparar)', en: 'Minimum wage (to compare)', short: { es: 'Sueldo mínimo', en: 'Minimum wage' }, color: SOFT, dashed: true, values: data.min_wage_real, dec: 0, pre: 'S/ ' }] : []),
-    { key: 'share', es: '% de personas de 14 años o más con ingreso laboral', en: '% of people aged 14+ with labor income', short: { es: '% con ingreso', en: '% with income' }, color: INK, alone: true, values: lab.share_with_income, dec: 1, suf: '%' },
-  ] : [];
   const UNEQUAL: Opt[] = [
     { key: 'ratio', es: 'Brecha entre los percentiles 90 y 10', en: 'Gap between percentiles 90 and 10', values: data.p90_p10, dec: 1 },
     { key: 'gini', es: 'Gini nacional', en: 'National Gini', values: data.gini.national, dec: 3 },
@@ -227,10 +219,10 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
           <IncomePicker years={data.years} options={INCOME} en={en} />
         </section>}
 
-        {tab === 'ingresos' && LABOR.length > 0 && <section className="mb-14">
+        {tab === 'ingresos' && <section className="mb-14">
           <H2>{en ? 'What work pays' : 'Cuánto paga el trabajo'}</H2>
-          <Sub>{en ? `Monthly income from the main and the secondary job: wages, business profits, pay in kind and own production, in 2025 soles at Lima prices. "Per worker" counts only people who work. "Per person aged 14+" spreads that income over everyone of working age, including those who study, look after the home or do not work, which is why it is lower. In ${year}, ${num(en, lab!.share_with_income[n] ?? 0, 0)}% of people aged 14 or more had some labor income.` : `Ingreso mensual de la ocupación principal y la secundaria: sueldos, ganancias de negocios, pagos en especie y producción propia, en soles de 2025 a precios de Lima. "Por trabajador" cuenta solo a quienes trabajan. "Por persona de 14 años o más" reparte ese ingreso entre toda la población en edad de trabajar, incluidos quienes estudian, se dedican al hogar o no trabajan, por eso es menor. En ${year}, el ${num(en, lab!.share_with_income[n] ?? 0, 0)}% de las personas de 14 años o más tuvo algún ingreso laboral.`}</Sub>
-          <IncomePicker years={data.years} options={LABOR} en={en} initial={['median_worker', 'mw']} id="lab" />
+          <Sub>{en ? 'Choose what to measure, split it by group and pick the statistic. Each option has its own definition, so lines from different options are never mixed.' : 'Elige qué medir, desagrégalo por grupos y escoge la estadística. Cada opción tiene su propia definición, por eso nunca se mezclan líneas de opciones distintas.'}</Sub>
+          <LaborExplorer en={en} />
         </section>}
 
         {tab === 'desigualdad' && <section className="mb-14">
