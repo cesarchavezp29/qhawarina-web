@@ -168,11 +168,11 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
   const n = data.years.length - 1, year = data.years[n];
   const med = data.income.median[n], pov = data.poverty[n], first = data.years[0];
   const INCOME: IOpt[] = [
-    { key: 'median', es: 'Ingreso mediano', en: 'Median income', short: { es: 'Mediano', en: 'Median' }, color: '#f47230', values: data.income.median, dec: 0, pre: 'S/ ' },
-    { key: 'p10', es: 'Percentil 10 (9 de cada 10 peruanos viven en hogares con más)', en: 'Percentile 10 (9 in 10 Peruvians live in households with more)', short: { es: 'Percentil 10', en: 'Percentile 10' }, color: '#257de0', values: data.income.p10, dec: 0, pre: 'S/ ' },
+    { key: 'median', es: 'Mediana (la mitad tiene menos)', en: 'Median (half have less)', short: { es: 'Mediano', en: 'Median' }, color: '#f47230', values: data.income.median, dec: 0, pre: 'S/ ' },
+    { key: 'p10', es: 'Percentil 10 (1 de cada 10 tiene menos)', en: 'Percentile 10 (1 in 10 have less)', short: { es: 'Percentil 10', en: 'Percentile 10' }, color: '#257de0', values: data.income.p10, dec: 0, pre: 'S/ ' },
     { key: 'p25', es: 'Percentil 25', en: 'Percentile 25', short: { es: 'Percentil 25', en: 'Percentile 25' }, color: '#00b894', values: data.income.p25, dec: 0, pre: 'S/ ' },
     { key: 'p75', es: 'Percentil 75', en: 'Percentile 75', short: { es: 'Percentil 75', en: 'Percentile 75' }, color: '#f2a600', values: data.income.p75, dec: 0, pre: 'S/ ' },
-    { key: 'p90', es: 'Percentil 90 (9 de cada 10 peruanos viven en hogares con menos)', en: 'Percentile 90 (9 in 10 Peruvians live in households with less)', short: { es: 'Percentil 90', en: 'Percentile 90' }, color: '#ee7fac', values: data.income.p90, dec: 0, pre: 'S/ ' },
+    { key: 'p90', es: 'Percentil 90 (1 de cada 10 tiene más)', en: 'Percentile 90 (1 in 10 have more)', short: { es: 'Percentil 90', en: 'Percentile 90' }, color: '#ee7fac', values: data.income.p90, dec: 0, pre: 'S/ ' },
     { key: 'mean', es: 'Promedio', en: 'Average', short: { es: 'Promedio', en: 'Average' }, color: '#6a4ce2', values: data.income.mean, dec: 0, pre: 'S/ ' },
     ...(data.min_wage_real ? [
       { key: 'mw', es: 'Sueldo mínimo (para comparar)', en: 'Minimum wage (to compare)', short: { es: 'Sueldo mínimo', en: 'Minimum wage' }, color: SOFT, dashed: true, values: data.min_wage_real, dec: 0, pre: 'S/ ' },
@@ -202,7 +202,7 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
           <div className="flex flex-wrap items-baseline gap-x-4 my-4">
             <span style={{ fontFamily: SERIF, fontSize: 'clamp(3rem, 9vw, 5rem)', lineHeight: 1, color: TERRA }}>S/ {num(en, med)}</span>
             <span className="text-[16px] max-w-md" style={{ color: '#3A3D4A' }}>
-              {en ? `a month per person: household income divided among all its members, children included. Half of Peruvians live in households below this level (${year}). In ${first}, S/ ${data.income.median[0]}, in 2025 soles. It is not a wage.` : `al mes por persona: el ingreso del hogar dividido entre todos sus miembros, niños incluidos. La mitad de los peruanos vive en hogares por debajo de este nivel (${year}). En ${first} era S/ ${data.income.median[0]}, en soles de 2025. No es un sueldo.`}
+              {en ? `a month per person (${year}). If each household's income is shared equally among all its members, children included, half of Peruvians get less than this. In ${first}, S/ ${data.income.median[0]}, in 2025 soles. It is not a wage: a household of two parents and two children living on S/ 3,800 has S/ 950 per person.` : `al mes por persona (${year}). Si el ingreso de cada hogar se reparte por igual entre todos sus miembros, niños incluidos, la mitad de los peruanos recibe menos que esto. En ${first} era S/ ${data.income.median[0]}, en soles de 2025. No es un sueldo: un hogar de papá, mamá y dos hijos que junta S/ 3.800 al mes tiene S/ 950 por persona.`}
             </span>
           </div>
         )}
