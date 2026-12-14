@@ -13,6 +13,7 @@ interface Explorer {
   base_year: number;
   min_wage_real: (number | null)[];
   share_with_income: (number | null)[];
+  share_with_income_total?: (number | null)[];
   series: Record<string, (number | null)[]>; // key: concept|definition|dimension|group|stat
 }
 
@@ -24,9 +25,9 @@ const CONCEPTS: { key: Concept; es: string; en: string; stat: string; textEs: st
   { key: 'worker', es: 'Cuánto gana cada trabajador', en: 'What each worker earns', stat: 'p50',
     textEs: 'Ingreso mensual de la ocupación principal y la secundaria de las personas que trabajan: sueldos, ganancias de negocios, pagos en especie y producción propia. Incluye a los trabajadores familiares sin pago.',
     textEn: 'Monthly income from the main and secondary job of people who work: wages, business profits, pay in kind and own production. Unpaid family workers are included.' },
-  { key: 'employee', es: 'Sueldo de los asalariados', en: 'Pay of employees', stat: 'p50',
-    textEs: 'Sueldo en dinero de la ocupación principal de quienes trabajan para un empleador (empleados, obreros y trabajadores del hogar). No incluye a independientes ni a dueños de negocio.',
-    textEn: 'Cash pay from the main job of people who work for an employer (employees, manual workers and domestic workers). Self-employed people and business owners are not included.' },
+  { key: 'employee', es: 'Ingreso de los asalariados', en: 'Pay of employees', stat: 'p50',
+    textEs: 'Ingreso en dinero, antes de descuentos, de la ocupación principal de quienes trabajan para un empleador (empleados, obreros y trabajadores del hogar). Incluye horas extras, bonos, refrigerio, movilidad y comisiones. No incluye a independientes ni a dueños de negocio.',
+    textEn: 'Gross cash pay from the main job of people who work for an employer (employees, manual workers and domestic workers). It includes overtime, bonuses, meal and transport allowances and commissions. Self-employed people and business owners are not included.' },
   { key: 'pet', es: 'Ingreso laboral por persona de 14 años o más', en: 'Labor income per person aged 14+', stat: 'mean',
     textEs: 'Ingreso laboral de todas las personas de 14 años o más, incluidas las que no tienen ingresos laborales (estudiantes, quienes se dedican al hogar o no trabajan).',
     textEn: 'Labor income of everyone aged 14 or more, including those with no labor income (students, people looking after the home or not working).' },
@@ -87,7 +88,7 @@ export default function LaborExplorer({ en }: { en: boolean }) {
 
   const pickConcept = (c: Concept) => {
     const meta = CONCEPTS.find(x => x.key === c)!;
-    setConcept(c); setStats([meta.stat]); setMw(c === 'employee');
+    setConcept(c); setStats([meta.stat]);
   };
   const pickStat = (s: string) => {
     if (dim !== 'total') return setStats([s]);
@@ -106,10 +107,13 @@ export default function LaborExplorer({ en }: { en: boolean }) {
   const series = dim === 'total'
     ? STATS.filter(s => stats.includes(s.key)).map(s => ({ key: s.key, label: en ? s.en : s.es, color: s.color, values: get('total', s.key) }))
     : D.groups.map((g, i) => ({ key: g.key, label: en ? g.en : g.es, color: PAL[[0, 2, 1, 3][i] ?? i], values: get(g.key, stats[0]) }));
-  if (mw) series.push({ key: 'mw', label: en ? 'Minimum wage' : 'Sueldo mínimo', color: SOFT, values: data.min_wage_real, dashed: true } as typeof series[number] & { dashed: boolean });
+  const spatial = dim === 'region' || dim === 'area';
+  if (mw && !spatial) series.push({ key: 'mw', label: en ? 'Minimum wage' : 'Sueldo mínimo', color: SOFT, values: data.min_wage_real, dashed: true } as typeof series[number] & { dashed: boolean });
+  const zeros = series.filter(s => s.key !== 'mw' && s.values.every(v => v == null || v === 0)).length;
   const gaps = series.some(s => s.key !== 'mw' && s.values.some((v, i) => v == null && data.years[i] >= data.years[0]));
   const n = data.years.length - 1;
   const st = STATS.find(s => s.key === stats[0])!;
+  const share = (extra && data.share_with_income_total) || data.share_with_income;
 
   return (
     <div>
@@ -118,19 +122,22 @@ export default function LaborExplorer({ en }: { en: boolean }) {
       <Pills label={dim === 'total' ? (en ? 'Statistic (click to add or remove)' : 'Estadística (haz clic para agregar o quitar)') : (en ? 'Statistic (one at a time when splitting)' : 'Estadística (una a la vez al desagregar)')}
         items={STATS.map(s => ({ ...s, color: dim === 'total' ? s.color : undefined }))} on={k => stats.includes(k)} onClick={pickStat} en={en} />
       <div className="flex flex-wrap gap-x-6 gap-y-1 mb-4 text-[15px]" style={{ color: INK }}>
-        {concept !== 'employee' && <label className="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={extra} onChange={e => setExtra(e.target.checked)} />{en ? 'Include bonuses, severance deposits (CTS) and profit sharing' : 'Incluir gratificaciones, CTS y utilidades'}</label>}
-        <label className="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={mw} onChange={e => setMw(e.target.checked)} />{en ? 'Show the minimum wage' : 'Mostrar el sueldo mínimo'}</label>
+        {concept !== 'employee' && <label className="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={extra} onChange={e => setExtra(e.target.checked)} />{en ? 'Include extraordinary labor income (bonuses, CTS severance deposits, profit sharing, school and holiday bonuses)' : 'Incluir ingresos extraordinarios por trabajo (gratificaciones, CTS, utilidades, escolaridad y vacaciones)'}</label>}
+        {!spatial && <label className="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={mw} onChange={e => setMw(e.target.checked)} />{en ? 'Show the minimum wage' : 'Mostrar el sueldo mínimo'}</label>}
       </div>
       <p className="text-[15px] leading-relaxed mb-3 max-w-[760px]" style={{ color: INK }}>
         {en ? meta.textEn : meta.textEs}
         {dim !== 'total' && ` ${en ? `Each line is the ${st.en.toLowerCase()} (${STAT_HELP[st.key].en}) of one group.` : `Cada línea es ${st.key === 'mean' ? 'el promedio' : st.key === 'p50' ? 'la mediana' : `el ${st.es.toLowerCase()}`} (${STAT_HELP[st.key].es}) de un grupo.`}`}
-        {concept === 'pet' && ` ${en ? `In ${data.years[n]}, ${num(en, data.share_with_income[n] ?? 0, 0)}% had some labor income.` : `En ${data.years[n]}, el ${num(en, data.share_with_income[n] ?? 0, 0)}% tuvo algún ingreso laboral.`}`}
+        {concept === 'pet' && ` ${en ? `In ${data.years[n]}, ${num(en, share[n] ?? 0, 0)}% had some labor income.` : `En ${data.years[n]}, el ${num(en, share[n] ?? 0, 0)}% tuvo algún ingreso laboral.`}`}
       </p>
       <MultiLineChart id={`lab-${concept}-${def}-${dim}-${stats.join('-')}-${mw ? 'mw' : ''}`} x={data.years.map(String)} en={en} dec={0} pre="S/ " series={series} />
       <p className="text-[13px] mt-2 max-w-[760px]" style={{ color: SOFT }}>
         {en ? `Monthly soles of ${data.base_year} at Lima prices.` : `Soles mensuales de ${data.base_year} a precios de Lima.`}
-        {(dim === 'region' || dim === 'area') && ` ${en ? 'Amounts are adjusted for the cost of living in each area, so they measure what the money buys: a sol goes further in the highlands than in Lima. Without that adjustment, Metropolitan Lima has the highest pay.' : 'Los montos están ajustados por el costo de vida de cada zona, así que miden cuánto alcanza el dinero: un sol rinde más en la sierra que en Lima. Sin ese ajuste, Lima Metropolitana tiene los sueldos más altos.'}`}
-        {mw && ` ${en ? 'The minimum wage applies to full-time employees in the private sector, so it is a reference, not a threshold for everyone.' : 'El sueldo mínimo rige para asalariados a tiempo completo del sector privado: es una referencia, no un piso para todos.'}`}
+        {spatial && ` ${en ? 'Amounts are adjusted with the INEI spatial price index and expressed at Lima prices, to compare what the money buys across areas: they are not the amounts actually received. Without that adjustment, Metropolitan Lima has the highest incomes. Differences of a few dozen soles between groups may not be meaningful.' : 'Los montos se ajustan con el índice espacial de precios del INEI y se expresan a precios de Lima, para comparar cuánto alcanza el dinero entre zonas: no son los montos recibidos. Sin ese ajuste, Lima Metropolitana tiene los ingresos más altos. Diferencias de unas decenas de soles entre grupos pueden no ser significativas.'}`}
+        {mw && !spatial && ` ${en ? 'The minimum wage is a base wage for full-time private-sector employees. These figures include other people and other pay, so it is a reference, not a threshold.' : 'El sueldo mínimo es un sueldo base para asalariados del sector privado a tiempo completo. Estas cifras incluyen a otras personas y otros pagos, así que es una referencia, no un piso.'}`}
+        {extra && concept !== 'employee' && ` ${en ? 'Extraordinary income is what was received over the last 12 months, divided by 12.' : 'Los ingresos extraordinarios son los recibidos en los últimos 12 meses, divididos entre 12.'}`}
+        {zeros > 0 && ` ${en ? 'A line stuck at zero means that at least that share of the group had no labor income, so several low percentiles can coincide at zero.' : 'Una línea pegada en cero significa que al menos esa parte del grupo no tuvo ingreso laboral, por eso varios percentiles bajos pueden coincidir en cero.'}`}
+        {` ${en ? 'The 2020 drop reflects the pandemic lockdown.' : 'La caída de 2020 refleja el confinamiento por la pandemia.'}`}
         {gaps && ` ${en ? 'Gaps mark years with too few survey cases to publish.' : 'Los cortes en una línea marcan años con muy pocos casos en la encuesta para publicar la cifra.'}`}
         {` ${en ? 'Source: INEI, ENAHO. Calculated by Qhawarina.' : 'Fuente: INEI, ENAHO. Cálculo de Qhawarina.'}`}
       </p>

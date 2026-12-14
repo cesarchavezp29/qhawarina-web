@@ -16,6 +16,7 @@ export default function MultiLineChart({ x, series, en, dec = 0, pre = '', suf =
   const [hi, setHi] = useState<number | null>(null);
   const ref = useRef<SVGSVGElement>(null);
   // keep only the stretch of x where at least one series has data
+  series = series.map(s => ({ ...s, values: s.values.map(v => (v != null && Number.isFinite(v) ? v : null)) })); // non-finite values become gaps everywhere
   const has = x.map((_, i) => series.some(s => s.values[i] != null));
   const i0 = has.indexOf(true), i1 = has.lastIndexOf(true);
   if (i0 < 0 || i1 - i0 < 1) return null;
