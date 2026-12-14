@@ -5,14 +5,14 @@
    series at once. Downloads: the chart as PNG and all visible series as one CSV. */
 import { useRef, useState } from 'react';
 import { num } from '../lib/fmt';
-import { downloadPng, saveBlob } from './home/HomeLive';
+import { downloadPng, saveBlob, type PngCaption } from './home/HomeLive';
 
 export interface Series { key: string; label: string; color: string; values: (number | null)[]; dashed?: boolean }
 
 const INK = '#2D3142', SOFT = '#5F605B', PAPER = '#FAF8F4';
 
-export default function MultiLineChart({ x, series, en, dec = 0, pre = '', suf = '', height = 320, id }:
-  { x: string[]; series: Series[]; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; id: string }) {
+export default function MultiLineChart({ x, series, en, dec = 0, pre = '', suf = '', height = 320, id, caption }:
+  { x: string[]; series: Series[]; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; id: string; caption?: PngCaption }) {
   const [hi, setHi] = useState<number | null>(null);
   const ref = useRef<SVGSVGElement>(null);
   // keep only the stretch of x where at least one series has data
@@ -108,7 +108,7 @@ export default function MultiLineChart({ x, series, en, dec = 0, pre = '', suf =
       </svg>
       <p className="text-[13px] mt-1 flex gap-3 justify-end" style={{ color: SOFT }}>
         <span>{en ? 'Download:' : 'Descargar:'}</span>
-        <button className="underline underline-offset-4 hover:opacity-80" onClick={() => { setHi(null); requestAnimationFrame(() => ref.current && downloadPng(ref.current, id, W, H)); }}>{en ? 'image (PNG)' : 'imagen (PNG)'}</button>
+        <button className="underline underline-offset-4 hover:opacity-80" onClick={() => { setHi(null); requestAnimationFrame(() => ref.current && downloadPng(ref.current, id, W, H, caption)); }}>{en ? 'image (PNG)' : 'imagen (PNG)'}</button>
         <button className="underline underline-offset-4 hover:opacity-80" onClick={csv}>{en ? 'data (CSV)' : 'datos (CSV)'}</button>
       </p>
     </div>

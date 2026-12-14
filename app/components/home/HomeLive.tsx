@@ -51,7 +51,21 @@ function downloadCsv(pts: Point[], id: string, en: boolean) {
   saveBlob(new Blob(['\ufeff' + rows.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' }), `qhawarina-${id}.csv`);
 }
 
-export function downloadPng(svg: SVGSVGElement, id: string, W: number, H: number) {
+/* Optional caption drawn into the image, so a downloaded chart keeps its title, definition and source. */
+export type PngCaption = { title?: string; note?: string };
+
+function wrap(g: CanvasRenderingContext2D, text: string, width: number): string[] {
+  const lines: string[] = [];
+  let cur = '';
+  for (const w of text.split(/\s+/)) {
+    const t = cur ? `${cur} ${w}` : w;
+    if (g.measureText(t).width > width && cur) { lines.push(cur); cur = w; } else cur = t;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+export function downloadPng(svg: SVGSVGElement, id: string, W: number, H: number, caption?: PngCaption) {
   const clone = svg.cloneNode(true) as SVGSVGElement;
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   clone.setAttribute('width', String(W));
@@ -64,10 +78,22 @@ export function downloadPng(svg: SVGSVGElement, id: string, W: number, H: number
   const img = new Image();
   img.onload = () => {
     const k = 2, c = document.createElement('canvas');            // twice the size, sharp in print and on phones
-    c.width = W * k; c.height = H * k;
+    const pad = 16, m = document.createElement('canvas').getContext('2d')!;
+    m.font = 'bold 17px Arial, Helvetica, sans-serif';
+    const tl = caption?.title ? wrap(m, caption.title, W - 2 * pad) : [];
+    m.font = '12px Arial, Helvetica, sans-serif';
+    const nl = caption?.note ? wrap(m, caption.note, W - 2 * pad) : [];
+    const top = tl.length ? pad + tl.length * 22 : 0, bottom = nl.length ? nl.length * 16 + pad : 0;
+    c.width = W * k; c.height = (H + top + bottom) * k;
     const g = c.getContext('2d')!;
     g.scale(k, k);
-    g.drawImage(img, 0, 0, W, H);
+    g.fillStyle = PAPER; g.fillRect(0, 0, W, H + top + bottom);
+    g.fillStyle = '#2D3142'; g.textBaseline = 'top';
+    g.font = 'bold 17px Arial, Helvetica, sans-serif';
+    tl.forEach((l, i) => g.fillText(l, pad, pad + i * 22));
+    g.drawImage(img, 0, top, W, H);
+    g.fillStyle = '#5F605B'; g.font = '12px Arial, Helvetica, sans-serif';
+    nl.forEach((l, i) => g.fillText(l, pad, top + H + 4 + i * 16));
     URL.revokeObjectURL(url);
     c.toBlob(b => b && saveBlob(b, `qhawarina-${id}.png`), 'image/png');
   };
