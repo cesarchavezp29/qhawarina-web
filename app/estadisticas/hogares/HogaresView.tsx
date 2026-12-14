@@ -176,8 +176,6 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
     { key: 'mean', es: 'Promedio', en: 'Average', short: { es: 'Promedio', en: 'Average' }, color: '#6a4ce2', values: data.income.mean, dec: 0, pre: 'S/ ' },
     ...(data.min_wage_real ? [
       { key: 'mw', es: 'Sueldo mínimo (para comparar)', en: 'Minimum wage (to compare)', short: { es: 'Sueldo mínimo', en: 'Minimum wage' }, color: SOFT, dashed: true, values: data.min_wage_real, dec: 0, pre: 'S/ ' },
-      { key: 'mw_share', es: 'Ingreso mediano como % del sueldo mínimo', en: 'Median income as % of the minimum wage', short: { es: '% del mínimo', en: '% of minimum' }, color: INK, alone: true,
-        values: data.income.median.map((m, i) => (m != null && data.min_wage_real![i] ? Math.round(1000 * m / data.min_wage_real![i]!) / 10 : null)), dec: 0, suf: '%' },
     ] : []),
   ];
   const lab = data.labor;
@@ -225,7 +223,7 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
 
         {tab === 'ingresos' && <section className="mb-14">
           <H2>{en ? 'What Peruvians live on' : 'Con cuánto viven los peruanos'}</H2>
-          <Sub>{en ? 'Monthly household income divided among its members, in 2025 soles at Lima prices. It includes wages, business income, pensions, transfers and home production. It is income per person, not a wage: a family of four living on one minimum wage in 2025 (S/ 1,130) had about S/ 280 per person. The last two buttons compare it with the minimum wage, also in 2025 soles (minimum wage from BCRP). Choose which point of the distribution to look at.' : 'Ingreso mensual del hogar dividido entre sus miembros, en soles de 2025 a precios de Lima. Incluye sueldos, ganancias de negocios, pensiones, transferencias y producción para consumo propio. Es ingreso por persona, no un sueldo: una familia de cuatro que en 2025 vivía de un sueldo mínimo (S/ 1.130) tenía unos S/ 280 por persona. Los dos últimos botones lo comparan con el sueldo mínimo, también en soles de 2025 (sueldo mínimo del BCRP). Elige qué punto de la distribución mirar.'}</Sub>
+          <Sub>{en ? 'Monthly household income divided among its members, in 2025 soles at Lima prices. It includes wages, business income, pensions, transfers and home production. It is income per person, not a wage: a family of four living on one minimum wage in 2025 (S/ 1,130) had about S/ 280 per person. The minimum wage button is a reference line in 2025 soles (BCRP): it is a wage for one worker, not income per person, so the two lines are not directly comparable. Choose which point of the distribution to look at.' : 'Ingreso mensual del hogar dividido entre sus miembros, en soles de 2025 a precios de Lima. Incluye sueldos, ganancias de negocios, pensiones, transferencias y producción para consumo propio. Es ingreso por persona, no un sueldo: una familia de cuatro que en 2025 vivía de un sueldo mínimo (S/ 1.130) tenía unos S/ 280 por persona. El botón del sueldo mínimo agrega una línea de referencia en soles de 2025 (BCRP): es el sueldo de un trabajador, no un ingreso por persona, así que las dos líneas no se comparan directamente. Elige qué punto de la distribución mirar.'}</Sub>
           <IncomePicker years={data.years} options={INCOME} en={en} />
         </section>}
 
