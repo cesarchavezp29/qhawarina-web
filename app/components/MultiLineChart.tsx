@@ -81,7 +81,7 @@ export default function MultiLineChart({ x, series, en, dec = 0, pre = '', suf =
         {ends.map(e => (
           <g key={e.s.key}>
             <circle cx={X(e.k)} cy={Y(e.s.v[e.k] as number)} r="4" fill={e.s.color} stroke={PAPER} strokeWidth="2" />
-            <text x={W - R + 10} y={e.y + 4} fontSize="12.5" fill={INK}><tspan fontWeight="700">{fmt(e.s.v[e.k] as number)}</tspan> {e.s.label.length > 16 ? e.s.label.slice(0, 15) + '…' : e.s.label}</text>
+            <text x={W - R + 10} y={e.y + 4} fontSize="12.5" fill={INK}><tspan fontWeight="700">{fmt(e.s.v[e.k] as number)}</tspan> {e.s.label.length > 17 ? e.s.label.slice(0, 16) + '…' : e.s.label}</text>
           </g>
         ))}
         {hi !== null && <>

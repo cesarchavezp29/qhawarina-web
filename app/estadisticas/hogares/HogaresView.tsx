@@ -8,7 +8,7 @@ import { num } from '../../lib/fmt';
 
 interface Data {
   metadata: { last_year: number };
-  years: number[]; income: Record<string, number[]>; p90_p10: number[]; min_wage_real?: (number | null)[]; gini: Record<string, number[]>;
+  years: number[]; income: Record<string, number[]>; p90_p10: number[]; min_wage_real?: (number | null)[]; labor?: Record<string, (number | null)[]> | null; gini: Record<string, number[]>;
   poverty: number[]; extreme_poverty: number[];
   transitions: { from: number; to: number; entry: number; exit: number }[];
   budget_years: number[]; budget: { code: number; name: { es: string; en: string }; share: number[] }[];
@@ -39,8 +39,8 @@ function Picker({ years, options, en, id }: { years: number[]; options: Opt[]; e
 /* Income: several points of the distribution at once. Series in soles add up on one chart; the share of the
    minimum wage is in %, a different unit, so it is shown alone (one axis only). Colours are fixed per series. */
 type IOpt = Opt & { short: { es: string; en: string }; color: string; dashed?: boolean; alone?: boolean };
-function IncomePicker({ years, options, en }: { years: number[]; options: IOpt[]; en: boolean }) {
-  const [sel, setSel] = useState<string[]>(['median']);
+function IncomePicker({ years, options, en, initial = ['median'], id = 'inc' }: { years: number[]; options: IOpt[]; en: boolean; initial?: string[]; id?: string }) {
+  const [sel, setSel] = useState<string[]>(initial);
   const alone = options.find(o => o.alone && sel.includes(o.key));
   const click = (o: IOpt) => {
     if (o.alone) return setSel([o.key]);
@@ -68,8 +68,8 @@ function IncomePicker({ years, options, en }: { years: number[]; options: IOpt[]
         })}
       </div>
       {alone
-        ? <LiveChart id={`inc-${alone.key}`} points={points} en={en} dec={alone.dec} pre={alone.pre ?? ''} suf={alone.suf ?? ''} height={300} ranges={false} />
-        : <MultiLineChart id={`inc-${sel.join('-')}`} x={years.map(String)} en={en} dec={0} pre="S/ "
+        ? <LiveChart id={`${id}-${alone.key}`} points={points} en={en} dec={alone.dec} pre={alone.pre ?? ''} suf={alone.suf ?? ''} height={300} ranges={false} />
+        : <MultiLineChart id={`${id}-${sel.join('-')}`} x={years.map(String)} en={en} dec={0} pre="S/ "
             series={shown.map(o => ({ key: o.key, label: en ? o.short.en : o.short.es, color: o.color, values: o.values, dashed: o.dashed }))} />}
     </div>
   );
@@ -180,6 +180,15 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
         values: data.income.median.map((m, i) => (m != null && data.min_wage_real![i] ? Math.round(1000 * m / data.min_wage_real![i]!) / 10 : null)), dec: 0, suf: '%' },
     ] : []),
   ];
+  const lab = data.labor;
+  const LABOR: IOpt[] = lab ? [
+    { key: 'median_worker', es: 'Mediana por trabajador', en: 'Median per worker', short: { es: 'Med. trabajador', en: 'Median worker' }, color: '#f47230', values: lab.median_worker, dec: 0, pre: 'S/ ' },
+    { key: 'mean_worker', es: 'Promedio por trabajador', en: 'Average per worker', short: { es: 'Prom. trabajador', en: 'Mean worker' }, color: '#6a4ce2', values: lab.mean_worker, dec: 0, pre: 'S/ ' },
+    { key: 'mean_pet', es: 'Promedio por persona de 14 años o más', en: 'Average per person aged 14+', short: { es: 'Prom. 14+', en: 'Mean 14+' }, color: '#257de0', values: lab.mean_pet, dec: 0, pre: 'S/ ' },
+    { key: 'median_pet', es: 'Mediana por persona de 14 años o más', en: 'Median per person aged 14+', short: { es: 'Med. 14+', en: 'Median 14+' }, color: '#00b894', values: lab.median_pet, dec: 0, pre: 'S/ ' },
+    ...(data.min_wage_real ? [{ key: 'mw', es: 'Sueldo mínimo (para comparar)', en: 'Minimum wage (to compare)', short: { es: 'Sueldo mínimo', en: 'Minimum wage' }, color: SOFT, dashed: true, values: data.min_wage_real, dec: 0, pre: 'S/ ' }] : []),
+    { key: 'share', es: '% de personas de 14 años o más con ingreso laboral', en: '% of people aged 14+ with labor income', short: { es: '% con ingreso', en: '% with income' }, color: INK, alone: true, values: lab.share_with_income, dec: 1, suf: '%' },
+  ] : [];
   const UNEQUAL: Opt[] = [
     { key: 'ratio', es: 'Brecha entre los percentiles 90 y 10', en: 'Gap between percentiles 90 and 10', values: data.p90_p10, dec: 1 },
     { key: 'gini', es: 'Gini nacional', en: 'National Gini', values: data.gini.national, dec: 3 },
@@ -218,6 +227,12 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
           <H2>{en ? 'What Peruvians live on' : 'Con cuánto viven los peruanos'}</H2>
           <Sub>{en ? 'Monthly household income divided among its members, in 2025 soles at Lima prices. It includes wages, business income, pensions, transfers and home production. It is income per person, not a wage: a family of four living on one minimum wage in 2025 (S/ 1,130) had about S/ 280 per person. The last two buttons compare it with the minimum wage, also in 2025 soles (minimum wage from BCRP). Choose which point of the distribution to look at.' : 'Ingreso mensual del hogar dividido entre sus miembros, en soles de 2025 a precios de Lima. Incluye sueldos, ganancias de negocios, pensiones, transferencias y producción para consumo propio. Es ingreso por persona, no un sueldo: una familia de cuatro que en 2025 vivía de un sueldo mínimo (S/ 1.130) tenía unos S/ 280 por persona. Los dos últimos botones lo comparan con el sueldo mínimo, también en soles de 2025 (sueldo mínimo del BCRP). Elige qué punto de la distribución mirar.'}</Sub>
           <IncomePicker years={data.years} options={INCOME} en={en} />
+        </section>}
+
+        {tab === 'ingresos' && LABOR.length > 0 && <section className="mb-14">
+          <H2>{en ? 'What work pays' : 'Cuánto paga el trabajo'}</H2>
+          <Sub>{en ? `Monthly income from the main and the secondary job: wages, business profits, pay in kind and own production, in 2025 soles at Lima prices. "Per worker" counts only people who work. "Per person aged 14+" spreads that income over everyone of working age, including those who study, look after the home or do not work, which is why it is lower. In ${year}, ${num(en, lab!.share_with_income[n] ?? 0, 0)}% of people aged 14 or more had some labor income.` : `Ingreso mensual de la ocupación principal y la secundaria: sueldos, ganancias de negocios, pagos en especie y producción propia, en soles de 2025 a precios de Lima. "Por trabajador" cuenta solo a quienes trabajan. "Por persona de 14 años o más" reparte ese ingreso entre toda la población en edad de trabajar, incluidos quienes estudian, se dedican al hogar o no trabajan, por eso es menor. En ${year}, el ${num(en, lab!.share_with_income[n] ?? 0, 0)}% de las personas de 14 años o más tuvo algún ingreso laboral.`}</Sub>
+          <IncomePicker years={data.years} options={LABOR} en={en} initial={['median_worker', 'mw']} id="lab" />
         </section>}
 
         {tab === 'desigualdad' && <section className="mb-14">
