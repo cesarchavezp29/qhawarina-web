@@ -34,9 +34,49 @@ const FORMAT: Record<string, { dec: number; pre: string; suf: string }> = {
   wholesale: { dec: 2, pre: 'S/ ', suf: '' }, dengue: { dec: 0, pre: '', suf: '' }, sea: { dec: 1, pre: '', suf: ' °C' }, cpi: { dec: 2, pre: '', suf: '%' },
 };
 
+/* ── Downloads: the chart as an image and its numbers as a table, for newsrooms ── */
+function saveBlob(blob: Blob, name: string) {
+  name = name.replace(/[^\w.-]+/g, '_').slice(0, 90);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function downloadCsv(pts: Point[], id: string, en: boolean) {
+  const rows = [en ? 'date,value' : 'fecha,valor', ...pts.map(p => `${p.d},${p.v}`)];
+  saveBlob(new Blob(['\ufeff' + rows.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' }), `qhawarina-${id}.csv`);
+}
+
+function downloadPng(svg: SVGSVGElement, id: string, W: number, H: number) {
+  const clone = svg.cloneNode(true) as SVGSVGElement;
+  clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  clone.setAttribute('width', String(W));
+  clone.setAttribute('height', String(H));
+  clone.style.fontFamily = 'Arial, Helvetica, sans-serif';     // web fonts do not load inside an image
+  const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  bg.setAttribute('width', '100%'); bg.setAttribute('height', '100%'); bg.setAttribute('fill', PAPER);
+  clone.insertBefore(bg, clone.firstChild);
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml' }));
+  const img = new Image();
+  img.onload = () => {
+    const k = 2, c = document.createElement('canvas');            // twice the size, sharp in print and on phones
+    c.width = W * k; c.height = H * k;
+    const g = c.getContext('2d')!;
+    g.scale(k, k);
+    g.drawImage(img, 0, 0, W, H);
+    URL.revokeObjectURL(url);
+    c.toBlob(b => b && saveBlob(b, `qhawarina-${id}.png`), 'image/png');
+  };
+  img.src = url;
+}
+
 /* ── A chart that answers the cursor ───────────────────────────────────────── */
-export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans, estimateFrom, estimateColor = TERRA }:
-  { points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][]; estimateFrom?: string; estimateColor?: string }) {
+export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans, estimateFrom, estimateColor = TERRA, downloads = true }:
+  { points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][]; estimateFrom?: string; estimateColor?: string; downloads?: boolean }) {
   const [span, setSpan] = useState(0);                       // 0 = everything
   const [hi, setHi] = useState<number | null>(null);
   const ref = useRef<SVGSVGElement>(null);
@@ -121,6 +161,17 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
           <text key={i} x={x(i)} y={H - 8} fontSize="12.5" fill={SOFT} textAnchor={i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}>{dShort(pts[i].d, en, pts.length > 200)}</text>
         ))}
       </svg>
+      {downloads && (
+        <p className="text-[13px] mt-1 flex gap-3 justify-end" style={{ color: SOFT }}>
+          <span>{en ? 'Download:' : 'Descargar:'}</span>
+          <button className="underline underline-offset-4 hover:opacity-80" onClick={() => { setHi(null); requestAnimationFrame(() => ref.current && downloadPng(ref.current, id, W, H)); }}>
+            {en ? 'image (PNG)' : 'imagen (PNG)'}
+          </button>
+          <button className="underline underline-offset-4 hover:opacity-80" onClick={() => downloadCsv(pts, id, en)}>
+            {en ? 'data (CSV)' : 'datos (CSV)'}
+          </button>
+        </p>
+      )}
     </div>
   );
 }
@@ -175,7 +226,7 @@ export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
             {s.topic === 'sea'
               ? <div className="max-w-[440px]"><SeaLoop en={en} /></div>
               : <><p className="text-[14px] font-semibold mb-2">{t(s.chart.label)}</p>
-                  <LiveChart id={s.key} points={s.chart.points} bars={s.chart.bars} en={en} dec={f.dec} pre={f.pre} suf={f.suf} /></>}
+                  <LiveChart id={s.key} points={s.chart.points} bars={s.chart.bars} en={en} dec={f.dec} pre={f.pre} suf={f.suf} downloads={false} /></>}
             <p className="text-[13px] mt-1" style={{ color: SOFT }}>
               {en ? 'Source' : 'Fuente'}: {t(s.source)}. {s.topic === 'sea' ? (en ? 'The film shows the last twelve months.' : 'La película muestra los últimos doce meses.') : (en ? 'Move over the chart to read each value.' : 'Pasa el cursor por el gráfico para leer cada valor.')}
             </p>

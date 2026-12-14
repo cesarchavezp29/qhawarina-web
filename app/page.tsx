@@ -153,7 +153,7 @@ export default async function HomePage() {
             <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{t(sea.headline)}</h2>
             <p className="mb-1"><span style={{ fontFamily: SERIF, fontSize: '3.25rem', lineHeight: 1, color: TERRA }}>{loc(en, sea.big)}</span></p>
             <p className="max-w-md mb-4" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{en ? `${sea.big.startsWith('−') ? 'below' : 'above'} normal in the Niño 1+2 region. The line shows the last twelve months, day by day.` : `${sea.big.startsWith('−') ? 'por debajo' : 'por encima'} de lo normal en la región Niño 1+2. La línea muestra los últimos doce meses, día a día.`}</p>
-            {seaStory && <LiveChart id="sea-home" points={seaStory.chart.points} en={en} dec={1} suf=" °C" height={260} />}
+            {seaStory && <LiveChart id="sea-home" points={seaStory.chart.points} en={en} dec={1} suf=" °C" height={260} downloads={false} />}
             <p className="text-[13px] mt-2 mb-3" style={{ color: SOFT }}>{t(sea.note)}</p>
             <Link href={sea.href} className="text-[15px] font-semibold underline underline-offset-4" style={{ color: TERRA }}>{t(sea.link)} →</Link>
           </div>
