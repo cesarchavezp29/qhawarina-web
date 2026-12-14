@@ -35,7 +35,7 @@ const FORMAT: Record<string, { dec: number; pre: string; suf: string }> = {
 };
 
 /* ── Downloads: the chart as an image and its numbers as a table, for newsrooms ── */
-function saveBlob(blob: Blob, name: string) {
+export function saveBlob(blob: Blob, name: string) {
   name = name.replace(/[^\w.-]+/g, '_').slice(0, 90);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -51,7 +51,7 @@ function downloadCsv(pts: Point[], id: string, en: boolean) {
   saveBlob(new Blob(['\ufeff' + rows.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' }), `qhawarina-${id}.csv`);
 }
 
-function downloadPng(svg: SVGSVGElement, id: string, W: number, H: number) {
+export function downloadPng(svg: SVGSVGElement, id: string, W: number, H: number) {
   const clone = svg.cloneNode(true) as SVGSVGElement;
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   clone.setAttribute('width', String(W));

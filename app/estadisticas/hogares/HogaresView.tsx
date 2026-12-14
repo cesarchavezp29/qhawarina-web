@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { LiveChart } from '../../components/home/HomeLive';
+import MultiLineChart from '../../components/MultiLineChart';
 import { num } from '../../lib/fmt';
 
 interface Data {
@@ -31,6 +32,45 @@ function Picker({ years, options, en, id }: { years: number[]; options: Opt[]; e
         ))}
       </div>
       <LiveChart id={`${id}-${key}`} points={points} en={en} dec={o.dec} pre={o.pre ?? ''} suf={o.suf ?? ''} height={300} ranges={false} />
+    </div>
+  );
+}
+
+/* Income: several points of the distribution at once. Series in soles add up on one chart; the share of the
+   minimum wage is in %, a different unit, so it is shown alone (one axis only). Colours are fixed per series. */
+type IOpt = Opt & { short: { es: string; en: string }; color: string; dashed?: boolean; alone?: boolean };
+function IncomePicker({ years, options, en }: { years: number[]; options: IOpt[]; en: boolean }) {
+  const [sel, setSel] = useState<string[]>(['median']);
+  const alone = options.find(o => o.alone && sel.includes(o.key));
+  const click = (o: IOpt) => {
+    if (o.alone) return setSel([o.key]);
+    setSel(cur => {
+      const base = cur.filter(k => !options.find(x => x.key === k)?.alone);
+      const next = base.includes(o.key) ? base.filter(k => k !== o.key) : [...base, o.key];
+      return next.length ? next : [o.key];
+    });
+  };
+  const shown = options.filter(o => sel.includes(o.key));
+  const points = alone ? years.flatMap((y, i) => (alone.values[i] == null ? [] : [{ d: String(y), v: alone.values[i] as number }])) : [];
+  return (
+    <div>
+      <p className="text-[14px] mb-2" style={{ color: SOFT }}>{en ? 'Click to add or remove series.' : 'Haz clic para agregar o quitar series.'}</p>
+      <div className="flex flex-wrap gap-2 mb-4" role="group">
+        {options.map(x => {
+          const on = sel.includes(x.key);
+          return (
+            <button key={x.key} onClick={() => click(x)} aria-pressed={on} className="text-[15px] px-3.5 py-1.5 rounded-full transition-colors inline-flex items-center gap-2"
+              style={{ background: on ? '#F1ECE3' : 'white', color: INK, border: `1px solid ${on ? INK : RULE}`, fontWeight: on ? 700 : 400 }}>
+              {!x.alone && <span aria-hidden style={{ width: 14, height: 3, background: on ? x.color : RULE, display: 'inline-block', borderRadius: 2 }} />}
+              {en ? x.en : x.es}
+            </button>
+          );
+        })}
+      </div>
+      {alone
+        ? <LiveChart id={`inc-${alone.key}`} points={points} en={en} dec={alone.dec} pre={alone.pre ?? ''} suf={alone.suf ?? ''} height={300} ranges={false} />
+        : <MultiLineChart id={`inc-${sel.join('-')}`} x={years.map(String)} en={en} dec={0} pre="S/ "
+            series={shown.map(o => ({ key: o.key, label: en ? o.short.en : o.short.es, color: o.color, values: o.values, dashed: o.dashed }))} />}
     </div>
   );
 }
@@ -127,16 +167,16 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
   }, []);
   const n = data.years.length - 1, year = data.years[n];
   const med = data.income.median[n], pov = data.poverty[n], first = data.years[0];
-  const INCOME: Opt[] = [
-    { key: 'median', es: 'Ingreso mediano', en: 'Median income', values: data.income.median, dec: 0, pre: 'S/ ' },
-    { key: 'p10', es: 'Percentil 10 (9 de cada 10 peruanos viven en hogares con más)', en: 'Percentile 10 (9 in 10 Peruvians live in households with more)', values: data.income.p10, dec: 0, pre: 'S/ ' },
-    { key: 'p25', es: 'Percentil 25', en: 'Percentile 25', values: data.income.p25, dec: 0, pre: 'S/ ' },
-    { key: 'p75', es: 'Percentil 75', en: 'Percentile 75', values: data.income.p75, dec: 0, pre: 'S/ ' },
-    { key: 'p90', es: 'Percentil 90 (9 de cada 10 peruanos viven en hogares con menos)', en: 'Percentile 90 (9 in 10 Peruvians live in households with less)', values: data.income.p90, dec: 0, pre: 'S/ ' },
-    { key: 'mean', es: 'Promedio', en: 'Average', values: data.income.mean, dec: 0, pre: 'S/ ' },
+  const INCOME: IOpt[] = [
+    { key: 'median', es: 'Ingreso mediano', en: 'Median income', short: { es: 'Mediano', en: 'Median' }, color: '#f47230', values: data.income.median, dec: 0, pre: 'S/ ' },
+    { key: 'p10', es: 'Percentil 10 (9 de cada 10 peruanos viven en hogares con más)', en: 'Percentile 10 (9 in 10 Peruvians live in households with more)', short: { es: 'Percentil 10', en: 'Percentile 10' }, color: '#257de0', values: data.income.p10, dec: 0, pre: 'S/ ' },
+    { key: 'p25', es: 'Percentil 25', en: 'Percentile 25', short: { es: 'Percentil 25', en: 'Percentile 25' }, color: '#00b894', values: data.income.p25, dec: 0, pre: 'S/ ' },
+    { key: 'p75', es: 'Percentil 75', en: 'Percentile 75', short: { es: 'Percentil 75', en: 'Percentile 75' }, color: '#f2a600', values: data.income.p75, dec: 0, pre: 'S/ ' },
+    { key: 'p90', es: 'Percentil 90 (9 de cada 10 peruanos viven en hogares con menos)', en: 'Percentile 90 (9 in 10 Peruvians live in households with less)', short: { es: 'Percentil 90', en: 'Percentile 90' }, color: '#ee7fac', values: data.income.p90, dec: 0, pre: 'S/ ' },
+    { key: 'mean', es: 'Promedio', en: 'Average', short: { es: 'Promedio', en: 'Average' }, color: '#6a4ce2', values: data.income.mean, dec: 0, pre: 'S/ ' },
     ...(data.min_wage_real ? [
-      { key: 'mw', es: 'Sueldo mínimo (para comparar)', en: 'Minimum wage (to compare)', values: data.min_wage_real, dec: 0, pre: 'S/ ' },
-      { key: 'mw_share', es: 'Ingreso mediano como % del sueldo mínimo', en: 'Median income as % of the minimum wage',
+      { key: 'mw', es: 'Sueldo mínimo (para comparar)', en: 'Minimum wage (to compare)', short: { es: 'Sueldo mínimo', en: 'Minimum wage' }, color: SOFT, dashed: true, values: data.min_wage_real, dec: 0, pre: 'S/ ' },
+      { key: 'mw_share', es: 'Ingreso mediano como % del sueldo mínimo', en: 'Median income as % of the minimum wage', short: { es: '% del mínimo', en: '% of minimum' }, color: INK, alone: true,
         values: data.income.median.map((m, i) => (m != null && data.min_wage_real![i] ? Math.round(1000 * m / data.min_wage_real![i]!) / 10 : null)), dec: 0, suf: '%' },
     ] : []),
   ];
@@ -177,7 +217,7 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
         {tab === 'ingresos' && <section className="mb-14">
           <H2>{en ? 'What Peruvians live on' : 'Con cuánto viven los peruanos'}</H2>
           <Sub>{en ? 'Monthly household income divided among its members, in 2025 soles at Lima prices. It includes wages, business income, pensions, transfers and home production. It is income per person, not a wage: a family of four living on one minimum wage in 2025 (S/ 1,130) had about S/ 280 per person. The last two buttons compare it with the minimum wage, also in 2025 soles, from 2013. Choose which point of the distribution to look at.' : 'Ingreso mensual del hogar dividido entre sus miembros, en soles de 2025 a precios de Lima. Incluye sueldos, ganancias de negocios, pensiones, transferencias y producción para consumo propio. Es ingreso por persona, no un sueldo: una familia de cuatro que en 2025 vivía de un sueldo mínimo (S/ 1.130) tenía unos S/ 280 por persona. Los dos últimos botones lo comparan con el sueldo mínimo, también en soles de 2025, desde 2013. Elige qué punto de la distribución mirar.'}</Sub>
-          <Picker years={data.years} options={INCOME} en={en} id="inc" />
+          <IncomePicker years={data.years} options={INCOME} en={en} />
         </section>}
 
         {tab === 'desigualdad' && <section className="mb-14">
