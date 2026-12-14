@@ -89,7 +89,7 @@ export default function EstadisticasPage() {
         { href: "/estadisticas/pbi", title: isEn ? "GDP" : "PBI",
           value: d.gdp?.nowcast?.value == null ? "—" : `${num(d.gdp.nowcast.value)}%`, color: TERRA,
           caption: isEn ? `Estimated annual growth, ${d.gdp?.nowcast?.target_period ?? ""}` : `Crecimiento anual estimado, ${(d.gdp?.nowcast?.target_period ?? "").replace("Q", "T")}`,
-          note: months == null ? undefined : (isEn ? `${months} of 3 official months known` : `${months} de 3 meses oficiales conocidos`) },
+          note: months == null ? undefined : gdpNote(d.gdp?.nowcast?.target_period ?? "", months, isEn) },
         { href: "/estadisticas/empleo", title: isEn ? "Employment in Lima" : "Empleo en Lima",
           value: d.jobs?.latest?.unemployment == null ? "—" : `${num(d.jobs.latest.unemployment, 1)}%`, color: INK,
           caption: isEn ? "Unemployment, average of the last three months" : "Desempleo, promedio de los últimos tres meses",
@@ -191,4 +191,17 @@ export default function EstadisticasPage() {
       </div>
     </MotionConfig>
   );
+}
+
+/* How many months of the quarter INEI has already published, said with the month names. */
+function gdpNote(q: string, known: number, en: boolean): string {
+  const es = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "setiembre", "octubre", "noviembre", "diciembre"];
+  const enm = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const m0 = 3 * (Number(q.slice(-1)) - 1);
+  if (!Number.isFinite(m0)) return "";
+  const m = (en ? enm : es).slice(m0, m0 + 3);
+  if (known <= 0) return en ? `INEI has not yet published ${m[0]}, ${m[1]} or ${m[2]}` : `El INEI aún no publica ${m[0]}, ${m[1]} ni ${m[2]}`;
+  if (known === 1) return en ? `Includes INEI's ${m[0]}; ${m[1]} and ${m[2]} to come` : `Incluye ${m[0]} del INEI; faltan ${m[1]} y ${m[2]}`;
+  if (known === 2) return en ? `Includes INEI's ${m[0]} and ${m[1]}; ${m[2]} to come` : `Incluye ${m[0]} y ${m[1]} del INEI; falta ${m[2]}`;
+  return en ? "All three months published by INEI" : "Los tres meses ya publicados por el INEI";
 }

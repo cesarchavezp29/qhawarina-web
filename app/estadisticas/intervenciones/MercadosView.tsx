@@ -9,7 +9,7 @@ interface Day { date: string; fx: number | null; reference_rate: number | null; 
 interface Month { month: string; spot_net_purchases: number | null; swaps_net: number | null }
 interface Data { latest: { date: string }; daily_series: Day[]; monthly_series: Month[] }
 type Tab = 'dolar' | 'banco' | 'tasas' | 'expectativas' | 'bolsa';
-type Rate = 'reference_rate' | 'interbank_rate' | 'sbs_soles_2y' | 'bond_sol_10y' | 'bond_usd_10y' | 'spread_peru_10y';
+type Rate = 'reference_rate' | 'interbank_rate' | 'sbs_soles_2y' | 'bond_sol_10y' | 'bond_usd_10y' | 'embig_peru';
 type Exp = 'exp_inflation_12m' | 'sbs_breakeven_2y' | 'sbs_breakeven_5y' | 'exp_gdp_12m' | 'exp_fx_12m';
 type Pts = { d: string; v: number }[];
 
@@ -30,7 +30,7 @@ const RATES: { key: Rate; es: string; en: string; whatEs: string; whatEn: string
   { key: 'sbs_soles_2y', es: 'Bono del Estado a 2 años, en soles', en: '2-year government bond, in soles', whatEs: 'Lo que rinde al año prestarle al Estado por dos años en soles, según la curva que calcula la SBS. Se mueve con lo que el mercado espera de la tasa del Banco Central.', whatEn: 'The yearly return of lending to the government for two years in soles, from the curve computed by the SBS. It moves with what the market expects of the Central Bank rate.' },
   { key: 'bond_sol_10y', es: 'Bono del Estado a 10 años, en soles', en: '10-year government bond, in soles', whatEs: 'Lo que el Estado paga al año por endeudarse a diez años en soles. Sube cuando los inversionistas ven más riesgo.', whatEn: 'What the government pays per year to borrow for ten years in soles. It rises when investors see more risk.' },
   { key: 'bond_usd_10y', es: 'Bono del Estado a 10 años, en dólares', en: '10-year government bond, in dollars', whatEs: 'Lo que el Estado paga al año por endeudarse a diez años en dólares.', whatEn: 'What the government pays per year to borrow for ten years in dollars.' },
-  { key: 'spread_peru_10y', es: 'Riesgo país', en: 'Country risk', bps: true, whatEs: 'Cuánto más que el Tesoro de Estados Unidos paga el Perú por endeudarse a diez años en dólares, en puntos básicos (100 puntos = 1%). Sube cuando los inversionistas ven más riesgo en el Perú. Es el rendimiento a diez años de los bonos del Perú en dólares (curva de la SBS) menos el del Tesoro de Estados Unidos; reemplaza al EMBIG, que el BCRP dejó de publicar en septiembre de 2026.', whatEn: 'How much more than the US Treasury Peru pays to borrow for ten years in dollars, in basis points (100 points = 1%). It rises when investors see more risk in Peru. It is the ten-year yield of Peru\'s dollar bonds (SBS curve) minus that of the US Treasury; it replaces the EMBIG, which the Central Bank stopped publishing in September 2026.' },
+  { key: 'embig_peru', es: 'Riesgo país', en: 'Country risk', bps: true, whatEs: 'Cuánto más que el Tesoro de Estados Unidos paga el Perú por endeudarse en dólares, en puntos básicos (100 puntos = 1%). Sube cuando los inversionistas ven más riesgo en el Perú. Es el índice EMBIG de J.P. Morgan que publica el BCRP.', whatEn: 'How much more than the US Treasury Peru pays to borrow in dollars, in basis points (100 points = 1%). It rises when investors see more risk in Peru. It is J.P. Morgan\'s EMBIG index as published by the Central Bank.' },
 ];
 
 const EXPS: { key: Exp; es: string; en: string; whatEs: string; whatEn: string; suf: string; pre: string; dec: number; monthly: boolean }[] = [

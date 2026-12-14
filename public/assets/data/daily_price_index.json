@@ -5,8 +5,8 @@
     "classification_version": "2026-12-13.v4",
     "base_date": "2026-02-10",
     "base_value": 100,
-    "last_date": "2026-12-13",
-    "n_days": 307,
+    "last_date": "2026-12-14",
+    "n_days": 308,
     "stores": [
       "Plaza Vea",
       "Metro",
@@ -16,7 +16,7 @@
     "ratio_filter": "0.5 < ratio < 2.0",
     "inflation_window": "30-day rolling average (yoy_inflation, mom_inflation)",
     "reference": "Cavallo & Rigobon (2016), Billion Prices Project, MIT",
-    "updated": "2026-12-13"
+    "updated": "2026-12-14"
   },
   "categories": {
     "arroz_cereales": {
@@ -9001,90 +9001,119 @@
       "index_cuidado_personal": 97.86780000000002,
       "index_alcohol_tabaco": 98.6818,
       "index_other": 104.57299999999996
+    },
+    {
+      "date": "2026-12-14",
+      "index_all": 101.42878869979792,
+      "index_all_unweighted": null,
+      "index_food": 102.22420282975841,
+      "index_nonfood": 98.92622644751266,
+      "var_all": 0.5173,
+      "var_food": 0.4192,
+      "cum_pct": 1.4288,
+      "yoy_inflation": null,
+      "mom_inflation": 1.0008,
+      "interpolated": false,
+      "n_matched": 37616,
+      "status": "observed",
+      "index_arroz_cereales": 99.8206,
+      "index_pan_harinas": 99.72100000000003,
+      "index_carnes": 99.08909999999997,
+      "index_pescados_mariscos": 100.14799999999998,
+      "index_lacteos": 104.43119999999999,
+      "index_frutas": 106.2294,
+      "index_verduras": 107.741,
+      "index_aceites_grasas": 105.71750000000004,
+      "index_azucar_dulces": 101.48410000000003,
+      "index_bebidas": 100.55550000000001,
+      "index_limpieza": 98.92750000000001,
+      "index_cuidado_personal": 98.92469999999997,
+      "index_alcohol_tabaco": 98.92900000000002,
+      "index_other": 104.95060000000001
     }
   ],
   "latest": {
-    "date": "2026-12-13",
-    "index_all": 100.90676273937221,
-    "index_food": 101.79749129302775,
-    "cum_pct": 0.9068,
-    "var_all": 0.0982,
+    "date": "2026-12-14",
+    "index_all": 101.42878869979792,
+    "index_food": 102.22420282975841,
+    "cum_pct": 1.4288,
+    "var_all": 0.5173,
     "yoy_inflation": null,
-    "mom_inflation": 1.0234,
-    "n_products_today": 26362,
+    "mom_inflation": 1.0008,
+    "n_products_today": 37616,
     "top_movers": [
       {
-        "category": "verduras",
-        "label_es": "Verduras",
-        "label_en": "Vegetables",
-        "var": 0.43
-      },
-      {
-        "category": "pescados_mariscos",
-        "label_es": "Pescados y Mariscos",
-        "label_en": "Fish & Seafood",
-        "var": 0.32
+        "category": "carnes",
+        "label_es": "Carnes",
+        "label_en": "Meat",
+        "var": 1.43
       },
       {
         "category": "frutas",
         "label_es": "Frutas",
         "label_en": "Fruits",
-        "var": 0.22
+        "var": -1.17
       },
       {
-        "category": "carnes",
-        "label_es": "Carnes",
-        "label_en": "Meat",
-        "var": 0.09
+        "category": "cuidado_personal",
+        "label_es": "Cuidado Personal",
+        "label_en": "Personal Care",
+        "var": 1.08
+      },
+      {
+        "category": "lacteos",
+        "label_es": "Lácteos y Huevos",
+        "label_en": "Dairy & Eggs",
+        "var": 1.01
       }
     ],
     "product_movers": [
       {
-        "name": "Champiñón Picado Paccu 100g",
-        "store": "metro",
-        "category": "verduras",
-        "var": 95.0
+        "name": "Salchipapa x un",
+        "store": "plazavea",
+        "category": "other",
+        "var": 98.66
       },
       {
-        "name": "Tarwi Precocido Guva 250g",
+        "name": "Mix de Lechuga Crespa Ecologic 250g",
         "store": "metro",
         "category": "verduras",
-        "var": 86.25
+        "var": 88.46
       },
       {
-        "name": "Champiñones Portobello Paccu Bandeja ...",
-        "store": "metro",
-        "category": "verduras",
-        "var": 85.69
-      },
-      {
-        "name": "Carambola x kg",
-        "store": "wong",
+        "name": "Sandía x kg",
+        "store": "plazavea",
         "category": "frutas",
-        "var": 83.47
+        "var": 76.92
+      },
+      {
+        "name": "Limón x kg",
+        "store": "metro",
+        "category": "frutas",
+        "var": 71.63
       }
     ],
     "stores_coverage": {
-      "makro": 6557,
-      "metro": 12579,
-      "plazavea": 10075,
-      "tottus": 5127,
-      "wong": 15156
+      "makro": 6525,
+      "metro": 13009,
+      "plazavea": 10553,
+      "tottus": 5056,
+      "wong": 17207
     },
     "categories_coverage": {
-      "aceites_grasas": 611,
-      "alcohol_tabaco": 6045,
-      "arroz_cereales": 1299,
-      "azucar_dulces": 3965,
-      "bebidas": 4021,
-      "carnes": 2971,
-      "cuidado_personal": 7663,
-      "frutas": 787,
-      "lacteos": 3432,
-      "limpieza": 4687,
-      "pan_harinas": 4355,
-      "pescados_mariscos": 724,
-      "verduras": 1620
+      "aceites_grasas": 675,
+      "alcohol_tabaco": 6434,
+      "arroz_cereales": 1295,
+      "azucar_dulces": 4660,
+      "bebidas": 3991,
+      "carnes": 2957,
+      "cuidado_personal": 8202,
+      "frutas": 791,
+      "lacteos": 3419,
+      "limpieza": 4795,
+      "pan_harinas": 4541,
+      "pescados_mariscos": 745,
+      "verduras": 1651
     }
   }
 }
