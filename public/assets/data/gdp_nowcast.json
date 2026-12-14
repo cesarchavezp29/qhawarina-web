@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-12T21:14:11.806438",
+    "generated_at": "2026-12-13T20:25:41.104497",
     "methodology": "Monthly bridge. Quarterly GDP growth is the mean of INEI monthly GDP growth; months not yet published are predicted from the released indicators: with none or one official month of the quarter, as the mean of the last three official months plus a predicted change; with two official months, by a regression in levels",
     "model": "MonthlyGDPBridge",
     "model_used": "monthly_bridge_plus_sectoral",
@@ -10,12 +10,12 @@
       "2026-11": 2.928,
       "2026-12": 3.134
     },
-    "alternative_dfm_nowcast": 2.702011467197977,
+    "alternative_dfm_nowcast": 2.6668596893602805,
     "bridge_only": 2.2241660359605535,
     "last_official_quarter": 3.134439185328523,
     "bridge_spec": "changes",
     "bridge_aggregate": 3.0343962615488675,
-    "sector_bridge": 3.2362168665990287,
+    "sector_bridge": 3.2360577917753597,
     "sector_weight": 0.5,
     "sector_growth": {
       "2026-10|agro": 3.1,
@@ -40,7 +40,7 @@
       "2026-12|pesca": -13.98,
       "2026-12|mineria": -2.22,
       "2026-12|manufactura": 0.52,
-      "2026-12|electricidad": 7.37,
+      "2026-12|electricidad": 7.38,
       "2026-12|construccion": 9.69,
       "2026-12|comercio": 6.66,
       "2026-12|servicios": 3.45,
@@ -73,20 +73,20 @@
     "target_period": "2026-Q4",
     "value": 3.14,
     "unit": "percent_yoy",
-    "bridge_r2": 0.357
+    "bridge_r2": 0.327
   },
   "forecasts": [
     {
       "quarter": "2026-Q4",
-      "value": 2.74,
-      "lower": -0.02,
-      "upper": 5.5
+      "value": 2.71,
+      "lower": -0.05,
+      "upper": 5.47
     },
     {
       "quarter": "2027-Q1",
-      "value": 2.81,
-      "lower": 0.05,
-      "upper": 5.57
+      "value": 2.78,
+      "lower": 0.02,
+      "upper": 5.54
     }
   ],
   "quarterly_series": [
