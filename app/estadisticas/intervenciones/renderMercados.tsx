@@ -6,7 +6,7 @@ import ext from '../../../public/assets/data/markets_extended.json';
 import MercadosView, { type View } from './MercadosView';
 
 type Rec = [string, number][];
-const DAILY = ['interbank_rate', 'sbs_soles_2y', 'sbs_breakeven_2y', 'sbs_breakeven_5y'];
+const DAILY = ['interbank_rate', 'sbs_soles_2y', 'sbs_breakeven_2y', 'sbs_breakeven_5y', 'spread_peru_10y'];
 const MONTHLY = ['exp_inflation_12m', 'exp_gdp_12m', 'exp_fx_12m'];
 
 export async function renderMercados(view: View) {
