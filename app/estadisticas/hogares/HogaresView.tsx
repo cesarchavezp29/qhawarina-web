@@ -129,10 +129,10 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
   const med = data.income.median[n], pov = data.poverty[n], first = data.years[0];
   const INCOME: Opt[] = [
     { key: 'median', es: 'Ingreso mediano', en: 'Median income', values: data.income.median, dec: 0, pre: 'S/ ' },
-    { key: 'p10', es: 'Percentil 10 (9 de cada 10 ganan más)', en: 'Percentile 10 (9 in 10 earn more)', values: data.income.p10, dec: 0, pre: 'S/ ' },
+    { key: 'p10', es: 'Percentil 10 (9 de cada 10 peruanos viven en hogares con más)', en: 'Percentile 10 (9 in 10 Peruvians live in households with more)', values: data.income.p10, dec: 0, pre: 'S/ ' },
     { key: 'p25', es: 'Percentil 25', en: 'Percentile 25', values: data.income.p25, dec: 0, pre: 'S/ ' },
     { key: 'p75', es: 'Percentil 75', en: 'Percentile 75', values: data.income.p75, dec: 0, pre: 'S/ ' },
-    { key: 'p90', es: 'Percentil 90 (9 de cada 10 ganan menos)', en: 'Percentile 90 (9 in 10 earn less)', values: data.income.p90, dec: 0, pre: 'S/ ' },
+    { key: 'p90', es: 'Percentil 90 (9 de cada 10 peruanos viven en hogares con menos)', en: 'Percentile 90 (9 in 10 Peruvians live in households with less)', values: data.income.p90, dec: 0, pre: 'S/ ' },
     { key: 'mean', es: 'Promedio', en: 'Average', values: data.income.mean, dec: 0, pre: 'S/ ' },
   ];
   const UNEQUAL: Opt[] = [
@@ -171,7 +171,7 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
 
         {tab === 'ingresos' && <section className="mb-14">
           <H2>{en ? 'What Peruvians live on' : 'Con cuánto viven los peruanos'}</H2>
-          <Sub>{en ? 'Monthly household income divided among its members, in 2025 soles at Lima prices. It includes wages, business income, pensions, transfers and home production. Choose which point of the distribution to look at.' : 'Ingreso mensual del hogar dividido entre sus miembros, en soles de 2025 a precios de Lima. Incluye sueldos, ganancias de negocios, pensiones, transferencias y producción para consumo propio. Elige qué punto de la distribución mirar.'}</Sub>
+          <Sub>{en ? 'Monthly household income divided among its members, in 2025 soles at Lima prices. It includes wages, business income, pensions, transfers and home production. It is income per person, not a wage: a family of four living on one minimum wage in 2025 (S/ 1,130) had about S/ 280 per person. Choose which point of the distribution to look at.' : 'Ingreso mensual del hogar dividido entre sus miembros, en soles de 2025 a precios de Lima. Incluye sueldos, ganancias de negocios, pensiones, transferencias y producción para consumo propio. Es ingreso por persona, no un sueldo: una familia de cuatro que en 2025 vivía de un sueldo mínimo (S/ 1.130) tenía unos S/ 280 por persona. Elige qué punto de la distribución mirar.'}</Sub>
           <Picker years={data.years} options={INCOME} en={en} id="inc" />
         </section>}
 
