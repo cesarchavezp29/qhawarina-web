@@ -7,19 +7,19 @@ import { num } from '../../lib/fmt';
 
 interface Data {
   metadata: { last_year: number };
-  years: number[]; income: Record<string, number[]>; p90_p10: number[]; gini: Record<string, number[]>;
+  years: number[]; income: Record<string, number[]>; p90_p10: number[]; min_wage_real?: (number | null)[]; gini: Record<string, number[]>;
   poverty: number[]; extreme_poverty: number[];
   transitions: { from: number; to: number; entry: number; exit: number }[];
   budget_years: number[]; budget: { code: number; name: { es: string; en: string }; share: number[] }[];
 }
 const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E', TEAL = '#1F776C', RULE = '#E4DFD6', PAPER = '#FAF8F4';
 const SERIF = 'var(--font-serif, Georgia, serif)';
-type Opt = { key: string; es: string; en: string; values: number[]; dec: number; pre?: string; suf?: string };
+type Opt = { key: string; es: string; en: string; values: (number | null)[]; dec: number; pre?: string; suf?: string };
 
 function Picker({ years, options, en, id }: { years: number[]; options: Opt[]; en: boolean; id: string }) {
   const [key, setKey] = useState(options[0].key);
   const o = options.find(x => x.key === key)!;
-  const points = useMemo(() => years.map((y, i) => ({ d: String(y), v: o.values[i] })).filter(p => p.v != null), [years, o]);
+  const points = useMemo(() => years.flatMap((y, i) => (o.values[i] == null ? [] : [{ d: String(y), v: o.values[i] as number }])), [years, o]);
   return (
     <div>
       <div className="flex flex-wrap gap-2 mb-4" role="group">
@@ -134,6 +134,11 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
     { key: 'p75', es: 'Percentil 75', en: 'Percentile 75', values: data.income.p75, dec: 0, pre: 'S/ ' },
     { key: 'p90', es: 'Percentil 90 (9 de cada 10 peruanos viven en hogares con menos)', en: 'Percentile 90 (9 in 10 Peruvians live in households with less)', values: data.income.p90, dec: 0, pre: 'S/ ' },
     { key: 'mean', es: 'Promedio', en: 'Average', values: data.income.mean, dec: 0, pre: 'S/ ' },
+    ...(data.min_wage_real ? [
+      { key: 'mw', es: 'Sueldo mínimo (para comparar)', en: 'Minimum wage (to compare)', values: data.min_wage_real, dec: 0, pre: 'S/ ' },
+      { key: 'mw_share', es: 'Ingreso mediano como % del sueldo mínimo', en: 'Median income as % of the minimum wage',
+        values: data.income.median.map((m, i) => (m != null && data.min_wage_real![i] ? Math.round(1000 * m / data.min_wage_real![i]!) / 10 : null)), dec: 0, suf: '%' },
+    ] : []),
   ];
   const UNEQUAL: Opt[] = [
     { key: 'ratio', es: 'Brecha entre los percentiles 90 y 10', en: 'Gap between percentiles 90 and 10', values: data.p90_p10, dec: 1 },
@@ -171,7 +176,7 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
 
         {tab === 'ingresos' && <section className="mb-14">
           <H2>{en ? 'What Peruvians live on' : 'Con cuánto viven los peruanos'}</H2>
-          <Sub>{en ? 'Monthly household income divided among its members, in 2025 soles at Lima prices. It includes wages, business income, pensions, transfers and home production. It is income per person, not a wage: a family of four living on one minimum wage in 2025 (S/ 1,130) had about S/ 280 per person. Choose which point of the distribution to look at.' : 'Ingreso mensual del hogar dividido entre sus miembros, en soles de 2025 a precios de Lima. Incluye sueldos, ganancias de negocios, pensiones, transferencias y producción para consumo propio. Es ingreso por persona, no un sueldo: una familia de cuatro que en 2025 vivía de un sueldo mínimo (S/ 1.130) tenía unos S/ 280 por persona. Elige qué punto de la distribución mirar.'}</Sub>
+          <Sub>{en ? 'Monthly household income divided among its members, in 2025 soles at Lima prices. It includes wages, business income, pensions, transfers and home production. It is income per person, not a wage: a family of four living on one minimum wage in 2025 (S/ 1,130) had about S/ 280 per person. The last two buttons compare it with the minimum wage, also in 2025 soles, from 2013. Choose which point of the distribution to look at.' : 'Ingreso mensual del hogar dividido entre sus miembros, en soles de 2025 a precios de Lima. Incluye sueldos, ganancias de negocios, pensiones, transferencias y producción para consumo propio. Es ingreso por persona, no un sueldo: una familia de cuatro que en 2025 vivía de un sueldo mínimo (S/ 1.130) tenía unos S/ 280 por persona. Los dos últimos botones lo comparan con el sueldo mínimo, también en soles de 2025, desde 2013. Elige qué punto de la distribución mirar.'}</Sub>
           <Picker years={data.years} options={INCOME} en={en} id="inc" />
         </section>}
 
