@@ -125,15 +125,18 @@ const MENUS: Menu[] = [
   { key: "publicaciones", es: "Publicaciones", en: "Publications", groups: [
     { es: "Publicaciones", en: "Publications", items: [
       { href: "/publicaciones", es: "Notas e investigaciones", en: "Notes and research" },
-      { href: "/simuladores/salario-minimo", es: "Salario mínimo", en: "Minimum wage",
-        noteEs: "Qué pasa si sube el sueldo mínimo", noteEn: "What happens if the minimum wage rises" },
     ] },
   ] },
   { key: "datos", es: "Datos", en: "Data", groups: [
     { es: "Datos", en: "Data", items: [
       { href: "/datos",       es: "Descargar datos", en: "Download data" },
       { href: "/metodologia", es: "Cómo calculamos", en: "How we calculate" },
-      { href: "/simuladores", es: "Simuladores",     en: "Simulators" },
+    ] },
+    { es: "Simuladores", en: "Simulators", items: [
+      { href: "/simuladores", es: "Escenarios económicos", en: "Economic scenarios",
+        noteEs: "Crecimiento y pobreza, tasa de interés, dólar y precios", noteEn: "Growth and poverty, interest rate, dollar and prices" },
+      { href: "/simuladores/salario-minimo", es: "Salario mínimo", en: "Minimum wage",
+        noteEs: "Qué pasa si sube el sueldo mínimo", noteEn: "What happens if the minimum wage rises" },
     ] },
   ] },
   { key: "nosotros", es: "Sobre Qhawarina", en: "About", groups: [
