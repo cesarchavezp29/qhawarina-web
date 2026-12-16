@@ -20,7 +20,8 @@ const px = (lon: number) => ((lon - LON0) / (LON1 - LON0)) * MAP_W, py = (lat: n
 const NICE: Record<string, string> = { ANCASH: 'Áncash', APURIMAC: 'Apurímac', HUANUCO: 'Huánuco', JUNIN: 'Junín', 'SAN MARTIN': 'San Martín', 'LA LIBERTAD': 'La Libertad', 'MADRE DE DIOS': 'Madre de Dios' };
 const nice = (n: string) => NICE[n] ?? n.charAt(0) + n.slice(1).toLowerCase();
 // wetter than normal: teal, drier: terracotta, normal: pale
-const shade = (p: number) => p <= -60 ? '#A9432B' : p < -15 ? '#E8B79F' : p <= 15 ? '#F3EFE8' : p < 60 ? '#A9D3CC' : TEAL;
+const WET = '#2E7D4F', WET2 = '#9CC79A', DRY2 = '#DEBE8C', DRYX = '#96622D';   // the palette of the rain film
+const shade = (p: number) => p <= -60 ? DRYX : p < -15 ? DRY2 : p <= 15 ? '#F3EFE8' : p < 60 ? WET2 : WET;
 
 export default function LluviasSection({ en }: { en: boolean }) {
   const [data, setData] = useState<Data | null>(null);
@@ -108,7 +109,7 @@ export default function LluviasSection({ en }: { en: boolean }) {
             {shapes.filter(s => s.name === picked || s.name === hover).map(s => <path key={`o-${s.name}`} d={s.d} fill="none" stroke={INK} strokeWidth="2" pointerEvents="none" />)}
           </svg>
           <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[13px]" style={{ color: SOFT }}>
-            {[[TEAL, en ? 'Much more' : 'Mucho más'], ['#A9D3CC', en ? 'More' : 'Más'], ['#F3EFE8', en ? 'Normal' : 'Normal'], ['#E8B79F', en ? 'Less' : 'Menos'], ['#A9432B', en ? 'Much less' : 'Mucho menos'], [DRY, en ? 'Barely rains' : 'Casi no llueve']].map(([c, t]) => (
+            {[[WET, en ? 'Much more' : 'Mucho más'], [WET2, en ? 'More' : 'Más'], ['#F3EFE8', en ? 'Normal' : 'Normal'], [DRY2, en ? 'Less' : 'Menos'], [DRYX, en ? 'Much less' : 'Mucho menos'], [DRY, en ? 'Barely rains' : 'Casi no llueve']].map(([c, t]) => (
               <span key={t} className="flex items-center gap-1.5"><span className="inline-block w-3.5 h-3.5 rounded-sm" style={{ background: c, border: '1px solid #DDD6CB' }} />{t}</span>
             ))}
           </div>
@@ -122,7 +123,7 @@ export default function LluviasSection({ en }: { en: boolean }) {
                 <span className="relative block h-5">
                   <span className="absolute top-0 bottom-0" style={{ left: `${50 - (15 / pmax) * 40}%`, width: `${(15 / pmax) * 80}%`, background: '#EFE9DF' }} />
                   <span className="absolute top-0 bottom-0" style={{ left: '50%', width: 1, background: INK, opacity: 0.45 }} />
-                  <span className="absolute top-[3px] h-3.5" style={{ [v < 0 ? 'right' : 'left']: '50%', width: `${w}%`, minWidth: 2, background: Math.abs(v) <= 15 ? '#B9B3A8' : v < 0 ? TERRA : TEAL, borderRadius: v < 0 ? '4px 0 0 4px' : '0 4px 4px 0' }} />
+                  <span className="absolute top-[3px] h-3.5" style={{ [v < 0 ? 'right' : 'left']: '50%', width: `${w}%`, minWidth: 2, background: Math.abs(v) <= 15 ? '#B9B3A8' : v < 0 ? DRYX : WET, borderRadius: v < 0 ? '4px 0 0 4px' : '0 4px 4px 0' }} />
                   <span className="absolute top-0 text-[14px] tabular-nums font-bold" style={v < 0 ? { right: `calc(50% + ${w}% + 6px)` } : { left: `calc(50% + ${w}% + 6px)` }}>{sgn(v)}</span>
                 </span>
               </button>
@@ -143,9 +144,9 @@ export default function LluviasSection({ en }: { en: boolean }) {
             </select>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mb-1 text-[14px]">
-            <span className="flex items-center gap-1.5"><span className="inline-block w-3.5 h-3.5 rounded-sm" style={{ background: TEAL }} />{en ? 'Rained more than normal' : 'Llovió más de lo normal'}</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block w-3.5 h-3.5 rounded-sm" style={{ background: WET }} />{en ? 'Rained more than normal' : 'Llovió más de lo normal'}</span>
             <span className="flex items-center gap-1.5"><span className="inline-block w-3.5 h-3.5 rounded-sm" style={{ background: '#B9B3A8' }} />Normal</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block w-3.5 h-3.5 rounded-sm" style={{ background: TERRA }} />{en ? 'Rained less' : 'Llovió menos'}</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block w-3.5 h-3.5 rounded-sm" style={{ background: DRYX }} />{en ? 'Rained less' : 'Llovió menos'}</span>
             <span className="flex items-center gap-1.5"><span className="inline-block w-5 h-0 border-t-2 border-dashed" style={{ borderColor: INK }} />{en ? 'Normal for that month' : 'Lo normal para ese mes'}</span>
           </div>
           <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" style={{ maxWidth: W }} role="img" aria-label={en ? 'Monthly rain against normal' : 'Lluvia mensual frente a lo normal'}>
@@ -154,7 +155,7 @@ export default function LluviasSection({ en }: { en: boolean }) {
               if (v == null) return null;
               // colour says how the month compared with its normal; months that normally barely rain stay grey
               const p = normal[i] < 10 ? 0 : 100 * (v / normal[i] - 1);
-              const c = p > 15 ? TEAL : p < -15 ? TERRA : '#B9B3A8';
+              const c = p > 15 ? WET : p < -15 ? DRYX : '#B9B3A8';
               return <rect key={i} x={L + i * bw + bw * 0.16} width={bw * 0.68} y={sy(v)} height={Math.max(sy(0) - sy(v), 0.5)} fill={c} rx="3"><title>{`${month(ms[i])}: ${num(en, v, 0)} mm (normal ${num(en, normal[i], 0)} mm)`}</title></rect>;
             })}
             <path d={normal.map((v, i) => `${i ? 'L' : 'M'}${(L + i * bw + bw / 2).toFixed(1)},${sy(v).toFixed(1)}`).join('')} fill="none" stroke={INK} strokeWidth="2" strokeDasharray="5 4" />
