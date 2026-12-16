@@ -3,6 +3,7 @@ import Link from 'next/link';
 // The Spanish methodological note of the ISML, exported as blocks by scripts/build_isml_web.py from
 // docs/isml/NOTA_METODOLOGICA.md in the data repository.
 import note from '../../../public/assets/data/isml_note.json';
+import { InputsFigure, ValidationFigure } from './NoteFigures';
 
 export const metadata: Metadata = {
   title: 'Nota metodológica del Indicador Semanal del Mercado Laboral | Qhawarina',
@@ -13,14 +14,16 @@ const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E';
 const SERIF = 'var(--font-serif, Georgia, serif)';
 
 export default function NotaMercadoLaboral() {
-  const blocks = (note as { blocks: { t: string; x: string }[] }).blocks;
+  const { blocks, figures } = note as unknown as { blocks: { t: string; x: string }[]; figures: any };
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
       <article className="max-w-[760px] mx-auto px-6 pt-10 pb-16">
         <nav className="text-sm mb-8" style={{ color: SOFT }}>
           <Link href="/estadisticas/mercado-laboral" className="hover:underline">Indicador Semanal del Mercado Laboral</Link>
         </nav>
-        {blocks.map((b, i) => b.t === 'title'
+        {blocks.map((b, i) => b.t === 'fig'
+          ? (b.x === 'inputs' ? <InputsFigure key={i} f={figures.inputs} /> : <ValidationFigure key={i} f={figures.validation} />)
+          : b.t === 'title'
           ? <h1 key={i} className="text-balance mb-6" style={{ fontFamily: SERIF, fontSize: 'clamp(1.9rem, 4vw, 2.6rem)', lineHeight: 1.15 }}>{b.x}</h1>
           : b.t === 'h'
             ? <h2 key={i} className="mt-8 mb-2" style={{ fontFamily: SERIF, fontSize: '1.45rem' }}>{b.x}</h2>
