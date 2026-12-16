@@ -95,7 +95,7 @@ export default async function PobrezaPage() {
 
         <p className="text-[14px] max-w-3xl" style={{ color: SOFT, lineHeight: 1.6 }}>
           {en ? 'Source: INEI, National Household Survey (ENAHO). Qhawarina computes the rates from the survey files; the national figures match the official ones every year. ' : 'Fuente: INEI, Encuesta Nacional de Hogares (ENAHO). Qhawarina calcula las tasas con los archivos de la encuesta; las cifras nacionales coinciden con las oficiales todos los años. '}
-          <Link href="/metodologia#pobreza" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'How it is made' : 'Cómo se hace'}</Link>{' · '}
+          <Link href="/metodologia/pobreza" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Methodological note' : 'Nota metodológica'}</Link>{' · '}
           <a href="/assets/data/poverty_departments.json" download className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Download the data' : 'Descargar los datos'}</a>
         </p>
       </div>
