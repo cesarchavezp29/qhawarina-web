@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-14T20:15:42.275633",
+    "generated_at": "2026-12-15T22:05:27.810978",
     "methodology": "Monthly bridge. Quarterly GDP growth is the mean of INEI monthly GDP growth; months not yet published are predicted from the released indicators: with none or one official month of the quarter, as the mean of the last three official months plus a predicted change; with two official months, by a regression in levels",
     "model": "MonthlyGDPBridge",
     "model_used": "monthly_bridge_plus_sectoral",
@@ -10,12 +10,12 @@
       "2026-11": 2.928,
       "2026-12": 3.134
     },
-    "alternative_dfm_nowcast": 2.6668596893602805,
+    "alternative_dfm_nowcast": 2.8028218918888763,
     "bridge_only": 2.2241660359605535,
     "last_official_quarter": 3.134439185328523,
     "bridge_spec": "changes",
     "bridge_aggregate": 3.0343962615488675,
-    "sector_bridge": 3.241740643996449,
+    "sector_bridge": 3.2316397987536716,
     "sector_weight": 0.5,
     "sector_growth": {
       "2026-10|agro": 3.1,
@@ -39,8 +39,8 @@
       "2026-12|agro": 3.09,
       "2026-12|pesca": -13.98,
       "2026-12|mineria": -2.22,
-      "2026-12|manufactura": 0.7,
-      "2026-12|electricidad": 7.14,
+      "2026-12|manufactura": 0.38,
+      "2026-12|electricidad": 7.57,
       "2026-12|construccion": 9.69,
       "2026-12|comercio": 6.66,
       "2026-12|servicios": 3.45,
@@ -66,27 +66,33 @@
       "error": 0.14,
       "model": "current"
     },
-    "data_vintage": "2026-09",
+    "data_vintage": "2026-10",
     "series_coverage": "36/36"
   },
   "nowcast": {
     "target_period": "2026-Q4",
-    "value": 3.14,
+    "value": 3.13,
     "unit": "percent_yoy",
-    "bridge_r2": 0.327
+    "bridge_r2": 0.301
   },
   "forecasts": [
     {
       "quarter": "2026-Q4",
-      "value": 2.71,
-      "lower": -0.05,
-      "upper": 5.47
+      "value": 2.84,
+      "lower": 0.08,
+      "upper": 5.6
     },
     {
       "quarter": "2027-Q1",
-      "value": 2.78,
-      "lower": 0.02,
-      "upper": 5.54
+      "value": 2.87,
+      "lower": 0.11,
+      "upper": 5.63
+    },
+    {
+      "quarter": "2027-Q2",
+      "value": 2.88,
+      "lower": 0.12,
+      "upper": 5.64
     }
   ],
   "quarterly_series": [
@@ -1106,7 +1112,7 @@
     {
       "quarter": "2026-Q4",
       "official": null,
-      "nowcast": 3.14,
+      "nowcast": 3.13,
       "error": null,
       "is_forecast": true
     }

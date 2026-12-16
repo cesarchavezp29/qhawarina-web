@@ -5,8 +5,8 @@
     "classification_version": "2026-12-13.v4",
     "base_date": "2026-02-10",
     "base_value": 100,
-    "last_date": "2026-12-14",
-    "n_days": 308,
+    "last_date": "2026-12-15",
+    "n_days": 309,
     "stores": [
       "Plaza Vea",
       "Metro",
@@ -16,7 +16,7 @@
     "ratio_filter": "0.5 < ratio < 2.0",
     "inflation_window": "30-day rolling average (yoy_inflation, mom_inflation)",
     "reference": "Cavallo & Rigobon (2016), Billion Prices Project, MIT",
-    "updated": "2026-12-14"
+    "updated": "2026-12-15"
   },
   "categories": {
     "arroz_cereales": {
@@ -9030,90 +9030,119 @@
       "index_cuidado_personal": 98.92469999999997,
       "index_alcohol_tabaco": 98.92900000000002,
       "index_other": 104.95060000000001
+    },
+    {
+      "date": "2026-12-15",
+      "index_all": 100.64690063002195,
+      "index_all_unweighted": null,
+      "index_food": 101.47784494805616,
+      "index_nonfood": 98.03479782569822,
+      "var_all": -0.7709,
+      "var_food": -0.7301,
+      "cum_pct": 0.6469,
+      "yoy_inflation": null,
+      "mom_inflation": 0.9544,
+      "interpolated": false,
+      "n_matched": 40420,
+      "status": "observed",
+      "index_arroz_cereales": 98.78069999999995,
+      "index_pan_harinas": 98.57779999999998,
+      "index_carnes": 97.94890000000001,
+      "index_pescados_mariscos": 99.92740000000003,
+      "index_lacteos": 103.56429999999999,
+      "index_frutas": 105.43220000000002,
+      "index_verduras": 108.02840000000002,
+      "index_aceites_grasas": 105.06190000000002,
+      "index_azucar_dulces": 100.8809,
+      "index_bebidas": 100.06689999999996,
+      "index_limpieza": 98.19589999999998,
+      "index_cuidado_personal": 97.72270000000002,
+      "index_alcohol_tabaco": 98.68099999999997,
+      "index_other": 103.88859999999995
     }
   ],
   "latest": {
-    "date": "2026-12-14",
-    "index_all": 101.42878869979792,
-    "index_food": 102.22420282975841,
-    "cum_pct": 1.4288,
-    "var_all": 0.5173,
+    "date": "2026-12-15",
+    "index_all": 100.64690063002195,
+    "index_food": 101.47784494805616,
+    "cum_pct": 0.6469,
+    "var_all": -0.7709,
     "yoy_inflation": null,
-    "mom_inflation": 1.0008,
-    "n_products_today": 37616,
+    "mom_inflation": 0.9544,
+    "n_products_today": 40420,
     "top_movers": [
-      {
-        "category": "carnes",
-        "label_es": "Carnes",
-        "label_en": "Meat",
-        "var": 1.43
-      },
-      {
-        "category": "frutas",
-        "label_es": "Frutas",
-        "label_en": "Fruits",
-        "var": -1.17
-      },
       {
         "category": "cuidado_personal",
         "label_es": "Cuidado Personal",
         "label_en": "Personal Care",
-        "var": 1.08
+        "var": -1.22
       },
       {
-        "category": "lacteos",
-        "label_es": "Lácteos y Huevos",
-        "label_en": "Dairy & Eggs",
-        "var": 1.01
+        "category": "pan_harinas",
+        "label_es": "Pan y Harinas",
+        "label_en": "Bread & Flour",
+        "var": -1.15
+      },
+      {
+        "category": "carnes",
+        "label_es": "Carnes",
+        "label_en": "Meat",
+        "var": -1.15
+      },
+      {
+        "category": "arroz_cereales",
+        "label_es": "Arroz y Cereales",
+        "label_en": "Rice & Cereals",
+        "var": -1.04
       }
     ],
     "product_movers": [
       {
-        "name": "Salchipapa x un",
-        "store": "plazavea",
-        "category": "other",
-        "var": 98.66
-      },
-      {
-        "name": "Mix de Lechuga Crespa Ecologic 250g",
+        "name": "Caigua x un",
         "store": "metro",
         "category": "verduras",
-        "var": 88.46
+        "var": 88.89
       },
       {
-        "name": "Sandía x kg",
-        "store": "plazavea",
-        "category": "frutas",
-        "var": 76.92
+        "name": "Choclo Imperial x unid",
+        "store": "wong",
+        "category": "verduras",
+        "var": 68.97
       },
       {
-        "name": "Limón x kg",
-        "store": "metro",
-        "category": "frutas",
-        "var": 71.63
+        "name": "Repuesto Para Máquina De Afeitar Mach...",
+        "store": "tottus",
+        "category": "cuidado_personal",
+        "var": 63.7
+      },
+      {
+        "name": "Tomate Saladette Hidropónico de Inver...",
+        "store": "wong",
+        "category": "verduras",
+        "var": 61.82
       }
     ],
     "stores_coverage": {
-      "makro": 6525,
-      "metro": 13009,
-      "plazavea": 10553,
-      "tottus": 5056,
-      "wong": 17207
+      "makro": 6494,
+      "metro": 12983,
+      "plazavea": 10421,
+      "tottus": 4804,
+      "wong": 17212
     },
     "categories_coverage": {
-      "aceites_grasas": 675,
-      "alcohol_tabaco": 6434,
-      "arroz_cereales": 1295,
-      "azucar_dulces": 4660,
-      "bebidas": 3991,
-      "carnes": 2957,
-      "cuidado_personal": 8202,
-      "frutas": 791,
-      "lacteos": 3419,
-      "limpieza": 4795,
-      "pan_harinas": 4541,
-      "pescados_mariscos": 745,
-      "verduras": 1651
+      "aceites_grasas": 677,
+      "alcohol_tabaco": 6453,
+      "arroz_cereales": 1321,
+      "azucar_dulces": 4614,
+      "bebidas": 3878,
+      "carnes": 2932,
+      "cuidado_personal": 8097,
+      "frutas": 780,
+      "lacteos": 3370,
+      "limpieza": 4766,
+      "pan_harinas": 4557,
+      "pescados_mariscos": 739,
+      "verduras": 1625
     }
   }
 }

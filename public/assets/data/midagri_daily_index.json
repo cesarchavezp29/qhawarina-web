@@ -6,10 +6,10 @@
   "base_date": "2024-01-25",
   "base_value": 100,
   "unit": "S/ por kg",
-  "last_date": "2026-12-14",
+  "last_date": "2026-12-15",
   "n_products": 47,
   "n_displayed_products": 50,
-  "generated_at": "2026-12-14T20:05:19"
+  "generated_at": "2026-12-15T20:18:34"
  },
  "groups": {
   "tuberculos": "Tubérculos",
@@ -17,26 +17,26 @@
   "frutas": "Frutas"
  },
  "latest": {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "total": {
-   "index": 171.09,
-   "change_7d": -1.7,
-   "change_30d": 8.71
+   "index": 169.15,
+   "change_7d": -2.09,
+   "change_30d": 7.42
   },
   "tuberculos": {
-   "index": 249.78,
-   "change_7d": -10.22,
-   "change_30d": 29.99
+   "index": 240.73,
+   "change_7d": -13.78,
+   "change_30d": 25.28
   },
   "hortalizas": {
-   "index": 233.61,
-   "change_7d": -0.14,
-   "change_30d": 7.47
+   "index": 230.2,
+   "change_7d": -0.85,
+   "change_30d": 5.9
   },
   "frutas": {
-   "index": 121.79,
-   "change_7d": 0.81,
-   "change_30d": 2.19
+   "index": 121.85,
+   "change_7d": 2.04,
+   "change_30d": 2.13
   }
  },
  "series": [
@@ -7424,408 +7424,415 @@
    "tuberculos": 249.78,
    "hortalizas": 233.61,
    "frutas": 121.79
+  },
+  {
+   "date": "2026-12-15",
+   "total": 169.15,
+   "tuberculos": 240.73,
+   "hortalizas": 230.2,
+   "frutas": 121.85
   }
  ],
  "products": [
   {
+   "name": "Pepinillo",
+   "group": "hortalizas",
+   "price": 1.92,
+   "price_date": "2026-12-15",
+   "change_7d": 31.5,
+   "change_30d": 92.0
+  },
+  {
    "name": "Cebolla china",
    "group": "hortalizas",
-   "price": 7.38,
-   "price_date": "2026-12-14",
-   "change_7d": -3.3,
-   "change_30d": 110.9
+   "price": 6.5,
+   "price_date": "2026-12-15",
+   "change_7d": -23.5,
+   "change_30d": 85.7
   },
   {
    "name": "Papa color",
    "group": "tuberculos",
-   "price": 5.19,
-   "price_date": "2026-12-14",
-   "change_7d": -1.1,
-   "change_30d": 79.6
+   "price": 5.04,
+   "price_date": "2026-12-15",
+   "change_7d": -4.2,
+   "change_30d": 74.4
   },
   {
    "name": "Papa canchan",
    "group": "tuberculos",
-   "price": 4.95,
-   "price_date": "2026-12-14",
-   "change_7d": -11.3,
-   "change_30d": 70.7
+   "price": 4.93,
+   "price_date": "2026-12-15",
+   "change_7d": -11.6,
+   "change_30d": 70.0
+  },
+  {
+   "name": "Espinaca",
+   "group": "hortalizas",
+   "price": 3.38,
+   "price_date": "2026-12-15",
+   "change_7d": -3.4,
+   "change_30d": 69.0
   },
   {
    "name": "Culantro",
    "group": "hortalizas",
    "price": 4.92,
-   "price_date": "2026-12-14",
-   "change_7d": -3.3,
+   "price_date": "2026-12-15",
+   "change_7d": -13.2,
    "change_30d": 68.5
   },
   {
-   "name": "Pepinillo",
+   "name": "Vainita",
    "group": "hortalizas",
-   "price": 1.63,
-   "price_date": "2026-12-14",
-   "change_7d": 11.6,
-   "change_30d": 63.0
+   "price": 6.43,
+   "price_date": "2026-12-15",
+   "change_7d": 46.8,
+   "change_30d": 55.7
   },
   {
    "name": "Pollo vivo (mayorista)",
    "group": "aves",
    "price": 7.4,
-   "price_date": "2026-12-14",
+   "price_date": "2026-12-15",
    "change_7d": 5.7,
    "change_30d": 48.0
   },
   {
-   "name": "Piña",
-   "group": "frutas",
-   "price": 2.7,
-   "price_date": "2026-12-14",
-   "change_7d": 30.5,
-   "change_30d": 45.0
+   "name": "Brócoli",
+   "group": "hortalizas",
+   "price": 4.38,
+   "price_date": "2026-12-15",
+   "change_7d": -2.7,
+   "change_30d": 46.0
   },
   {
-   "name": "Vainita",
-   "group": "hortalizas",
-   "price": 5.9,
-   "price_date": "2026-12-14",
-   "change_7d": 13.5,
-   "change_30d": 42.9
+   "name": "Piña",
+   "group": "frutas",
+   "price": 2.71,
+   "price_date": "2026-12-15",
+   "change_7d": 26.7,
+   "change_30d": 44.2
   },
   {
    "name": "Lechuga",
    "group": "hortalizas",
-   "price": 4.21,
-   "price_date": "2026-12-14",
-   "change_7d": -0.0,
-   "change_30d": 42.1
-  },
-  {
-   "name": "Cebolla roja",
-   "group": "hortalizas",
-   "price": 3.33,
-   "price_date": "2026-12-14",
-   "change_7d": 6.4,
-   "change_30d": 37.0
+   "price": 4.16,
+   "price_date": "2026-12-15",
+   "change_7d": -0.4,
+   "change_30d": 40.3
   },
   {
    "name": "Papa blanca",
    "group": "tuberculos",
-   "price": 2.6,
-   "price_date": "2026-12-14",
-   "change_7d": -28.4,
-   "change_30d": 36.8
-  },
-  {
-   "name": "Brócoli",
-   "group": "hortalizas",
-   "price": 4.0,
-   "price_date": "2026-12-14",
-   "change_7d": -13.6,
-   "change_30d": 33.3
-  },
-  {
-   "name": "Espinaca",
-   "group": "hortalizas",
    "price": 2.63,
-   "price_date": "2026-12-14",
-   "change_7d": -27.5,
-   "change_30d": 31.5
+   "price_date": "2026-12-15",
+   "change_7d": -27.9,
+   "change_30d": 38.4
   },
   {
-   "name": "Ajo",
+   "name": "Cebolla roja",
    "group": "hortalizas",
-   "price": 8.75,
-   "price_date": "2026-12-14",
-   "change_7d": 14.9,
-   "change_30d": 27.1
+   "price": 3.35,
+   "price_date": "2026-12-15",
+   "change_7d": 5.3,
+   "change_30d": 37.9
   },
   {
    "name": "Fresa",
    "group": "frutas",
-   "price": 7.75,
-   "price_date": "2026-12-14",
-   "change_7d": -8.1,
-   "change_30d": 25.0
+   "price": 8.13,
+   "price_date": "2026-12-15",
+   "change_7d": -3.6,
+   "change_30d": 31.1
   },
   {
-   "name": "Papa amarilla",
-   "group": "tuberculos",
-   "price": 5.43,
-   "price_date": "2026-12-14",
-   "change_7d": 0.9,
-   "change_30d": 22.0
+   "name": "Ajo",
+   "group": "hortalizas",
+   "price": 8.57,
+   "price_date": "2026-12-15",
+   "change_7d": 13.2,
+   "change_30d": 24.3
+  },
+  {
+   "name": "Granadilla",
+   "group": "frutas",
+   "price": 4.48,
+   "price_date": "2026-12-15",
+   "change_7d": 12.0,
+   "change_30d": 22.9
   },
   {
    "name": "Pollo (en mercados)",
    "group": "aves",
    "price": 11.57,
-   "price_date": "2026-12-14",
+   "price_date": "2026-12-15",
    "change_7d": 2.8,
    "change_30d": 21.4
-  },
-  {
-   "name": "Granadilla",
-   "group": "frutas",
-   "price": 4.4,
-   "price_date": "2026-12-14",
-   "change_7d": 11.7,
-   "change_30d": 20.7
   },
   {
    "name": "Zapallo macre",
    "group": "hortalizas",
    "price": 3.2,
-   "price_date": "2026-12-14",
+   "price_date": "2026-12-15",
    "change_7d": 3.9,
    "change_30d": 18.5
   },
   {
-   "name": "Ají amarillo",
-   "group": "hortalizas",
-   "price": 5.0,
-   "price_date": "2026-12-14",
-   "change_7d": 15.5,
-   "change_30d": 17.6
-  },
-  {
    "name": "Camote",
    "group": "tuberculos",
-   "price": 1.69,
-   "price_date": "2026-12-14",
-   "change_7d": -2.7,
-   "change_30d": 16.2
+   "price": 1.71,
+   "price_date": "2026-12-15",
+   "change_7d": -2.8,
+   "change_30d": 17.7
+  },
+  {
+   "name": "Ají amarillo",
+   "group": "hortalizas",
+   "price": 4.98,
+   "price_date": "2026-12-15",
+   "change_7d": 17.2,
+   "change_30d": 17.2
   },
   {
    "name": "Sandía",
    "group": "frutas",
    "price": 1.0,
-   "price_date": "2026-12-14",
-   "change_7d": -7.4,
+   "price_date": "2026-12-15",
+   "change_7d": -4.8,
    "change_30d": 11.1
   },
   {
    "name": "Naranja",
    "group": "frutas",
-   "price": 3.05,
-   "price_date": "2026-12-14",
-   "change_7d": 6.2,
-   "change_30d": 10.8
+   "price": 2.99,
+   "price_date": "2026-12-15",
+   "change_7d": 3.9,
+   "change_30d": 8.5
   },
   {
    "name": "Limón",
    "group": "frutas",
-   "price": 1.7,
-   "price_date": "2026-12-14",
-   "change_7d": -9.9,
-   "change_30d": 8.6
-  },
-  {
-   "name": "Manzana",
-   "group": "frutas",
-   "price": 3.92,
-   "price_date": "2026-12-14",
-   "change_7d": 2.4,
-   "change_30d": 3.1
-  },
-  {
-   "name": "Mandarina",
-   "group": "frutas",
-   "price": 2.25,
-   "price_date": "2026-12-14",
-   "change_7d": 0.0,
-   "change_30d": 3.0
-  },
-  {
-   "name": "Melocotón",
-   "group": "frutas",
-   "price": 4.72,
-   "price_date": "2026-12-14",
-   "change_7d": 3.4,
-   "change_30d": 2.9
-  },
-  {
-   "name": "Zanahoria",
-   "group": "hortalizas",
-   "price": 2.27,
-   "price_date": "2026-12-14",
-   "change_7d": -24.3,
-   "change_30d": 1.8
+   "price": 1.66,
+   "price_date": "2026-12-15",
+   "change_7d": -4.4,
+   "change_30d": 6.2
   },
   {
    "name": "Papaya",
    "group": "frutas",
-   "price": 1.48,
-   "price_date": "2026-12-14",
-   "change_7d": 0.0,
-   "change_30d": 1.4
-  },
-  {
-   "name": "Apio",
-   "group": "hortalizas",
-   "price": 7.42,
-   "price_date": "2026-12-14",
-   "change_7d": -1.1,
-   "change_30d": 1.2
-  },
-  {
-   "name": "Pera",
-   "group": "frutas",
-   "price": 5.89,
-   "price_date": "2026-12-14",
-   "change_7d": -0.6,
-   "change_30d": 0.7
-  },
-  {
-   "name": "Tuna",
-   "group": "frutas",
-   "price": 3.24,
-   "price_date": "2026-12-14",
-   "change_7d": -1.8,
-   "change_30d": -0.8
-  },
-  {
-   "name": "Plátano",
-   "group": "frutas",
-   "price": 2.34,
-   "price_date": "2026-12-14",
-   "change_7d": 1.7,
-   "change_30d": -1.2
-  },
-  {
-   "name": "Melón",
-   "group": "frutas",
-   "price": 1.46,
-   "price_date": "2026-12-14",
-   "change_7d": 13.2,
-   "change_30d": -1.4
-  },
-  {
-   "name": "Beterraga",
-   "group": "hortalizas",
-   "price": 5.0,
-   "price_date": "2026-12-14",
-   "change_7d": 17.1,
-   "change_30d": -2.2
-  },
-  {
-   "name": "Chirimoya",
-   "group": "frutas",
-   "price": 5.04,
-   "price_date": "2026-12-14",
-   "change_7d": 3.0,
-   "change_30d": -2.6
+   "price": 1.54,
+   "price_date": "2026-12-15",
+   "change_7d": 6.9,
+   "change_30d": 5.5
   },
   {
    "name": "Papa huayro",
    "group": "tuberculos",
-   "price": 3.58,
-   "price_date": "2026-12-14",
-   "change_7d": -18.6,
-   "change_30d": -4.0
+   "price": 3.9,
+   "price_date": "2026-12-15",
+   "change_7d": -12.0,
+   "change_30d": 4.6
+  },
+  {
+   "name": "Manzana",
+   "group": "frutas",
+   "price": 3.93,
+   "price_date": "2026-12-15",
+   "change_7d": 3.0,
+   "change_30d": 3.4
+  },
+  {
+   "name": "Melocotón",
+   "group": "frutas",
+   "price": 4.74,
+   "price_date": "2026-12-15",
+   "change_7d": 3.8,
+   "change_30d": 3.2
+  },
+  {
+   "name": "Mandarina",
+   "group": "frutas",
+   "price": 2.26,
+   "price_date": "2026-12-15",
+   "change_7d": 3.1,
+   "change_30d": 2.5
+  },
+  {
+   "name": "Pera",
+   "group": "frutas",
+   "price": 5.87,
+   "price_date": "2026-12-15",
+   "change_7d": -1.0,
+   "change_30d": 0.3
+  },
+  {
+   "name": "Tuna",
+   "group": "frutas",
+   "price": 3.3,
+   "price_date": "2026-12-15",
+   "change_7d": -0.0,
+   "change_30d": 0.1
+  },
+  {
+   "name": "Papa amarilla",
+   "group": "tuberculos",
+   "price": 4.43,
+   "price_date": "2026-12-15",
+   "change_7d": -17.7,
+   "change_30d": -0.4
+  },
+  {
+   "name": "Chirimoya",
+   "group": "frutas",
+   "price": 5.12,
+   "price_date": "2026-12-15",
+   "change_7d": 3.9,
+   "change_30d": -1.2
+  },
+  {
+   "name": "Apio",
+   "group": "hortalizas",
+   "price": 7.17,
+   "price_date": "2026-12-15",
+   "change_7d": -9.5,
+   "change_30d": -2.2
+  },
+  {
+   "name": "Plátano",
+   "group": "frutas",
+   "price": 2.32,
+   "price_date": "2026-12-15",
+   "change_7d": -0.2,
+   "change_30d": -2.2
+  },
+  {
+   "name": "Beterraga",
+   "group": "hortalizas",
+   "price": 4.91,
+   "price_date": "2026-12-15",
+   "change_7d": 11.6,
+   "change_30d": -3.9
   },
   {
    "name": "Tomate",
    "group": "hortalizas",
-   "price": 3.19,
-   "price_date": "2026-12-14",
-   "change_7d": -4.2,
-   "change_30d": -4.2
+   "price": 3.15,
+   "price_date": "2026-12-15",
+   "change_7d": -6.8,
+   "change_30d": -5.4
   },
   {
    "name": "Olluco",
    "group": "tuberculos",
-   "price": 4.08,
-   "price_date": "2026-12-14",
-   "change_7d": 2.5,
-   "change_30d": -5.1
+   "price": 4.03,
+   "price_date": "2026-12-15",
+   "change_7d": 0.8,
+   "change_30d": -6.3
+  },
+  {
+   "name": "Melón",
+   "group": "frutas",
+   "price": 1.38,
+   "price_date": "2026-12-15",
+   "change_7d": 5.3,
+   "change_30d": -6.8
+  },
+  {
+   "name": "Poro",
+   "group": "hortalizas",
+   "price": 5.38,
+   "price_date": "2026-12-15",
+   "change_7d": 9.8,
+   "change_30d": -6.8
+  },
+  {
+   "name": "Mango",
+   "group": "frutas",
+   "price": 4.07,
+   "price_date": "2026-12-15",
+   "change_7d": 2.9,
+   "change_30d": -9.5
   },
   {
    "name": "Yuca",
    "group": "tuberculos",
    "price": 1.68,
-   "price_date": "2026-12-14",
+   "price_date": "2026-12-15",
    "change_7d": -2.9,
    "change_30d": -10.6
   },
   {
-   "name": "Mango",
-   "group": "frutas",
-   "price": 3.98,
-   "price_date": "2026-12-14",
-   "change_7d": -0.9,
-   "change_30d": -11.6
-  },
-  {
-   "name": "Poro",
-   "group": "hortalizas",
-   "price": 5.1,
-   "price_date": "2026-12-14",
-   "change_7d": 17.8,
-   "change_30d": -11.6
-  },
-  {
    "name": "Huevo (mayorista)",
    "group": "aves",
-   "price": 4.65,
-   "price_date": "2026-12-14",
-   "change_7d": -4.1,
-   "change_30d": -12.8
+   "price": 4.63,
+   "price_date": "2026-12-15",
+   "change_7d": -4.5,
+   "change_30d": -13.1
+  },
+  {
+   "name": "Zanahoria",
+   "group": "hortalizas",
+   "price": 1.92,
+   "price_date": "2026-12-15",
+   "change_7d": -24.4,
+   "change_30d": -13.9
   },
   {
    "name": "Uva",
    "group": "frutas",
-   "price": 3.46,
-   "price_date": "2026-12-14",
-   "change_7d": -2.1,
-   "change_30d": -13.5
+   "price": 3.42,
+   "price_date": "2026-12-15",
+   "change_7d": -4.0,
+   "change_30d": -14.7
   },
   {
    "name": "Arveja verde",
    "group": "hortalizas",
-   "price": 5.58,
-   "price_date": "2026-12-14",
-   "change_7d": 13.6,
-   "change_30d": -15.1
+   "price": 5.54,
+   "price_date": "2026-12-15",
+   "change_7d": 11.8,
+   "change_30d": -15.9
   },
   {
    "name": "Haba verde",
    "group": "hortalizas",
-   "price": 2.38,
-   "price_date": "2026-12-14",
-   "change_7d": -27.4,
-   "change_30d": -17.9
+   "price": 2.33,
+   "price_date": "2026-12-15",
+   "change_7d": -27.2,
+   "change_30d": -19.7
   },
   {
    "name": "Palta",
    "group": "frutas",
-   "price": 3.3,
-   "price_date": "2026-12-14",
-   "change_7d": -4.9,
-   "change_30d": -20.4
+   "price": 3.29,
+   "price_date": "2026-12-15",
+   "change_7d": -3.3,
+   "change_30d": -20.6
   },
   {
    "name": "Rocoto",
    "group": "hortalizas",
-   "price": 2.08,
-   "price_date": "2026-12-14",
-   "change_7d": 10.6,
-   "change_30d": -21.2
+   "price": 1.94,
+   "price_date": "2026-12-15",
+   "change_7d": -0.0,
+   "change_30d": -26.5
   },
   {
    "name": "Pimiento",
    "group": "hortalizas",
    "price": 2.43,
-   "price_date": "2026-12-14",
-   "change_7d": 20.9,
+   "price_date": "2026-12-15",
+   "change_7d": 6.1,
    "change_30d": -40.7
   },
   {
    "name": "Choclo",
    "group": "hortalizas",
-   "price": 4.23,
-   "price_date": "2026-12-14",
-   "change_7d": -18.3,
-   "change_30d": -48.5
+   "price": 4.17,
+   "price_date": "2026-12-15",
+   "change_7d": -19.5,
+   "change_30d": -49.2
   }
  ]
 }

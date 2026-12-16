@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-14T20:15:44.878094",
+    "generated_at": "2026-12-15T22:05:32.085926",
     "tipo_estimacion": "proyección",
     "methodology_note": "Proyección basada en correlaciones históricas entre indicadores macroeconómicos mensuales y tasas de pobreza anuales ENAHO (2004-2024). No es una encuesta; los intervalos de confianza reflejan el error histórico del modelo.",
     "model_type": "GradientBoostingRegressor",
