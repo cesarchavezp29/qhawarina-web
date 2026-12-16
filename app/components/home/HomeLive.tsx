@@ -101,8 +101,8 @@ export function downloadPng(svg: SVGSVGElement, id: string, W: number, H: number
 }
 
 /* ── A chart that answers the cursor ───────────────────────────────────────── */
-export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans, estimateFrom, estimateColor = TERRA, downloads = true }:
-  { points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][]; estimateFrom?: string; estimateColor?: string; downloads?: boolean }) {
+export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans, estimateFrom, estimateColor = TERRA, downloads = true, refLine }:
+  { points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][]; estimateFrom?: string; estimateColor?: string; downloads?: boolean; refLine?: { v: number; label: string } }) {
   const [span, setSpan] = useState(0);                       // 0 = everything
   const [hi, setHi] = useState<number | null>(null);
   const ref = useRef<SVGSVGElement>(null);
@@ -111,7 +111,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
   if (pts.length < 2) return null;
 
   const W = 640, H = height, L = 6, R = 84, T = 34, B = 28;
-  const vals = pts.map(p => p.v);
+  const vals = pts.map(p => p.v).concat(refLine ? [refLine.v] : []);       // a reference line stays inside the frame
   const vmin = Math.min(...vals), vmax = Math.max(...vals);
   const lo = bars || vmin >= 0 && vmin < vmax * 0.5 ? Math.min(0, vmin) : vmin - (vmax - vmin) * 0.12;
   const hiV = vmax > lo ? vmax + (vmax - lo) * 0.08 : lo + 1;            // a flat series still gets a range
@@ -164,6 +164,10 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
             {(bars || Math.abs(y(g) - y(pts[pts.length - 1].v)) > 15) && <text x={W - R + 10} y={y(g) + 4} fontSize="12" fill={SOFT}>{num(en, g, Math.min(dec, stepDec))}</text>}
           </g>
         ))}
+        {refLine && <g>
+          <line x1={L} x2={W - R} y1={y(refLine.v)} y2={y(refLine.v)} stroke={INK} strokeOpacity="0.55" strokeDasharray="5 5" />
+          <text x={W - R - 4} y={y(refLine.v) + 16} fontSize="12" fill={SOFT} textAnchor="end">{refLine.label}</text>
+        </g>}
         <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={INK} strokeOpacity="0.45" />
         {hi === null && <text x={L} y={16} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.8" style={{ letterSpacing: '0.02em' }}>qhawarina.pe</text>}
         {bars

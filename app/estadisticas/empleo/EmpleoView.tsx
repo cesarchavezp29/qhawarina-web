@@ -86,7 +86,8 @@ export default function EmpleoView({ data, en }: { data: Data; en: boolean }) {
             {en ? `unemployed: out of every 100 people in Lima who work or look for work, about ${Math.round(L.unemployment)} have no job. A year ago it was ${n(L.unemployment_year_ago)}%.` : `de desempleo: de cada 100 personas que trabajan o buscan trabajo en Lima, unas ${Math.round(L.unemployment)} no tienen empleo. Hace un año era ${n(L.unemployment_year_ago)}%.`}
           </span>
         </div>
-        <p className="text-[14px] mb-10" style={{ color: SOFT }}>{en ? `Official figure for ${quarter}.` : `Cifra oficial del trimestre ${quarter}.`}</p>
+        <p className="text-[14px] mb-10" style={{ color: SOFT }}>{en ? `Official figure for ${quarter}.` : `Cifra oficial del trimestre ${quarter}.`}{' '}
+          <Link href="/estadisticas/mercado-laboral" className="font-semibold underline underline-offset-4" style={{ color: TERRA }}>{en ? 'See the weekly labour market indicator' : 'Ver el indicador semanal del mercado laboral'}</Link></p>
 
         <section className="mb-14">
           <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.6rem' }}>{en ? 'Unemployment since 2001' : 'El desempleo desde 2001'}</h2>

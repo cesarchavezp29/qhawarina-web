@@ -11,19 +11,19 @@ const SERIF = "var(--font-serif, Georgia, serif)";
 const MONO = "var(--font-mono, ui-monospace, monospace)";
 
 type Json = Record<string, any> | null;
-interface Hub { gdp: Json; inflation: Json; tracker: Json; poverty: Json; prices: Json; wholesale: Json; sst: Json; fx: Json; jobs: Json; homes: Json; edition: Json }
+interface Hub { gdp: Json; inflation: Json; tracker: Json; poverty: Json; prices: Json; wholesale: Json; sst: Json; fx: Json; jobs: Json; isml: Json; homes: Json; edition: Json }
 interface Card { href: string; title: string; value: string; caption: string; note?: string; color?: string }
 
 const FILES: Record<keyof Hub, string> = {
   gdp: "gdp_nowcast", inflation: "inflation_nowcast", tracker: "cpi_daily_tracker", poverty: "poverty_quarterly",
   prices: "daily_price_index", wholesale: "midagri_daily_index", sst: "sst_anomaly_map", fx: "fx_interventions",
-  jobs: "lima_employment", homes: "peru_households", edition: "home_edition",
+  jobs: "lima_employment", isml: "isml", homes: "peru_households", edition: "home_edition",
 };
 
 export default function EstadisticasPage() {
   const locale = useLocale();
   const isEn = locale === "en";
-  const [d, setD] = useState<Hub>({ gdp: null, inflation: null, tracker: null, poverty: null, prices: null, wholesale: null, sst: null, fx: null, jobs: null, homes: null, edition: null });
+  const [d, setD] = useState<Hub>({ gdp: null, inflation: null, tracker: null, poverty: null, prices: null, wholesale: null, sst: null, fx: null, jobs: null, isml: null, homes: null, edition: null });
 
   useEffect(() => {
     const v = new Date().toISOString().slice(0, 13);
@@ -94,6 +94,10 @@ export default function EstadisticasPage() {
           value: d.jobs?.latest?.unemployment == null ? "—" : `${num(d.jobs.latest.unemployment, 1)}%`, color: INK,
           caption: isEn ? "Unemployment, average of the last three months" : "Desempleo, promedio de los últimos tres meses",
           note: d.jobs?.latest?.month ? (isEn ? `Official INEI figure · ${monthName(d.jobs.latest.month)}` : `Dato oficial del INEI · ${monthName(d.jobs.latest.month)}`) : undefined },
+        { href: "/estadisticas/mercado-laboral", title: isEn ? "Weekly labour market" : "Mercado laboral semanal",
+          value: d.isml?.latest?.value == null ? "—" : num(d.isml.latest.value, 1), color: INK,
+          caption: isEn ? "Weekly indicator, 2023–2025 average = 100" : "Indicador semanal, promedio 2023–2025 = 100",
+          note: d.isml?.latest?.week_start ? (isEn ? `Qhawarina estimate · week of ${day(d.isml.latest.week_start)}` : `Estimación de Qhawarina · semana del ${day(d.isml.latest.week_start)}`) : undefined },
         { href: "/estadisticas/intervenciones", title: isEn ? "FX market" : "Mercado cambiario",
           value: d.fx?.latest?.fx == null ? "—" : `S/ ${num(d.fx.latest.fx, 3)}`, color: INK,
           caption: isEn ? "Soles per US dollar" : "Soles por dólar",
