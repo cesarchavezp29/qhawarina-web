@@ -40,6 +40,10 @@ const MENUS: Menu[] = [
     { es: "Trabajo", en: "Work", items: [
       { href: "/estadisticas/empleo", es: "Empleo e ingresos laborales", en: "Jobs and earnings",
         noteEs: "Desempleo, ocupación e ingresos en Lima", noteEn: "Unemployment, jobs and earnings in Lima" },
+      { href: "/estadisticas/mercado-laboral", es: "Indicador semanal del mercado laboral", en: "Weekly labour market indicator",
+        noteEs: "Cómo van las condiciones del empleo, semana a semana", noteEn: "How job conditions are doing, week by week" },
+      { href: "/simuladores/salario-minimo", es: "Salario mínimo", en: "Minimum wage",
+        noteEs: "Qué pasó con los salarios en cada aumento", noteEn: "What happened to wages at each rise" },
     ] },
     { es: "Finanzas", en: "Finance", items: [
       { href: "/estadisticas/intervenciones", es: "Dólar y tipo de cambio", en: "Dollar and exchange rate",
@@ -132,11 +136,11 @@ const MENUS: Menu[] = [
       { href: "/datos",       es: "Descargar datos", en: "Download data" },
       { href: "/metodologia", es: "Cómo calculamos", en: "How we calculate" },
     ] },
+  ] },
+  { key: "simuladores", es: "Simuladores", en: "Simulators", groups: [
     { es: "Simuladores", en: "Simulators", items: [
       { href: "/simuladores", es: "Escenarios económicos", en: "Economic scenarios",
         noteEs: "Crecimiento y pobreza, tasa de interés, dólar y precios", noteEn: "Growth and poverty, interest rate, dollar and prices" },
-      { href: "/simuladores/salario-minimo", es: "Salario mínimo", en: "Minimum wage",
-        noteEs: "Qué pasa si sube el sueldo mínimo", noteEn: "What happens if the minimum wage rises" },
     ] },
   ] },
   { key: "nosotros", es: "Sobre Qhawarina", en: "About", groups: [
