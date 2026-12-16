@@ -106,7 +106,13 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
       if (total === 0) return '';
       const word = dir === 1 ? (en ? 'rises' : 'aumentos') : (en ? 'falls' : 'caídas');
       if (k.length === 0) return en ? `None of the clear ${word} is also seen by NASA\u2019s second satellite (NOAA-20).` : `Ninguna de esas ${dir === 1 ? 'subidas' : 'caídas'} aparece también en el segundo satélite de la NASA (NOAA-20).`;
-      if (k.length <= 5) return en ? `${listNames(k)} show${k.length === 1 ? 's' : ''} ${word} beyond the margin of noise in both NASA satellites that measure night light (Suomi-NPP and NOAA-20).` : `${listNames(k)} ${k.length === 1 ? 'registra' : 'registran'} ${word} de luz que superan el margen de ruido en los dos satélites de la NASA que miden la luz nocturna (Suomi-NPP y NOAA-20).`;
+      if (k.length <= 5) {
+        const rest = change.filter(d => cat(chg(d), mg(d)) === dir && !k.includes(d));
+        const tail = rest.length === 0 ? '' : rest.length <= 5
+          ? (en ? ` In ${listNames(rest)} only Suomi-NPP, the satellite this page uses, sees it.` : ` En ${listNames(rest)} solo lo marca Suomi-NPP, el satélite que usa esta página.`)
+          : (en ? ` In the other ${rest.length} only Suomi-NPP, the satellite this page uses, sees it.` : ` En los otros ${rest.length} solo lo marca Suomi-NPP, el satélite que usa esta página.`);
+        return (en ? `${listNames(k)} show${k.length === 1 ? 's' : ''} ${word} beyond the margin of noise in both NASA satellites that measure night light (Suomi-NPP and NOAA-20).` : `${listNames(k)} ${k.length === 1 ? 'registra' : 'registran'} ${word} de luz que superan el margen de ruido en los dos satélites de la NASA que miden la luz nocturna (Suomi-NPP y NOAA-20).`) + tail;
+      }
       return en ? `In ${k.length} of those ${total} departments NASA\u2019s second satellite (NOAA-20) also sees a clear ${dir === 1 ? 'rise' : 'fall'}.` : `En ${k.length} de esos ${total} departamentos el segundo satélite de la NASA (NOAA-20) también ve ${dir === 1 ? 'una subida' : 'una caída'} clara.`;
     };
     return [part(bu, up, 1), part(bd, down, -1)].filter(Boolean).join(' ');
