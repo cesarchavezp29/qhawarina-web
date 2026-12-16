@@ -41,11 +41,11 @@ const nextConfig = {
       // one list of notes: /publicaciones. The notes themselves keep their /columnas/<slug> addresses
       { source: '/columnas', destination: '/publicaciones', permanent: false },
       // minimum wage: one page with three compartments; the old pages carried figures since withdrawn
-      { source: '/simuladores/salario-minimo/evidencia', destination: '/simuladores/salario-minimo#aumentos', permanent: false },
-      { source: '/simuladores/salario-minimo/distribucion', destination: '/simuladores/salario-minimo#aumentos', permanent: false },
-      { source: '/simuladores/salario-minimo/kaitz', destination: '/simuladores/salario-minimo#salarios', permanent: false },
-      { source: '/simuladores/salario-minimo/simulador', destination: '/simuladores/salario-minimo#explorar', permanent: false },
-      { source: '/simuladores/salario-minimo/metodologia', destination: '/simuladores/salario-minimo', permanent: false },
+      { source: '/simuladores/salario-minimo/evidencia', destination: '/estadisticas/salario-minimo#aumentos', permanent: false },
+      { source: '/simuladores/salario-minimo/distribucion', destination: '/estadisticas/salario-minimo#aumentos', permanent: false },
+      { source: '/simuladores/salario-minimo/kaitz', destination: '/estadisticas/salario-minimo#salarios', permanent: false },
+      { source: '/simuladores/salario-minimo/simulador', destination: '/estadisticas/salario-minimo#explorar', permanent: false },
+      { source: '/simuladores/salario-minimo/metodologia', destination: '/estadisticas/salario-minimo', permanent: false },
       // the old evolution page drew the model's own copy of the official series, which differed from INEI's
       { source: '/estadisticas/pobreza/graficos', destination: '/estadisticas/pobreza/trimestral', permanent: false },
     ];

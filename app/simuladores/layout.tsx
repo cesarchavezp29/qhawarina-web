@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 export const metadata: Metadata = {
-  title: 'Explora escenarios: crecimiento y pobreza, tasa de interés, dólar y precios | Qhawarina',
-  description: 'Qué ha solido acompañar a qué en la economía peruana: crecimiento y pobreza, tasa de interés y crecimiento, dólar e inflación. Patrones de años pasados, no pronósticos. / What has tended to go with what in Peru\'s economy.',
+  title: 'Simuladores: salario mínimo y política monetaria | Qhawarina',
+  description: 'Tú decides el salario mínimo o la tasa de interés del BCRP y los datos responden.',
 };
 export default function Layout({ children }: { children: React.ReactNode }) { return <>{children}</>; }

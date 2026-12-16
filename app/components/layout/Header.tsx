@@ -42,7 +42,7 @@ const MENUS: Menu[] = [
         noteEs: "Desempleo, ocupación e ingresos en Lima", noteEn: "Unemployment, jobs and earnings in Lima" },
       { href: "/estadisticas/mercado-laboral", es: "Indicador semanal del mercado laboral", en: "Weekly labour market indicator",
         noteEs: "Cómo van las condiciones del empleo, semana a semana", noteEn: "How job conditions are doing, week by week" },
-      { href: "/simuladores/salario-minimo", es: "Salario mínimo", en: "Minimum wage",
+      { href: "/estadisticas/salario-minimo", es: "Salario mínimo", en: "Minimum wage",
         noteEs: "Qué pasó con los salarios en cada aumento", noteEn: "What happened to wages at each rise" },
     ] },
     { es: "Finanzas", en: "Finance", items: [
@@ -139,8 +139,10 @@ const MENUS: Menu[] = [
   ] },
   { key: "simuladores", es: "Simuladores", en: "Simulators", groups: [
     { es: "Simuladores", en: "Simulators", items: [
-      { href: "/simuladores", es: "Escenarios económicos", en: "Economic scenarios",
-        noteEs: "Crecimiento y pobreza, tasa de interés, dólar y precios", noteEn: "Growth and poverty, interest rate, dollar and prices" },
+      { href: "/simuladores/salario-minimo", es: "Salario mínimo", en: "Minimum wage",
+        noteEs: "Tú decides cuánto sube", noteEn: "You decide how much it rises" },
+      { href: "/simuladores/politica-monetaria", es: "Política monetaria", en: "Monetary policy",
+        noteEs: "Tú fijas la tasa del BCRP", noteEn: "You set the central bank rate" },
     ] },
   ] },
   { key: "nosotros", es: "Sobre Qhawarina", en: "About", groups: [
