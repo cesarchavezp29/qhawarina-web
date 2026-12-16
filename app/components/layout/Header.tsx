@@ -126,17 +126,6 @@ const MENUS: Menu[] = [
         noteEs: "Casos semanales por departamento", noteEn: "Weekly cases by department" },
     ] },
   ] },
-  { key: "publicaciones", es: "Publicaciones", en: "Publications", groups: [
-    { es: "Publicaciones", en: "Publications", items: [
-      { href: "/publicaciones", es: "Notas e investigaciones", en: "Notes and research" },
-    ] },
-  ] },
-  { key: "datos", es: "Datos", en: "Data", groups: [
-    { es: "Datos", en: "Data", items: [
-      { href: "/datos",       es: "Descargar datos", en: "Download data" },
-      { href: "/metodologia", es: "Cómo calculamos", en: "How we calculate" },
-    ] },
-  ] },
   { key: "simuladores", es: "Simuladores", en: "Simulators", groups: [
     { es: "Simuladores", en: "Simulators", items: [
       { href: "/simuladores/salario-minimo", es: "Salario mínimo", en: "Minimum wage",
@@ -148,6 +137,13 @@ const MENUS: Menu[] = [
   { key: "nosotros", es: "Sobre Qhawarina", en: "About", groups: [
     { es: "Qhawarina", en: "Qhawarina", items: [
       { href: "/sobre-nosotros", es: "El proyecto y contacto", en: "The project and contact" },
+    ] },
+    { es: "Publicaciones", en: "Publications", items: [
+      { href: "/publicaciones", es: "Notas e investigaciones", en: "Notes and research" },
+    ] },
+    { es: "Datos", en: "Data", items: [
+      { href: "/datos", es: "Descargar datos", en: "Download data" },
+      { href: "/metodologia", es: "Cómo calculamos", en: "How we calculate" },
     ] },
   ] },
 ];
