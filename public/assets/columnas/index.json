@@ -1,11 +1,27 @@
 [
   {
+    "slug": "repelentes-dengue",
+    "title": "El dengue sube y los repelentes desaparecen de los supermercados",
+    "date": "2026-12-16",
+    "author": "Carlos César Chávez Padilla",
+    "excerpt": "El 27 de noviembre, las tiendas en línea de Plaza Vea, Metro y Wong tenían entre las tres 27 repelentes para la piel. El 15 de diciembre tenían 3.",
+    "tags": [
+      "dengue",
+      "precios",
+      "salud"
+    ]
+  },
+  {
     "slug": "qhawarina-centro-investigacion-peru",
     "title": "Qhawarina: datos económicos de alta frecuencia para el Perú",
     "date": "2026-03-07",
     "author": "Carlos César Chávez Padilla",
     "excerpt": "Hoy presentamos Qhawarina, un centro de investigación dedicado a producir indicadores económicos diarios para el Perú. Precios de supermercados, nowcast de PBI e inflación, riesgo político y pobreza — actualizados cada mañana.",
-    "tags": ["qhawarina", "lanzamiento", "metodología"]
+    "tags": [
+      "qhawarina",
+      "lanzamiento",
+      "metodología"
+    ]
   },
   {
     "slug": "inflacion-alimentos-febrero-2026",
@@ -13,6 +29,11 @@
     "date": "2026-03-07",
     "author": "Carlos César Chávez Padilla",
     "excerpt": "El índice BPP de Qhawarina muestra una aceleración en precios de aceites y cereales durante febrero de 2026, impulsada principalmente por la depreciación cambiaria y el encarecimiento de importaciones.",
-    "tags": ["inflación", "precios", "BPP", "alimentos"]
+    "tags": [
+      "inflación",
+      "precios",
+      "BPP",
+      "alimentos"
+    ]
   }
 ]

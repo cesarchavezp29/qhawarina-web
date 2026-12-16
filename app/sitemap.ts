@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/simuladores`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${baseUrl}/simuladores/salario-minimo`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${baseUrl}/simuladores/politica-monetaria`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/columnas/repelentes-dengue`, lastModified: now, changeFrequency: 'daily', priority: 0.7 },
     { url: `${baseUrl}/estadisticas/salario-minimo`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
   ]
 }
