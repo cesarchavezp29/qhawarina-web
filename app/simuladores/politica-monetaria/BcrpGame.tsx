@@ -5,7 +5,7 @@
    The rule is estimated on quarterly data (policy_rule.json, scripts/export_policy_rule_web.py in the data repository):
    i_t = rho i_{t-1} + (1 - rho) [c + f_pi (expected inflation - target) + f_y output gap]. It describes past
    behaviour and the sliders stay inside what was seen since 2004, leaving out 2020. */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { num } from '../../lib/fmt';
 
@@ -58,7 +58,10 @@ export default function BcrpGame({ data, en }: { data: RuleData; en: boolean }) 
   for (let k = 1; k <= 8; k++) path.push(R.rho_i * path[k - 1] + (1 - R.rho_i) * aim);
   const move = path[4] - now.rate;
   const [hover, setHover] = useState<number | null>(null);
-  const W = 960, HH = 360, L = 40, RR = 74, T = 18, B = 34, top = 12;
+  // on a phone the chart is drawn on a narrower canvas, so its text keeps a readable size
+  const [small, setSmall] = useState(false);
+  useEffect(() => { const q = window.matchMedia('(max-width: 640px)'), f = () => setSmall(q.matches); f(); q.addEventListener('change', f); return () => q.removeEventListener('change', f); }, []);
+  const W = small ? 400 : 960, HH = small ? 330 : 360, L = small ? 34 : 40, RR = small ? 46 : 74, T = 18, B = 34, top = 12;
   const total = H.length + path.length - 1;
   const sx = (i: number) => L + (i / total) * (W - L - RR), sy = (v: number) => T + (1 - v / top) * (HH - T - B);
   const draw = (v: number[], from = 0) => v.map((x, i) => `${i ? 'L' : 'M'}${sx(i + from).toFixed(1)},${sy(x).toFixed(1)}`).join('');
@@ -126,16 +129,16 @@ export default function BcrpGame({ data, en }: { data: RuleData; en: boolean }) 
               ? (en ? <>The rate would stay close to <b>{n(path[4])}%</b> in a year.</> : <>En un año la tasa seguiría cerca de <b>{n(path[4])}%</b>.</>)
               : (en ? <>In a year the rate would {move > 0 ? 'rise' : 'fall'} to <b style={{ color: TERRA }}>{n(path[4])}%</b>.</> : <>En un año la tasa {move > 0 ? 'subiría' : 'bajaría'} a <b style={{ color: TERRA }}>{n(path[4])}%</b>.</>)}
           </p>
-          <svg viewBox={`0 0 ${W} ${HH}`} className="w-full h-auto select-none" role="img" aria-label={en ? 'BCRP rate since 2004, the rate the rule gives and your path' : 'Tasa del BCRP desde 2004, la que da la regla y tu camino'}
+          <svg viewBox={`0 0 ${W} ${HH}`} className="w-full h-auto select-none" style={{ touchAction: 'pan-y' }} role="img" aria-label={en ? 'BCRP rate since 2004, the rate the rule gives and your path' : 'Tasa del BCRP desde 2004, la que da la regla y tu camino'}
             onPointerLeave={() => setHover(null)} onPointerMove={e => { const b = e.currentTarget.getBoundingClientRect(); const i = Math.round((((e.clientX - b.left) / b.width) * W - L) / (W - L - RR) * total); setHover(i >= 0 && i < H.length ? i : null); }}>
             {[0, 2, 4, 6, 8, 10].map(v => <g key={v}><line x1={L} x2={W - RR} y1={sy(v)} y2={sy(v)} stroke={INK} strokeOpacity={v ? 0.09 : 0.4} /><text x={L - 7} y={sy(v) + 4} fontSize="13" textAnchor="end" fill={SOFT}>{v}%</text></g>)}
-            {H.map((x, i) => x.q.endsWith('Q1') && Number(x.q.slice(0, 4)) % 4 === 0 && <text key={x.q} x={sx(i)} y={HH - 10} fontSize="13" textAnchor="middle" fill={SOFT}>{x.q.slice(0, 4)}</text>)}
+            {H.map((x, i) => x.q.endsWith('Q1') && Number(x.q.slice(0, 4)) % (small ? 8 : 4) === 0 && <text key={x.q} x={sx(i)} y={HH - 10} fontSize="13" textAnchor="middle" fill={SOFT}>{x.q.slice(0, 4)}</text>)}
             <rect x={sx(H.length - 1)} y={T} width={sx(total) - sx(H.length - 1)} height={HH - T - B} fill={TERRA} opacity="0.07" />
             <path d={draw(H.map(x => x.rule))} fill="none" stroke={TEAL} strokeWidth="2" strokeOpacity="0.75" />
             <path d={draw([...H.map(x => x.rate), now.rate])} fill="none" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
             <path d={draw(path, H.length)} fill="none" stroke={TERRA} strokeWidth="4" strokeLinecap="round" />
             <circle cx={sx(total)} cy={sy(path[8])} r="6" fill={TERRA} stroke={BG} strokeWidth="2" />
-            <text x={sx(total) + 11} y={sy(path[8]) + 5} fontSize="16" fontWeight="700" fill={INK}>{n(path[8], 1)}%</text>
+            <text x={sx(total) + (small ? 8 : 11)} y={sy(path[8]) + 5} fontSize={small ? 14 : 16} fontWeight="700" fill={INK}>{n(path[8], 1)}%</text>
             {h && hover != null && <><line x1={sx(hover)} x2={sx(hover)} y1={T} y2={HH - B} stroke={INK} strokeOpacity="0.3" /><circle cx={sx(hover)} cy={sy(h.rate)} r="5" fill={INK} stroke={BG} strokeWidth="2" /><circle cx={sx(hover)} cy={sy(h.rule)} r="5" fill={TEAL} stroke={BG} strokeWidth="2" /></>}
             <text x={L + 6} y={T + 8} fontSize="13" fontWeight="700" fill={TERRA} opacity="0.8">qhawarina.pe</text>
           </svg>

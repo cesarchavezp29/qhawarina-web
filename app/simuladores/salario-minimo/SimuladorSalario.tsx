@@ -125,12 +125,12 @@ export default function SimuladorSalario({ data, en }: { data: Data; en: boolean
 
         <section className="mb-12">
           <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.5rem' }}>{en ? 'Your rise against past ones' : 'Tu aumento frente a los anteriores'}</h2>
-          <div className="flex items-end gap-3 sm:gap-6 mt-4 mb-2 max-w-3xl" style={{ height: 220 }}>
+          <div className="flex items-end gap-2 sm:gap-6 mt-4 mb-2 max-w-3xl" style={{ height: 220 }}>
             {[...past.map(p => ({ k: String(p.year), pct: p.pct, own: false })), { k: en ? 'yours' : 'el tuyo', pct: rise, own: true }].map(p => (
-              <div key={p.k} className="flex-1 flex flex-col justify-end items-center h-full">
-                <span className="text-[16px] font-bold mb-1">+{num(en, p.pct, 0)}%</span>
+              <div key={p.k} className="flex-1 min-w-0 flex flex-col justify-end items-center h-full">
+                <span className="text-[14px] sm:text-[16px] font-bold mb-1">+{num(en, p.pct, 0)}%</span>
                 <span className="w-full rounded-t" style={{ height: `${(p.pct / Math.max(15, rise)) * 160}px`, minHeight: 2, background: p.own ? TERRA : INK, opacity: p.own ? 1 : 0.8, transition: 'height .3s' }} />
-                <span className="text-[14px] mt-2" style={{ color: p.own ? INK : SOFT, fontWeight: p.own ? 700 : 400 }}>{p.k}</span>
+                <span className="text-[13px] sm:text-[14px] mt-2 whitespace-nowrap" style={{ color: p.own ? INK : SOFT, fontWeight: p.own ? 700 : 400 }}>{p.k}</span>
               </div>))}
           </div>
           <p className="text-[14px] max-w-3xl" style={{ color: SOFT }}>{en ? 'Each past rise as a percentage of the minimum it replaced.' : 'Cada aumento pasado como porcentaje del mínimo que reemplazó.'}</p>

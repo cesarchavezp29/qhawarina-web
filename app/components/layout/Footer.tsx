@@ -168,7 +168,7 @@ export default function Footer() {
             <div className="mt-4 pt-4" style={{ borderTop: "1px solid #3d4258" }}>
               <a
                 href="mailto:cchavezp@qhawarina.pe"
-                className="text-sm transition-colors hover:text-[#C65D3E]"
+                className="text-[13px] sm:text-sm break-all transition-colors hover:text-[#C65D3E]"
                 style={linkStyle}
               >
                 cchavezp@qhawarina.pe
