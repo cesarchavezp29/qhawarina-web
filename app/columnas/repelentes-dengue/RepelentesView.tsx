@@ -14,7 +14,7 @@ const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'Au
 interface P { d: string; n: number }
 export interface Note {
   generated_at: string; stock: P[]; dengue: P[]; peak: P; last: P & { plazavea: number; metro: number; wong: number };
-  shelf: { d: string; p: number }[]; regular: { products: number; median: number; max: number };
+  same?: [string, string, string, number, number][]; regular: { products: number; median: number; max: number };
   pharmacies: { name: string; date: string; repellents: number; in_stock: number; all_in_stock_pct: number }[];
   dengue_meta: { cases_year: number; cases_last_year_same_weeks: number; deaths: number; cut_date: string };
 }
@@ -42,23 +42,20 @@ export default function RepelentesView({ d, live, en }: { d: Note; live: Note; e
   const months = Array.from({ length: 11 }, (_, i) => Date.UTC(2026, i + 1, 1)).filter(m => m >= T0 - 8 * 864e5 && m <= T1);
   const m = d.dengue_meta, times = m.cases_year / m.cases_last_year_same_weeks;
   const n = (v: number, k = 0) => num(en, v, k), soles = (v: number) => `S/ ${num(en, v, 2)}`;
-  const pharmNone = d.pharmacies.every(p => p.in_stock === 0);
   const P = ({ children }: { children: React.ReactNode }) => <p className="text-[18px] mb-5 max-w-[680px]" style={{ color: BODY, lineHeight: 1.65 }}>{children}</p>;
   const H = ({ children }: { children: React.ReactNode }) => <h2 className="mt-10 mb-3 max-w-[680px]" style={{ fontFamily: SERIF, fontSize: '1.7rem', lineHeight: 1.2 }}>{children}</h2>;
-  const shelf = live.shelf, H3 = 240, pm = Math.max(...shelf.map(x => x.p)) * 1.15, y3 = (v: number) => top + (1 - v / pm) * (H3 - top - base);
-  const mid = 3.5 * 864e5, k = at == null ? shelf[shelf.length - 1] : shelf.reduce((b, x) => Math.abs(t(x.d) + mid - at) < Math.abs(t(b.d) + mid - at) ? x : b);
-  const then = d.shelf.find(x => x.d === '2026-11-23') ?? d.shelf[0], now = d.shelf[d.shelf.length - 1];
+  const same = d.same ?? [], pmax = Math.max(...same.map(x => x[4]), 1);
 
   return (
     <article style={{ background: BG, color: INK }}>
       <div className="max-w-[900px] mx-auto px-6 pt-10 pb-16">
         <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Health and prices' : 'Salud y precios'}</p>
-        <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>{en ? 'Dengue rises and repellents vanish from supermarkets' : 'El dengue sube y los repelentes desaparecen de los supermercados'}</h1>
+        <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>{en ? 'Dengue rises and repellents sell out in online stores' : 'El dengue sube y los repelentes se agotan en las tiendas en línea'}</h1>
         <p className="text-[20px] mb-3 max-w-[740px]" style={{ color: BODY, lineHeight: 1.5 }}>
           {en ? <>On {day(d.peak.d)} the online stores of Plaza Vea, Metro and Wong had {d.peak.n} skin repellents between them. On {day(d.last.d)} they had {d.last.n}.</>
               : <>El {day(d.peak.d)}, las tiendas en línea de Plaza Vea, Metro y Wong tenían entre las tres {d.peak.n} repelentes para la piel. El {day(d.last.d)} tenían {d.last.n}.</>}
         </p>
-        <p className="text-[14px] mb-8" style={{ color: SOFT }}>{en ? `Carlos César Chávez Padilla · December 16, 2026 ` : `Carlos César Chávez Padilla · 16 de diciembre de 2026 `}</p>
+        <p className="text-[14px] mb-8" style={{ color: SOFT }}>{en ? `Qhawarina · December 16, 2026 ` : `Qhawarina · 16 de diciembre de 2026 `}</p>
 
         <figure className="mb-8">
           <p className="text-[16px] font-bold mb-1">{en ? 'Dengue cases each week' : 'Casos de dengue por semana'}<span className="font-normal" style={{ color: SOFT }}>{' · '}{en ? `week of ${day(w.d)}` : `semana del ${day(w.d)}`}: <b style={{ color: INK }}>{n(w.n)}</b></span></p>
@@ -84,29 +81,27 @@ export default function RepelentesView({ d, live, en }: { d: Note; live: Note; e
           </figcaption>
         </figure>
 
-        <P>{en ? <>Peru has {n(m.cases_year)} dengue cases this year up to {day(m.cut_date)}, {n(times, 1)} times those of the same weeks of 2025, and {n(m.deaths)} deaths. Cases began to climb fast in October and the repellents ran out weeks later.</>
-               : <>El Perú acumula {n(m.cases_year)} casos de dengue este año hasta el {day(m.cut_date)}, {n(times, 1)} veces los de las mismas semanas de 2025, y {n(m.deaths)} muertes. Los casos empezaron a subir con fuerza en octubre y los repelentes se agotaron semanas después.</>}</P>
-        <P>{en ? <>On {day(d.last.d)} Plaza Vea had {d.last.plazavea || 'none'}, Metro {d.last.metro} and Wong {d.last.wong}.{pharmNone ? <> In the online stores of Inkafarma and Mifarma none of the {d.pharmacies[0].repellents} and {d.pharmacies[1].repellents} repellents we found had stock, while {d.pharmacies[0].all_in_stock_pct}% and {d.pharmacies[1].all_in_stock_pct}% of all their products did.</> : null}</>
-               : <>El {day(d.last.d)}, Plaza Vea tenía {d.last.plazavea || 'cero'}, Metro {d.last.metro} y Wong {d.last.wong}.{pharmNone ? <> En las tiendas en línea de Inkafarma y Mifarma no había stock de ninguno de los {d.pharmacies[0].repellents} y {d.pharmacies[1].repellents} repelentes que encontramos, aunque el {d.pharmacies[0].all_in_stock_pct}% y el {d.pharmacies[1].all_in_stock_pct}% de todos sus productos sí tenían.</> : null}</>}</P>
+        <P>{en ? <>Up to {day(m.cut_date)} Peru had {n(m.cases_year)} confirmed and probable dengue cases, {n(times, 1)} times those of the same weeks of 2025, and {n(m.deaths)} deaths. Cases began to climb fast in October and repellents sold out weeks later, so that on {day(d.last.d)} Plaza Vea had none in stock in its online store, Metro had {d.last.metro} and Wong {d.last.wong}.</>
+               : <>Hasta el {day(m.cut_date)} el Perú registró {n(m.cases_year)} casos de dengue entre confirmados y probables, {n(times, 1)} veces los de las mismas semanas de 2025, y {n(m.deaths)} muertes. Los casos empezaron a subir con fuerza en octubre y los repelentes se agotaron semanas después, de modo que el {day(d.last.d)} Plaza Vea no tenía ninguno con stock en su tienda en línea, Metro tenía {d.last.metro} y Wong {d.last.wong}.</>}</P>
+        <P>{en ? <>Inkafarma and Mifarma had no stock either of any of the {d.pharmacies[0].repellents} and {d.pharmacies[1].repellents} repellents listed on their websites, although {d.pharmacies[0].all_in_stock_pct}% and {d.pharmacies[1].all_in_stock_pct}% of all their products were available.</>
+               : <>Inkafarma y Mifarma tampoco tenían stock de ninguno de los {d.pharmacies[0].repellents} y {d.pharmacies[1].repellents} repelentes que aparecen en sus webs, aunque el {d.pharmacies[0].all_in_stock_pct}% y el {d.pharmacies[1].all_in_stock_pct}% de todos sus productos sí estaban disponibles.</>}</P>
 
-        <H>{en ? 'List prices barely rose, but what is left costs more' : 'El precio de lista subió poco, pero lo que queda cuesta más'}</H>
-        <P>{en ? <>We compared {d.regular.products} repellents on sale in these three chains since February. Their regular price, before offers, rose {n(d.regular.median)}% in the typical case and {n(d.regular.max)}% in the one that rose most. Finding one is the costly part: the typical repellent in stock went from {soles(then.p)} to {soles(now.p)} per 100 ml between the week of {day(then.d)} and the week of {day(now.d)}. Few products were left, several of them in small bottles for children.</>
-               : <>Comparamos {d.regular.products} repelentes a la venta en estas tres cadenas desde febrero. Su precio regular, sin contar ofertas, subió {n(d.regular.median)}% en el caso típico y {n(d.regular.max)}% en el que más subió. Lo caro es lo que queda: el repelente típico con stock pasó de {soles(then.p)} a {soles(now.p)} por cada 100 ml entre la semana del {day(then.d)} y la del {day(now.d)}. Quedaban pocos productos, varios en frascos pequeños para niños.</>}</P>
-        <figure className="mb-8">
-          <p className="text-[16px] font-bold mb-1">{en ? 'Price per 100 ml of the typical repellent in stock' : 'Precio por 100 ml del repelente típico con stock'}<span className="font-normal" style={{ color: SOFT }}>{' · '}{en ? `week of ${day(k.d)}` : `semana del ${day(k.d)}`}: <b style={{ color: INK }}>{soles(k.p)}</b></span></p>
-          <svg viewBox={`0 0 ${W} ${H3}`} className="w-full h-auto select-none" style={{ touchAction: 'pan-y' }} onPointerMove={move} onPointerLeave={() => setAt(null)} role="img" aria-label={en ? 'Weekly price per 100 ml of the repellents in stock' : 'Precio semanal por 100 ml de los repelentes con stock'}>
-            {[10, 20].map(v => <g key={v}><line x1={L} x2={W - R} y1={y3(v)} y2={y3(v)} stroke={INK} strokeOpacity="0.1" /><text x={L} y={y3(v) - 5} fontSize="15" fill={SOFT}>S/ {v}</text></g>)}
-            <path d={`M${shelf.map(x => `${Math.min(W - R - 6, sx(t(x.d) + mid)).toFixed(1)},${y3(x.p).toFixed(1)}`).join('L')}`} fill="none" stroke={TERRA} strokeWidth="3" strokeLinejoin="round" />
-            <line x1={L} x2={W - R} y1={y3(0)} y2={y3(0)} stroke={INK} strokeOpacity="0.5" />
-            <circle cx={Math.min(W - R - 6, sx(t(k.d) + mid))} cy={y3(k.p)} r="6" fill={TERRA} stroke={BG} strokeWidth="2" />
-            {months.map((x, i) => i % (small ? 3 : 2) === 0 && <text key={x} x={Math.max(sx(x), L + 18)} y={H3 - 7} fontSize="15" fill={SOFT} textAnchor="middle">{(en ? MON : MES)[new Date(x).getUTCMonth()].slice(0, 3)}</text>)}
-            <text x={L + 70} y={top - 4} fontSize="15" fontWeight="700" fill={TERRA} opacity="0.8">qhawarina.pe</text>
-          </svg>
-          <figcaption className="text-[14px] mt-2 max-w-[760px]" style={{ color: SOFT, lineHeight: 1.5 }}>{en ? 'Weekly median of the price paid, offers included, for products in stock at Plaza Vea, Metro and Wong.' : 'Mediana semanal del precio de venta, con ofertas, de los productos con stock en Plaza Vea, Metro y Wong.'}</figcaption>
+        <H>{en ? 'Prices' : 'Precios'}</H>
+        <P>{en ? <>The regular price of {d.regular.products} repellents on sale since February at Plaza Vea, Metro and Wong rose {n(d.regular.median)}% in the typical case and {n(d.regular.max)}% in the one that rose most, leaving offers aside. The five that were on sale in late November and still had stock on December 14 cost the same on both dates, so in these chains the hard part is finding them.</>
+               : <>El precio regular de {d.regular.products} repelentes que están a la venta desde febrero en Plaza Vea, Metro y Wong subió {n(d.regular.median)}% en el caso típico y {n(d.regular.max)}% en el que más subió, sin contar las ofertas. Los cinco que se vendían a fines de noviembre y seguían con stock el 14 de diciembre costaban lo mismo en las dos fechas, así que en estas cadenas lo difícil es encontrarlos.</>}</P>
+        <figure className="mb-8 max-w-[680px]">
+          {same.map(x => (
+            <div key={x[0]} className="py-3" style={{ borderTop: `1px solid ${RULE}` }}>
+              <p className="text-[16px] mb-1.5 flex justify-between gap-3"><span>{en ? x[1] : x[0]}</span><span style={{ color: SOFT }}>{x[2]}</span></p>
+              {[[x[3], '#B9B3A8'], [x[4], TERRA]].map(([v, c]) => <span key={c as string} className="flex items-center gap-2 text-[14px] leading-6"><span className="h-3 rounded-r" style={{ width: `${((v as number) / pmax) * 78}%`, background: c as string }} /><b className="tabular-nums">{soles(v as number)}</b></span>)}
+            </div>))}
+          <div className="flex flex-wrap gap-x-5 gap-y-1 text-[14px] mt-2" style={{ color: SOFT }}>
+            {[['#B9B3A8', en ? 'November 27' : '27 de noviembre'], [TERRA, en ? 'December 14' : '14 de diciembre']].map(([c, l]) => <span key={l} className="flex items-center gap-1.5"><span className="inline-block w-3 h-3 rounded-sm" style={{ background: c }} />{l}</span>)}
+          </div>
         </figure>
-        <P>{en ? <>Outside sellers raised prices too. On Plaza Vea’s site, the box of 20 Bubble sachets went from S/ 38 to S/ 49 on December 12. <a href="https://elcomercio.pe/lima/sucesos/el-dengue-dispara-la-demanda-de-repelentes-cuanto-han-subido-los-precios-y-tres-especialistas-desmitifican-remedios-caseros-noticia/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" style={{ color: LINK }}>El Comercio</a> reported on December 15 that a repellent that cost about 10 soles now goes for 25. Metro limits purchases to two per family in one of its stores, according to <a href="https://www.infobae.com/peru/2026/12/13/supermercado-en-lima-limita-la-compra-de-repelentes-pastillas-y-liquidos-antimosquitos-que-transmiten-el-dengue-ante-escasez-de-estos-productos/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" style={{ color: LINK }}>Infobae</a>.</>
-               : <>Los vendedores externos también subieron. En la web de Plaza Vea, la caja de 20 sachets Bubble pasó de S/ 38 a S/ 49 el 12 de diciembre. <a href="https://elcomercio.pe/lima/sucesos/el-dengue-dispara-la-demanda-de-repelentes-cuanto-han-subido-los-precios-y-tres-especialistas-desmitifican-remedios-caseros-noticia/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" style={{ color: LINK }}>El Comercio</a> informó el 15 de diciembre que un repelente que costaba cerca de 10 soles ahora se vende a 25. Una tienda de Metro limita la compra a dos por familia, según <a href="https://www.infobae.com/peru/2026/12/13/supermercado-en-lima-limita-la-compra-de-repelentes-pastillas-y-liquidos-antimosquitos-que-transmiten-el-dengue-ante-escasez-de-estos-productos/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" style={{ color: LINK }}>Infobae</a>.</>}</P>
-        <P>{en ? 'We read online stores, so a branch may still have some on the shelf. The charts above are updated every night. The text is from December 16.' : 'Revisamos tiendas en línea, así que un local puede tener todavía algunos en el estante. Los gráficos se actualizan cada noche. El texto es del 16 de diciembre.'}</P>
+        <P>{en ? <>On Plaza Vea’s website two outside sellers did raise the price of a box of 20 Bubble sachets from S/ 38 to S/ 49 on December 12. <a href="https://elcomercio.pe/lima/sucesos/el-dengue-dispara-la-demanda-de-repelentes-cuanto-han-subido-los-precios-y-tres-especialistas-desmitifican-remedios-caseros-noticia/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" style={{ color: LINK }}>El Comercio</a> reported on December 15 that a repellent that cost about 10 soles now sells for 25, without giving the brand, and according to <a href="https://www.infobae.com/peru/2026/12/13/supermercado-en-lima-limita-la-compra-de-repelentes-pastillas-y-liquidos-antimosquitos-que-transmiten-el-dengue-ante-escasez-de-estos-productos/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" style={{ color: LINK }}>Infobae</a> a Metro store limits purchases to two per family.</>
+               : <>En la web de Plaza Vea dos vendedores externos sí subieron el precio de una caja de 20 sachets Bubble de S/ 38 a S/ 49 el 12 de diciembre. <a href="https://elcomercio.pe/lima/sucesos/el-dengue-dispara-la-demanda-de-repelentes-cuanto-han-subido-los-precios-y-tres-especialistas-desmitifican-remedios-caseros-noticia/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" style={{ color: LINK }}>El Comercio</a> informó el 15 de diciembre que un repelente que costaba cerca de S/ 10 ahora se vende a S/ 25, aunque no precisa la marca, y según <a href="https://www.infobae.com/peru/2026/12/13/supermercado-en-lima-limita-la-compra-de-repelentes-pastillas-y-liquidos-antimosquitos-que-transmiten-el-dengue-ante-escasez-de-estos-productos/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" style={{ color: LINK }}>Infobae</a> una tienda de Metro limita la compra a dos por familia.</>}</P>
+        <P>{en ? 'Qhawarina checks online stores, so some branches may still have repellents. The charts are updated every night and the text is from December 16.' : 'Qhawarina revisa las tiendas en línea, así que es posible que en algunos locales todavía queden repelentes. Los gráficos se actualizan cada noche y el texto es del 16 de diciembre.'}</P>
         <p className="text-[16px] mt-8"><Link href="/estadisticas/dengue" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Dengue by department' : 'El dengue en cada departamento'}</Link>{' · '}<Link href="/publicaciones" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'More notes' : 'Más notas'}</Link></p>
       </div>
     </article>

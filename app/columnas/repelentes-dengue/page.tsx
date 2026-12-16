@@ -7,7 +7,7 @@ import edition from '../../../public/assets/data/repellent_note_edition.json';
 import RepelentesView from './RepelentesView';
 
 export const metadata: Metadata = {
-  title: 'El dengue sube y los repelentes desaparecen de los supermercados | Qhawarina',
+  title: 'El dengue sube y los repelentes se agotan en las tiendas en línea | Qhawarina',
   description: 'Cuántos repelentes tienen en stock cada día las tiendas en línea de Plaza Vea, Metro y Wong, y cuánto cuestan, frente a los casos de dengue en el Perú.',
 };
 
