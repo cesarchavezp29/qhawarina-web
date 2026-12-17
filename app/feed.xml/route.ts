@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { NextResponse } from 'next/server';
+import { num } from '../lib/fmt';
 
 const BASE = 'https://qhawarina.pe';
 
@@ -47,7 +48,7 @@ export async function GET() {
   const infDate = inf.metadata?.generated_at ?? new Date().toISOString();
   const povDate = pov.metadata?.generated_at ?? new Date().toISOString();
 
-  const comma = (v: number, d: number) => v.toFixed(d).replace('.', ',');
+  const comma = (v: number, d: number) => num(false, v, d);      // same rounding as the pages
   const gdpVal = gdp.nowcast?.value != null
     ? `${gdp.nowcast.value > 0 ? '+' : ''}${comma(Number(gdp.nowcast.value), 1)}%`
     : 'N/D';
