@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { num } from '../../lib/fmt';
 import BcrpStage from './BcrpStage';
+import BcrpImpulse, { type IrfData } from './BcrpImpulse';
 
 const INK = '#2D3142', SOFT = '#5F605B', BODY = '#3A3D4A', TERRA = '#C65D3E', TEAL = '#1F776C', RULE = '#E4DED5', LINK = '#A9432B', BG = '#FAF8F4';
 const SERIF = 'var(--font-serif, Georgia, serif)';
@@ -32,7 +33,7 @@ const EPISODES = [
   { q: '2024Q2', es: 'La inflación ya cedió', en: 'Inflation has eased' },
 ];
 
-export default function BcrpGame({ data, en }: { data: RuleData; en: boolean }) {
+export default function BcrpGame({ data, irf, en }: { data: RuleData; irf: IrfData; en: boolean }) {
   const R = data.rule, H = data.history, now = data.today;
   const n = (v: number, d = 2) => num(en, Math.abs(v), d);
   const qname = (q: string) => en ? `Q${q[5]} ${q.slice(0, 4)}` : `trimestre ${q[5]} de ${q.slice(0, 4)}`;
@@ -160,11 +161,13 @@ export default function BcrpGame({ data, en }: { data: RuleData; en: boolean }) 
           </div>
           <p className="text-[14px] mt-5 max-w-3xl" style={{ color: SOFT, lineHeight: 1.55 }}>
             {en
-              ? `Quarterly averages. Qhawarina estimated how the BCRP has responded to expected inflation and to the economy with BCRP data from ${data.sample[0].slice(0, 4)} to ${data.sample[1].slice(0, 4)}. The green line starts each quarter from the rate of the quarter before, and its typical error is ${n(data.fit.rmse)} points. The distance of the economy from normal is an estimate that changes as new GDP data arrive. This is how the BCRP has acted, not a forecast of its next decision, and it does not say how much growth or prices would change.`
-              : `Promedios por trimestre. Qhawarina estimó cómo ha respondido el BCRP a la inflación esperada y a la economía con datos del BCRP de ${data.sample[0].slice(0, 4)} a ${data.sample[1].slice(0, 4)}. La línea verde parte, en cada trimestre, de la tasa del trimestre anterior, y su error típico es de ${n(data.fit.rmse)} puntos. Cuánto se aleja la economía de lo normal es una estimación que cambia cuando llegan nuevos datos del PBI. Muestra cómo ha actuado el BCRP, no pronostica su próxima decisión ni dice cuánto cambiarían el crecimiento o los precios.`}
+              ? `Quarterly averages. Qhawarina estimated how the BCRP has responded to expected inflation and to the economy with BCRP data from ${data.sample[0].slice(0, 4)} to ${data.sample[1].slice(0, 4)}. The green line starts each quarter from the rate of the quarter before, and its typical error is ${n(data.fit.rmse)} points. The distance of the economy from normal is an estimate that changes as new GDP data arrive. This is how the BCRP has acted, not a forecast of its next decision.`
+              : `Promedios por trimestre. Qhawarina estimó cómo ha respondido el BCRP a la inflación esperada y a la economía con datos del BCRP de ${data.sample[0].slice(0, 4)} a ${data.sample[1].slice(0, 4)}. La línea verde parte, en cada trimestre, de la tasa del trimestre anterior, y su error típico es de ${n(data.fit.rmse)} puntos. Cuánto se aleja la economía de lo normal es una estimación que cambia cuando llegan nuevos datos del PBI. Muestra cómo ha actuado el BCRP, no pronostica su próxima decisión.`}
           </p>
-          <p className="text-[15px] mt-4"><Link href="/simuladores/salario-minimo" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Minimum wage simulator' : 'Simulador del salario mínimo'}</Link>{' · '}<Link href="/estadisticas/tasas" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Interest rates today' : 'Las tasas de interés hoy'}</Link></p>
         </section>
+
+        <BcrpImpulse data={irf} en={en} />
+        <p className="text-[15px] mt-8"><Link href="/simuladores/salario-minimo" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Minimum wage simulator' : 'Simulador del salario mínimo'}</Link>{' · '}<Link href="/estadisticas/tasas" className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Interest rates today' : 'Las tasas de interés hoy'}</Link></p>
       </div>
     </div>
   );
