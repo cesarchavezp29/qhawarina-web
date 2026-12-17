@@ -133,6 +133,13 @@ export const DATA_SECTIONS: DataSection[] = [
         "csvFile": "pobreza_trimestral.csv"
       },
       {
+        "name": "Pobreza por mes",
+        "description": "Pobreza medida en la ENAHO por mes desde 2010, suavizada, y la señal de los hogares ya entrevistados en el año en curso, con sus rangos.",
+        "file": "poverty_monthly.json",
+        "format": "JSON",
+        "rows": "Mensual"
+      },
+      {
         "name": "Pobreza por departamento y año",
         "description": "Pobreza medida en la ENAHO en cada departamento, de 2004 al último año, con su margen de error.",
         "file": "poverty_departments.json",
