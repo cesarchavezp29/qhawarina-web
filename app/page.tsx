@@ -1,3 +1,4 @@
+import FoodIcon from '@/app/components/FoodIcon';
 import Link from 'next/link';
 import { getLocale } from 'next-intl/server';
 // The daily edition is written by the pipeline (scripts/build_home_edition.py in the data repository)
@@ -95,7 +96,7 @@ export default async function HomePage() {
                   {col.rows.map((p: any) => (
                     <div key={p.name} className="relative flex items-baseline justify-between gap-2 py-3" style={{ borderBottom: `1px solid ${RULE}`, fontSize: '1.0625rem' }}>
                       <span aria-hidden="true" className="absolute bottom-0 left-0 h-[3px] rounded-full" style={{width:Math.abs(p.change_7d)*100/swing+'%',background:col.color}} />
-                      <span className="min-w-0">{en ? (p.name_en ?? p.name) : p.name}</span>
+                      <span className="min-w-0 flex items-center gap-2.5 self-center"><FoodIcon name={p.name} size={30} />{en ? (p.name_en ?? p.name) : p.name}</span>
                       <span className="tabular-nums whitespace-nowrap">
                         <span style={{ color: SOFT }}>S/ {money(p.price)}</span>{' '}<b style={{ color: col.color }}>{pct0(p.change_7d)}</b>
                       </span>

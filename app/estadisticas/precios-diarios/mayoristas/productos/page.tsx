@@ -3,6 +3,7 @@ import { useChartWidth } from '@/app/components/useChartWidth';
 
 import { useState, useEffect, useMemo } from 'react';
 import { publicNames } from '../../../../components/publicName';
+import FoodIcon from '@/app/components/FoodIcon';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import PageSkeleton from '../../../../components/PageSkeleton';
@@ -245,8 +246,8 @@ export default function ProductosMayoristasPage() {
               <div key={p.id} style={{ borderTop: i ? `1px solid ${RULE}` : undefined, background: isOpen ? '#FBF6EE' : undefined }}>
                 <button onClick={() => setOpen(isOpen ? null : p.id)} aria-expanded={isOpen}
                   className="w-full grid grid-cols-[minmax(0,1fr),4rem,3.8rem] sm:grid-cols-[1fr,7.5rem,5.5rem,4.5rem,4.5rem] items-center gap-2 px-1 sm:px-5 py-2.5 text-left hover:bg-[#FBF6EE] transition-colors">
-                  <span className="flex items-center gap-2 min-w-0">
-                    <span className="inline-block w-2 h-2 rounded-full flex-shrink-0" style={{ background: g.color }} />
+                  <span className="flex items-center gap-3 min-w-0">
+                    <FoodIcon name={p.name} size={34} />
                     <span className="min-w-0">
                       <span className="block font-semibold break-words">{isEn ? (p.name_en ?? p.name) : names[p.id] ?? p.name}</span>
                       <span className="block text-xs break-words" style={{ color: MUTED }}>

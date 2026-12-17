@@ -5,6 +5,7 @@
    Nothing leaves the browser: the basket is kept in localStorage. */
 import { publicNames } from '../components/publicName';
 import { useEffect, useMemo, useState } from 'react';
+import FoodIcon from '@/app/components/FoodIcon';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { LiveChart } from '../components/home/HomeLive';
@@ -183,7 +184,8 @@ export default function CanastaPage() {
                 const n = qty[p.id] ?? 0;
                 return (
                   <div key={p.id} className="flex items-center justify-between gap-3 py-2.5" style={{ borderBottom: `1px solid ${RULE}`, background: n > 0 ? '#FFF6EE' : 'transparent' }}>
-                    <div className="min-w-0 pl-2">
+                    <FoodIcon name={p.name} size={34} className="ml-1" />
+                    <div className="min-w-0 flex-1">
                       <p className="text-[16px] truncate" style={{ fontWeight: n > 0 ? 700 : 400 }}>{short(p)}</p>
                       <p className="text-[13px]" style={{ color: SOFT }}>{soles(p.price)} {en ? 'a kilo' : 'el kilo'}</p>
                     </div>
