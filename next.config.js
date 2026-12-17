@@ -49,6 +49,8 @@ const nextConfig = {
       // the old evolution page drew the model's own copy of the official series, which differed from INEI's
       { source: '/estadisticas/pobreza/graficos', destination: '/estadisticas/pobreza/trimestral', permanent: false },
       { source: '/correcciones', destination: '/', permanent: false },
+      { source: '/columnas/inflacion-alimentos-febrero-2026', destination: '/publicaciones', permanent: false },
+      { source: '/columnas/qhawarina-centro-investigacion-peru', destination: '/publicaciones', permanent: false },
     ];
   },
   async headers() {
