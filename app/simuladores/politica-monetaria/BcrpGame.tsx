@@ -8,6 +8,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { num } from '../../lib/fmt';
+import BcrpStage from './BcrpStage';
 
 const INK = '#2D3142', SOFT = '#5F605B', BODY = '#3A3D4A', TERRA = '#C65D3E', TEAL = '#1F776C', RULE = '#E4DED5', LINK = '#A9432B', BG = '#FAF8F4';
 const SERIF = 'var(--font-serif, Georgia, serif)';
@@ -50,6 +51,8 @@ export default function BcrpGame({ data, en }: { data: RuleData; en: boolean }) 
   const miss = Math.abs(mine - cur.rate);
   const dot = (v: number) => `${(Math.min(9, Math.max(0, v)) / 9) * 100}%`;
 
+  const [mode, setMode] = useState<'one' | 'stage'>('stage');
+
   /* round two */
   const [pi, setPi] = useState(Math.round(now.exp * 10) / 10);
   const [gap, setGap] = useState(now.gap);
@@ -74,11 +77,17 @@ export default function BcrpGame({ data, en }: { data: RuleData; en: boolean }) 
         <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Simulator' : 'Simulador'}</p>
         <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>{en ? 'You run the central bank' : 'Tú diriges el BCRP'}</h1>
         <p className="text-[17px] max-w-3xl mb-10" style={{ color: BODY, lineHeight: 1.55 }}>
-          {en ? 'The BCRP moves its interest rate to keep inflation close to 2%. Go back to a real moment, set the rate and see what the BCRP did.'
-              : 'El BCRP mueve su tasa de interés para que la inflación se mantenga cerca de 2%. Vuelve a un momento real, fija la tasa y mira qué hizo el BCRP.'}
+          {en ? 'The BCRP moves its interest rate to keep inflation close to 2%. Go back to a real period, set the rate quarter by quarter and see at the end how close you were to the BCRP.'
+              : 'El BCRP mueve su tasa de interés para que la inflación se mantenga cerca de 2%. Vuelve a una etapa real, fija la tasa trimestre a trimestre y mira al final qué tan cerca estuviste del BCRP.'}
         </p>
 
         <section className="rounded-2xl p-6 md:p-8 mb-14" style={{ background: 'white', border: `1px solid ${RULE}` }}>
+          <div className="flex gap-6 mb-6" style={{ borderBottom: `1px solid ${RULE}` }} role="tablist">
+            {([['stage', en ? 'Play a whole period' : 'Juega una etapa completa'], ['one', en ? 'One decision' : 'Una sola decisión']] as const).map(([k, l]) => (
+              <button key={k} role="tab" aria-selected={mode === k} onClick={() => setMode(k)} className="pb-3 text-[16px]" style={{ fontWeight: mode === k ? 700 : 400, color: mode === k ? INK : SOFT, borderBottom: `3px solid ${mode === k ? TERRA : 'transparent'}`, marginBottom: -1 }}>{l}</button>))}
+          </div>
+          {mode === 'stage' && <BcrpStage history={H} en={en} />}
+          {mode === 'one' && <>
           <div className="flex flex-wrap gap-2 mb-6">{eps.map((e, k) => <button key={e.q} onClick={() => pick(k)} aria-pressed={k === ep} className="text-[14px] px-3 py-1.5 rounded-full" style={chip(k === ep)}>{e.q.slice(0, 4)}</button>)}</div>
           <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.8rem', lineHeight: 1.15 }}>{en ? eps[ep].en : eps[ep].es}</h2>
           <p className="text-[16px] mb-7 max-w-3xl" style={{ color: BODY, lineHeight: 1.6 }}>
@@ -108,6 +117,7 @@ export default function BcrpGame({ data, en }: { data: RuleData; en: boolean }) 
                 </p>
                 <button onClick={() => pick((ep + 1) % eps.length)} className="text-[16px] px-6 py-2.5 rounded-full font-semibold" style={{ background: INK, color: 'white' }}>{en ? 'Next moment' : 'Siguiente momento'}</button>
               </div>}
+          </>}
         </section>
 
         <section>

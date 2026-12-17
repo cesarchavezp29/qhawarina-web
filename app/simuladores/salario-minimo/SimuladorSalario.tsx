@@ -15,7 +15,7 @@ interface Dep { name: string; workers: number; below: number; median: number; be
 interface Data {
   floors: { floor: number; since: string }[];
   metadata: { survey_year: number; floor: number; floor_since: string; announced: { floor: number; when: string; when_en: string } };
-  today: { steps: number[]; groups: Record<'all' | 'formal' | 'informal', Block>; departments: Dep[] };
+  today: { cdf_steps: number[]; cdf_all: number[]; steps: number[]; groups: Record<'all' | 'formal' | 'informal', Block>; departments: Dep[] };
 }
 
 const MW = 420, MH = 600;
@@ -28,9 +28,20 @@ export default function SimuladorSalario({ data, en }: { data: Data; en: boolean
   const M = data.metadata, T = data.today, A = T.groups.all;
   const soles = (v: number) => `S/ ${num(en, v, 0)}`;
   const people = (v: number) => v >= 1e6 ? `${num(en, v / 1e6, 2)} ${en ? 'million' : 'millones'}` : `${num(en, Math.round(v / 1000), 0)} ${en ? 'thousand' : 'mil'}`;
-  const [k, setK] = useState(Math.max(0, T.steps.indexOf(M.announced.floor)));
+  const [k, setK] = useState(Math.max(0, T.steps.indexOf(1500)));
   const x = T.steps[k];
   const rise = 100 * (x / M.floor - 1);
+
+  // the reader's own wage: share of employees below it, read on the survey's distribution (between two steps, in proportion)
+  const [own, setOwn] = useState('');
+  const y = Number(own.replace(/[^\d]/g, '')), CS = T.cdf_steps, CA = T.cdf_all, hasOwn = own !== '' && y > 0;
+  const place = (v: number) => {
+    if (v < CS[0]) return CA[0];
+    if (v >= CS[CS.length - 1]) return CA[CA.length - 1];
+    const j = CS.findIndex(c => c > v) - 1;
+    return CA[j] + (CA[j + 1] - CA[j]) * (v - CS[j]) / (CS[j + 1] - CS[j]);
+  };
+  const mine = hasOwn ? Math.round(place(y)) : null, high = hasOwn && y >= CS[CS.length - 1], lowEnd = hasOwn && y < CS[0];
 
   // 100 workers: already under today's minimum, would be reached by the new one, already earn more
   const below = A.below;
@@ -96,15 +107,29 @@ export default function SimuladorSalario({ data, en }: { data: Data; en: boolean
             <h2 className="mb-3" style={{ fontFamily: SERIF, fontSize: '1.5rem' }}>{en ? `Out of every 100 employees, ${M.survey_year}` : `De cada 100 asalariados, ${M.survey_year}`}</h2>
             <div className="grid gap-[5px]" style={{ gridTemplateColumns: 'repeat(10, minmax(0, 1fr))', maxWidth: 360 }} aria-hidden="true">
               {grid.map((g, i) => (
-                <svg key={i} viewBox="0 0 20 26" className="w-full" style={{ transition: 'opacity .3s' }}>
+                <svg key={i} viewBox="0 0 20 26" className="w-full" style={{ transition: 'opacity .3s', outline: i === Math.min(99, mine ?? -1) ? `3px solid ${INK}` : 'none', outlineOffset: 1, borderRadius: 3 }}>
                   <circle cx="10" cy="6" r="5" fill={g === 'reached' ? TERRA : g === 'below' ? GREY : PALE} style={{ transition: 'fill .35s' }} />
                   <path d="M2 26 Q2 13 10 13 Q18 13 18 26 Z" fill={g === 'reached' ? TERRA : g === 'below' ? GREY : PALE} style={{ transition: 'fill .35s' }} />
                 </svg>))}
             </div>
             <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-[13px]" style={{ color: SOFT }}>
-              <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-3 rounded-full" style={{ background: TERRA }} />{en ? 'between today’s minimum and yours' : 'entre el mínimo de hoy y el tuyo'}</span>
+              <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-3 rounded-full" style={{ background: TERRA }} />{en ? 'between today’s minimum and the one you chose' : 'entre el mínimo de hoy y el que elegiste'}</span>
               <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-3 rounded-full" style={{ background: GREY }} />{en ? 'already under today’s minimum' : 'ya ganan menos que el mínimo de hoy'}</span>
-              <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-3 rounded-full" style={{ background: PALE, border: '1px solid #D8D1C4' }} />{en ? 'earn more than yours' : 'ganan más que el tuyo'}</span>
+              <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-3 rounded-full" style={{ background: PALE, border: '1px solid #D8D1C4' }} />{en ? 'earn more than the minimum you chose' : 'ganan más que el mínimo que elegiste'}</span>
+            </div>
+            <div className="mt-6 pt-4" style={{ borderTop: `1px solid ${RULE}`, maxWidth: 420 }}>
+              <label className="text-[16px] font-bold block mb-2" htmlFor="own">{en ? 'And you? Type your monthly pay' : '¿Y tú? Escribe tu sueldo al mes'}</label>
+              <div className="flex items-center gap-2"><span className="text-[17px]">S/</span>
+                <input id="own" inputMode="numeric" autoComplete="off" value={own} onChange={e => setOwn(e.target.value.replace(/[^\d]/g, '').slice(0, 6))} placeholder="1800" className="px-4 py-2 rounded-lg text-[17px] w-36 outline-none focus:ring-2" style={{ background: 'white', border: `1.5px solid ${INK}` }} /></div>
+              <p className="text-[16px] mt-3" style={{ lineHeight: 1.5, minHeight: 72 }} aria-live="polite">
+                {!hasOwn ? <span style={{ color: SOFT }}>{en ? 'Your place among the 100 will be framed. What you type stays on your device.' : 'Tu lugar entre los 100 quedará enmarcado. Lo que escribes no sale de tu dispositivo.'}</span>
+                  : <>{lowEnd ? (en ? <>At least {100 - (mine ?? 0)} of every 100 employees earn more than you. </> : <>Al menos {100 - (mine ?? 0)} de cada 100 asalariados ganan más que tú. </>)
+                      : high ? (en ? <>You earn more than at least {mine} of every 100 employees. </> : <>Ganas más que al menos {mine} de cada 100 asalariados. </>)
+                      : (en ? <>You earn more than {mine} of every 100 employees. </> : <>Ganas más que {mine} de cada 100 asalariados. </>)}
+                    {y < M.floor ? (en ? `Your pay is below today’s minimum of ${soles(M.floor)}.` : `Tu sueldo está por debajo del mínimo de hoy, que es ${soles(M.floor)}.`)
+                      : y < x ? (en ? `Your pay is between today’s minimum and the one you chose.` : 'Tu sueldo está entre el mínimo de hoy y el que elegiste.')
+                      : (en ? 'You already earn the minimum you chose or more.' : 'Ya ganas el mínimo que elegiste o más.')}</>}
+              </p>
             </div>
           </div>
           <div className="flex flex-col justify-center gap-6">
