@@ -11,7 +11,7 @@ const qLabel = (q: string) => `trim. ${q.slice(-1)} ${q.slice(0, 4)}`;
 
 function ticks(lo: number, hi: number, n = 4) {
   const raw = (hi - lo) / n || 1, mag = Math.pow(10, Math.floor(Math.log10(raw)));
-  const step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(s => s >= raw)!;
+  const step = [1, 2, 5, 10].map(k => k * mag).find(s => s >= raw)!;
   const out: number[] = [];
   for (let g = Math.ceil(lo / step) * step; g <= hi + 1e-9; g += step) out.push(+g.toFixed(6));
   return out;
@@ -215,11 +215,10 @@ export function PronosticoFigure({ f }: { f: any }) {
 export function EncuestaFigure({ f }: { f: any }) {
   return (
     <div className="my-8">
-      <Kicker>Prueba con los hogares ya entrevistados (no publicada)</Kicker>
-      <YearDots rows={f.rows} title="Estimación con los hogares de enero a junio frente a la cifra oficial" series={[
-        { k: 'official', c: INK, t: 'Cifra oficial' }, { k: 'annual_weights', c: TERRA, t: 'Con factores anuales' },
-        { k: 'quarterly_weights', c: '#D9A441', t: 'Con factores trimestrales' }, { k: 'previous', c: GREY, t: 'Cifra del año anterior' }]} />
-      <Note>Cada estimación usa la versión trimestral de la ENAHO de enero a junio y un modelo entrenado con el año anterior. Ninguna de las dos versiones acierta más que repetir la cifra del año anterior. Fuente: INEI, ENAHO. Elaboración Qhawarina.</Note>
+      <Kicker>Los hogares de enero a junio frente a la cifra del año</Kicker>
+      <YearDots rows={f.rows} title="Pobreza según los hogares de enero a junio y cifra oficial del año" series={[
+        { k: 'official', c: INK, t: 'Cifra oficial' }, { k: 'signal', c: '#2B7A78', t: 'Hogares de enero a junio' }, { k: 'previous', c: GREY, t: 'Cifra del año anterior' }]} />
+      <Note>Cada año usa la versión trimestral de la ENAHO que existía entonces y un modelo ajustado con el año anterior. Fuente: INEI, ENAHO. Elaboración Qhawarina.</Note>
     </div>
   );
 }
