@@ -15,7 +15,7 @@ export interface ViewerMeta {
   departments: Record<string, number[]>; bounds: Record<string, [number, number, number, number]>;
 }
 export interface Shape { name: string; ring: [number, number][][] }
-const GOLD = '#F5B041', BLUE = '#46C8FF', NIGHT = '#05070C';
+const GOLD = '#F5B041', BLUE = '#46C8FF', NIGHT = '#000000';
 const CITIES: [string, number, number, number][] = [   // name, lon, lat, widest view (degrees) that shows it
   ['Lima', -77.04, -12.05, 99], ['Arequipa', -71.54, -16.40, 99], ['Trujillo', -79.03, -8.11, 99], ['Piura', -80.63, -5.19, 99], ['Cusco', -71.97, -13.53, 99], ['Iquitos', -73.25, -3.75, 99],
   ['Pucallpa', -74.55, -8.38, 99], ['Chiclayo', -79.84, -6.77, 6], ['Sullana', -80.69, -4.90, 4], ['Paita', -81.11, -5.09, 4], ['Ica', -75.73, -14.07, 6], ['Chincha', -76.13, -13.41, 4], ['Pisco', -76.20, -13.71, 4],

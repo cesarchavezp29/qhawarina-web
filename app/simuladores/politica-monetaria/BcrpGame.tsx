@@ -78,8 +78,8 @@ export default function BcrpGame({ data, irf, en }: { data: RuleData; irf: IrfDa
         <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Simulator' : 'Simulador'}</p>
         <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>{en ? 'You run the central bank' : 'Tú diriges el BCRP'}</h1>
         <p className="text-[17px] max-w-3xl mb-10" style={{ color: BODY, lineHeight: 1.55 }}>
-          {en ? 'The BCRP moves its interest rate to keep inflation close to 2%. Go back to a real period, set the rate quarter by quarter and see at the end how close you were to the BCRP.'
-              : 'El BCRP mueve su tasa de interés para que la inflación se mantenga cerca de 2%. Vuelve a una etapa real, fija la tasa trimestre a trimestre y mira al final qué tan cerca estuviste del BCRP.'}
+          {en ? 'The BCRP moves its interest rate to keep inflation close to 2%. Go back to a real period, set the rate quarter by quarter and compare each decision with the one the Bank took.'
+              : 'El BCRP mueve su tasa de interés para que la inflación se mantenga cerca de 2%. Vuelve a una etapa real, fija la tasa trimestre a trimestre y compara cada decisión con la que tomó el Banco.'}
         </p>
 
         <section className="rounded-2xl p-6 md:p-8 mb-14" style={{ background: 'white', border: `1px solid ${RULE}` }}>
@@ -122,7 +122,7 @@ export default function BcrpGame({ data, irf, en }: { data: RuleData; irf: IrfDa
         </section>
 
         <section>
-          <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.8rem' }}>{en ? 'And today?' : '¿Y hoy?'}</h2>
+          <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.8rem' }}>{en ? 'And today, what would the BCRP usually do?' : '¿Y hoy, qué haría normalmente el BCRP?'}</h2>
           <p className="text-[16px] mb-6 max-w-3xl" style={{ color: BODY, lineHeight: 1.55 }}>
             {en ? `The rate is ${n(now.rate)}% and people expect ${n(now.exp, 1)}% inflation (${month(now.exp_month)}). Change the conditions and see where the rate would go if the BCRP acted as it has since 2004.`
                 : `La tasa es ${n(now.rate)}% y se espera una inflación de ${n(now.exp, 1)}% (${month(now.exp_month)}). Cambia las condiciones y mira adónde iría la tasa si el BCRP actuara como lo ha hecho desde 2004.`}
@@ -135,10 +135,11 @@ export default function BcrpGame({ data, irf, en }: { data: RuleData; irf: IrfDa
               <input type="range" min={data.range.gap[0]} max={data.range.gap[1]} step={0.1} value={gap} onChange={e => setGap(Number(e.target.value))} className="w-full mt-2" style={{ accentColor: TERRA }} />
               <span className="flex justify-between text-[13px]" style={{ color: SOFT }}><span>{en ? 'weak' : 'débil'}</span><span>{en ? 'overheated' : 'acelerada'}</span></span></label>
           </div>
+          {(pi !== Math.round(now.exp * 10) / 10 || gap !== now.gap) && <button onClick={() => { setPi(Math.round(now.exp * 10) / 10); setGap(now.gap); }} className="text-[14px] mb-4 underline underline-offset-4" style={{ color: LINK }}>{en ? 'Back to today’s conditions' : 'Volver a las condiciones de hoy'}</button>}
           <p className="mb-4" style={{ fontFamily: SERIF, fontSize: '1.5rem', lineHeight: 1.3 }}>
             {Math.abs(move) < 0.125
               ? (en ? <>The rate would stay close to <b>{n(path[4])}%</b> in a year.</> : <>En un año la tasa seguiría cerca de <b>{n(path[4])}%</b>.</>)
-              : (en ? <>In a year the rate would {move > 0 ? 'rise' : 'fall'} to <b style={{ color: TERRA }}>{n(path[4])}%</b>.</> : <>En un año la tasa {move > 0 ? 'subiría' : 'bajaría'} a <b style={{ color: TERRA }}>{n(path[4])}%</b>.</>)}
+              : (en ? <>In a year the rate would {move > 0 ? 'rise' : 'fall'} to <b style={{ color: TERRA }}>{n(path[4])}%</b> and in two it would be at <b>{n(path[8])}%</b>.</> : <>En un año la tasa {move > 0 ? 'subiría' : 'bajaría'} a <b style={{ color: TERRA }}>{n(path[4])}%</b> y en dos estaría en <b>{n(path[8])}%</b>.</>)}
           </p>
           <svg viewBox={`0 0 ${W} ${HH}`} className="w-full h-auto select-none" style={{ touchAction: 'pan-y' }} role="img" aria-label={en ? 'BCRP rate since 2004, the rate the rule gives and your path' : 'Tasa del BCRP desde 2004, la que da la regla y tu camino'}
             onPointerLeave={() => setHover(null)} onPointerMove={e => { const b = e.currentTarget.getBoundingClientRect(); const i = Math.round((((e.clientX - b.left) / b.width) * W - L) / (W - L - RR) * total); setHover(i >= 0 && i < H.length ? i : null); }}>
@@ -156,7 +157,7 @@ export default function BcrpGame({ data, irf, en }: { data: RuleData; irf: IrfDa
           <div className="flex flex-wrap gap-x-5 gap-y-1 text-[14px] mt-1" style={{ color: SOFT }}>
             <span className="flex items-center gap-1.5"><span className="inline-block w-5 h-[3px]" style={{ background: INK }} />{en ? 'BCRP rate' : 'Tasa del BCRP'}{h ? `: ${n(h.rate)}%` : ''}</span>
             <span className="flex items-center gap-1.5"><span className="inline-block w-5 h-[2px]" style={{ background: TEAL }} />{en ? 'What its usual behaviour implied' : 'Lo que indicaba su comportamiento habitual'}{h ? `: ${n(h.rule)}%` : ''}</span>
-            <span className="flex items-center gap-1.5"><span className="inline-block w-5 h-[4px]" style={{ background: TERRA }} />{en ? 'Your path, two years' : 'Tu camino, dos años'}</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block w-5 h-[4px]" style={{ background: TERRA }} />{en ? 'Its usual response, two years' : 'Su respuesta habitual, dos años'}</span>
             {h && <span style={{ color: INK }}>{qname(h.q)}</span>}
           </div>
           <p className="text-[14px] mt-5 max-w-3xl" style={{ color: SOFT, lineHeight: 1.55 }}>

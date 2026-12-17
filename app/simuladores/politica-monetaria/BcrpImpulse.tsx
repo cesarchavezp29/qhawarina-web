@@ -13,7 +13,7 @@ interface Resp { point: number[]; p05: number[]; p16: number[]; p84: number[]; p
 export interface IrfData { sample: [string, string]; quarters: number; responses: Record<'rate' | 'gdp' | 'prices' | 'dollar', Resp> }
 const MAX = 0.75;
 const PANELS = [
-  { k: 'rate', es: 'La tasa del BCRP', en: 'The BCRP rate', unit: 'pts', noteEs: 'puntos sobre lo que habría sido', noteEn: 'points over what it would have been' },
+  { k: 'rate', es: 'La tasa del BCRP', en: 'The BCRP rate', unit: 'pts', noteEs: 'puntos frente a lo que habría sido', noteEn: 'points against what it would have been' },
   { k: 'gdp', es: 'El tamaño de la economía (PBI)', en: 'The size of the economy (GDP)', unit: '%', noteEs: 'frente a lo que habría sido', noteEn: 'against what it would have been' },
   { k: 'prices', es: 'Los precios', en: 'Prices', unit: '%', noteEs: 'frente a lo que habrían sido', noteEn: 'against what they would have been' },
   { k: 'dollar', es: 'El precio del dólar', en: 'The price of the dollar', unit: '%', noteEs: 'frente a lo que habría sido', noteEn: 'against what it would have been' },
@@ -22,6 +22,7 @@ const PANELS = [
 export default function BcrpImpulse({ data, en }: { data: IrfData; en: boolean }) {
   const [s, setS] = useState(0.5);
   const [q, setQ] = useState(4);
+  const [more, setMore] = useState(false);                    // the other seven versions of the model
   const [small, setSmall] = useState(false);
   useEffect(() => { const m = window.matchMedia('(max-width: 640px)'), f = () => setSmall(m.matches); f(); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
   const n = (v: number, d = 2) => num(en, Math.abs(v), d);
@@ -34,10 +35,10 @@ export default function BcrpImpulse({ data, en }: { data: IrfData; en: boolean }
 
   return (
     <section id="efectos" className="mt-16 pt-10" style={{ borderTop: `1px solid ${RULE}` }}>
-      <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.8rem' }}>{en ? 'What if the BCRP surprises with its rate?' : '¿Y si el BCRP sorprende con la tasa?'}</h2>
+      <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.8rem' }}>{en ? 'What tends to happen when the BCRP surprises with its rate?' : '¿Qué suele pasar cuando el BCRP sorprende con la tasa?'}</h2>
       <p className="text-[16px] mb-6 max-w-3xl" style={{ color: BODY, lineHeight: 1.55 }}>
-        {en ? 'Choose a surprise, that is, a move nobody expected given inflation and the economy, and see what tended to follow in the next two years. Economists call these lines impulse responses.'
-            : 'Elige una sorpresa, es decir un cambio que nadie esperaba con la inflación y la economía del momento, y mira qué solió pasar en los dos años siguientes. Los economistas llaman a estas líneas impulsos respuesta.'}
+        {en ? 'Choose a surprise, that is, a move that inflation and the economy of the moment do not explain, and see what tended to follow. Zero is what would have happened without it. Economists call these lines impulse responses.'
+            : 'Elige una sorpresa, es decir un cambio que la inflación y la economía del momento no explican, y mira qué solió pasar después. El cero es lo que habría ocurrido sin ella. Los economistas llaman a estas líneas impulsos respuesta.'}
       </p>
       <div className="max-w-2xl mb-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
@@ -47,7 +48,11 @@ export default function BcrpImpulse({ data, en }: { data: IrfData; en: boolean }
         <input type="range" min={-MAX} max={MAX} step={0.25} value={s} onChange={e => setS(Number(e.target.value))} aria-label={en ? 'Size of the surprise in points' : 'Tamaño de la sorpresa en puntos'} className="w-full" style={{ accentColor: TERRA, height: 28 }} />
         <div className="flex justify-between text-[13px]" style={{ color: SOFT }}><span>−{n(MAX)}</span><span>0</span><span>+{n(MAX)}</span></div>
       </div>
-      <p className="text-[16px] font-bold mb-5">{when(q).charAt(0).toUpperCase() + when(q).slice(1)}<span className="font-normal" style={{ color: SOFT }}>{en ? ' (move over the charts to change it)' : ' (pasa por los gráficos para cambiarlo)'}</span></p>
+      <div className="flex flex-wrap items-center gap-2 mb-6" role="group" aria-label={en ? 'Time after the surprise' : 'Tiempo después de la sorpresa'}>
+        <span className="text-[15px] mr-1" style={{ color: SOFT }}>{en ? 'How long after' : 'Cuánto tiempo después'}</span>
+        {[[2, en ? '6 months' : '6 meses'], [4, en ? '1 year' : '1 año'], [8, en ? '2 years' : '2 años']].map(([i, l]) => <button key={i as number} onClick={() => setQ(i as number)} aria-pressed={q === i} className="text-[15px] px-4 py-1.5 rounded-full" style={{ background: q === i ? INK : 'white', color: q === i ? 'white' : INK, border: `1px solid ${q === i ? INK : RULE}`, fontWeight: q === i ? 700 : 400 }}>{l as string}</button>)}
+        {![2, 4, 8].includes(q) && <span className="text-[15px] font-bold">{when(q)}</span>}
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-9">
         {PANELS.map(p => {
           const r = data.responses[p.k], all = [...r.p05, ...r.p95, ...r.others.flat()].map(v => Math.abs(v)), top = Math.max(...all) * MAX * 1.06;
@@ -63,13 +68,13 @@ export default function BcrpImpulse({ data, en }: { data: IrfData; en: boolean }
               <p className="text-[17px] font-bold">{en ? p.en : p.es}</p>
               <p className="text-[15px] mb-1" style={{ color: BODY, lineHeight: 1.45 }}>
                 <b style={{ color: INK, fontSize: 19 }}>{sg(v)}{u}</b> {en ? p.noteEn : p.noteEs}
-                {q > 0 && s !== 0 && <span style={{ color: SOFT }}>{en ? `. It could be anywhere from ${sg(lo)}${u} to ${sg(hi)}${u}` : `. Podría estar entre ${sg(lo)}${u} y ${sg(hi)}${u}`}{clear ? '.' : (en ? ', so not even the direction is certain.' : ', así que ni la dirección es segura.')}</span>}
+                {q > 0 && s !== 0 && <span style={{ color: SOFT }}>{en ? `. It could be anywhere from ${sg(lo)}${u} to ${sg(hi)}${u}` : `. Podría estar entre ${sg(lo)}${u} y ${sg(hi)}${u}`}{clear ? (p.k === 'prices' ? (en ? ', but the result changes with other versions of the model.' : ', pero el resultado cambia con otras versiones del modelo.') : '.') : (en ? ', so it is not clear whether it rises or falls.' : ', así que no se distingue si sube o baja.')}</span>}
               </p>
               <svg viewBox={`0 0 ${W} ${HH}`} className="w-full h-auto select-none" style={{ touchAction: 'pan-y' }} onPointerMove={move} onPointerDown={move} role="img" aria-label={en ? `Response of ${p.en}` : `Respuesta de ${p.es}`}>
                 {ticks.map(t => <g key={t}><line x1={L} x2={W - R} y1={sy(t)} y2={sy(t)} stroke={INK} strokeOpacity={t ? 0.1 : 0.55} /><text x={L - 6} y={sy(t) + 5} fontSize="13" textAnchor="end" fill={SOFT}>{t === 0 ? '0' : `${t > 0 ? '+' : '−'}${num(en, Math.abs(t), tick < 1 ? 1 : 0)}${u}`}</text></g>)}
                 <path d={area(r.p05, r.p95)} fill={TERRA} opacity="0.13" />
                 <path d={area(r.p16, r.p84)} fill={TERRA} opacity="0.2" />
-                {r.others.map((o, i) => <path key={i} d={line(o)} fill="none" stroke="#8C8A84" strokeWidth="1.2" strokeOpacity="0.75" />)}
+                {more && r.others.map((o, i) => <path key={i} d={line(o)} fill="none" stroke="#8C8A84" strokeWidth="1.2" strokeOpacity="0.75" />)}
                 <path d={line(r.point)} fill="none" stroke={INK} strokeWidth="3.5" strokeLinejoin="round" />
                 <line x1={sx(q)} x2={sx(q)} y1={T} y2={HH - B} stroke={INK} strokeOpacity="0.3" />
                 <circle cx={sx(q)} cy={sy(v)} r="6" fill={INK} stroke={BG} strokeWidth="2" />
@@ -80,13 +85,14 @@ export default function BcrpImpulse({ data, en }: { data: IrfData; en: boolean }
       </div>
       <div className="flex flex-wrap gap-x-5 gap-y-1 text-[14px] mt-5" style={{ color: SOFT }}>
         <span className="flex items-center gap-1.5"><span className="inline-block w-5 h-[4px]" style={{ background: INK }} />{en ? 'Main estimate' : 'Estimación principal'}</span>
-        <span className="flex items-center gap-1.5"><span className="inline-block w-4 h-3 rounded-sm" style={{ background: TERRA, opacity: 0.38 }} />{en ? 'Where it falls two times in three' : 'Donde cae dos de cada tres veces'}</span>
-        <span className="flex items-center gap-1.5"><span className="inline-block w-4 h-3 rounded-sm" style={{ background: TERRA, opacity: 0.16 }} />{en ? 'Nine times in ten' : 'Nueve de cada diez'}</span>
-        <span className="flex items-center gap-1.5"><span className="inline-block w-5 h-[2px]" style={{ background: '#8C8A84' }} />{en ? 'Other versions of the model' : 'Otras versiones del modelo'}</span>
+        <span className="flex items-center gap-1.5"><span className="inline-block w-4 h-3 rounded-sm" style={{ background: TERRA, opacity: 0.38 }} />{en ? '68% band of uncertainty' : 'Franja de incertidumbre del 68%'}</span>
+        <span className="flex items-center gap-1.5"><span className="inline-block w-4 h-3 rounded-sm" style={{ background: TERRA, opacity: 0.16 }} />{en ? '90% band' : 'Franja del 90%'}</span>
+        {more && <span className="flex items-center gap-1.5"><span className="inline-block w-5 h-[2px]" style={{ background: '#8C8A84' }} />{en ? 'Other seven versions of the model' : 'Otras siete versiones del modelo'}</span>}
+        <button onClick={() => setMore(v => !v)} aria-pressed={more} className="underline underline-offset-4 font-semibold" style={{ color: '#A9432B' }}>{more ? (en ? 'Hide the other versions' : 'Ocultar las otras versiones') : (en ? 'Compare with other versions of the model' : 'Comparar con otras versiones del modelo')}</button>
       </div>
       <p className="text-[14px] mt-4 max-w-3xl" style={{ color: SOFT, lineHeight: 1.55 }}>
-        {en ? `Estimated by Qhawarina on quarterly BCRP data from ${data.sample[0].slice(0, 4)} to ${data.sample[1].slice(0, 4)}, in a study still under review. With the main version prices end up lower two years after a rise, but with data only up to 2019 that effect almost disappears and when the rate is measured by its changes it has the opposite sign, which is why the grey lines go both ways. The slider stops at ${n(MAX)} because the surprises since 2004 have not been much larger.`
-            : `Estimación de Qhawarina con datos trimestrales del BCRP de ${data.sample[0].slice(0, 4)} a ${data.sample[1].slice(0, 4)}, de un estudio que sigue en revisión. Con la versión principal los precios quedan más bajos dos años después de una subida, pero con datos solo hasta 2019 ese efecto casi desaparece y cuando la tasa se mide por sus cambios tiene el signo contrario, por eso las líneas grises van hacia los dos lados. El deslizador llega hasta ${n(MAX)} porque las sorpresas desde 2004 no han sido mucho mayores.`}
+        {en ? `Estimated by Qhawarina on quarterly BCRP data from ${data.sample[0].slice(0, 4)} to ${data.sample[1].slice(0, 4)}, in a study still under review. With the main version prices end up lower two years after a rise, but with data only up to 2019 that effect almost disappears and when the rate is measured by its changes it has the opposite sign. The slider stops at ${n(MAX)} because the surprises since 2004 have not been much larger.`
+            : `Estimación de Qhawarina con datos trimestrales del BCRP de ${data.sample[0].slice(0, 4)} a ${data.sample[1].slice(0, 4)}, de un estudio que sigue en revisión. Con la versión principal los precios quedan más bajos dos años después de una subida, pero con datos solo hasta 2019 ese efecto casi desaparece y cuando la tasa se mide por sus cambios tiene el signo contrario. El deslizador llega hasta ${n(MAX)} porque las sorpresas desde 2004 no han sido mucho mayores.`}
       </p>
     </section>
   );

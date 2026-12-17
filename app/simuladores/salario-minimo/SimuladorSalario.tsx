@@ -26,7 +26,7 @@ const nice = (s: string) => ACCENT[key(s)] ?? s.toLowerCase().replace(/(^|\s)\S/
 
 export default function SimuladorSalario({ data, en }: { data: Data; en: boolean }) {
   const M = data.metadata, T = data.today, A = T.groups.all;
-  const soles = (v: number) => `S/ ${num(en, v, 0)}`;
+  const soles = (v: number) => `S/\u00A0${num(en, v, 0)}`;
   const people = (v: number) => v >= 1e6 ? `${num(en, v / 1e6, 2)} ${en ? 'million' : 'millones'}` : `${num(en, Math.round(v / 1000), 0)} ${en ? 'thousand' : 'mil'}`;
   const [k, setK] = useState(Math.max(0, T.steps.indexOf(1500)));
   const x = T.steps[k];
@@ -82,8 +82,8 @@ export default function SimuladorSalario({ data, en }: { data: Data; en: boolean
         </h1>
         <p className="text-[17px] max-w-3xl mb-8" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
           {en
-            ? `Today it is ${soles(M.floor)} a month. Move the slider and see how many employees earn between today's minimum and yours, where they work and how your rise compares with past ones.`
-            : `Hoy es ${soles(M.floor)} al mes. Mueve el deslizador y mira cuántos asalariados ganan entre el mínimo de hoy y el tuyo, dónde trabajan y cómo se compara tu aumento con los anteriores.`}
+            ? `Today it is ${soles(M.floor)} a month. Move the slider and see how many employees reported earning less than your proposal in ${M.survey_year}, where they are and how your rise compares with past ones.`
+            : `Hoy es ${soles(M.floor)} al mes. Mueve el deslizador y mira cuántos asalariados declararon ganar menos que tu propuesta en ${M.survey_year}, dónde están y cómo se compara tu aumento con los anteriores.`}
         </p>
 
         <div className="rounded-2xl p-6 mb-10" style={{ background: 'white', border: `1px solid ${RULE}` }}>
@@ -93,6 +93,12 @@ export default function SimuladorSalario({ data, en }: { data: Data; en: boolean
           </div>
           <input type="range" min={0} max={T.steps.length - 1} value={k} onChange={e => setK(Number(e.target.value))} aria-label={en ? 'New minimum wage in soles' : 'Nuevo salario mínimo en soles'} className="w-full" style={{ accentColor: TERRA, height: 28 }} />
           <div className="flex justify-between text-[13px] mb-4" style={{ color: SOFT }}><span>{soles(T.steps[0])}</span><span>{soles(T.steps[T.steps.length - 1])}</span></div>
+          <p className="text-[18px] mb-5 pt-4" style={{ borderTop: `1px solid ${RULE}`, lineHeight: 1.45 }} aria-live="polite">
+            {A.between[k] === 0 ? (en ? 'This is today’s minimum. Move the slider to propose another one.' : 'Este es el mínimo de hoy. Mueve el deslizador para proponer otro.') : <>
+            <b style={{ fontFamily: SERIF, fontSize: '2rem', color: TERRA, lineHeight: 1.1 }}>{people(A.between[k])}</b>{' '}
+            {en ? <>of employees earned from {soles(M.floor)} to under {soles(x)} in {M.survey_year}, {num(en, reached, 1)} of every 100</> : <>{A.between[k] >= 1e6 ? 'de ' : ''}asalariados ganaban entre {soles(M.floor)} y menos de {soles(x)} en {M.survey_year}, {num(en, reached, 1)} de cada 100</>}
+            </>}
+          </p>
           <div className="flex flex-wrap gap-2">
             {[M.announced.floor, 1400, 1500, 1700].filter(v => T.steps.includes(v)).map(v => (
               <button key={v} onClick={() => setK(T.steps.indexOf(v))} className="text-[14px] px-3 py-1.5 rounded-full"
@@ -114,13 +120,30 @@ export default function SimuladorSalario({ data, en }: { data: Data; en: boolean
             </div>
             <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-[13px]" style={{ color: SOFT }}>
               <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-3 rounded-full" style={{ background: TERRA }} />{en ? 'between today’s minimum and the one you chose' : 'entre el mínimo de hoy y el que elegiste'}</span>
-              <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-3 rounded-full" style={{ background: GREY }} />{en ? 'already under today’s minimum' : 'ya ganan menos que el mínimo de hoy'}</span>
-              <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-3 rounded-full" style={{ background: PALE, border: '1px solid #D8D1C4' }} />{en ? 'earn more than the minimum you chose' : 'ganan más que el mínimo que elegiste'}</span>
+              <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-3 rounded-full" style={{ background: GREY }} />{en ? 'under today’s minimum' : 'menos que el mínimo de hoy'}</span>
+              <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-3 rounded-full" style={{ background: PALE, border: '1px solid #D8D1C4' }} />{en ? 'the minimum you chose or more' : 'el mínimo que elegiste o más'}</span>
             </div>
-            <div className="mt-6 pt-4" style={{ borderTop: `1px solid ${RULE}`, maxWidth: 420 }}>
+          </div>
+          <div className="flex flex-col gap-6">
+            <div>
+              <h2 className="mb-3" style={{ fontFamily: SERIF, fontSize: '1.5rem' }}>{A.between[k] === 0 ? (en ? 'Formal and informal' : 'Formales e informales') : en ? `Who earned from ${soles(M.floor)} to under ${soles(x)}` : `Quiénes ganaban entre ${soles(M.floor)} y menos de ${soles(x)}`}</h2>
+              {A.between[k] > 0 ? <>
+                <div className="flex h-9 rounded overflow-hidden" aria-hidden="true"><span style={{ width: `${fShare}%`, background: INK, transition: 'width .3s' }} /><span style={{ width: `${100 - fShare}%`, background: TERRA, transition: 'width .3s' }} /></div>
+                <div className="flex justify-between gap-4 mt-2">
+                  <p><b className="block" style={{ fontSize: 20 }}>{people(T.groups.formal.between[k])}</b><span className="text-[15px]" style={{ color: SOFT }}>{en ? 'formal' : 'formales'}, {num(en, fShare, 0)}%</span></p>
+                  <p className="text-right"><b className="block" style={{ fontSize: 20, color: TERRA }}>{people(A.between[k] - T.groups.formal.between[k])}</b><span className="text-[15px]" style={{ color: SOFT }}>{en ? 'informal' : 'informales'}, {num(en, 100 - fShare, 0)}%</span></p>
+                </div>
+                <p className="text-[15px] mt-3" style={{ color: '#3A3D4A', lineHeight: 1.5 }}>{en ? 'In practice the minimum wage reaches formal employees, so this is not the number of people who would get a rise.' : 'En la práctica el salario mínimo alcanza a los formales, así que no es la cantidad de personas que recibirían un aumento.'}</p>
+              </> : <p className="text-[16px]" style={{ color: SOFT }}>{en ? 'Move the slider above today’s minimum.' : 'Mueve el deslizador por encima del mínimo de hoy.'}</p>}
+            </div>
+            <div className="pt-4" style={{ borderTop: `1px solid ${RULE}` }}>
+              <p className="text-[17px]" style={{ lineHeight: 1.5 }}>{Math.round(kaitz) === 100 ? (en ? <>Your proposal equals the typical employee’s wage in {M.survey_year}, {soles(A.median)}.</> : <>Tu propuesta es igual al salario del asalariado típico en {M.survey_year}, {soles(A.median)}.</>)
+                : (en ? <>Your proposal is <b>{num(en, Math.abs(kaitz - 100), 0)}% {kaitz > 100 ? 'above' : 'below'}</b> the typical employee’s wage in {M.survey_year}, {soles(A.median)}.</> : <>Tu propuesta es <b>{num(en, Math.abs(kaitz - 100), 0)}% {kaitz > 100 ? 'mayor' : 'menor'}</b> que el salario del asalariado típico en {M.survey_year}, {soles(A.median)}.</>)}</p>
+            </div>
+            <div className="pt-4" style={{ borderTop: `1px solid ${RULE}` }}>
               <label className="text-[16px] font-bold block mb-2" htmlFor="own">{en ? 'And you? Type your monthly pay' : '¿Y tú? Escribe tu sueldo al mes'}</label>
               <div className="flex items-center gap-2"><span className="text-[17px]">S/</span>
-                <input id="own" inputMode="numeric" autoComplete="off" value={own} onChange={e => setOwn(e.target.value.replace(/[^\d]/g, '').slice(0, 6))} placeholder="1800" className="px-4 py-2 rounded-lg text-[17px] w-36 outline-none focus:ring-2" style={{ background: 'white', border: `1.5px solid ${INK}` }} /></div>
+                <input id="own" inputMode="numeric" autoComplete="off" value={own} onChange={e => setOwn(e.target.value.replace(/[^\d]/g, '').slice(0, 6))} placeholder={en ? 'e.g. 1,800' : 'Ej. 1.800'} className="px-4 py-2 rounded-lg text-[17px] w-36 outline-none focus:ring-2" style={{ background: 'white', border: `1.5px solid ${INK}` }} /></div>
               <p className="text-[16px] mt-3" style={{ lineHeight: 1.5, minHeight: 72 }} aria-live="polite">
                 {!hasOwn ? <span style={{ color: SOFT }}>{en ? 'Your place among the 100 will be framed. What you type stays on your device.' : 'Tu lugar entre los 100 quedará enmarcado. Lo que escribes no sale de tu dispositivo.'}</span>
                   : <>{lowEnd ? (en ? <>At least {100 - (mine ?? 0)} of every 100 employees earn more than you. </> : <>Al menos {100 - (mine ?? 0)} de cada 100 asalariados ganan más que tú. </>)
@@ -130,20 +153,6 @@ export default function SimuladorSalario({ data, en }: { data: Data; en: boolean
                       : y < x ? (en ? `Your pay is between today’s minimum and the one you chose.` : 'Tu sueldo está entre el mínimo de hoy y el que elegiste.')
                       : (en ? 'You already earn the minimum you chose or more.' : 'Ya ganas el mínimo que elegiste o más.')}</>}
               </p>
-            </div>
-          </div>
-          <div className="flex flex-col justify-center gap-6">
-            <div className="pt-3" style={{ borderTop: `3px solid ${TERRA}` }}>
-              <p style={{ fontFamily: SERIF, fontSize: '2.6rem', lineHeight: 1, color: TERRA }}>{people(A.between[k])}</p>
-              <p className="text-[15px] mt-2">{en ? `employees earn from ${soles(M.floor)} to under ${soles(x)}: ${num(en, reached, 1)} of every 100` : `asalariados ganan entre ${soles(M.floor)} y menos de ${soles(x)}: ${num(en, reached, 1)} de cada 100`}</p>
-            </div>
-            <div className="pt-3" style={{ borderTop: `3px solid ${INK}` }}>
-              <p style={{ fontFamily: SERIF, fontSize: '2.6rem', lineHeight: 1 }}>{num(en, fShare, 0)}%</p>
-              <p className="text-[15px] mt-2">{en ? 'of them are formal, the ones the minimum wage reaches most directly' : 'de ellos son formales, a quienes el mínimo alcanza de forma más directa'}</p>
-            </div>
-            <div className="pt-3" style={{ borderTop: `3px solid ${INK}` }}>
-              <p style={{ fontFamily: SERIF, fontSize: '2.6rem', lineHeight: 1 }}>{num(en, kaitz, 0)}%</p>
-              <p className="text-[15px] mt-2">{en ? `of the typical (median) employee's wage, ${soles(A.median)}` : `del salario del asalariado típico (la mediana), ${soles(A.median)}`}</p>
             </div>
           </div>
         </section>
@@ -162,7 +171,8 @@ export default function SimuladorSalario({ data, en }: { data: Data; en: boolean
         </section>
 
         <section className="mb-12">
-          <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.5rem' }}>{en ? `Where they work: share of employees from ${soles(M.floor)} to under ${soles(x)}` : `Dónde trabajan: parte de los asalariados que gana entre ${soles(M.floor)} y menos de ${soles(x)}`}</h2>
+          <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.5rem' }}>{en ? 'Where are they?' : '¿En qué departamentos están?'}</h2>
+          <p className="text-[16px]" style={{ color: '#3A3D4A' }}>{en ? `Share of each department’s employees who earned from ${soles(M.floor)} to under ${soles(x)}.` : `Parte de los asalariados de cada departamento que ganaba entre ${soles(M.floor)} y menos de ${soles(x)}.`}</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4 items-start">
             <div>
               <svg viewBox={`0 0 ${MW} ${MH}`} className="w-full h-auto" style={{ maxHeight: 560 }} role="img" aria-label={en ? 'Map of the share by department' : 'Mapa de la parte por departamento'} onPointerLeave={() => setHover(null)}>
