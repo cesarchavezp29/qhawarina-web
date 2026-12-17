@@ -5,8 +5,8 @@
     "classification_version": "2026-12-13.v4",
     "base_date": "2026-02-10",
     "base_value": 100,
-    "last_date": "2026-12-16",
-    "n_days": 310,
+    "last_date": "2026-12-17",
+    "n_days": 311,
     "stores": [
       "Plaza Vea",
       "Metro",
@@ -9088,90 +9088,119 @@
       "index_cuidado_personal": 97.60159999999996,
       "index_alcohol_tabaco": 98.2399,
       "index_other": 103.90260000000005
+    },
+    {
+      "date": "2026-12-17",
+      "index_all": 101.55679017999523,
+      "index_all_unweighted": null,
+      "index_food": 102.63785103903186,
+      "index_nonfood": 98.17521869530319,
+      "var_all": 0.6585,
+      "var_food": 0.7698,
+      "cum_pct": 1.5568,
+      "yoy_inflation": null,
+      "mom_inflation": 0.7802,
+      "interpolated": false,
+      "n_matched": 40696,
+      "status": "observed",
+      "index_arroz_cereales": 99.47300000000001,
+      "index_pan_harinas": 99.86440000000005,
+      "index_carnes": 99.81099999999998,
+      "index_pescados_mariscos": 100.30599999999997,
+      "index_lacteos": 104.0055,
+      "index_frutas": 108.60080000000002,
+      "index_verduras": 108.7173,
+      "index_aceites_grasas": 104.69769999999998,
+      "index_azucar_dulces": 100.91399999999997,
+      "index_bebidas": 100.36049999999997,
+      "index_limpieza": 99.02059999999999,
+      "index_cuidado_personal": 98.14250000000004,
+      "index_alcohol_tabaco": 97.5669,
+      "index_other": 104.71049999999995
     }
   ],
   "latest": {
-    "date": "2026-12-16",
-    "index_all": 100.89245582255492,
-    "index_food": 101.85375322644899,
-    "cum_pct": 0.8925,
-    "var_all": 0.244,
+    "date": "2026-12-17",
+    "index_all": 101.55679017999523,
+    "index_food": 102.63785103903186,
+    "cum_pct": 1.5568,
+    "var_all": 0.6585,
     "yoy_inflation": null,
-    "mom_inflation": 0.8802,
-    "n_products_today": 40347,
+    "mom_inflation": 0.7802,
+    "n_products_today": 40696,
     "top_movers": [
       {
-        "category": "carnes",
-        "label_es": "Carnes",
-        "label_en": "Meat",
-        "var": 1.21
+        "category": "frutas",
+        "label_es": "Frutas",
+        "label_en": "Fruits",
+        "var": 3.09
       },
       {
-        "category": "verduras",
-        "label_es": "Verduras",
-        "label_en": "Vegetables",
-        "var": 0.59
+        "category": "pan_harinas",
+        "label_es": "Pan y Harinas",
+        "label_en": "Bread & Flour",
+        "var": 1.5
       },
       {
-        "category": "lacteos",
-        "label_es": "Lácteos y Huevos",
-        "label_en": "Dairy & Eggs",
-        "var": 0.46
+        "category": "pescados_mariscos",
+        "label_es": "Pescados y Mariscos",
+        "label_en": "Fish & Seafood",
+        "var": 0.76
       },
       {
-        "category": "alcohol_tabaco",
-        "label_es": "Alcohol y Tabaco",
-        "label_en": "Alcohol & Tobacco",
-        "var": -0.45
+        "category": "limpieza",
+        "label_es": "Limpieza",
+        "label_en": "Cleaning",
+        "var": 0.75
       }
     ],
     "product_movers": [
       {
-        "name": "Galleta ARCOR Sapito Vainilla Paquete...",
-        "store": "plazavea",
-        "category": "pan_harinas",
-        "var": 100.0
-      },
-      {
-        "name": "Galleta ARCOR Sapito Fresa Paquete 6un",
-        "store": "plazavea",
-        "category": "pan_harinas",
-        "var": 100.0
-      },
-      {
-        "name": "Queso Maduro Emmental Président Molde...",
-        "store": "wong",
-        "category": "lacteos",
-        "var": 99.2
-      },
-      {
-        "name": "Champiñones Picados Cuisine & Co 200g",
+        "name": "Loción Termoprotectora Elvive Colágen...",
         "store": "metro",
+        "category": "cuidado_personal",
+        "var": 99.53
+      },
+      {
+        "name": "Papa Blanca Cocktail Malla x kg",
+        "store": "plazavea",
         "category": "verduras",
-        "var": 81.58
+        "var": 99.23
+      },
+      {
+        "name": "Mini Panetón para Decorar Bauducco To...",
+        "store": "wong",
+        "category": "pan_harinas",
+        "var": 97.46
+      },
+      {
+        "name": "Mini Panetón para Decorar Bauducco To...",
+        "store": "metro",
+        "category": "pan_harinas",
+        "var": 97.46
       }
     ],
     "stores_coverage": {
-      "makro": 6498,
+      "makro": 6519,
       "metro": 13029,
-      "plazavea": 10497,
-      "tottus": 4649,
+      "plazavea": 10556,
+      "tottus": 4632,
       "wong": 17209
     },
     "categories_coverage": {
-      "aceites_grasas": 676,
-      "alcohol_tabaco": 6451,
-      "arroz_cereales": 1296,
-      "azucar_dulces": 4623,
-      "bebidas": 3911,
-      "carnes": 2965,
-      "cuidado_personal": 7855,
-      "frutas": 782,
-      "lacteos": 3378,
-      "limpieza": 4789,
-      "pan_harinas": 4584,
-      "pescados_mariscos": 738,
-      "verduras": 1638
+      "aceites_grasas": 678,
+      "alcohol_tabaco": 6460,
+      "arroz_cereales": 1295,
+      "azucar_dulces": 4653,
+      "bebidas": 3932,
+      "carnes": 2980,
+      "cuidado_personal": 7830,
+      "frutas": 788,
+      "lacteos": 3410,
+      "limpieza": 4788,
+      "pan_harinas": 4583,
+      "pescados_mariscos": 739,
+      "verduras": 1640
     }
   }
 }

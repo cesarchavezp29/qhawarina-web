@@ -9,7 +9,7 @@
   "record": "Cada día se calcula una sola vez y no se revisa. live = calculado ese mismo día; backfill = reconstruido después con los boletines fechados hasta ese día",
   "live_days": 7,
   "fallback_days": 0,
-  "generated_at": "2026-12-17T01:51:11"
+  "generated_at": "2026-12-17T11:27:56"
  },
  "daily": [
   {
@@ -2882,8 +2882,8 @@
     "name": "Balón de gas de 10 kg",
     "unit": "S/ por balón",
     "source": "Osinergmin",
-    "price": 58.92,
-    "price_date": "2026-12-15",
+    "price": 58.93,
+    "price_date": "2026-12-16",
     "change_pct": 2.5
    },
    {
@@ -2891,16 +2891,16 @@
     "unit": "S/ por galón",
     "source": "Osinergmin",
     "price": 18.98,
-    "price_date": "2026-12-15",
+    "price_date": "2026-12-16",
     "change_pct": -9.2
    },
    {
     "name": "Diésel",
     "unit": "S/ por galón",
     "source": "Osinergmin",
-    "price": 22.5,
-    "price_date": "2026-12-15",
-    "change_pct": -7.4
+    "price": 22.49,
+    "price_date": "2026-12-16",
+    "change_pct": -7.5
    }
   ]
  }

@@ -17,7 +17,7 @@
     "regression_only_rmse_pp": 1.28,
     "naive_rmse_pp": 1.81,
     "interval": "+/- 1.96 x pseudo-OOS RMSE of the same horizon",
-    "generated_at": "2026-12-17T02:12:40"
+    "generated_at": "2026-12-17T11:33:47"
   },
   "national_quarterly": [
     {

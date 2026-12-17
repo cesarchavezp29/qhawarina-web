@@ -1,0 +1,235 @@
+{
+ "checked_at": "2026-12-17T02:18:35",
+ "items": [
+  {
+   "name": "Inflación (IPC Lima)",
+   "file": "inflation_divisions.json",
+   "frequency": "M",
+   "published": "2026-11",
+   "available": "2026-11",
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Inflación por ciudades",
+   "file": "inflation_cities.json",
+   "frequency": "M",
+   "published": "2026-11",
+   "available": "2026-11",
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "PBI oficial (trimestre completo)",
+   "file": "gdp_nowcast.json",
+   "frequency": "Q",
+   "published": "2026-T3",
+   "available": "2026-T3",
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Empleo en Lima (EPE)",
+   "file": "lima_employment.json",
+   "frequency": "M",
+   "published": "2026-10",
+   "available": "2026-10",
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Actividad por departamentos",
+   "file": "department_activity.json",
+   "frequency": "M",
+   "published": "2026-08",
+   "available": "2026-08",
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Luces nocturnas",
+   "file": "ntl_departments.json",
+   "frequency": "M",
+   "published": "2026-10",
+   "available": "2026-10",
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Lluvias por departamentos",
+   "file": "rainfall_departments.json",
+   "frequency": "M",
+   "published": "2026-11",
+   "available": null,
+   "status": "sin fuente",
+   "why": "no se pudo consultar la fuente: IndexError"
+  },
+  {
+   "name": "Pobreza (ENAHO anual)",
+   "file": "poverty_departments.json",
+   "frequency": "A",
+   "published": "2025",
+   "available": "2025",
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Hogares (ENAHO anual)",
+   "file": "peru_households.json",
+   "frequency": "A",
+   "published": "2025",
+   "available": "2025",
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Entradas y salidas de la pobreza (panel)",
+   "file": "peru_households.json",
+   "frequency": "A",
+   "published": "2025",
+   "available": "2025",
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Precios en supermercados",
+   "file": "supermarket_daily_index.json",
+   "frequency": "D",
+   "published": "2026-12-16",
+   "available": "hasta 2 días de antigüedad",
+   "age_days": 1,
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Precios mayoristas (MIDAGRI)",
+   "file": "midagri_daily_index.json",
+   "frequency": "D",
+   "published": "2026-12-16",
+   "available": "hasta 3 días de antigüedad",
+   "age_days": 1,
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Tipo de cambio e intervenciones",
+   "file": "fx_interventions.json",
+   "frequency": "D",
+   "published": "2026-12-17",
+   "available": "hasta 4 días de antigüedad",
+   "age_days": 0,
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Mercados y bolsa",
+   "file": "markets_extended.json",
+   "frequency": "D",
+   "published": "2026-12-16",
+   "available": "hasta 4 días de antigüedad",
+   "age_days": 1,
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Inflación de este mes (diaria)",
+   "file": "cpi_daily_tracker.json",
+   "frequency": "D",
+   "published": "2026-12-17",
+   "available": "hasta 2 días de antigüedad",
+   "age_days": 0,
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Mar frente al Perú (El Niño)",
+   "file": "sst_anomaly_map.json",
+   "frequency": "D",
+   "published": "2026-12-15",
+   "available": "hasta 9 días de antigüedad",
+   "age_days": 2,
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Dengue",
+   "file": "dengue_map.json",
+   "frequency": "D",
+   "published": "2026-12-05",
+   "available": "hasta 16 días de antigüedad",
+   "age_days": 12,
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Indicador semanal del mercado laboral",
+   "file": "isml.json",
+   "frequency": "D",
+   "published": "2026-12-16",
+   "available": "hasta 10 días de antigüedad",
+   "age_days": 1,
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Noticias (insumo del IRP y el IRE)",
+   "file": null,
+   "frequency": "D",
+   "published": "2026-12-16",
+   "available": "hasta 2 días de antigüedad",
+   "age_days": 1,
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Noticias recogidas en la nube",
+   "file": null,
+   "frequency": "D",
+   "published": "2026-12-17",
+   "available": "hasta 1 días de antigüedad",
+   "age_days": 0,
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Noticias clasificadas (IRP y IRE)",
+   "file": null,
+   "frequency": "D",
+   "published": "2026-12-16",
+   "available": "hasta 3 días de antigüedad",
+   "age_days": 1,
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Captura de supermercados",
+   "file": null,
+   "frequency": "D",
+   "published": "2026-12-16",
+   "available": "hasta 1 días de antigüedad",
+   "age_days": 1,
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Farmacias",
+   "file": null,
+   "frequency": "D",
+   "published": "2026-12-15",
+   "available": "hasta 3 días de antigüedad",
+   "age_days": 2,
+   "status": "al día",
+   "why": null
+  },
+  {
+   "name": "Avisos de empleo (nube)",
+   "file": null,
+   "frequency": "D",
+   "published": "2026-12-16",
+   "available": "hasta 3 días de antigüedad",
+   "age_days": 1,
+   "status": "al día",
+   "why": null
+  }
+ ]
+}

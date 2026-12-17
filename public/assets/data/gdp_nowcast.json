@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-17T02:12:33.676924",
+    "generated_at": "2026-12-17T11:33:42.960185",
     "methodology": "Monthly bridge. Quarterly GDP growth is the mean of INEI monthly GDP growth; months not yet published are predicted from the released indicators: with none or one official month of the quarter, as the mean of the last three official months plus a predicted change; with two official months, by a regression in levels",
     "model": "MonthlyGDPBridge",
     "model_used": "monthly_bridge_plus_sectoral",
@@ -15,7 +15,7 @@
     "last_official_quarter": 3.134439185328523,
     "bridge_spec": "changes",
     "bridge_aggregate": 3.0343962615488675,
-    "sector_bridge": 3.2284911353236634,
+    "sector_bridge": 3.228093100519791,
     "sector_weight": 0.5,
     "sector_growth": {
       "2026-10|agro": 3.1,
@@ -39,8 +39,8 @@
       "2026-12|agro": 3.09,
       "2026-12|pesca": -13.98,
       "2026-12|mineria": -2.22,
-      "2026-12|manufactura": 0.28,
-      "2026-12|electricidad": 7.7,
+      "2026-12|manufactura": 0.27,
+      "2026-12|electricidad": 7.72,
       "2026-12|construccion": 9.69,
       "2026-12|comercio": 6.66,
       "2026-12|servicios": 3.45,
