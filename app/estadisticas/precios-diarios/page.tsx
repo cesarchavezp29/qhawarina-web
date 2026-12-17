@@ -163,7 +163,7 @@ export default function PreciosSupermercadosPage() {
               {isEn ? 'This index is not the official INEI inflation.' : 'Este índice no equivale a la inflación oficial del INEI.'}
             </p>
             <p className="text-xs mt-1" style={{ color: MUTED }}>
-              {[data.metadata.stores.join(', '), nProducts ? (isEn ? `${nProducts.toLocaleString('en-US')} products in the comparison` : `${nProducts.toLocaleString('es-PE')} productos en la comparación`) : null, asOf].filter(Boolean).join(' · ')}
+              {[data.metadata.stores.join(', '), nProducts ? (isEn ? `${nProducts.toLocaleString('en-US')} products in the comparison` : `${nProducts.toLocaleString('de-DE')} productos en la comparación`) : null, asOf].filter(Boolean).join(' · ')}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-px mt-6 rounded-2xl overflow-hidden" style={{ background: RULE, border: `1px solid ${RULE}` }}>
               {[

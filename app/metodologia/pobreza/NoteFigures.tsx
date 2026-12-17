@@ -179,7 +179,7 @@ export function MargenFigure({ f }: { f: any }) {
           </g>); })}
       </svg>
       <p className="text-[12.5px] min-h-[18px]" style={{ color: INK }}>
-        {h != null ? `${rows[h].name}: ${es(rows[h].rate)}%, entre ${es(Math.max(rows[h].lo, 0))} y ${es(rows[h].hi)} con 95% de confianza (${rows[h].households.toLocaleString('es-PE')} hogares entrevistados)` : ' '}
+        {h != null ? `${rows[h].name}: ${es(rows[h].rate)}%, entre ${es(Math.max(rows[h].lo, 0))} y ${es(rows[h].hi)} con 95% de confianza (${rows[h].households.toLocaleString('de-DE')} hogares entrevistados)` : ' '}
       </p>
       <Key items={[{ c: TERRA, t: 'Pobreza medida' }, { c: TERRA, t: 'Margen de error (95%)', kind: 'band' }, { c: INK, t: `Nacional: ${es(f.national.rate)}%`, kind: 'line' }]} />
       <Note>Margen de error promedio con 95% de confianza: {es(f.half_width.year)} puntos para el país en un año, {es(f.half_width.quarter)} para un trimestre, {es(f.half_width.month)} para un mes y {es(f.half_width.department)} para un departamento en un año. Fuente: INEI, ENAHO. Elaboración Qhawarina.</Note>
