@@ -215,9 +215,9 @@ export function PronosticoFigure({ f }: { f: any }) {
 export function EncuestaFigure({ f }: { f: any }) {
   return (
     <div className="my-8">
-      <Kicker>Los hogares de enero a junio frente a la cifra del año</Kicker>
-      <YearDots rows={f.rows} title="Pobreza según los hogares de enero a junio y cifra oficial del año" series={[
-        { k: 'official', c: INK, t: 'Cifra oficial' }, { k: 'signal', c: '#2B7A78', t: 'Hogares de enero a junio' }, { k: 'previous', c: GREY, t: 'Cifra del año anterior' }]} />
+      <Kicker>Los hogares de {f.months} frente a la cifra del año</Kicker>
+      <YearDots rows={f.rows} title={`Pobreza según los hogares de ${f.months} y cifra oficial del año`} series={[
+        { k: 'official', c: INK, t: 'Cifra oficial' }, { k: 'signal', c: '#2B7A78', t: `Hogares de ${f.months}` }, { k: 'previous', c: GREY, t: 'Cifra del año anterior' }]} />
       <Note>Cada año usa la versión trimestral de la ENAHO que existía entonces y un modelo ajustado con el año anterior. Fuente: INEI, ENAHO. Elaboración Qhawarina.</Note>
     </div>
   );
