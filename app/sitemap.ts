@@ -37,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/estadisticas/inflacion/tiempo-real`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/estadisticas/el-nino`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
     { url: `${baseUrl}/estadisticas/lluvias`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/estadisticas/electricidad`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/estadisticas/bolsa`, lastModified: now, changeFrequency: 'daily', priority: 0.7 },
     { url: `${baseUrl}/estadisticas/tasas`, lastModified: now, changeFrequency: 'daily', priority: 0.7 },
     { url: `${baseUrl}/estadisticas/expectativas`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },

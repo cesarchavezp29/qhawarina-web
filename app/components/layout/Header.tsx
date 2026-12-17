@@ -71,6 +71,8 @@ const MENUS: Menu[] = [
         noteEs: "Las doce divisiones de consumo", noteEn: "The twelve consumption divisions" },
       { href: "/estadisticas/inflacion/mapas", es: "Inflación por ciudades", en: "Inflation by city",
         noteEs: "Compara las ciudades del Perú", noteEn: "Compare Peru's cities" },
+      { href: "/estadisticas/electricidad", es: "Precio de la electricidad", en: "Electricity prices",
+        noteEs: "Recibo de luz en cada zona del Perú", noteEn: "Electricity bill in each area of Peru" },
     ] },
     { es: "Supermercados", en: "Supermarkets", items: [
       { href: "/estadisticas/precios-diarios", es: "Precios en supermercados", en: "Supermarket prices",
