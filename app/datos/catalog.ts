@@ -141,10 +141,24 @@ export const DATA_SECTIONS: DataSection[] = [
         "csvFile": "pobreza_departamentos.csv"
       },
       {
+        "name": "Pobreza por departamento, estimación del año en curso",
+        "description": "Nivel estimado por Qhawarina para cada departamento antes de la cifra del INEI, con su rango.",
+        "file": "poverty_department_nowcast.json",
+        "format": "JSON",
+        "rows": "25 departamentos"
+      },
+      {
         "name": "Pobreza por distrito",
         "description": "Estimación de Qhawarina para los 1.891 distritos.",
         "file": "poverty_districts.csv",
         "format": "CSV",
+        "rows": "1.891 distritos"
+      },
+      {
+        "name": "Pobreza por distrito, estimación del año en curso",
+        "description": "Nivel estimado por Qhawarina para cada distrito, con su rango. Cada código de distrito trae la estimación, el límite inferior y el superior.",
+        "file": "poverty_district_nowcast.json",
+        "format": "JSON",
         "rows": "1.891 distritos"
       },
       {

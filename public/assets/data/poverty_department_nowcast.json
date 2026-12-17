@@ -1,0 +1,221 @@
+{
+ "metadata": {
+  "year": 2026,
+  "last_measured": 2025,
+  "national": 26.4,
+  "national_lower": 24.5,
+  "national_upper": 28.3,
+  "backtest": {
+   "years": 9,
+   "first": 2015,
+   "last": 2025,
+   "rmse_pp": 2.7,
+   "repeat_rmse_pp": 2.9,
+   "inside_95": 95,
+   "cases": 225
+  },
+  "generated_at": "2026-12-17T11:07:56"
+ },
+ "departments": [
+  {
+   "code": "01",
+   "name": "AMAZONAS",
+   "measured": 20.4,
+   "nowcast": 21.0,
+   "lower": 16.1,
+   "upper": 27.0
+  },
+  {
+   "code": "02",
+   "name": "ANCASH",
+   "measured": 22.9,
+   "nowcast": 23.6,
+   "lower": 19.2,
+   "upper": 28.8
+  },
+  {
+   "code": "03",
+   "name": "APURIMAC",
+   "measured": 20.9,
+   "nowcast": 21.6,
+   "lower": 16.5,
+   "upper": 27.6
+  },
+  {
+   "code": "04",
+   "name": "AREQUIPA",
+   "measured": 12.8,
+   "nowcast": 13.3,
+   "lower": 9.7,
+   "upper": 17.9
+  },
+  {
+   "code": "05",
+   "name": "AYACUCHO",
+   "measured": 33.7,
+   "nowcast": 34.6,
+   "lower": 28.6,
+   "upper": 41.1
+  },
+  {
+   "code": "06",
+   "name": "CAJAMARCA",
+   "measured": 41.0,
+   "nowcast": 42.0,
+   "lower": 35.6,
+   "upper": 48.6
+  },
+  {
+   "code": "07",
+   "name": "CALLAO",
+   "measured": 32.1,
+   "nowcast": 33.0,
+   "lower": 27.2,
+   "upper": 39.4
+  },
+  {
+   "code": "08",
+   "name": "CUSCO",
+   "measured": 18.8,
+   "nowcast": 19.4,
+   "lower": 14.8,
+   "upper": 25.0
+  },
+  {
+   "code": "09",
+   "name": "HUANCAVELICA",
+   "measured": 34.3,
+   "nowcast": 35.2,
+   "lower": 28.3,
+   "upper": 42.7
+  },
+  {
+   "code": "10",
+   "name": "HUANUCO",
+   "measured": 35.7,
+   "nowcast": 36.6,
+   "lower": 29.2,
+   "upper": 44.6
+  },
+  {
+   "code": "11",
+   "name": "ICA",
+   "measured": 4.5,
+   "nowcast": 4.7,
+   "lower": 2.8,
+   "upper": 7.8
+  },
+  {
+   "code": "12",
+   "name": "JUNIN",
+   "measured": 13.5,
+   "nowcast": 13.9,
+   "lower": 10.3,
+   "upper": 18.5
+  },
+  {
+   "code": "13",
+   "name": "LA LIBERTAD",
+   "measured": 25.5,
+   "nowcast": 26.3,
+   "lower": 21.7,
+   "upper": 31.5
+  },
+  {
+   "code": "14",
+   "name": "LAMBAYEQUE",
+   "measured": 14.5,
+   "nowcast": 15.0,
+   "lower": 11.2,
+   "upper": 19.8
+  },
+  {
+   "code": "15",
+   "name": "LIMA",
+   "measured": 26.3,
+   "nowcast": 27.1,
+   "lower": 23.9,
+   "upper": 30.6
+  },
+  {
+   "code": "16",
+   "name": "LORETO",
+   "measured": 40.1,
+   "nowcast": 41.1,
+   "lower": 34.9,
+   "upper": 47.5
+  },
+  {
+   "code": "17",
+   "name": "MADRE DE DIOS",
+   "measured": 7.3,
+   "nowcast": 7.6,
+   "lower": 3.4,
+   "upper": 15.9
+  },
+  {
+   "code": "18",
+   "name": "MOQUEGUA",
+   "measured": 7.8,
+   "nowcast": 8.1,
+   "lower": 5.1,
+   "upper": 12.6
+  },
+  {
+   "code": "19",
+   "name": "PASCO",
+   "measured": 36.4,
+   "nowcast": 37.3,
+   "lower": 31.3,
+   "upper": 43.8
+  },
+  {
+   "code": "20",
+   "name": "PIURA",
+   "measured": 28.1,
+   "nowcast": 28.9,
+   "lower": 24.6,
+   "upper": 33.6
+  },
+  {
+   "code": "21",
+   "name": "PUNO",
+   "measured": 37.5,
+   "nowcast": 38.4,
+   "lower": 31.2,
+   "upper": 46.1
+  },
+  {
+   "code": "22",
+   "name": "SAN MARTIN",
+   "measured": 21.3,
+   "nowcast": 22.0,
+   "lower": 16.5,
+   "upper": 28.7
+  },
+  {
+   "code": "23",
+   "name": "TACNA",
+   "measured": 17.4,
+   "nowcast": 18.0,
+   "lower": 12.4,
+   "upper": 25.4
+  },
+  {
+   "code": "24",
+   "name": "TUMBES",
+   "measured": 28.3,
+   "nowcast": 29.1,
+   "lower": 22.9,
+   "upper": 36.2
+  },
+  {
+   "code": "25",
+   "name": "UCAYALI",
+   "measured": 21.8,
+   "nowcast": 22.4,
+   "lower": 17.8,
+   "upper": 27.9
+  }
+ ]
+}

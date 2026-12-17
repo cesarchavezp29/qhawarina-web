@@ -7,6 +7,7 @@ import { num } from '../../../lib/fmt';
 
 interface Dept { code: string; name: string; rates: Record<string, number>; se: Record<string, number>; change?: { before: number; after: number; diff: number; margin: number } }
 interface Data { metadata: { last_year: number; change_periods?: number[][] }; years: number[]; national: Record<string, number>; departments: Dept[] }
+interface Next { metadata: { year: number; last_measured: number; national: number; backtest: { years: number; first: number; last: number; inside_95: number; cases: number } }; departments: { code: string; name: string; nowcast: number; lower: number; upper: number }[] }
 
 const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E', RULE = '#E4DED5', LINK = '#A9432B';
 const SERIF = 'var(--font-serif, Georgia, serif)';
@@ -21,7 +22,7 @@ const nice = (n: string) => NICE[n] ?? n.charAt(0) + n.slice(1).toLowerCase();
 const STEP = 700, REST = 3500;
 const TEAL = '#2B7A78', GREY = '#A9A59C';
 
-export default function MapasView({ data, en }: { data: Data; en: boolean }) {
+export default function MapasView({ data, next, en }: { data: Data; next: Next; en: boolean }) {
   const years = data.years, lastY = years[years.length - 1];
   const [shapes, setShapes] = useState<{ name: string; d: string }[]>([]);
   const [i, setI] = useState(years.length - 1);
@@ -82,6 +83,9 @@ export default function MapasView({ data, en }: { data: Data; en: boolean }) {
   const up = moved.filter(m => m.side > 0).length, down = moved.filter(m => m.side < 0).length;
   const most = moved[0], least = moved[moved.length - 1];
   const MAXR = 45;
+  // the level of the current year, only while it is ahead of the last measured one
+  const N = next.metadata, ahead = N.year > lastY && N.last_measured === lastY;
+  const levels = useMemo(() => [...next.departments].sort((a, b) => b.nowcast - a.nowcast), [next]);
 
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
@@ -98,8 +102,8 @@ export default function MapasView({ data, en }: { data: Data; en: boolean }) {
         </h1>
         <p className="text-[17px] max-w-3xl mb-8" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
           {en
-            ? `${nice(low.name)} has the least, ${n(low.rates[lastS])}%. In the whole country, ${n(data.national[lastS])} of every 100 people were poor in ${lastY}. These are figures measured by the INEI household survey, not estimates. The estimate for ${Number(lastY) + 1} is national only, because the data available so far do not show which departments are improving or worsening this year.`
-            : `${nice(low.name)} tiene la menor, ${n(low.rates[lastS])}%. En todo el país, ${n(data.national[lastS])} de cada 100 personas eran pobres en ${lastY}. Son cifras medidas por la encuesta de hogares del INEI, no estimaciones. La estimación de ${Number(lastY) + 1} es solo nacional, porque los datos disponibles todavía no muestran qué departamentos mejoran o empeoran este año.`}
+            ? `${nice(low.name)} has the least, ${n(low.rates[lastS])}%. In the whole country, ${n(data.national[lastS])} of every 100 people were poor in ${lastY}. These are figures measured by the INEI household survey, not estimates.`
+            : `${nice(low.name)} tiene la menor, ${n(low.rates[lastS])}%. En todo el país, ${n(data.national[lastS])} de cada 100 personas eran pobres en ${lastY}. Son cifras medidas por la encuesta de hogares del INEI, no estimaciones.`}
         </p>
 
         <section className="mb-12" ref={box}>
@@ -163,6 +167,49 @@ export default function MapasView({ data, en }: { data: Data; en: boolean }) {
             </div>
           </div>
         </section>
+
+        {ahead && (
+          <section className="mb-14" id="nowcast">
+            <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? `How much poverty each department would have in ${N.year}` : `Cuánta pobreza tendría cada departamento en ${N.year}`}</h2>
+            <p className="text-[16px] mb-5 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+              {en
+                ? `Qhawarina’s estimate of the level in ${N.year}, before INEI publishes it. The dot is the estimate and the bar is the range where the measured figure should fall. In tests on ${N.backtest.years} past years, it fell inside in ${N.backtest.inside_95}% of cases.`
+                : `Estimación de Qhawarina del nivel de ${N.year}, antes de que el INEI lo publique. El punto es la estimación y la barra es el rango donde debería caer la cifra medida. En las pruebas con ${N.backtest.years} años pasados cayó dentro en ${N.backtest.inside_95}% de los casos.`}
+            </p>
+            <div className="max-w-[820px]">
+              {levels.map(m => {
+                const x = (v: number) => `${(Math.min(v, 50) / 50) * 100}%`;
+                return (
+                  <button key={m.code} onClick={() => setPicked(m.name)} className="w-full grid grid-cols-[minmax(0,108px),1fr,56px] sm:grid-cols-[130px,1fr,150px] items-center gap-3 py-[5px] text-left"
+                    style={{ background: m.name === picked ? '#F3EEE6' : 'transparent' }}
+                    aria-label={en ? `${nice(m.name)}: ${n(m.nowcast)}%, between ${n(m.lower)}% and ${n(m.upper)}%` : `${nice(m.name)}: ${n(m.nowcast)}%, entre ${n(m.lower)}% y ${n(m.upper)}%`}>
+                    <span className="text-[14px] truncate" style={{ fontWeight: m.name === picked ? 700 : 400 }}>{nice(m.name)}</span>
+                    <span className="relative block h-4">
+                      <span className="absolute top-1/2 left-0 right-0 h-px" style={{ background: RULE }} />
+                      <span className="absolute -top-1 -bottom-1 w-px" style={{ left: x(N.national), background: INK, opacity: 0.35 }} />
+                      <span className="absolute top-1/2 -translate-y-1/2 h-[7px] rounded-full" style={{ left: x(m.lower), width: `calc(${x(m.upper)} - ${x(m.lower)})`, background: '#EBC3AD' }} />
+                      <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-[12px] h-[12px] rounded-full" style={{ left: x(m.nowcast), background: TERRA }} />
+                    </span>
+                    <span className="text-[14px] tabular-nums text-right"><b>{n(m.nowcast)}%</b><span className="hidden sm:inline" style={{ color: SOFT }}>{en ? `  ${n(m.lower)} to ${n(m.upper)}` : `  ${n(m.lower)} a ${n(m.upper)}`}</span></span>
+                  </button>
+                );
+              })}
+              <div className="grid grid-cols-[minmax(0,108px),1fr,56px] sm:grid-cols-[130px,1fr,150px] gap-3 text-[13px] mt-1" style={{ color: SOFT }}>
+                <span /><span className="flex justify-between"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span></span><span />
+              </div>
+              <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-[14px]" style={{ color: SOFT }}>
+                <span className="flex items-center gap-1.5"><span className="inline-block w-[12px] h-[12px] rounded-full" style={{ background: TERRA }} />{en ? `Estimate for ${N.year}` : `Estimación para ${N.year}`}</span>
+                <span className="flex items-center gap-1.5"><span className="inline-block w-6 h-[7px] rounded-full" style={{ background: '#EBC3AD' }} />{en ? 'Range' : 'Rango'}</span>
+                <span className="flex items-center gap-1.5"><span className="inline-block w-px h-4" style={{ background: INK, opacity: 0.5 }} />{en ? `Peru, ${n(N.national)}%` : `Perú, ${n(N.national)}%`}</span>
+              </div>
+              <p className="text-[14px] mt-3" style={{ color: SOFT, lineHeight: 1.6 }}>
+                {en
+                  ? `The estimate takes the poverty measured in each department in ${lastY} and moves it with the change expected for the whole country. It shows where there is more and less poverty, not which departments improved or worsened this year.`
+                  : `La estimación parte de la pobreza medida en cada departamento en ${lastY} y la mueve con el cambio esperado para todo el país. Muestra dónde hay más y menos pobreza, no qué departamentos mejoraron o empeoraron este año.`}
+              </p>
+            </div>
+          </section>
+        )}
 
         <section className="mb-14">
           <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? 'What changed since before the pandemic' : 'Qué cambió desde antes de la pandemia'}</h2>

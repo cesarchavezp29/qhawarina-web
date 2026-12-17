@@ -8,6 +8,7 @@ import { num } from '../../../lib/fmt';
 /* Built by scripts/build_district_poverty.py in the data repository: one row per district.
    u = ubigeo, n = district, p = province, d = department code, r = poverty rate (%), pop = people (2020). */
 interface Row { u: string; n: string; p: string; d: string; r: number; pop: number | null }
+interface Next { metadata: { year: number; base_year: number; inside_95: number; cases: number }; districts: Record<string, [number, number, number]> }
 interface Data {
   metadata: { year: number; survey_years: number[]; districts: number; model_error_pp: number };
   departments: { code: string; rate: number }[];
@@ -32,21 +33,33 @@ const plain = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerC
 
 export default function DistritosPage() {
   const en = useLocale() === 'en';
-  const [data, setData] = useState<Data | null>(null);
+  const [base, setBase] = useState<Data | null>(null);
+  const [next, setNext] = useState<Next | null>(null);
+  const [now, setNow] = useState(true);                       // level of the current year, or the last measured one
   const [shapes, setShapes] = useState<Shape[]>([]);
   const [dept, setDept] = useState('15');
   const [pick, setPick] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [all, setAll] = useState(false);
+  const [dep, setDep] = useState<Record<string, number>>({});
 
   useEffect(() => {
-    fetch('/assets/data/poverty_districts.json').then(r => r.json()).then(setData).catch(() => setData(null));
+    fetch('/assets/data/poverty_districts.json').then(r => r.json()).then(setBase).catch(() => setBase(null));
+    fetch('/assets/data/poverty_district_nowcast.json').then(r => r.json()).then(setNext).catch(() => setNext(null));
+    fetch('/assets/data/poverty_department_nowcast.json').then(r => r.json()).then(j => setDep(Object.fromEntries(j.departments.map((d: any) => [d.code, d.nowcast])))).catch(() => setDep({}));
     /* INEI 2025 district outlines, built by scripts/build_district_shapes.py: u = ubigeo, r = outer rings */
     fetch('/assets/geo/distritos_2025.json').then(r => r.json()).then((g: { u: string; r: Ring[] }[]) => setShapes(g.map(s => ({ u: s.u, rings: s.r })),
     )).catch(() => setShapes([]));
   }, []);
 
+  const ahead = !!base && !!next && next.metadata.year > base.metadata.year && next.metadata.base_year === base.metadata.year;
+  const live = ahead && now;
+  const data = useMemo<Data | null>(() => !base ? null : !live ? base : {
+    ...base,
+    departments: base.departments.map(d => ({ ...d, rate: dep[d.code] ?? d.rate })),
+    districts: base.districts.map(d => ({ ...d, r: next!.districts[d.u]?.[0] ?? d.r })),
+  }, [base, next, dep, live]);
   const byU = useMemo(() => new Map((data?.districts ?? []).map(d => [d.u, d])), [data]);
   const inDept = useMemo(() => (data?.districts ?? []).filter(d => d.d === dept).sort((a, b) => b.r - a.r), [data, dept]);
   const deptRate = data?.departments.find(d => d.code === dept)?.rate;
@@ -81,7 +94,8 @@ export default function DistritosPage() {
   const list = all ? inDept : inDept.slice(0, 15);
   const max = Math.max(...inDept.map(d => d.r), 1);
   const choose = (d: Row) => { setDept(d.d); setPick(d.u); setQuery(''); setAll(false); };
-  const range = (r: number) => `${n(Math.max(0, r - err))}% ${en ? 'to' : 'a'} ${n(Math.min(100, r + err))}%`;
+  const rangeOf = (d: Row) => { const x = live ? next!.districts[d.u] : null; const [a, b] = x ? [x[1], x[2]] : [Math.max(0, d.r - err), Math.min(100, d.r + err)]; return en ? `${n(a)}% and ${n(b)}%` : `${n(a)}% y ${n(b)}%`; };
+  const year = live ? next!.metadata.year : data.metadata.year;
 
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
@@ -90,7 +104,7 @@ export default function DistritosPage() {
           <Link href="/estadisticas" className="hover:underline">{en ? 'Statistics' : 'Estadísticas'}</Link>
           {' / '}<Link href="/estadisticas/pobreza" className="hover:underline">{en ? 'Poverty' : 'Pobreza'}</Link>
         </nav>
-        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? `Poverty by district, ${data.metadata.year}` : `Pobreza por distrito, ${data.metadata.year}`}</p>
+        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? `Poverty by district, ${year}` : `Pobreza por distrito, ${year}`}</p>
         <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
           {en ? 'How much poverty is there in your district?' : '¿Cuánta pobreza hay en tu distrito?'}
         </h1>
@@ -100,6 +114,16 @@ export default function DistritosPage() {
             : `Estimación de Qhawarina para ${num(en, data.metadata.districts, 0)} distritos. No es una cifra oficial: la encuesta de hogares no llega a todos los distritos, así que cada número es aproximado.`}
         </p>
 
+        {ahead && (
+          <div className="flex flex-wrap items-center gap-2 mb-5" role="group" aria-label={en ? 'Year' : 'Año'}>
+            {[true, false].map(v => (
+              <button key={String(v)} onClick={() => setNow(v)} aria-pressed={now === v} className="text-[15px] px-4 py-2 rounded-full"
+                style={{ background: now === v ? INK : 'white', color: now === v ? 'white' : INK, border: `1px solid ${now === v ? INK : RULE}`, fontWeight: now === v ? 700 : 400 }}>
+                {v ? (en ? `Estimate for ${next!.metadata.year}` : `Estimación para ${next!.metadata.year}`) : base!.metadata.year}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="relative max-w-xl mb-8">
           <input value={query} onChange={e => setQuery(e.target.value)} placeholder={en ? 'Type the name of a district' : 'Escribe el nombre de un distrito'}
             aria-label={en ? 'Search a district' : 'Buscar un distrito'}
@@ -122,7 +146,7 @@ export default function DistritosPage() {
             <div>
               <p className="text-[19px] font-bold">{chosen.n}<span className="font-normal" style={{ color: SOFT }}> · {chosen.p}, {DEPT[chosen.d]}</span></p>
               <p className="text-[15px] mt-1" style={{ color: '#3A3D4A' }}>
-                {en ? `About ${Math.round(chosen.r)} of every 100 people are poor. It could be between ${range(chosen.r)}.` : `Alrededor de ${Math.round(chosen.r)} de cada 100 personas son pobres. Podría estar entre ${range(chosen.r)}.`}
+                {en ? `About ${Math.round(chosen.r)} of every 100 people are poor. It could be between ${rangeOf(chosen)}.` : `Alrededor de ${Math.round(chosen.r)} de cada 100 personas son pobres. Podría estar entre ${rangeOf(chosen)}.`}
                 {deptRate != null && (en ? ` In ${DEPT[chosen.d]} as a whole: ${n(deptRate)}%.` : ` En todo ${DEPT[chosen.d]}: ${n(deptRate)}%.`)}
               </p>
             </div>
@@ -142,8 +166,8 @@ export default function DistritosPage() {
           {top && low && (
             <p className="text-[17px] mb-5 max-w-3xl" style={{ lineHeight: 1.55 }}>
               {en
-                ? <>In {DEPT[dept]}, poverty goes from <b>{n(low.r)}%</b> in {low.n} to <b>{n(top.r)}%</b> in {top.n}.{deptRate != null && <> The department as a whole: <b>{n(deptRate)}%</b>, measured by the survey.</>}</>
-                : <>En {DEPT[dept]}, la pobreza va de <b>{n(low.r)}%</b> en {low.n} a <b>{n(top.r)}%</b> en {top.n}.{deptRate != null && <> Todo el departamento: <b>{n(deptRate)}%</b>, medido por la encuesta.</>}</>}
+                ? <>In {DEPT[dept]}, poverty goes from <b>{n(low.r)}%</b> in {low.n} to <b>{n(top.r)}%</b> in {top.n}.{deptRate != null && <> The department as a whole: <b>{n(deptRate)}%</b>, {live ? 'estimated' : 'measured by the survey'}.</>}</>
+                : <>En {DEPT[dept]}, la pobreza va de <b>{n(low.r)}%</b> en {low.n} a <b>{n(top.r)}%</b> en {top.n}.{deptRate != null && <> Todo el departamento: <b>{n(deptRate)}%</b>, {live ? 'estimado' : 'medido por la encuesta'}.</>}</>}
             </p>
           )}
 
@@ -204,6 +228,9 @@ export default function DistritosPage() {
           {en
             ? `How it is made: the INEI district poverty map is brought up to date with the households interviewed in the National Household Survey (ENAHO) from ${data.metadata.survey_years[0]} to ${data.metadata.year}, and adjusted so that the districts of each department add up to the poverty the survey measured there in ${data.metadata.year}. Against the districts the survey does measure, the estimate is off by about ${n(err)} points. `
             : `Cómo se hace: el mapa de pobreza distrital del INEI se pone al día con los hogares entrevistados en la Encuesta Nacional de Hogares (ENAHO) de ${data.metadata.survey_years[0]} a ${data.metadata.year}, y se ajusta para que los distritos de cada departamento sumen la pobreza que la encuesta midió allí en ${data.metadata.year}. Frente a los distritos que la encuesta sí mide, la estimación se equivoca en alrededor de ${n(err)} puntos. `}
+{ahead && (en
+            ? `The estimate for ${next!.metadata.year} moves that map to the level expected in each department, so the order of the districts inside a department does not change. In tests with past years, ${next!.metadata.inside_95}% of ${num(en, next!.metadata.cases, 0)} survey figures fell inside the range. `
+            : `La estimación para ${next!.metadata.year} lleva ese mapa al nivel esperado en cada departamento, así que el orden de los distritos dentro de un departamento no cambia. En las pruebas con años pasados, ${next!.metadata.inside_95}% de ${num(en, next!.metadata.cases, 0)} cifras de la encuesta cayeron dentro del rango. `)}
           <a href="/assets/data/poverty_districts.csv" download className="font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Download all districts' : 'Descargar todos los distritos'}</a>
         </p>
       </div>
