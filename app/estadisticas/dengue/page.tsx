@@ -1,4 +1,5 @@
 'use client';
+import { useChartWidth } from '@/app/components/useChartWidth';
 
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
@@ -46,7 +47,8 @@ const NO_DATA = '#D9D5CE';
 
 function WeeklyChart({ area, data, loc, isEn }: { area: Area; data: Data; loc: string; isEn: boolean }) {
   const [hover, setHover] = useState<number | null>(null);
-  const W = 760, H = 250, L = 52, R = 16, T = 12, B = 26;
+  const [chartRef,W] = useChartWidth();
+  const H = 250, L = 52, R = 16, T = 12, B = 26;
   const n = area.weekly.length;
   const hiRaw = Math.max(...area.weekly, 1);
   const stepSize = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000].find(st => hiRaw / st <= 5) ?? 20000;
@@ -57,26 +59,26 @@ function WeeklyChart({ area, data, loc, isEn }: { area: Area; data: Data; loc: s
   const ticks: number[] = []; for (let t = 0; t <= hi + 1e-9; t += stepSize) ticks.push(t);
   const years = data.weeks.map((w, i) => ({ w, i })).filter(({ w }) => w.endsWith('-01'));
   const firstRecent = n - data.metadata.recent_weeks;
-  const nf = (v: number) => v.toLocaleString(loc);
+  const nf = (v: number) => v.toLocaleString(loc === 'en-US' ? loc : 'de-DE');      // 154.875 and 4,5, as in the rest of the site
   const pick = (cx: number, el: SVGSVGElement) => {
     const bx = el.getBoundingClientRect();
     setHover(Math.max(0, Math.min(n - 1, Math.floor((((cx - bx.left) / bx.width) * W - L) / bw))));
   };
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" aria-label={isEn ? 'Weekly dengue cases' : 'Casos semanales de dengue'}
+      <svg ref={chartRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" aria-label={isEn ? 'Weekly dengue cases' : 'Casos semanales de dengue'}
         onMouseLeave={() => setHover(null)} onMouseMove={e => pick(e.clientX, e.currentTarget)}
         onTouchStart={e => pick(e.touches[0].clientX, e.currentTarget)} onTouchMove={e => pick(e.touches[0].clientX, e.currentTarget)}>
         {ticks.map(t => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={t === 0 ? INK : '#DDD7CD'} strokeOpacity={t === 0 ? 0.55 : 1} />
-            <text x={L - 7} y={y(t) + 4} textAnchor="end" fontSize="11" fill={MUTED}>{nf(t)}</text>
+            <text x={L - 7} y={y(t) + 4} textAnchor="end" fontSize="12.5" fill={MUTED}>{nf(t)}</text>
           </g>
         ))}
         {years.map(({ w, i }) => (
           <g key={w}>
             <line x1={x(i)} x2={x(i)} y1={T} y2={H - B} stroke="#DDD7CD" strokeDasharray="2 4" />
-            <text x={x(i) + 4} y={H - 8} fontSize="11" fill={MUTED}>{w.slice(0, 4)}</text>
+            <text x={x(i) + 4} y={H - 8} fontSize="12.5" fill={MUTED}>{w.slice(0, 4)}</text>
           </g>
         ))}
         {area.weekly.map((v, i) => v > 0 && (
@@ -145,7 +147,7 @@ export default function DenguePage() {
   if (!data) return <PageSkeleton cards={2} />;
 
   const M = data.metadata, N = data.national;
-  const nf = (v: number, dec = 0) => v.toLocaleString(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const nf = (v: number, dec = 0) => v.toLocaleString(isEn ? 'en-US' : 'de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec });
   const cutDate = new Date(`${M.cut_date}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
   const ratio = N.cases_last_year_same_weeks > 0 ? N.cases_year / N.cases_last_year_same_weeks : null;
   const shown = picked ? byName[picked] : N;
@@ -223,7 +225,7 @@ export default function DenguePage() {
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-[minmax(0,26rem),1fr] gap-4">
-            <div className="rounded-3xl p-4 relative" style={{ background: PAPER, border: `1px solid ${RULE}` }} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
+            <div className="py-4 relative"  onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
               {film && (
                 <div className="absolute top-4 right-4 text-right pointer-events-none">
                   <div className="text-sm font-bold tabular-nums">{isEn ? 'Week of' : 'Semana del'} {filmDate}</div>
@@ -260,7 +262,7 @@ export default function DenguePage() {
                 ))}
               </div>
             </div>
-            <div className="rounded-3xl overflow-hidden self-start" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+            <div className="border-y border-stone-300 overflow-hidden self-start" >
               <p className="px-5 pt-4 pb-2 text-sm font-semibold">{isEn ? 'Cases per 100 thousand inhabitants, by department' : 'Casos por 100 mil habitantes, por departamento'}{film ? ` · ${filmDate}` : ''}</p>
               <div style={{ maxHeight: '34rem', overflowY: 'auto' }}>
                 {rows.map(d => {
@@ -294,7 +296,7 @@ export default function DenguePage() {
             </div>
             {picked && <button onClick={() => setPicked(null)} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(false)}>{isEn ? 'Back to the whole country' : 'Volver a todo el país'}</button>}
           </div>
-          <div className="rounded-3xl p-5 sm:p-7" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+          <div className="py-4" >
             <WeeklyChart area={shown} data={data} loc={loc} isEn={isEn} />
             <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs mt-3" style={{ color: MUTED }}>
               <span>{M.year}: <b style={{ color: INK }}>{nf(shown.cases_year)}</b> {isEn ? 'cases' : 'casos'}</span>

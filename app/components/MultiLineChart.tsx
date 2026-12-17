@@ -79,7 +79,7 @@ export default function MultiLineChart({ x, series, en, dec = 0, pre = '', suf =
           </g>
         ))}
         <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={INK} strokeOpacity="0.45" />
-        {ser.map(s => <path key={s.key} d={path(s.v)} fill="none" stroke={s.color} strokeWidth="2.25" strokeLinejoin="round" strokeLinecap="round" strokeDasharray={s.dashed ? '6 5' : undefined} />)}
+        {ser.map(s => <path key={s.key} d={path(s.v)} fill="none" stroke={s.color} strokeWidth="2.25" strokeLinejoin="round" strokeLinecap="round" />)}
         {ends.map(e => (
           <g key={e.s.key}>
             <circle cx={X(e.k)} cy={Y(e.s.v[e.k] as number)} r="4" fill={e.s.color} stroke={PAPER} strokeWidth="2" />

@@ -9,13 +9,13 @@ interface ChartCardProps {
 
 /**
  * Standard chart container used across all Qhawarina stat pages.
- * bg: #FAF8F4, rounded-xl, border border-gray-200, p-6 mb-6
+ * Inherit the surrounding section background.
  */
-export default function ChartCard({ children, className = '', padding = 'p-6' }: ChartCardProps) {
+export default function ChartCard({ children, className = '', padding = 'py-5' }: ChartCardProps) {
   return (
     <div
-      className={`rounded-xl border border-gray-200 ${padding} mb-6 ${className}`}
-      style={{ background: '#FAF8F4' }}
+      className={`min-w-0 ${padding} mb-6 ${className}`}
+      style={{ background: 'transparent' }}
     >
       {children}
     </div>

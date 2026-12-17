@@ -68,9 +68,12 @@ export default async function PobrezaPage() {
         <section className="mb-12">
           <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? `Poverty since ${first}` : `La pobreza desde ${first}`}</h2>
           <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
-            {en ? 'Per cent of the population, year by year. The solid line is measured by the survey. The dashed stretch is Qhawarina’s estimate. The jump in 2020 is the pandemic.' : 'Porcentaje de la población, año por año. La línea continua es lo medido por la encuesta. El tramo punteado es la estimación de Qhawarina. El salto de 2020 es la pandemia.'}
+            {en ? 'Per cent of the population, year by year. The dark line is measured by the survey. The red stretch is Qhawarina’s estimate. The jump in 2020 is the pandemic.' : 'Porcentaje de la población, año por año. La línea oscura es lo medido por la encuesta. El tramo en rojo es la estimación de Qhawarina. El salto de 2020 es la pandemia.'}
           </p>
-          <LiveChart id="pov-annual" points={points} en={en} dec={1} suf="%" height={340} color={INK} ranges={false} estimateFrom={est && estYear! > lastY ? String(estYear) : undefined} estimateColor={TERRA} />
+          <LiveChart id="pov-annual" interval={est && estYear!>lastY && Number.isFinite(est.lower) && Number.isFinite(est.upper) ? [est.lower,est.upper] : undefined} points={points} en={en} dec={1} suf="%" height={340} color={INK} ranges={false} estimateFrom={est && estYear! > lastY ? String(estYear) : undefined} estimateColor={TERRA} />
+          {est && estYear!>lastY && Number.isFinite(est.lower) && Number.isFinite(est.upper) && <p className="mt-2 text-sm font-semibold" style={{color:'#9A4229'}}>
+            {en?'Vertical bar · estimated range':'Barra vertical · rango estimado'} {estYear} · {n(est.lower)}% – {n(est.upper)}%
+          </p>}
         </section>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">

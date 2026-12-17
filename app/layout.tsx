@@ -31,6 +31,8 @@ const dmMono = DM_Mono({
   display: "swap",
 });
 
+export const viewport = { themeColor: '#FAF8F4' };
+
 export const metadata: Metadata = {
   title: "Qhawarina — Datos económicos de alta frecuencia para el Perú",
   description: "Precios diarios, riesgo político, nowcast de PBI y pobreza para el Perú. Datos abiertos, metodología transparente, actualización diaria.",
@@ -45,7 +47,7 @@ export const metadata: Metadata = {
     types: { 'application/rss+xml': '/feed.xml' },
     languages: { 'es-PE': 'https://qhawarina.pe', 'en': 'https://qhawarina.pe' },
   },
-  themeColor: "#C65D3E",
+
   appleWebApp: { capable: true, statusBarStyle: "default", title: "Qhawarina" },
   openGraph: {
     title: "Qhawarina — Datos económicos de alta frecuencia para el Perú",

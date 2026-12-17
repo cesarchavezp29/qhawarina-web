@@ -4,9 +4,12 @@
 
 @layer base {
   html {
-    zoom: 125%;
+    -webkit-text-size-adjust: 100%;
   }
 
+  body, .font-sans {
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
   body {
     background-color: #FAF8F4;
     color: #2D3142;
@@ -29,6 +32,9 @@
   header, nav, footer, .print\:hidden,
   [class*="BackToTop"], [class*="SearchModal"] {
     display: none !important;
+  }
+  body, .font-sans {
+    font-family: var(--font-sans), system-ui, sans-serif;
   }
   body {
     background: white !important;

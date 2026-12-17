@@ -20,7 +20,7 @@ export default async function InflacionEvolucionPage() {
     { key: 'year', es: 'Frente a un año antes', en: 'Against a year before', points: yearly,
       noteEs: 'Cuánto más caro está todo frente al mismo mes del año anterior. Es la cifra que se suele llamar "la inflación". Cifras oficiales del INEI.', noteEn: 'How much dearer everything is than in the same month a year before. This is the figure usually called "inflation". Official INEI figures.' },
     { key: 'month', es: 'Mes a mes', en: 'Month by month', points: monthly, estimateFrom: est[0]?.month,
-      noteEs: 'Cuánto cambiaron los precios en cada mes. La línea continua es oficial. El tramo punteado es la estimación de Qhawarina para el mes que aún no tiene cifra del INEI.', noteEn: 'How much prices changed in each month. The solid line is official. The dashed stretch is Qhawarina’s estimate for the month with no INEI figure yet.' },
+      noteEs: 'Cuánto cambiaron los precios en cada mes. La línea oscura es oficial. El tramo en rojo es la estimación de Qhawarina para el mes que aún no tiene cifra del INEI.', noteEn: 'How much prices changed in each month. The dark line is official. The red stretch is Qhawarina’s estimate for the month with no INEI figure yet.' },
   ];
   return <EvolucionView en={en} back={{ href: '/estadisticas/inflacion', es: 'Inflación', en: 'Inflation' }} kickerEs="La inflación desde 2004" kickerEn="Inflation since 2004"
     titleEs={`La inflación de Lima está en ${num(false, last.v, 1)}%`} titleEn={`Lima inflation stands at ${num(true, last.v, 1)}%`}

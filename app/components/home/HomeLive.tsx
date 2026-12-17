@@ -101,17 +101,27 @@ export function downloadPng(svg: SVGSVGElement, id: string, W: number, H: number
 }
 
 /* ── A chart that answers the cursor ───────────────────────────────────────── */
-export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans, estimateFrom, estimateColor = TERRA, downloads = true, refLine }:
-  { points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][]; estimateFrom?: string; estimateColor?: string; downloads?: boolean; refLine?: { v: number; label: string } }) {
-  const [span, setSpan] = useState(0);                       // 0 = everything
+export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans, estimateFrom, estimateColor = TERRA, downloads = true, refLine, interval }:
+  { points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][]; estimateFrom?: string; estimateColor?: string; downloads?: boolean; interval?: [number,number]; refLine?: { v: number; label: string } }) {
+  const [span, setSpan] = useState(spans?.[0]?.[0]===31 ? 31 : 0);                       // 0 = everything
   const [hi, setHi] = useState<number | null>(null);
   const ref = useRef<SVGSVGElement>(null);
+  const [chartWidth, setChartWidth] = useState(540);
+  useEffect(() => {
+    const svg = ref.current;
+    if (!svg) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width) setChartWidth(Math.max(320,Math.round(entry.contentRect.width)));
+    });
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, [points.length]);
   const pts = span && points.length > span ? points.slice(-span) : points;
   useEffect(() => setHi(null), [id, span]);
   if (pts.length < 2) return null;
 
-  const W = 640, H = height, L = 6, R = 84, T = 34, B = 28;
-  const vals = pts.map(p => p.v).concat(refLine ? [refLine.v] : []);       // a reference line stays inside the frame
+  const W = chartWidth, H = height, L = 6, R = 84, T = 34, B = 28;
+  const vals = pts.map(p => p.v).concat(refLine ? [refLine.v] : [],interval ?? []);       // a reference line stays inside the frame
   const vmin = Math.min(...vals), vmax = Math.max(...vals);
   const lo = bars || vmin >= 0 && vmin < vmax * 0.5 ? Math.min(0, vmin) : vmin - (vmax - vmin) * 0.12;
   const hiV = vmax > lo ? vmax + (vmax - lo) * 0.08 : lo + 1;            // a flat series still gets a range
@@ -119,11 +129,11 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
   const bw = (W - L - R) / pts.length;
   const x = (i: number) => bars ? L + (i + 0.5) * bw : L + (i / (pts.length - 1)) * (W - L - R);   // bars: the centre of each bar
   const y = (v: number) => T + (1 - (v - lo) / (hiV - lo)) * (H - T - B);
-  // estimateFrom: the first date that is an estimate. Up to it the line is solid; from it, dashed and in the estimate colour.
+  // estimateFrom: the first date that is an estimate. Up to it the line is solid; from it, the same solid line in the estimate colour.
   const cut = estimateFrom ? pts.findIndex(p => p.d >= estimateFrom) : -1;
   const seg = (a: number, b: number) => pts.slice(a, b).map((p, i) => `${i ? 'L' : 'M'}${x(a + i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
-  const path = cut > 0 ? seg(0, cut) : seg(0, pts.length);
-  const estPath = cut > 0 ? seg(cut - 1, pts.length) : '';
+  const path = cut === 0 ? '' : cut > 0 ? seg(0, cut) : seg(0, pts.length);
+  const estPath = cut === 0 ? seg(0, pts.length) : cut > 0 ? seg(cut - 1, pts.length) : '';
   const area = `${seg(0, pts.length)} L${x(pts.length - 1).toFixed(1)},${(H - B).toFixed(1)} L${x(0).toFixed(1)},${(H - B).toFixed(1)} Z`;
   const fmt = (v: number) => `${pre}${num(en, v, dec)}${suf}`;
   // round graduations (2, 4, 6... or 0.25, 0.5...) instead of fractions of the range
@@ -139,21 +149,21 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
     const i = bars ? Math.floor((sx - L) / bw) : Math.round(((sx - L) / (W - L - R)) * (pts.length - 1));
     setHi(Math.max(0, Math.min(pts.length - 1, i)));
   };
-  const cur = hi ?? pts.length - 1;
+  const cur = Math.min(hi ?? pts.length - 1,pts.length - 1);
   const tipW = 168, tipX = Math.max(L, Math.min(W - tipW - 2, x(cur) - tipW / 2));
   const options: [number, string][] = spans ?? [[30, en ? '1 month' : '1 mes'], [90, en ? '3 months' : '3 meses'], [0, en ? 'All' : 'Todo']];
 
   return (
     <div style={{ maxWidth: 820 }}>
       {ranges && !bars && points.length > 45 && (
-        <div className="flex gap-1.5 mb-1" role="group" aria-label={en ? 'Period' : 'Periodo'}>
+        <div className="flex flex-wrap gap-1.5 mb-2" role="group" aria-label={en ? 'Period' : 'Periodo'}>
           {options.map(([n, label]) => (
-            <button key={n} onClick={() => setSpan(n)} className="text-[13px] px-3 py-1 rounded-full font-semibold transition-colors"
+            <button key={n} aria-pressed={span===n} onClick={() => setSpan(n)} className="text-sm px-3 py-1.5 rounded-full font-semibold transition-colors"
               style={{ background: span === n ? INK : 'transparent', color: span === n ? 'white' : SOFT, border: `1px solid ${span === n ? INK : RULE}` }}>{label}</button>
           ))}
         </div>
       )}
-      <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto touch-pan-y select-none" style={{ cursor: 'crosshair' }}
+      <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="w-full font-sans h-auto touch-pan-y select-none" style={{ cursor: 'crosshair' }}
         onPointerMove={move} onPointerDown={move} onPointerLeave={() => setHi(null)} role="img" tabIndex={0}
         onKeyDown={e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); setHi(h => Math.max(0, Math.min(pts.length - 1, (h ?? pts.length - 1) + (e.key === 'ArrowLeft' ? -1 : 1)))); } }} onBlur={() => setHi(null)}
         aria-label={en ? `Chart. Latest value ${fmt(pts[pts.length - 1].v)}` : `Gráfico. Último valor ${fmt(pts[pts.length - 1].v)}`}>
@@ -161,25 +171,29 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
           <g key={i}>
             <line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke={INK} strokeOpacity="0.09" />
             {/* axis figures share the right margin with the latest value: the one that would touch it is left out */}
-            {(bars || Math.abs(y(g) - y(pts[pts.length - 1].v)) > 15) && <text x={W - R + 10} y={y(g) + 4} fontSize="12" fill={SOFT}>{num(en, g, Math.min(dec, stepDec))}</text>}
+            {(bars || Math.abs(y(g) - y(pts[pts.length - 1].v)) > 15) && <text x={W - R + 10} y={y(g) + 4} fontSize="13" fill={SOFT}>{num(en, g, Math.min(dec, stepDec))}</text>}
           </g>
         ))}
         {refLine && <g>
           <line x1={L} x2={W - R} y1={y(refLine.v)} y2={y(refLine.v)} stroke={INK} strokeOpacity="0.55" strokeDasharray="5 5" />
-          <text x={W - R - 4} y={y(refLine.v) + 16} fontSize="12" fill={SOFT} textAnchor="end">{refLine.label}</text>
+          <text x={W - R - 4} y={y(refLine.v) + 16} fontSize="13" fill={SOFT} textAnchor="end">{refLine.label}</text>
         </g>}
         <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={INK} strokeOpacity="0.45" />
-        {hi === null && <text x={L} y={16} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.8" style={{ letterSpacing: '0.02em' }}>qhawarina.pe</text>}
+        {hi === null && <text x={L} y={16} fontSize="13" fontWeight="700" fill={TERRA} opacity="0.8" style={{ letterSpacing: '0.02em' }}>qhawarina.pe</text>}
         {bars
           ? pts.map((p, i) => <rect key={i} x={L + i * bw} y={y(p.v)} width={Math.max(bw - 1, 1)} height={Math.max(H - B - y(p.v), 0)} fill={color} opacity={hi === null || hi === i ? 0.9 : 0.4} />)
           : <>
               {fromZero && <motion.path key={`a${id}${span}`} d={area} fill={color} initial={{ opacity: 0 }} animate={{ opacity: 0.1 }} transition={{ duration: 0.9, delay: 0.3 }} />}
               <motion.path key={`l${id}${span}`} d={path} fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"
                 initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: 'easeOut' }} />
-              {estPath && <path d={estPath} fill="none" stroke={estimateColor} strokeWidth="3" strokeDasharray="7 6" strokeLinecap="round" />}
+              {estPath && <path d={estPath} fill="none" stroke={estimateColor} strokeWidth="3" strokeLinejoin="round" />}
             </>}
         {hi !== null && <line x1={x(cur)} x2={x(cur)} y1={T - 4} y2={H - B} stroke={INK} strokeOpacity="0.35" strokeDasharray="3 3" />}
-        {!bars && <circle cx={x(cur)} cy={y(pts[cur].v)} r="5.5" fill={cut > 0 && cur >= cut ? estimateColor : color} stroke={PAPER} strokeWidth="2.5" />}
+        {interval && <g transform={'translate('+x(pts.length-1)+' 0)'} stroke={estimateColor} strokeWidth="2">
+          <line y1={y(interval[0])} y2={y(interval[1])}/>
+          {interval.map((v,i)=><line key={i} x1="-8" x2="8" y1={y(v)} y2={y(v)}/>)}
+        </g>}
+        {!bars && <circle cx={x(cur)} cy={y(pts[cur].v)} r="5.5" fill={cut >= 0 && cur >= cut ? estimateColor : color} stroke={PAPER} strokeWidth="2.5" />}
         {hi !== null ? (
           <g>
             <rect x={tipX} y={2} width={tipW} height={26} rx={13} fill={INK} />
@@ -188,11 +202,12 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
         ) : bars ? <text x={x(cur)} y={y(pts[cur].v) - 6} fontSize="14.5" fontWeight="700" fill={INK} textAnchor="middle">{fmt(pts[cur].v)}</text>
           : <text x={x(cur) + 10} y={y(pts[cur].v) + 5} fontSize="14.5" fontWeight="700" fill={INK}>{fmt(pts[cur].v)}</text>}
         {[0, Math.floor(pts.length / 2), pts.length - 1].map(i => (
-          <text key={i} x={x(i)} y={H - 8} fontSize="12.5" fill={SOFT} textAnchor={i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}>{dShort(pts[i].d, en, pts.length > 200)}</text>
+          <text key={i} x={x(i)} y={H - 8} fontSize="13" fill={SOFT} textAnchor={i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}>{dShort(pts[i].d, en, pts.length > 200)}</text>
         ))}
       </svg>
+      {downloads && <SeriesTable key={id+'-'+span} pts={pts} fmt={fmt} en={en} cut={cut} />}
       {downloads && (
-        <p className="text-[13px] mt-1 flex gap-3 justify-end" style={{ color: SOFT }}>
+        <p className="text-sm mt-2 flex flex-wrap gap-x-3 justify-end" style={{ color: SOFT }}>
           <span>{en ? 'Download:' : 'Descargar:'}</span>
           <button className="underline underline-offset-4 hover:opacity-80" onClick={() => { setHi(null); requestAnimationFrame(() => ref.current && downloadPng(ref.current, id, W, H)); }}>
             {en ? 'image (PNG)' : 'imagen (PNG)'}
@@ -206,11 +221,39 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
   );
 }
 
+function SeriesTable({pts,fmt,en,cut}:{pts:Point[];fmt:(v:number)=>string;en:boolean;cut:number}) {
+  const [open,setOpen]=useState(false);
+  const [page,setPage]=useState(0);
+  const size=12;
+  const pages=Math.ceil(pts.length/size);
+  const current=Math.min(page,pages-1);
+  const end=pts.length-current*size;
+  const start=Math.max(0,end-size);
+  return <details className="border-y border-stone-300 mt-3 text-sm tabular-nums" onToggle={e=>setOpen(e.currentTarget.open)}>
+    <summary className="cursor-pointer py-2.5 font-semibold">{en?'View data table':'Ver datos en tabla'} · {num(en,pts.length,0)} {en?'observations':'observaciones'}</summary>
+    {open && <>
+      <table className="w-full text-left">
+        <thead><tr className="border-b border-stone-300"><th className="py-2">{en?'Period':'Periodo'}</th><th className="text-right">{en?'Value':'Valor'}</th></tr></thead>
+        <tbody>{pts.slice(start,end).reverse().map((p,i)=>
+          <tr key={end-i} className="border-b border-stone-200">
+            <td className="py-2">{p.d}{cut>=0 && end-1-i>=cut && <span className="ml-2 font-semibold text-[#9A4229]">{en?'Estimate':'Estimación'}</span>}</td>
+            <td className="text-right">{fmt(p.v)}</td>
+          </tr>)}</tbody>
+      </table>
+      {pages>1 && <div className="flex items-center justify-between gap-1">
+        <button type="button" className="py-3 underline disabled:opacity-40" disabled={current===0} onClick={()=>setPage(current-1)}>{en?'Newer':'Más recientes'}</button>
+        <span aria-live="polite">{current+1} / {pages}</span>
+        <button type="button" className="py-3 underline disabled:opacity-40" disabled={current===pages-1} onClick={()=>setPage(current+1)}>{en?'Older':'Anteriores'}</button>
+      </div>}
+    </>}
+  </details>;
+}
+
 /* ── The stories of the day: the first one is today's lead, the reader can turn the page ── */
 export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
   const [i, setI] = useState(0);
   const [held, setHeld] = useState(false);
-  const [still, setStill] = useState(false);
+  const [still, setStill] = useState(true);
   const TURN = 10000;
   const t = (s: L10n) => (en ? s.en : s.es);
   useEffect(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setStill(true); }, []);
@@ -225,9 +268,15 @@ export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
 
   return (
     <div onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
-      <div className="flex flex-wrap items-center gap-x-1 gap-y-2 mb-8" role="tablist" aria-label={en ? 'Stories of the day' : 'Historias del día'}>
+      <label className="sm:hidden block text-sm font-semibold mb-5">
+        {en?'Explore today’s stories':'Explora las noticias del día'}
+        <select className="block w-full bg-transparent border border-stone-400 rounded-lg text-base px-3 py-2 mt-1" value={i} onChange={e=>{setI(+e.target.value);setStill(true)}}>
+          {stories.map((st,k)=><option key={st.key} value={k}>{t(st.kicker)}</option>)}
+        </select>
+      </label>
+      <div className="font-sans hidden sm:flex overflow-x-auto sm:flex-wrap items-center gap-2 pb-3 mb-4 whitespace-nowrap [&>button]:shrink-0" role="tablist" aria-label={en ? 'Stories of the day' : 'Historias del día'}>
         {stories.map((st, k) => (
-          <button key={st.key} role="tab" aria-selected={k === i} onClick={() => setI(k)}
+          <button key={st.key} role="tab" aria-selected={k === i} onClick={() => {setI(k);setStill(true)}}
             className="relative text-[14px] font-semibold px-4 py-2 rounded-full transition-colors overflow-hidden"
             style={{ background: k === i ? INK : 'transparent', color: k === i ? 'white' : SOFT, border: `1px solid ${k === i ? INK : RULE}` }}>
             {k === 0 && <span className="mr-1.5" style={{ color: k === i ? '#F2B8A4' : TERRA }}>●</span>}{t(st.kicker)}
@@ -235,12 +284,12 @@ export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
           </button>
         ))}
         <button onClick={() => setStill(v => !v)} className="text-[13px] font-semibold px-3 py-2 underline underline-offset-4" style={{ color: SOFT }}>
-          {still ? (en ? 'Resume' : 'Reanudar') : (en ? 'Pause' : 'Pausar')}
+          {still ? (en ? 'Play' : 'Reproducir') : (en ? 'Pause' : 'Pausar')}
         </button>
       </div>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={s.key} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}
-          className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr),minmax(0,1fr)] gap-10 items-center lg:min-h-[480px]">
+          className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr),minmax(0,1fr)] gap-10 items-center lg:min-h-[410px]">
           <div>
             <h1 className="text-balance mb-5" style={{ fontFamily: SERIF, fontSize: 'clamp(2.2rem, 4.6vw, 3.25rem)', lineHeight: 1.08 }}>{t(s.headline)}</h1>
             <p className="max-w-xl mb-6" style={{ fontSize: '1.125rem', lineHeight: 1.6, color: '#3A3D4A' }}>{t(s.summary)}</p>
@@ -248,17 +297,17 @@ export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
               {t(s.link)} →
             </Link>
           </div>
-          <div>
-            <div className="flex items-baseline gap-3 mb-2">
-              <span style={{ fontFamily: SERIF, fontSize: 'clamp(3rem, 7vw, 4.75rem)', lineHeight: 1, color: TERRA }}>{loc(en, s.big)}</span>
-              <span className="text-[15px]" style={{ color: SOFT }}>{t(s.big_label)}</span>
+          <div className="min-w-0 font-sans tabular-nums">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+              <span style={{ fontWeight: 650, whiteSpace:'nowrap', letterSpacing:'-0.035em', fontSize: 'clamp(2.2rem, 5vw, 3.5rem)', lineHeight: 1, color: TERRA }}>{s.topic==='wholesale' && s.chart.points.length ? 'S/ '+num(en,s.chart.points[s.chart.points.length-1].v,2) : loc(en, s.big.replace(/^[−-](?=0(?:\.0+)?%$)/,''))}</span>
+              <span className="text-[15px]" style={{ color: SOFT }}>{s.topic==='wholesale' ? (en?'per kg':'por kilo') : t(s.big_label)}</span>
             </div>
             {s.topic === 'sea'
               ? <div className="max-w-[440px]"><SeaLoop en={en} /></div>
               : <><p className="text-[14px] font-semibold mb-2">{t(s.chart.label)}</p>
-                  <LiveChart id={s.key} points={s.chart.points} bars={s.chart.bars} en={en} dec={f.dec} pre={f.pre} suf={f.suf} downloads={false} /></>}
+                  <LiveChart id={s.key} spans={s.topic==='wholesale' && s.big_label.es==='en 30 días' && s.chart.points.length>=31 ? [[31,en?'30 days':'30 días'],[91,en?'90 days':'90 días'],[0,en?'All':'Todo']] : undefined} points={s.chart.points} bars={s.chart.bars} en={en} dec={f.dec} pre={f.pre} suf={f.suf} downloads={false} /></>}
             <p className="text-[13px] mt-1" style={{ color: SOFT }}>
-              {en ? 'Source' : 'Fuente'}: {t(s.source)}. {s.topic === 'sea' ? (en ? 'The film shows the last twelve months.' : 'La película muestra los últimos doce meses.') : (en ? 'Move over the chart to read each value.' : 'Pasa el cursor por el gráfico para leer cada valor.')}
+              {en ? 'Source' : 'Fuente'}: {t(s.source)}. {s.topic === 'sea' ? (en ? 'The film shows the last twelve months.' : 'La película muestra los últimos doce meses.') : (en ? 'Move over the chart to read each value.' : 'Toca el gráfico o usa las flechas para explorar.')}
             </p>
           </div>
         </motion.div>
@@ -269,33 +318,81 @@ export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
 
 /* ── Pick a product, see its price ─────────────────────────────────────────── */
 export function PricePicker({ basket, en }: { basket: BasketItem[]; en: boolean }) {
-  const [id, setId] = useState(basket[0]?.id);
-  const p = basket.find(b => b.id === id) ?? basket[0];
-  if (!p) return null;
-  const up = p.change_30d > 0, flat = Math.abs(p.change_30d) < 0.5;
-  return (
-    <div>
-      <div className="flex flex-wrap gap-2 mb-5" role="group" aria-label={en ? 'Products' : 'Productos'}>
-        {basket.map(b => (
-          <button key={b.id} onClick={() => setId(b.id)} className="text-[15px] px-3.5 py-1.5 rounded-full transition-colors"
-            style={{ background: b.id === p.id ? TERRA : 'white', color: b.id === p.id ? 'white' : INK, border: `1px solid ${b.id === p.id ? TERRA : RULE}`, fontWeight: b.id === p.id ? 700 : 400 }}>
-            {en ? b.name.en : b.name.es}
-          </button>
-        ))}
-      </div>
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span key={p.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
-            style={{ fontFamily: SERIF, fontSize: '3rem', lineHeight: 1 }}>S/ {num(en, p.price, 2)}</motion.span>
-        </AnimatePresence>
-        <span className="text-[15px]" style={{ color: SOFT }}>{en ? 'per kilo, wholesale' : 'el kilo, al por mayor'}</span>
-        <span className="text-[16px] font-bold" style={{ color: flat ? SOFT : up ? TERRA : TEAL }}>
-          {flat ? (en ? 'No change in 30 days' : 'Sin cambio en 30 días') : `${up ? '▲' : '▼'} ${Math.abs(p.change_30d).toFixed(0)}% ${en ? 'in 30 days' : 'en 30 días'}`}
-        </span>
-      </div>
-      <LiveChart id={p.id} points={p.points} en={en} dec={2} pre="S/ " height={250} color={up ? TERRA : TEAL} />
+  const [first, pick] = useState(basket[0]?.id);
+  const [second, compare] = useState(basket[1]?.id ?? '');
+  const [days, period] = useState(30);
+  const [cursor, inspect] = useState<number | null>(null);
+  const items = basket.filter(b => b.points.length);
+  if (!items.length) return null;
+  const a = items.find(b => b.id === first) ?? items[0];
+  const b = items.find(b => b.id === second && second !== a.id);
+  const series = b ? [a,b] : [a];
+  const other = new Map(b?.points.map(p => [p.d,p.v]));
+  const rows = a.points.filter(p => !b || other.has(p.d)).map(p => ({
+    d:p.d, values:b ? [p.v,other.get(p.d)!] : [p.v]
+  }));
+  const end = rows[rows.length-1]?.d;
+  const shown = rows.filter(r => !days || Date.parse(end)-Date.parse(r.d) <= days*86400000);
+  const name = (item: BasketItem) => en ? item.name.en : item.name.es;
+  const date = (d:string) => new Date(d+'T12:00:00Z').toLocaleDateString(en?'en-US':'es-PE',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  const colors = ['#006963','#AF4224'];
+  const values = shown.flatMap(r => r.values);
+  const min = Math.min(...values), max = Math.max(...values);
+  const pad = Math.max(.03,(max-min)*.1);
+  const low = Math.max(0,min-pad), high = max+pad;
+  const last = shown.length-1, at = Math.min(cursor ?? last,last);
+  const x = (i:number) => 8+407*i/Math.max(1,last);
+  const y = (v:number) => 184-163*(v-low)/(high-low);
+  return <div className="font-sans min-w-0">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {[a,b].map((item,k) => <label key={k} className="min-w-0 text-sm font-semibold" style={{color:colors[k]}}>
+        {k ? (en?'Compare with':'Comparar con') : (en?'Food':'Alimento')}
+        <select className="block w-full rounded-lg border border-stone-300 text-base py-2 px-1 my-2 bg-transparent text-slate-900" value={item?.id ?? ''}
+          onChange={e => {inspect(null); if(k) compare(e.target.value); else {if(e.target.value===second) compare(a.id);pick(e.target.value)}}}>
+          {k===1 && <option value="">{en?'None':'Sin comparar'}</option>}
+          {items.filter(v=>!k || v!==a).map(v=><option key={v.id} value={v.id}>{name(v)}</option>)}
+        </select>
+        {item && <span className="font-normal">{item.id==='chicken_retail' ? (en?'Retail':'Minorista') : (en?'Wholesale':'Mayorista')} · S/kg</span>}
+      </label>)}
     </div>
-  );
+    <div className="flex gap-1 my-4 rounded-xl p-1 bg-stone-900/5">
+      {[7,30,90,0].map(n=><button key={n} aria-pressed={n===days} onClick={()=>{period(n);inspect(null)}} className="flex-1 rounded-lg text-sm py-2 font-semibold transition-colors" style={{background:n===days?INK:undefined,color:n===days?'white':INK}}>{n?n+(en?' days':' días'):(en?'All':'Todo')}</button>)}
+    </div>
+    {last<1 ? <p>{en?'Too few shared dates':'Faltan fechas en común'}</p> : <>
+      <div aria-live="polite">
+        <p className="text-sm mb-2">{date(shown[at].d)} · {en?'Change since':'Cambio desde el'} {date(shown[0].d)}</p>
+        <div className="grid grid-cols-2 gap-3 tabular-nums">
+          {series.map((v,k)=>{
+            const price=shown[at].values[k], base=shown[0].values[k];
+            const pct=base>0?Math.round((price/base-1)*1000)/10:null;
+            return <div key={v.id} style={{color:colors[k],borderTop:'3px solid'}} className="pt-2">
+              <span className="block text-sm font-semibold">{name(v)}</span>
+              <strong className="text-xl sm:text-2xl">S/ {num(en,price,2)}</strong>{' '}
+              <span className="inline-block text-sm font-semibold">{pct==null?'—':(pct>0?'+':'')+num(en,pct,1)+'%'}</span>
+            </div>
+          })}
+        </div>
+      </div>
+      <svg viewBox="0 0 480 202" className="w-full touch-pan-y cursor-crosshair" aria-hidden="true"
+        onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();inspect(Math.max(0,Math.min(last,Math.round(((e.clientX-r.left)*480/r.width-8)*last/407))))}}
+        onPointerLeave={()=>inspect(null)}>
+        {[0,.333,.667,1].map(t=><g key={t} transform={'translate(0 '+y(low+t*(high-low))+')'}>
+          <path d="M8 0H415" stroke="#e7e5e4"/><text x="475" y="5" textAnchor="end" fill={SOFT} fontSize="18">{num(en,low+t*(high-low),2)}</text>
+        </g>)}
+        <line x1={x(at)} x2={x(at)} y1="10" y2="188" stroke={SOFT} strokeDasharray="3 4"/>
+        {series.map((v,k)=><g key={v.id+days} stroke={colors[k]}>
+          <polyline points={shown.map((r,i)=>x(i)+','+y(r.values[k])).join(' ')} fill="none" strokeWidth="3" strokeLinejoin="round"/>
+          <circle cx={x(at)} cy={y(shown[at].values[k])} r="5" fill="white" strokeWidth="3"/>
+        </g>)}
+      </svg>
+      <input type="range" className="w-full accent-teal-800 h-7" min={0} max={last} value={at} aria-label={en?'Explore dates':'Explorar fechas'} aria-valuetext={date(shown[at].d)} onChange={e=>inspect(+e.target.value)}/>
+      <div className="flex justify-between text-sm"><span>{date(shown[0].d)}</span><span>{date(end)}</span></div>
+      <div className="flex flex-wrap justify-between mt-4 text-sm gap-2" style={{color:SOFT}}>
+        <span>MIDAGRI · Lima · {shown.length} {en?'dates':'fechas'}</span>
+        <button className="underline underline-offset-4" onClick={()=>saveBlob(new Blob([[['Fecha',...series.map(v=>name(v)+' (MIDAGRI Lima S/kg '+(v.id==='chicken_retail'?'minorista':'mayorista')+')')].join(','),...shown.map(r=>[r.d,...r.values].join(','))].join('\n')],{type:'text/csv;charset=utf-8'}),'qhawarina-lima.csv')}>{en?'Download CSV':'Descargar CSV'}</button>
+      </div>
+    </>}
+  </div>;
 }
 
 /* ── Peru, department by department ────────────────────────────────────────── */
@@ -324,21 +421,27 @@ export function DengueMap({ departments, weekFrom, weekTo, en }: { departments: 
   const by = useMemo(() => Object.fromEntries(departments.map(d => [d.name, d])), [departments]);
   const rank = useMemo(() => [...departments].sort((a, b) => b.incidence_recent - a.incidence_recent), [departments]);
   if (!rank.length) return null;
-  const cur = by[sel ?? rank[0].name];
+  const cur = by[sel ?? rank[0].name] ?? rank[0];
   const top = rank.slice(0, 7), max = top[0].incidence_recent || 1;
   const sMax = Math.max(...cur.spark, 1);
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,300px),minmax(0,1fr)] gap-8 items-start">
       <div>
-        <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="w-full h-auto" role="img" aria-label={en ? 'Map of dengue by department' : 'Mapa del dengue por departamento'} onPointerLeave={() => setSel(null)}>
+        <label className="block font-semibold text-sm mb-3">
+          {en?'Department':'Departamento'}
+          <select value={cur.name} onChange={e=>setSel(e.target.value)} className="block w-full mt-1 bg-transparent border border-stone-400 rounded-lg px-3 py-2 text-base">
+            {Object.keys(by).sort((a,b)=>a.localeCompare(b,'es')).map(n=><option key={n} value={n}>{n}</option>)}
+          </select>
+        </label>
+        <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="w-full h-auto" role="img" aria-label={en ? 'Map of dengue by department' : 'Mapa del dengue por departamento'}>
           {shapes.map((s, k) => {
             const a = by[s.name], on = cur.name === s.name;
             return <motion.path key={s.name} d={s.d} fill={a ? RAMP[classOf(a.incidence_recent)] : '#D9D5CE'} stroke={on ? INK : PAPER} strokeWidth={on ? 2.4 : 1}
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: k * 0.025, duration: 0.4 }}
               onPointerEnter={() => setSel(s.name)} onPointerDown={() => setSel(s.name)} style={{ cursor: 'pointer' }} />;
           })}
-          <text x={MAP_W - 6} y={MAP_H - 10} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.75" textAnchor="end" style={{ letterSpacing: '0.02em' }}>qhawarina.pe</text>
+          <text x={MAP_W - 6} y={MAP_H - 10} fontSize="13" fontWeight="700" fill={TERRA} opacity="0.75" textAnchor="end" style={{ letterSpacing: '0.02em' }}>qhawarina.pe</text>
         </svg>
         <div className="flex items-center gap-1 mt-2 text-[12px]" style={{ color: SOFT }}>
           <span>0</span>

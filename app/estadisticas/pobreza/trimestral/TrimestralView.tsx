@@ -62,7 +62,7 @@ export default function TrimestralView({ data, en }: { data: Data; en: boolean }
           <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? 'Poverty since 2004' : 'La pobreza desde 2004'}</h2>
           <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
             {view === 'year'
-              ? (en ? 'Each point is the average of the last four quarters. The solid line is measured by the survey. The dashed line is Qhawarina\u2019s estimate.' : 'Cada punto es el promedio de los últimos cuatro trimestres. La línea continua es lo medido por la encuesta. La línea punteada es la estimación de Qhawarina.')
+              ? (en ? 'Each point is the average of the last four quarters. The dark line is measured by the survey. The red line is Qhawarina\u2019s estimate.' : 'Cada punto es el promedio de los últimos cuatro trimestres. La línea oscura es lo medido por la encuesta. La línea en rojo es la estimación de Qhawarina.')
               : (en ? 'Poverty among the households interviewed in each quarter. It moves more than the yearly figure because each quarter has fewer households.' : 'Pobreza entre los hogares entrevistados en cada trimestre. Se mueve más que la cifra anual porque cada trimestre tiene menos hogares.')}
           </p>
           <div className="flex flex-wrap gap-2 mb-4" role="group">

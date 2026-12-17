@@ -1,4 +1,5 @@
 'use client';
+import { useChartWidth } from '@/app/components/useChartWidth';
 
 import { useState, useEffect, useMemo } from 'react';
 import { publicNames } from '../../../../components/publicName';
@@ -57,7 +58,8 @@ function Spark({ p, dates }: { p: Product; dates: string[] }) {
 function PriceChart({ p, dates, loc, color }: { p: Product; dates: string[]; loc: string; color: string }) {
   const pts = useMemo(() => series(p, dates), [p, dates]);
   const [hover, setHover] = useState<number | null>(null);
-  const W = 760, H = 240, L = 46, R = 70, T = 12, B = 24;
+  const [chartRef,W] = useChartWidth();
+  const H = 240, L = 46, R = 70, T = 12, B = 24;
   const t0 = Date.parse(pts[0].date), t1 = Date.parse(pts[pts.length - 1].date);
   const hiRaw = Math.max(...pts.map(q => q.v));
   const stepSize = [0.25, 0.5, 1, 2, 5, 10, 20, 50].find(st => hiRaw / st <= 5) ?? 100;
@@ -68,7 +70,7 @@ function PriceChart({ p, dates, loc, color }: { p: Product; dates: string[]; loc
   const ticks: number[] = []; for (let t = 0; t <= hi + 1e-9; t += stepSize) ticks.push(t);
   const months: string[] = [];
   for (const q of pts) { const m = q.date.slice(0, 7); if (!months.includes(m)) months.push(m); }
-  const marks = months.slice(1).filter((_, k) => k % Math.max(1, Math.ceil(months.length / 10)) === 0);
+  const marks = months.slice(1).filter((_, k) => k % Math.max(1, Math.ceil(months.length / Math.max(2,Math.floor((W-L-R)/68)))) === 0);
   const last = pts[pts.length - 1];
   const money = (v: number) => v.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const h = hover != null ? pts[hover] : null;
@@ -81,16 +83,16 @@ function PriceChart({ p, dates, loc, color }: { p: Product; dates: string[]; loc
   };
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" aria-label={p.name} onMouseLeave={() => setHover(null)}
+      <svg ref={chartRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" aria-label={p.name} onMouseLeave={() => setHover(null)}
         onMouseMove={e => pick(e.clientX, e.currentTarget)} onTouchStart={e => pick(e.touches[0].clientX, e.currentTarget)} onTouchMove={e => pick(e.touches[0].clientX, e.currentTarget)}>
         {ticks.map(t => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={t === 0 ? INK : '#DDD7CD'} strokeOpacity={t === 0 ? 0.55 : 1} />
-            <text x={L - 7} y={y(t) + 4} textAnchor="end" fontSize="11" fill={MUTED}>{stepSize < 1 ? t.toFixed(2) : t}</text>
+            <text x={L - 7} y={y(t) + 4} textAnchor="end" fontSize="12.5" fill={MUTED}>{stepSize < 1 ? t.toFixed(2) : t}</text>
           </g>
         ))}
         {marks.map(m => (
-          <text key={m} x={x(`${m}-01`)} y={H - 6} textAnchor="middle" fontSize="11" fill={MUTED}>
+          <text key={m} x={x(`${m}-01`)} y={H - 6} textAnchor="middle" fontSize="12.5" fill={MUTED}>
             {new Date(`${m}-01T12:00:00`).toLocaleDateString(loc, { month: 'short', year: months.length > 13 ? '2-digit' : undefined }).replace('.', '')}
           </text>
         ))}
@@ -112,7 +114,7 @@ function PriceChart({ p, dates, loc, color }: { p: Product; dates: string[]; loc
 
 export default function ProductosMayoristasPage() {
   const isEn = useLocale() === 'en';
-  const loc = isEn ? 'en-US' : 'es-PE';
+  const loc = isEn ? 'en-US' : 'es-ES';
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState('');
@@ -205,13 +207,17 @@ export default function ProductosMayoristasPage() {
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={isEn ? 'Search a product: potato, lemon, mango…' : 'Busca un producto: papa, limón, mango…'}
             aria-label={isEn ? 'Search a product' : 'Buscar un producto'}
-            className="flex-1 min-w-[14rem] px-4 py-2.5 rounded-full text-sm outline-none focus:ring-2"
+            className="flex-1 min-w-0 basis-52 px-4 py-2.5 rounded-full text-sm outline-none focus:ring-2"
             style={{ background: PAPER, border: `1px solid ${RULE}`, color: INK }} />
           <button onClick={downloadCsv} className="text-sm px-4 py-2.5 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
             {isEn ? 'Download everything (CSV)' : 'Descargar todo (CSV)'}
           </button>
         </div>
-        <div className="flex flex-wrap gap-1.5 mb-5">
+        <select className="sm:hidden bg-transparent mb-4 w-full border border-stone-400 rounded-lg py-2 px-2" aria-label={isEn?'Food group':'Grupo de alimentos'} value={group} onChange={e=>setGroup(e.target.value as typeof group)}>
+          <option value="all">{isEn?'All foods':'Todos los alimentos'}</option>
+          {GROUPS.map(g=><option key={g.key} value={g.key}>{isEn?g.en:g.es}</option>)}
+        </select>
+        <div className="hidden sm:flex flex-wrap gap-1.5 mb-5">
           {(['all', ...GROUPS.map(g => g.key)] as const).map(k => {
             const n = k === 'all' ? data.products.length : data.products.filter(p => p.group === k).length;
             return (
@@ -223,8 +229,8 @@ export default function ProductosMayoristasPage() {
           })}
         </div>
 
-        <div className="rounded-3xl overflow-hidden" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
-          <div className="grid grid-cols-[1fr,5rem,4.5rem] sm:grid-cols-[1fr,7.5rem,5.5rem,4.5rem,4.5rem] items-center gap-3 px-5 sm:px-7 py-2.5 text-[11px] uppercase tracking-wide" style={{ color: MUTED, borderBottom: `1px solid ${RULE}` }}>
+        <div className="border-y border-stone-300 overflow-hidden" >
+          <div className="grid grid-cols-[minmax(0,1fr),4rem,3.8rem] sm:grid-cols-[1fr,7.5rem,5.5rem,4.5rem,4.5rem] items-center gap-2 px-1 sm:px-5 py-2.5 text-[11px] uppercase tracking-wide" style={{ color: MUTED, borderBottom: `1px solid ${RULE}` }}>
             <button className="text-left uppercase tracking-wide" onClick={() => pickSort('name')}>{isEn ? 'Product' : 'Producto'}{arrow('name')}</button>
             <span className="hidden sm:block">{isEn ? 'Last 90 quotes' : 'Últimas 90 cotizaciones'}</span>
             <button className="text-right uppercase tracking-wide" onClick={() => pickSort('price')}>S/ kg{arrow('price')}</button>
@@ -238,12 +244,12 @@ export default function ProductosMayoristasPage() {
             return (
               <div key={p.id} style={{ borderTop: i ? `1px solid ${RULE}` : undefined, background: isOpen ? '#FBF6EE' : undefined }}>
                 <button onClick={() => setOpen(isOpen ? null : p.id)} aria-expanded={isOpen}
-                  className="w-full grid grid-cols-[1fr,5rem,4.5rem] sm:grid-cols-[1fr,7.5rem,5.5rem,4.5rem,4.5rem] items-center gap-3 px-5 sm:px-7 py-2.5 text-left hover:bg-[#FBF6EE] transition-colors">
+                  className="w-full grid grid-cols-[minmax(0,1fr),4rem,3.8rem] sm:grid-cols-[1fr,7.5rem,5.5rem,4.5rem,4.5rem] items-center gap-2 px-1 sm:px-5 py-2.5 text-left hover:bg-[#FBF6EE] transition-colors">
                   <span className="flex items-center gap-2 min-w-0">
                     <span className="inline-block w-2 h-2 rounded-full flex-shrink-0" style={{ background: g.color }} />
                     <span className="min-w-0">
-                      <span className="block font-semibold truncate">{isEn ? (p.name_en ?? p.name) : names[p.id] ?? p.name}</span>
-                      <span className="block text-xs truncate" style={{ color: MUTED }}>
+                      <span className="block font-semibold break-words">{isEn ? (p.name_en ?? p.name) : names[p.id] ?? p.name}</span>
+                      <span className="block text-xs break-words" style={{ color: MUTED }}>
                         {isEn ? MARKET[p.market]?.en : MARKET[p.market]?.es}{!isEn && names[p.id] && names[p.id] !== p.name ? ` · MIDAGRI: ${p.name}` : ''}{stale(p) ? ` · ${isEn ? 'last quote' : 'última cotización'} ${day(p.price_date)}` : ''}
                       </span>
                     </span>

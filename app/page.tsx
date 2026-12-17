@@ -28,15 +28,16 @@ export default async function HomePage() {
   const e = edition as any;
   const seaStory = e.stories.find((x: any) => x.topic === 'sea');
   const sea = e.beyond.find((x: any) => x.topic === 'sea'), dengue = e.beyond.find((x: any) => x.topic === 'dengue');
+  const swing = Math.max(1,...[...e.wholesale.up,...e.wholesale.down].map(p=>Math.abs(p.change_7d)));
   const money = (v: number) => num(en, v, 2);
-  const pct0 = (v: number) => `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(0)}%`;
+  const pct0 = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(0)}%`;
 
   return (
     <div style={{ background: PAPER, color: INK }}>
       {/* ── The story of the day ── */}
       <section style={{ borderBottom: `1px solid ${RULE}` }}>
-        <div className="max-w-[1200px] mx-auto px-6 pt-10 pb-12">
-          <p className="text-[13px] tracking-[0.16em] uppercase font-semibold mb-5" style={{ color: SOFT }}>
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-6 pb-8 sm:pt-9 sm:pb-12">
+          <p className="text-xs tracking-[0.08em] uppercase font-semibold mb-4" style={{ color: SOFT }}>
             <span style={{ color: TERRA }}>{en ? 'Peru’s economy, day by day' : 'La economía peruana, día a día'}</span>
             <span className="mx-2">·</span>{longDate(e.edition_date, en)}
           </p>
@@ -46,19 +47,19 @@ export default async function HomePage() {
 
       {/* ── What does it cost today ── */}
       <section style={{ background: '#FFFCF7', borderBottom: `1px solid ${RULE}` }}>
-        <div className="max-w-[1200px] mx-auto px-6 py-12">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-4 items-end mb-10 pb-10" style={{ borderBottom: `1px solid ${RULE}` }}>
             <div>
               <h2 className="mb-3" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{en ? 'What does it cost today?' : '¿Cuánto cuesta hoy?'}</h2>
               <p style={{ fontSize: '1.0625rem', lineHeight: 1.6, color: '#3A3D4A' }}>
                 {en
-                  ? `Look up the price of ${num(en, e.supermarket.n_products)} products at Plaza Vea, Metro and Wong, read on ${longDate(e.supermarket.date, true)}.`
-                  : `Busca el precio de ${num(en, e.supermarket.n_products)} productos de Plaza Vea, Metro y Wong, leídos el ${longDate(e.supermarket.date, false)}.`}
+                  ? `Look up the price of ${num(en, e.supermarket.n_products)} listings across supermarkets, collected on ${longDate(e.supermarket.date, true)}.`
+                  : `Consulta ${num(en, e.supermarket.n_products)} precios por producto y supermercado, registrados el ${longDate(e.supermarket.date, false)}.`}
               </p>
             </div>
             <div>
-            <form action="/precios" method="get" className="flex gap-2 mb-4">
-                <input type="search" name="q" placeholder={en ? 'Search a product: rice, milk, oil…' : 'Busca un producto: arroz, leche, aceite…'}
+            <form action="/precios" method="get" className="font-sans flex gap-2 mb-4">
+                <input type="search" name="q" placeholder={en ? 'Search a product: rice, milk, oil…' : 'Busca un producto'}
                   aria-label={en ? 'Search a supermarket product' : 'Buscar un producto de supermercado'}
                   className="flex-1 min-w-0 px-5 py-3.5 rounded-full outline-none focus:ring-2"
                   style={{ background: 'white', border: `1.5px solid ${INK}`, color: INK, fontSize: '1.0625rem' }} />
@@ -75,8 +76,8 @@ export default async function HomePage() {
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr),minmax(0,1fr)] gap-12">
           <div>
-            <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.5rem', lineHeight: 1.2 }}>{en ? 'Pick a food and see its price' : 'Elige un alimento y mira su precio'}</h2>
-            <p className="text-[15px] mb-4" style={{ color: SOFT }}>{en ? 'Wholesale price in Lima over the last months.' : 'Precio mayorista en Lima en los últimos meses.'}</p>
+            <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.5rem', lineHeight: 1.2 }}>{en ? 'Compare food prices' : 'Compara precios de alimentos'}</h2>
+            <p className="text-[15px] mb-4" style={{ color: SOFT }}>{en ? 'Lima prices per kg. Chicken is retail, other prices are wholesale.' : 'Precios por kilo en Lima. El pollo se mide al por menor y los demás alimentos al por mayor.'}</p>
             <PricePicker basket={e.basket} en={en} />
             <Link href="/canasta" className="inline-block mt-5 text-[15px] px-5 py-2.5 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
               {en ? 'Build your basket and see how much it changed' : 'Arma tu canasta y mira cuánto cambió'} →
@@ -87,13 +88,14 @@ export default async function HomePage() {
             <p className="text-[15px] mb-4" style={{ color: SOFT }}>
               {en ? `What rose and fell most in seven days. Soles per kilo, ${longDate(e.wholesale.date, true)}.` : `Lo que más subió y más bajó en siete días. Soles por kilo, ${longDate(e.wholesale.date, false)}.`}
             </p>
-            <div className="grid grid-cols-2 gap-x-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6 font-sans">
               {[{ rows: e.wholesale.up, title: en ? 'Rising' : 'Suben', color: TERRA }, { rows: e.wholesale.down, title: en ? 'Falling' : 'Bajan', color: TEAL }].map(col => (
                 <div key={col.title}>
                   <p className="text-[15px] font-bold pb-1.5" style={{ color: col.color, borderBottom: `2px solid ${col.color}` }}>{col.title}</p>
                   {col.rows.map((p: any) => (
-                    <div key={p.name} className="flex items-baseline justify-between gap-2 py-2" style={{ borderBottom: `1px solid ${RULE}`, fontSize: '1.0625rem' }}>
-                      <span className="truncate">{en ? (p.name_en ?? p.name) : p.name}</span>
+                    <div key={p.name} className="relative flex items-baseline justify-between gap-2 py-3" style={{ borderBottom: `1px solid ${RULE}`, fontSize: '1.0625rem' }}>
+                      <span aria-hidden="true" className="absolute bottom-0 left-0 h-[3px] rounded-full" style={{width:Math.abs(p.change_7d)*100/swing+'%',background:col.color}} />
+                      <span className="min-w-0">{en ? (p.name_en ?? p.name) : p.name}</span>
                       <span className="tabular-nums whitespace-nowrap">
                         <span style={{ color: SOFT }}>S/ {money(p.price)}</span>{' '}<b style={{ color: col.color }}>{pct0(p.change_7d)}</b>
                       </span>
@@ -119,15 +121,16 @@ export default async function HomePage() {
 
       {/* ── The economy in figures ── */}
       <section style={{ borderBottom: `1px solid ${RULE}` }}>
-        <div className="max-w-[1200px] mx-auto px-6 py-12">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
           <h2 className="mb-7" style={{ fontFamily: SERIF, fontSize: '2rem' }}>{en ? 'The economy in figures' : 'La economía en cifras'}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
             {(e.economy as any[]).map(x => (
               <div key={x.topic} className="pt-4" style={{ borderTop: `3px solid ${INK}` }}>
                 <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: SOFT }}>{t(x.kicker)}</p>
                 <p className="mb-2" style={{ fontFamily: SERIF, fontSize: '3.25rem', lineHeight: 1 }}>{loc(en, x.big)}</p>
+                <p className="text-sm mb-2 font-semibold" style={{color:TEAL}}>{x.topic==='isml'?(en?'Index · 2023–25 average = 100':'Índice · promedio 2023–25 = 100'):(en?'Qhawarina estimate':'Estimación de Qhawarina')}</p>
                 <p className="max-w-md mb-2" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{t(x.text)}</p>
-                <p className="text-[13px] mb-3" style={{ color: SOFT }}>{t(x.note)}. {en ? 'Not an official figure.' : 'No es una cifra oficial.'}</p>
+                <p className="text-[13px] mb-3" style={{ color: SOFT }}>{t(x.note).replace(/(?:Not an official figure|No es una cifra oficial)\.?$/i,'').trim().replace(/\.$/,'')}. {en ? 'Not an official figure.' : 'No es una cifra oficial.'}</p>
                 <Link href={x.href} className="text-[15px] font-semibold underline underline-offset-4" style={{ color: TERRA }}>{t(x.link)} →</Link>
               </div>
             ))}
@@ -137,10 +140,10 @@ export default async function HomePage() {
 
       {/* ── Peru on the map ── */}
       <section style={{ background: '#FFFCF7', borderBottom: `1px solid ${RULE}` }}>
-        <div className="max-w-[1200px] mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr),minmax(0,1fr)] gap-14">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr),minmax(0,1fr)] gap-14">
           <div>
             <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Health' : 'Salud'}</p>
-            <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{t(dengue.headline)}</h2>
+            <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{t(dengue.headline).replace('del año pasado','del mismo periodo del año pasado').replace("times last year's","times those in the same weeks last year")}</h2>
             <p className="max-w-xl mb-6" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>
               <b>{loc(en, dengue.big)}</b> {en ? `confirmed and probable cases this year. Touch a department.` : `casos confirmados y probables este año. Toca un departamento.`}
             </p>
@@ -153,7 +156,7 @@ export default async function HomePage() {
             <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{t(sea.headline)}</h2>
             <p className="mb-1"><span style={{ fontFamily: SERIF, fontSize: '3.25rem', lineHeight: 1, color: TERRA }}>{loc(en, sea.big)}</span></p>
             <p className="max-w-md mb-4" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{en ? `${sea.big.startsWith('−') ? 'below' : 'above'} normal in the Niño 1+2 region. The line shows the last twelve months, day by day.` : `${sea.big.startsWith('−') ? 'por debajo' : 'por encima'} de lo normal en la región Niño 1+2. La línea muestra los últimos doce meses, día a día.`}</p>
-            {seaStory && <LiveChart id="sea-home" points={seaStory.chart.points} en={en} dec={1} suf=" °C" height={260} downloads={false} />}
+            {seaStory && <LiveChart id="sea-home" points={seaStory.chart.points.filter((p:{d:string})=>Date.parse(seaStory.chart.points[seaStory.chart.points.length-1].d)-Date.parse(p.d)<365*86400000)} en={en} dec={1} suf=" °C" height={260} downloads={false} />}
             <p className="text-[13px] mt-2 mb-3" style={{ color: SOFT }}>{t(sea.note)}</p>
             <Link href={sea.href} className="text-[15px] font-semibold underline underline-offset-4" style={{ color: TERRA }}>{t(sea.link)} →</Link>
           </div>
@@ -162,7 +165,7 @@ export default async function HomePage() {
 
       {/* ── How the country has changed: the Observatorio ── */}
       <section style={{ borderBottom: `1px solid ${RULE}` }}>
-        <div className="max-w-[1200px] mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr),minmax(0,1.1fr)] gap-10 items-center">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr),minmax(0,1.1fr)] gap-10 items-center">
           <div>
             <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Beyond today' : 'Más allá de hoy'}</p>
             <h2 className="text-balance mb-3" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{en ? 'How Peru has changed in twenty years' : 'Cómo ha cambiado el Perú en veinte años'}</h2>
@@ -191,7 +194,7 @@ export default async function HomePage() {
 
       {/* ── The data behind the figures ── */}
       <section>
-        <div className="max-w-[1200px] mx-auto px-6 py-12">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
           <h2 className="mb-3" style={{ fontFamily: SERIF, fontSize: '1.6rem' }}>{en ? 'The data behind the figures' : 'Los datos detrás de las cifras'}</h2>
           <p className="max-w-2xl mb-4" style={{ fontSize: '1.0625rem', lineHeight: 1.6 }}>
             {en

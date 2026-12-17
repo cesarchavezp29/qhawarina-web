@@ -13,8 +13,8 @@ export default async function PBIEvolucionPage() {
   const last = off[off.length - 1];
   const q = (s: string, e: boolean) => e ? `quarter ${s.slice(-1)} of ${s.slice(0, 4)}` : `trimestre ${s.slice(-1)} de ${s.slice(0, 4)}`;
   const series: Serie[] = [{ key: 'q', es: 'Por trimestre', en: 'By quarter', points, estimateFrom: hasEst ? target : undefined,
-    noteEs: 'Cuánto creció la producción del país frente al mismo trimestre un año antes. La línea continua es la cifra oficial del INEI. El tramo punteado es la estimación de Qhawarina para el trimestre en curso. La caída de 2020 es la pandemia.',
-    noteEn: 'How much the country’s output grew against the same quarter a year before. The solid line is INEI’s official figure. The dashed stretch is Qhawarina’s estimate for the current quarter. The 2020 fall is the pandemic.' }];
+    noteEs: 'Cuánto creció la producción del país frente al mismo trimestre un año antes. La línea oscura es la cifra oficial del INEI. El tramo en rojo es la estimación de Qhawarina para el trimestre en curso. La caída de 2020 es la pandemia.',
+    noteEn: 'How much the country’s output grew against the same quarter a year before. The dark line is INEI’s official figure. The red stretch is Qhawarina’s estimate for the current quarter. The 2020 fall is the pandemic.' }];
   return <EvolucionView en={en} back={{ href: '/estadisticas/pbi', es: 'PBI', en: 'GDP' }} kickerEs="El crecimiento desde 2004" kickerEn="Growth since 2004"
     titleEs={`La economía creció ${num(false, last.official, 1)}% en el ${q(last.quarter, false)}`} titleEn={`The economy grew ${num(true, last.official, 1)}% in the ${q(last.quarter, true)}`}
     leadEs={hasEst ? `Para el ${q(target, false)}, que aún no tiene cifra oficial, Qhawarina estima ${num(false, value, 1)}%.` : 'Cifra oficial del INEI.'}

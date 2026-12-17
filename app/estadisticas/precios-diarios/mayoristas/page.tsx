@@ -1,4 +1,5 @@
 'use client';
+import { useChartWidth } from '@/app/components/useChartWidth';
 
 import { useState, useEffect, useMemo } from 'react';
 import { publicName } from '../../../components/publicName';
@@ -30,7 +31,8 @@ const GROUPS: { key: GroupKey; es: string; en: string; color: string }[] = [
 
 /* One series, as % change since the start of the chosen window. Own scale, shown on the axis. */
 function ChangeChart({ points, color, height, loc, big }: { points: { date: string; v: number }[]; color: string; height: number; loc: string; big?: boolean }) {
-  const W = big ? 760 : 360, H = height, L = 44, R = big ? 64 : 52, T = 12, B = 24;
+  const [chartRef,W] = useChartWidth();
+  const H = height, L = 44, R = big ? 64 : 52, T = 12, B = 24;
   const [hover, setHover] = useState<number | null>(null);
   const vals = points.map(p => p.v);
   const rawLo = Math.min(0, ...vals), rawHi = Math.max(0, ...vals);
@@ -41,7 +43,7 @@ function ChangeChart({ points, color, height, loc, big }: { points: { date: stri
   const d = points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
   const ticks: number[] = []; for (let t = lo; t <= hi + 1e-9; t += stepSize) ticks.push(t);
   const firstOfMonth = points.map((p, i) => ({ p, i })).filter(({ p }) => p.date.endsWith('-01'));
-  const marks = firstOfMonth.filter((_, k) => k % Math.max(1, Math.ceil(firstOfMonth.length / (big ? 10 : 4))) === 0);
+  const marks = firstOfMonth.filter((_, k) => k % Math.max(1, Math.ceil(firstOfMonth.length / Math.max(2,Math.floor((W-L-R)/68)))) === 0);
   const last = points[points.length - 1];
   const sign = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(0)}%`;
   const h = hover != null ? points[hover] : null;
@@ -51,16 +53,16 @@ function ChangeChart({ points, color, height, loc, big }: { points: { date: stri
   };
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" onMouseLeave={() => setHover(null)}
+      <svg ref={chartRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" onMouseLeave={() => setHover(null)}
         onMouseMove={e => pick(e.clientX, e.currentTarget)} onTouchStart={e => pick(e.touches[0].clientX, e.currentTarget)} onTouchMove={e => pick(e.touches[0].clientX, e.currentTarget)}>
         {ticks.map(t => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={t === 0 ? INK : '#DDD7CD'} strokeOpacity={t === 0 ? 0.55 : 1} />
-            <text x={L - 7} y={y(t) + 4} textAnchor="end" fontSize="11" fill={MUTED}>{sign(t)}</text>
+            <text x={L - 7} y={y(t) + 4} textAnchor="end" fontSize="12.5" fill={MUTED}>{sign(t)}</text>
           </g>
         ))}
         {marks.map(({ p, i }) => (
-          <text key={p.date} x={x(i)} y={H - 6} textAnchor="middle" fontSize="11" fill={MUTED}>
+          <text key={p.date} x={x(i)} y={H - 6} textAnchor="middle" fontSize="12.5" fill={MUTED}>
             {new Date(`${p.date}T12:00:00`).toLocaleDateString(loc, { month: 'short', year: points.length > 370 ? '2-digit' : undefined }).replace('.', '')}
           </text>
         ))}
@@ -185,7 +187,7 @@ export default function PreciosMayoristasPage() {
                 ))}
               </div>
             </div>
-            <div className="rounded-3xl p-5 sm:p-7 mb-4" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+            <div className="py-4 mb-4" >
               <ChangeChart points={win[sel]} color={sel === 'total' ? TERRA : GROUPS.find(g => g.key === sel)!.color} height={260} loc={loc} big />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -225,7 +227,7 @@ export default function PreciosMayoristasPage() {
                 ))}
               </div>
             </div>
-            <div className="rounded-3xl overflow-hidden" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+            <div className="border-y border-stone-300 overflow-hidden" >
               {(showAll ? rows : rows.slice(0, 10)).map((p, i) => {
                 const v = p[horizon] as number;
                 return (

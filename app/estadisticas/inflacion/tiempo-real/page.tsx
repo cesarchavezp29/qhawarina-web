@@ -1,4 +1,5 @@
 'use client';
+import { useChartWidth } from '@/app/components/useChartWidth';
 
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
@@ -79,7 +80,8 @@ function Section({ n, title, sub, children }: { n: string; title: React.ReactNod
 
 /* ── How the estimate has moved: every day, told apart by what it is ───────── */
 function EstimatePath({ rows, fmt, isEn }: { rows: Day[]; fmt: (v: number) => string; isEn: boolean }) {
-  const W = 760, H = 250, L = 46, R = 74, T = 26, B = 30;
+  const [chartRef,W] = useChartWidth();
+  const H = 250, L = 46, R = 74, T = 26, B = 30;
   const [hover, setHover] = useState<number | null>(null);
   const pts = rows.map(r => ({ d: Number(r.date.slice(8)), v: r.nowcast, live: r.vintage === 'live', fallback: r.model === 'random_walk' }));
   const first = pts[0].d, last = pts[pts.length - 1];
@@ -102,7 +104,7 @@ function EstimatePath({ rows, fmt, isEn }: { rows: Day[]; fmt: (v: number) => st
   };
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" tabIndex={0}
+      <svg ref={chartRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" tabIndex={0}
         aria-label={isEn ? 'Estimate of the monthly change by date of calculation' : 'Estimación de la variación mensual según la fecha de cálculo'}
         onMouseLeave={() => setHover(null)} onMouseMove={e => pick(e.clientX, e.currentTarget)}
         onTouchStart={e => pick(e.touches[0].clientX, e.currentTarget)} onTouchMove={e => pick(e.touches[0].clientX, e.currentTarget)}
@@ -113,11 +115,11 @@ function EstimatePath({ rows, fmt, isEn }: { rows: Day[]; fmt: (v: number) => st
         {ticks.map(t => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#DDD7CD" />
-            <text x={L - 8} y={y(t) + 4} textAnchor="end" fontSize="11.5" fill="#6B665D">{fmt(t).replace('+', '')}</text>
+            <text x={L - 8} y={y(t) + 4} textAnchor="end" fontSize="12.5" fill="#6B665D">{fmt(t).replace('+', '')}</text>
           </g>
         ))}
         {pts.filter(p => p.d === first || p.d === last.d || p.d % 5 === 0).map(p => (
-          <text key={p.d} x={x(p.d)} y={H - 8} textAnchor="middle" fontSize="11.5" fill="#6B665D">{p.d}</text>
+          <text key={p.d} x={x(p.d)} y={H - 8} textAnchor="middle" fontSize="12.5" fill="#6B665D">{p.d}</text>
         ))}
         {segs.map((sg, i) => (
           <line key={i} x1={x(sg.a.d)} y1={y(sg.a.v)} x2={x(sg.b.d)} y2={y(sg.b.v)} stroke={TERRA} strokeWidth="2.5"
@@ -146,19 +148,20 @@ function EstimatePath({ rows, fmt, isEn }: { rows: Day[]; fmt: (v: number) => st
 /* ── Track record: one row per month, our closing estimate against INEI ─────── */
 function TrackRecord({ months, fmt, monthLabel }: { months: { month: string; est: number; official: number }[]; fmt: (v: number) => string; monthLabel: (m: string) => string }) {
   const rows = [...months].reverse();                       // latest month first
-  const W = 760, ROW = 34, L = 96, R = 96, T = 26, B = 8;
+  const [chartRef,W] = useChartWidth();
+  const ROW = 34, L = W<460?72:96, R = W<460?82:96, T = 26, B = 8;
   const H = T + rows.length * ROW + B;
   const vals = rows.flatMap(m => [m.est, m.official]);
   const lo = Math.min(0, Math.floor(Math.min(...vals) * 2) / 2), hi = Math.ceil((Math.max(...vals) + 0.05) * 2) / 2;
   const x = (v: number) => L + ((v - lo) / (hi - lo)) * (W - L - R);
   const ticks: number[] = [];
-  for (let t = lo; t <= hi + 1e-9; t += 0.5) ticks.push(Math.round(t * 10) / 10);
+  for (let t = lo; t <= hi + 1e-9; t += W<480?1:0.5) ticks.push(Math.round(t * 10) / 10);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img">
+    <svg ref={chartRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img">
       {ticks.map(t => (
         <g key={t}>
           <line x1={x(t)} x2={x(t)} y1={T - 6} y2={H - B} stroke={t === 0 ? INK : '#DDD7CD'} strokeOpacity={t === 0 ? 0.5 : 1} />
-          <text x={x(t)} y={T - 12} textAnchor="middle" fontSize="11.5" fill="#6B665D">{fmt(t).replace('+', '')}</text>
+          <text x={x(t)} y={T - 12} textAnchor="middle" fontSize="12.5" fill="#6B665D">{fmt(t).replace('+', '')}</text>
         </g>
       ))}
       {rows.map((m, i) => {
@@ -171,8 +174,8 @@ function TrackRecord({ months, fmt, monthLabel }: { months: { month: string; est
             <line x1={x(left)} x2={x(right)} y1={cy} y2={cy} stroke={INK} strokeWidth="3" opacity="0.22" strokeLinecap="round" />
             <circle cx={x(m.official)} cy={cy} r="6.5" fill={INK} />
             <circle cx={x(m.est)} cy={cy} r="6.5" fill={TERRA} stroke={PAPER} strokeWidth="2" />
-            <text x={x(left) - 11} y={cy + 4} textAnchor="end" fontSize="11.5" fontWeight="700" fill={estLeft ? TERRA : INK}>{fmt(estLeft ? m.est : m.official).replace('+', '')}</text>
-            <text x={x(right) + 11} y={cy + 4} fontSize="11.5" fontWeight="700" fill={estLeft ? INK : TERRA}>{fmt(estLeft ? m.official : m.est).replace('+', '')}</text>
+            <text x={x(left) - 11} y={cy + 4} textAnchor="end" fontSize="12.5" fontWeight="700" fill={estLeft ? TERRA : INK}>{fmt(estLeft ? m.est : m.official).replace('+', '')}</text>
+            <text x={x(right) + 11} y={cy + 4} fontSize="12.5" fontWeight="700" fill={estLeft ? INK : TERRA}>{fmt(estLeft ? m.official : m.est).replace('+', '')}</text>
           </g>
         );
       })}
@@ -293,7 +296,7 @@ export default function IpcTiempoRealPage() {
               </span>
             </div>
             <h1 className="text-3xl sm:text-4xl mb-2 text-balance" style={{ fontFamily: SERIF }}>
-              {isEn ? "This month's inflation" : 'Inflación de este mes'}
+              {isEn ? "Estimated inflation for the full month" : 'Inflación estimada para el mes completo'}
             </h1>
             <div className="leading-none my-3" style={{ fontFamily: SERIF, fontSize: 'clamp(4.5rem, 14vw, 8rem)', color: TERRA, letterSpacing: '-0.02em' }}>
               {level(L.nowcast)}
@@ -331,7 +334,7 @@ export default function IpcTiempoRealPage() {
           {view.current.length > 1 && (
             <Section n="01" title={isEn ? 'How the estimate has moved' : 'Evolución de la estimación'}
               sub={<>{isEn ? 'Estimates published during the month.' : 'Estimaciones publicadas durante el mes.'} {pathSub}</>}>
-              <div className="rounded-3xl p-5 sm:p-7" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+              <div className="py-4" >
                 <EstimatePath rows={view.current} fmt={pct} isEn={isEn} />
               </div>
             </Section>
@@ -339,7 +342,7 @@ export default function IpcTiempoRealPage() {
 
           <Section n="02" title={isEn ? 'Contributions by category' : 'Aportes por rubro'}
             sub={isEn ? 'Contribution to the estimated monthly change, in percentage points.' : 'Aporte al cambio mensual estimado, en puntos porcentuales.'}>
-            <div className="rounded-3xl p-5 sm:p-7" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+            <div className="py-4" >
               {view.bars.map(([code, v], i) => (
                 <div key={code} className="grid grid-cols-1 sm:grid-cols-[13rem,1fr,3.5rem] items-center gap-x-3 gap-y-1 py-1.5">
                   <span className="text-sm" style={{ color: code === 'other' ? MUTED : INK }}>{className(code)}</span>
@@ -363,7 +366,7 @@ export default function IpcTiempoRealPage() {
           {prices.length > 0 && (
             <Section n="03" title={isEn ? 'Prices by product' : 'Precios por producto'}
               sub={isEn ? `Latest price and change so far in ${month} against the same days of the previous month.` : `Último precio y cambio en lo que va de ${month} frente a los mismos días del mes anterior.`}>
-              <div className="rounded-3xl overflow-hidden" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+              <div className="border-y border-stone-300 overflow-hidden" >
                 {prices.map((p, i) => (
                   <motion.div key={p.name} initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.03 * i, duration: 0.35 }}
                     className="grid grid-cols-[1fr,auto,5.5rem] sm:grid-cols-[1fr,7rem,9rem,5.5rem] items-center gap-3 px-5 sm:px-7 py-3"
@@ -388,7 +391,7 @@ export default function IpcTiempoRealPage() {
           {view.past.length > 0 && (
             <Section n="04" title={isEn ? 'Comparison with INEI' : 'Comparación con el INEI'}
               sub={isEn ? 'Our estimate at the end of each month against the figure INEI published afterwards.' : 'Nuestra estimación al cierre de cada mes frente a la cifra que el INEI publicó después.'}>
-              <div className="rounded-3xl p-5 sm:p-7" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+              <div className="py-4" >
                 <div className="flex flex-wrap items-end justify-between gap-4 mb-2">
                   <div className="flex gap-5 text-xs" style={{ color: MUTED }}>
                     <span className="inline-flex items-center gap-1.5"><span className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: TERRA }} />Qhawarina</span>

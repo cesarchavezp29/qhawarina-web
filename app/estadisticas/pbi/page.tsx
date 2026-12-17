@@ -67,7 +67,7 @@ export default async function PBIPage() {
               ? `Growth in each quarter. For past quarters the estimate is what the current method would have said before INEI published any month of that quarter: the same footing as an estimate made at the start of a quarter. It is a reconstruction, not a record of what was published then.${bt.by_official_months ? ` The typical miss falls as months come out: ${n(bt.by_official_months['0'])} points with none, ${n(bt.by_official_months['1'])} with one, ${n(bt.by_official_months['2'])} with two.` : ''}`
               : `Crecimiento en cada trimestre. Para los trimestres pasados, la estimación es lo que el método actual habría dicho antes de que el INEI publicara algún mes de ese trimestre: el mismo punto de partida que una estimación hecha al comienzo de un trimestre. Es una reconstrucción, no un registro de lo publicado entonces.${bt.by_official_months ? ` El error típico baja a medida que salen los meses: ${n(bt.by_official_months['0'])} puntos con ninguno, ${n(bt.by_official_months['1'])} con uno, ${n(bt.by_official_months['2'])} con dos.` : ''}`}
           </p>
-          <PairBars rows={rows} en={en} dec={1} aria={en ? 'Official quarterly growth and Qhawarina estimate' : 'Crecimiento trimestral oficial y estimación de Qhawarina'} />
+          <PairBars rows={rows} en={en} dec={2} aria={en ? 'Official quarterly growth and Qhawarina estimate' : 'Crecimiento trimestral oficial y estimación de Qhawarina'} />
         </section>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">

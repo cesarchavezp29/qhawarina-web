@@ -1,4 +1,5 @@
 'use client';
+import { useChartWidth } from '@/app/components/useChartWidth';
 
 import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
@@ -15,7 +16,7 @@ interface Data {
 type Run = [number, number | null];
 type SortKey = 'name' | 'price' | 'c7' | 'c30';
 
-const INK = '#2D3142', TERRA = '#C65D3E', TEAL_TEXT = '#1F776C', RULE = '#E8E4DF', MUTED = '#6B665D', PAPER = '#FFFCF7';
+const INK = '#2D3142', TERRA = '#C65D3E', TEAL_TEXT = '#1F776C', RULE = '#E8E4DF', MUTED = '#6B665D', PAPER = '#FAF8F4';
 const SERIF = 'var(--font-serif, Georgia, serif)';
 const MONO = 'var(--font-mono, ui-monospace, monospace)';
 const PAGE = 25;        // a short first screen: the search box is the way in, not the list
@@ -50,7 +51,8 @@ const shardOf = (id: string, n: number) => { let t = 0; for (let i = 0; i < id.l
 /* Shelf price over time. Prices move in steps, so the line is drawn as steps; gaps are days off the shelf. */
 function StepChart({ runs, dates, loc, color }: { runs: Run[]; dates: string[]; loc: string; color: string }) {
   const [hover, setHover] = useState<number | null>(null);
-  const W = 760, H = 230, L = 46, R = 74, T = 12, B = 24;
+  const [chartRef,W] = useChartWidth();
+  const H = 230, L = 46, R = 74, T = 12, B = 24;
   const i0 = runs[0][0], i1 = dates.length - 1;
   const priced = runs.filter(r => r[1] != null) as [number, number][];
   const hiRaw = Math.max(...priced.map(r => r[1]));
@@ -71,7 +73,7 @@ function StepChart({ runs, dates, loc, color }: { runs: Run[]; dates: string[]; 
   const ticks: number[] = []; for (let t = 0; t <= hi + 1e-9; t += stepSize) ticks.push(t);
   const months: number[] = [];
   for (let i = i0 + 1; i <= i1; i++) if (dates[i].slice(0, 7) !== dates[i - 1].slice(0, 7)) months.push(i);
-  const marks = months.filter((_, k) => k % Math.max(1, Math.ceil(months.length / 10)) === 0);
+  const marks = months.filter((_, k) => k % Math.max(1, Math.ceil(months.length / Math.max(2,Math.floor((W-L-R)/68)))) === 0);
   const money = (v: number) => v.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const pick = (cx: number, el: SVGSVGElement) => {
     const bx = el.getBoundingClientRect();
@@ -83,16 +85,16 @@ function StepChart({ runs, dates, loc, color }: { runs: Run[]; dates: string[]; 
   const hv = hover != null ? priceAt(hover) : null;
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" onMouseLeave={() => setHover(null)}
+      <svg ref={chartRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" onMouseLeave={() => setHover(null)}
         onMouseMove={e => pick(e.clientX, e.currentTarget)} onTouchStart={e => pick(e.touches[0].clientX, e.currentTarget)} onTouchMove={e => pick(e.touches[0].clientX, e.currentTarget)}>
         {ticks.map(t => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={t === 0 ? INK : '#DDD7CD'} strokeOpacity={t === 0 ? 0.55 : 1} />
-            <text x={L - 7} y={y(t) + 4} textAnchor="end" fontSize="11" fill={MUTED}>{t}</text>
+            <text x={L - 7} y={y(t) + 4} textAnchor="end" fontSize="13" fill={MUTED}>{t}</text>
           </g>
         ))}
         {marks.map(i => (
-          <text key={i} x={xi(i)} y={H - 6} textAnchor="middle" fontSize="11" fill={MUTED}>
+          <text key={i} x={xi(i)} y={H - 6} textAnchor="middle" fontSize="13" fill={MUTED}>
             {new Date(`${dates[i]}T12:00:00`).toLocaleDateString(loc, { month: 'short' }).replace('.', '')}
           </text>
         ))}
@@ -115,7 +117,7 @@ function StepChart({ runs, dates, loc, color }: { runs: Run[]; dates: string[]; 
 
 export default function PreciosPage() {
   const isEn = useLocale() === 'en';
-  const loc = isEn ? 'en-US' : 'es-PE';
+  const loc = isEn ? 'en-US' : 'es-ES';
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState('');
@@ -199,7 +201,7 @@ export default function PreciosPage() {
     URL.revokeObjectURL(url);
   };
 
-  const grid = 'grid grid-cols-[1fr,5.5rem,4.5rem] sm:grid-cols-[1fr,6rem,4.5rem,4.5rem] items-center gap-3 px-5 sm:px-7';
+  const grid = 'grid grid-cols-[minmax(0,1fr),4rem,3.8rem] sm:grid-cols-[1fr,6rem,4.5rem,4.5rem] items-center gap-2 px-1 sm:px-5';
 
   return (
     <div className="min-h-screen pb-14" style={{ backgroundColor: '#FAF8F4', color: INK }}>
@@ -232,19 +234,33 @@ export default function PreciosPage() {
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={isEn ? 'Search by product or brand: rice, milk, Gloria…' : 'Busca por producto o marca: arroz, leche, Gloria…'}
             aria-label={isEn ? 'Search a product' : 'Buscar un producto'}
-            className="flex-1 min-w-[14rem] px-4 py-2.5 rounded-full text-sm outline-none focus:ring-2"
+            className="flex-1 min-w-0 w-full sm:w-auto basis-60 px-4 py-2.5 rounded-full text-base outline-none focus:ring-2"
             style={{ background: PAPER, border: `1px solid ${RULE}`, color: INK }} />
           <button onClick={downloadCsv} className="text-sm px-4 py-2.5 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
             {isEn ? `Download these ${nf(rows.length)} (CSV)` : `Descargar estos ${nf(rows.length)} (CSV)`}
           </button>
         </div>
-        <div className="flex flex-wrap items-center gap-1.5 mb-3">
+        <div className="hidden sm:flex flex-wrap items-center gap-1.5 mb-3">
           <span className="text-xs mr-1" style={{ color: MUTED }}>{isEn ? 'Common searches:' : 'Búsquedas frecuentes:'}</span>
           {(isEn ? ['arroz', 'leche', 'aceite', 'huevos', 'pollo', 'azúcar', 'atún', 'fideos'] : ['arroz', 'leche', 'aceite', 'huevos', 'pollo', 'azúcar', 'atún', 'fideos']).map(w => (
             <button key={w} onClick={() => setQuery(w)} className="px-3 py-1 rounded-full text-xs" style={chip(plain(query) === plain(w))}>{w.charAt(0).toUpperCase() + w.slice(1)}</button>
           ))}
         </div>
-        <div className="flex flex-wrap gap-1.5 mb-2">
+        <div className="grid grid-cols-2 gap-2 sm:hidden mb-3">
+          <label className="text-sm font-semibold">{isEn?'Store':'Tienda'}
+            <select className="block bg-transparent w-full text-base border border-stone-400 rounded-lg py-2 mt-1" value={store} onChange={e=>setStore(+e.target.value)}>
+              <option value={-1}>{isEn?'All':'Todas'}</option>
+              {data.stores.map((s,i)=><option key={s} value={i}>{storeInfo(i).label}</option>)}
+            </select>
+          </label>
+          <label className="text-sm font-semibold">{isEn?'Category':'Categoría'}
+            <select className="block bg-transparent w-full text-base border border-stone-400 rounded-lg py-2 mt-1" value={cat} onChange={e=>setCat(+e.target.value)}>
+              <option value={-1}>{isEn?'All':'Todas'}</option>
+              {data.categories.map((c,i)=><option key={c} value={i}>{catLabel(i)}</option>)}
+            </select>
+          </label>
+        </div>
+        <div className="hidden sm:flex flex-wrap gap-1.5 mb-2">
           <button onClick={() => setStore(-1)} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(store === -1)}>{isEn ? 'All stores' : 'Todas las tiendas'}</button>
           {data.stores.map((s, i) => (
             <button key={s} onClick={() => setStore(i)} className="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5" style={chip(store === i)}>
@@ -252,14 +268,18 @@ export default function PreciosPage() {
             </button>
           ))}
         </div>
-        <div className="flex flex-wrap gap-1.5 mb-5">
+        <div className="hidden sm:flex flex-wrap gap-1.5 mb-5">
           <button onClick={() => setCat(-1)} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(cat === -1)}>{isEn ? 'All categories' : 'Todas las categorías'}</button>
           {data.categories.map((c, i) => (
             <button key={c} onClick={() => setCat(i)} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(cat === i)}>{catLabel(i)}</button>
           ))}
         </div>
 
-        <div className="rounded-3xl overflow-hidden" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+        <div className="flex justify-between gap-2 text-sm mb-3">
+          <span aria-live="polite">{nf(rows.length)} {isEn?'results':'resultados'}</span>
+          {(query || store>=0 || cat>=0) && <button className="underline" onClick={()=>{setStore(-1);setCat(-1);setQuery('');setOpen(null)}}>{isEn?'Clear filters':'Limpiar filtros'}</button>}
+        </div>
+        <div className="border-y border-stone-300 overflow-hidden" >
           <div className={`${grid} py-2.5 text-[11px] uppercase tracking-wide`} style={{ color: MUTED, borderBottom: `1px solid ${RULE}` }}>
             <button className="text-left uppercase tracking-wide" onClick={() => pickSort('name')}>{isEn ? 'Product' : 'Producto'}{arrow('name')}</button>
             <button className="text-right uppercase tracking-wide" onClick={() => pickSort('price')}>{isEn ? 'Price S/' : 'Precio S/'}{arrow('price')}</button>
@@ -273,13 +293,13 @@ export default function PreciosPage() {
             const runs = hist[r[0]];
             const priced = runs?.filter(x => x[1] != null) as [number, number][] | undefined;
             return (
-              <div key={r[0]} style={{ borderTop: i ? `1px solid ${RULE}` : undefined, background: isOpen ? '#FBF6EE' : undefined }}>
+              <div key={r[0]} style={{ borderTop: i ? `1px solid ${RULE}` : undefined, background: 'transparent' }}>
                 <button onClick={() => toggle(r[0])} aria-expanded={isOpen} className={`${grid} w-full py-2.5 text-left hover:bg-[#FBF6EE] transition-colors`}>
                   <span className="flex items-center gap-2 min-w-0">
                     <span className="inline-block w-2 h-2 rounded-full flex-shrink-0" style={{ background: st.color }} />
                     <span className="min-w-0">
-                      <span className="block font-semibold truncate">{r[2]}</span>
-                      <span className="block text-xs truncate" style={{ color: MUTED }}>{st.label} · {catLabel(r[4])}{r[3] ? ` · ${r[3]}` : ''}</span>
+                      <span className="block font-semibold break-words">{r[2]}</span>
+                      <span className="block text-xs break-words" style={{ color: MUTED }}>{st.label} · {catLabel(r[4])}{r[3] ? ` · ${r[3]}` : ''}</span>
                     </span>
                   </span>
                   <span className="text-right tabular-nums font-semibold">{money(r[5])}</span>
@@ -287,7 +307,7 @@ export default function PreciosPage() {
                   <span className="text-right tabular-nums font-bold" style={{ color: tone(r[7]) }}>{pct(r[7])}</span>
                 </button>
                 {isOpen && (
-                  <div className="px-5 sm:px-7 pb-5">
+                  <div className="px-1 sm:px-5 pb-5">
                     {!runs && <p className="text-sm py-6" style={{ color: MUTED }}>{isEn ? 'Loading the history…' : 'Cargando la historia…'}</p>}
                     {runs && (!priced || priced.length === 0) && <p className="text-sm py-6" style={{ color: MUTED }}>{isEn ? 'No history for this product yet.' : 'Todavía no hay historia para este producto.'}</p>}
                     {runs && priced && priced.length > 0 && (
@@ -297,7 +317,7 @@ export default function PreciosPage() {
                           <span>{isEn ? 'Lowest' : 'Mínimo'}: <b style={{ color: INK }}>S/ {money(Math.min(...priced.map(x => x[1])))}</b></span>
                           <span>{isEn ? 'Highest' : 'Máximo'}: <b style={{ color: INK }}>S/ {money(Math.max(...priced.map(x => x[1])))}</b></span>
                           <span>{isEn ? 'Since first reading' : 'Desde la primera lectura'} ({day(data.dates[r[9]])}): <b style={{ color: tone(r[8]) }}>{pct(r[8])}</b></span>
-                          <span>{priced.length - 1} {isEn ? 'price changes' : 'cambios de precio'}</span>
+                          <span>{priced.filter((r,i)=>i>0 && r[1]!==priced[i-1][1]).length} {isEn ? 'price changes' : 'cambios de precio'}</span>
                         </div>
                       </>
                     )}

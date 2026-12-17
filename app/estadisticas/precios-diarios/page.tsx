@@ -1,4 +1,5 @@
 'use client';
+import { useChartWidth } from '@/app/components/useChartWidth';
 
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
@@ -23,7 +24,8 @@ type Range = '7' | '30' | '90' | 'all';
 
 /* % change since the start of the window, for one or more series on a shared scale */
 function ChangeChart({ lines, loc }: { lines: { name: string; color: string; bold?: boolean; points: { date: string; v: number }[] }[]; loc: string }) {
-  const W = 760, H = 280, L = 46, R = 110, T = 12, B = 26;
+  const [chartRef,W] = useChartWidth();
+  const H = 280, L = 46, R = 110, T = 12, B = 26;
   const [hover, setHover] = useState<number | null>(null);
   const n = lines[0].points.length;
   const vals = lines.flatMap(l => l.points.map(p => p.v));
@@ -35,7 +37,7 @@ function ChangeChart({ lines, loc }: { lines: { name: string; color: string; bol
   const ticks: number[] = []; for (let t = lo; t <= hi + 1e-9; t += step) ticks.push(Math.round(t * 10) / 10);
   const pts = lines[0].points;
   const firsts = pts.map((p, i) => ({ p, i })).filter(({ p }) => p.date.endsWith('-01'));
-  const marks = firsts.length >= 2 ? firsts.filter((_, k) => k % Math.max(1, Math.ceil(firsts.length / 9)) === 0)
+  const marks = firsts.length >= 2 ? firsts.filter((_, k) => k % Math.max(1, Math.ceil(firsts.length / Math.max(2,Math.floor((W-L-R)/68)))) === 0)
     : pts.map((p, i) => ({ p, i })).filter((_, k) => k % Math.max(1, Math.ceil(n / 6)) === 0);
   const sign = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString(loc.startsWith('es') ? 'es' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
   const ends = lines.map(l => ({ l, y: y(l.points[n - 1].v) })).sort((a, b) => a.y - b.y);
@@ -46,16 +48,16 @@ function ChangeChart({ lines, loc }: { lines: { name: string; color: string; bol
   };
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" onMouseLeave={() => setHover(null)}
+      <svg ref={chartRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" onMouseLeave={() => setHover(null)}
         onMouseMove={e => pick(e.clientX, e.currentTarget)} onTouchStart={e => pick(e.touches[0].clientX, e.currentTarget)} onTouchMove={e => pick(e.touches[0].clientX, e.currentTarget)}>
         {ticks.map(t => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={t === 0 ? INK : '#DDD7CD'} strokeOpacity={t === 0 ? 0.55 : 1} />
-            <text x={L - 7} y={y(t) + 4} textAnchor="end" fontSize="11" fill={MUTED}>{sign(t)}</text>
+            <text x={L - 7} y={y(t) + 4} textAnchor="end" fontSize="12.5" fill={MUTED}>{sign(t)}</text>
           </g>
         ))}
         {marks.map(({ p, i }) => (
-          <text key={p.date} x={x(i)} y={H - 6} textAnchor="middle" fontSize="11" fill={MUTED}>
+          <text key={p.date} x={x(i)} y={H - 6} textAnchor="middle" fontSize="12.5" fill={MUTED}>
             {new Date(`${p.date}T12:00:00`).toLocaleDateString(loc, firsts.length >= 2 ? { month: 'short' } : { day: 'numeric', month: 'short' }).replace('.', '')}
           </text>
         ))}
@@ -64,7 +66,7 @@ function ChangeChart({ lines, loc }: { lines: { name: string; color: string; bol
             stroke={l.color} strokeWidth={l.bold ? 3 : 1.75} opacity={l.bold ? 1 : 0.75} strokeLinejoin="round" strokeLinecap="round" />
         ))}
         {ends.map(e => (
-          <text key={e.l.name} x={W - R + 8} y={e.y + 4} fontSize="11.5" fontWeight={e.l.bold ? 700 : 500} fill={e.l.color}>
+          <text key={e.l.name} x={W - R + 8} y={e.y + 4} fontSize="12.5" fontWeight={e.l.bold ? 700 : 500} fill={e.l.color}>
             {e.l.name} {sign(e.l.points[n - 1].v)}
           </text>
         ))}
@@ -191,7 +193,7 @@ export default function PreciosSupermercadosPage() {
                 ))}
               </div>
             </div>
-            <div className="rounded-3xl p-5 sm:p-7" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+            <div className="py-4" >
               <ChangeChart loc={loc} lines={[
                 { name: isEn ? 'All' : 'Total', color: TERRA, bold: true, points: line('index_all') },
                 { name: isEn ? 'Food' : 'Alimentos', color: '#C9922E', points: line('index_food') },
@@ -219,7 +221,7 @@ export default function PreciosSupermercadosPage() {
                 ))}
               </div>
             </div>
-            <div className="rounded-3xl overflow-hidden" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+            <div className="border-y border-stone-300 overflow-hidden" >
               {cats.map((c, i) => (
                 <motion.button key={c.key} layout transition={{ duration: 0.3 }}
                   onClick={() => { setSel(c.key); document.getElementById('evolucion')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}

@@ -1,4 +1,5 @@
 'use client';
+import { useChartWidth } from '@/app/components/useChartWidth';
 
 import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
@@ -102,7 +103,7 @@ function SeaMap({ data, frame, scale, isEn, fmt }: { data: SstData; frame: Frame
         {CITIES.map(c => (
           <g key={c.name}>
             <circle cx={px(c.lon)} cy={py(c.lat)} r="3" fill={INK} stroke={PAPER} strokeWidth="1.2" />
-            <text x={px(c.lon) + 6} y={py(c.lat) + 4} fontSize="11" fill={INK} fontWeight="600">{c.name}</text>
+            <text x={px(c.lon) + 6} y={py(c.lat) + 4} fontSize="12.5" fill={INK} fontWeight="600">{c.name}</text>
           </g>
         ))}
       </svg>
@@ -123,7 +124,8 @@ function SeaMap({ data, frame, scale, isEn, fmt }: { data: SstData; frame: Frame
 }
 
 function SeriesChart({ series, loc, fmt, isEn }: { series: { date: string; anom: number }[]; loc: string; fmt: (v: number) => string; isEn: boolean }) {
-  const W = 760, H = 260, L = 44, R = 70, T = 14, B = 28;
+  const [chartRef,W] = useChartWidth();
+  const H = 260, L = 44, R = 70, T = 14, B = 28;
   const [hover, setHover] = useState<number | null>(null);
   const lo = -2, hi = 8;                                    // fixed, with zero always in view
   const ma = series.map((_, i) => { const w = series.slice(Math.max(0, i - 6), i + 1); return w.reduce((a, p) => a + p.anom, 0) / w.length; });
@@ -134,7 +136,7 @@ function SeriesChart({ series, loc, fmt, isEn }: { series: { date: string; anom:
   const area = `${smooth} L${x(series.length - 1)},${y(0)} L${x(0)},${y(0)} Z`;
   const ticks = [-2, 0, 2, 4, 6, 8];
   const months = series.map((s, i) => ({ s, i })).filter(({ s }) => s.date.endsWith('-01'));
-  const marks = months.filter((_, k) => k % Math.max(1, Math.ceil(months.length / 7)) === 0);
+  const marks = months.filter((_, k) => k % Math.max(1, Math.ceil(months.length / Math.max(2,Math.floor((W-L-R)/68)))) === 0);
   const lastMa = ma[ma.length - 1];
   const h = hover != null ? series[hover] : null;
   const pick = (cx: number, el: SVGSVGElement) => {
@@ -143,17 +145,17 @@ function SeriesChart({ series, loc, fmt, isEn }: { series: { date: string; anom:
   };
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" onMouseLeave={() => setHover(null)}
+      <svg ref={chartRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none touch-pan-y" role="img" onMouseLeave={() => setHover(null)}
         onMouseMove={e => pick(e.clientX, e.currentTarget)} onTouchStart={e => pick(e.touches[0].clientX, e.currentTarget)} onTouchMove={e => pick(e.touches[0].clientX, e.currentTarget)}>
         {ticks.map(t => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={t === 0 ? INK : '#DDD7CD'} strokeWidth={t === 0 ? 1.5 : 1} strokeOpacity={t === 0 ? 0.7 : 1} />
-            <text x={L - 8} y={y(t) + 4} textAnchor="end" fontSize="11.5" fill={MUTED}>{t > 0 ? `+${t}` : t < 0 ? `−${-t}` : '0'}</text>
+            <text x={L - 8} y={y(t) + 4} textAnchor="end" fontSize="12.5" fill={MUTED}>{t > 0 ? `+${t}` : t < 0 ? `−${-t}` : '0'}</text>
           </g>
         ))}
-        <text x={L + 6} y={y(0) + 14} fontSize="11" fill={INK} opacity="0.75">{isEn ? 'Usual temperature' : 'Temperatura habitual'}</text>
+        <text x={L + 6} y={y(0) + 14} fontSize="12.5" fill={INK} opacity="0.75">{isEn ? 'Usual temperature' : 'Temperatura habitual'}</text>
         {marks.map(({ s, i }) => (
-          <text key={s.date} x={x(i)} y={H - 8} textAnchor="middle" fontSize="11" fill={MUTED}>
+          <text key={s.date} x={x(i)} y={H - 8} textAnchor="middle" fontSize="12.5" fill={MUTED}>
             {new Date(`${s.date}T12:00:00`).toLocaleDateString(loc, { month: 'short', year: '2-digit' }).replace('.', '')}
           </text>
         ))}
@@ -287,7 +289,7 @@ export default function ElNinoPage() {
           <section className="mb-10">
             <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'The last twelve months in the Niño 1+2 region' : 'Los últimos doce meses en la región Niño 1+2'}</h2>
             <p className="text-sm mb-4" style={{ color: MUTED }}>{isEn ? 'Daily average of the region, in degrees above or below normal.' : 'Promedio diario de la región, en grados por encima o por debajo de lo normal.'}</p>
-            <div className="rounded-3xl p-5 sm:p-7" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+            <div className="py-4" >
               <SeriesChart series={n.series} loc={loc} fmt={fmt} isEn={isEn} />
             </div>
           </section>
