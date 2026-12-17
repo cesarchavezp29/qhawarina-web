@@ -136,7 +136,7 @@ function EstimatePath({ rows, fmt, isEn }: { rows: Day[]; fmt: (v: number) => st
           style={{ left: `${(x(active.d) / W) * 100}%`, top: `${(y(active.v) / H) * 100}%`,
             transform: `translate(${x(active.d) > W * 0.6 ? '-110%' : '12px'}, -120%)`, background: PAPER, border: `1px solid ${RULE}`, color: INK }}>
           <div style={{ color: '#6B665D' }}>
-            {isEn ? `Our figure on day ${active.d}` : `Nuestra cifra el día ${active.d}`}
+            {isEn ? `Qhawarina’s figure on day ${active.d}` : `Cifra de Qhawarina el día ${active.d}`}
           </div>
           <div className="text-base font-bold" style={{ color: TERRA }}>{fmt(active.v).replace('+', '')}</div>
         </div>
@@ -315,7 +315,7 @@ export default function IpcTiempoRealPage() {
               {[
                 L.last_official && { k: isEn ? `Official inflation, ${monthName(L.last_official.month)}` : `Inflación oficial de ${monthName(L.last_official.month)}`, v: level(L.last_official.value), c: INK },
                 L.implied_12m != null && { k: isEn ? 'Implied inflation, last 12 months' : 'Inflación estimada de los últimos 12 meses', v: `${nf.plain.format(L.implied_12m)}%`, c: INK },
-                chg && { k: isEn ? 'Change in our estimate since yesterday' : 'Cambio de nuestra estimación desde ayer', v: Math.abs(chg.total) < 0.005 ? (isEn ? 'no change' : 'sin cambio') : `${pp(chg.total)} pp`, c: Math.abs(chg.total) < 0.005 ? INK : chg.total > 0 ? TERRA : TEAL_TEXT },
+                chg && { k: isEn ? 'Change in the estimate since yesterday' : 'Cambio de la estimación desde ayer', v: Math.abs(chg.total) < 0.005 ? (isEn ? 'no change' : 'sin cambio') : `${pp(chg.total)} pp`, c: Math.abs(chg.total) < 0.005 ? INK : chg.total > 0 ? TERRA : TEAL_TEXT },
               ].filter(Boolean).map((s: any) => (
                 <div key={s.k} className="px-5 py-4" style={{ background: PAPER }}>
                   <div className="text-[11px] uppercase tracking-wide mb-1" style={{ color: MUTED }}>{s.k}</div>
@@ -390,7 +390,7 @@ export default function IpcTiempoRealPage() {
 
           {view.past.length > 0 && (
             <Section n="04" title={isEn ? 'Comparison with INEI' : 'Comparación con el INEI'}
-              sub={isEn ? 'Our estimate at the end of each month against the figure INEI published afterwards.' : 'Nuestra estimación al cierre de cada mes frente a la cifra que el INEI publicó después.'}>
+              sub={isEn ? 'Qhawarina’s estimate at the end of each month against the figure INEI published afterwards.' : 'Estimación de Qhawarina al cierre de cada mes frente a la cifra que el INEI publicó después.'}>
               <div className="py-4" >
                 <div className="flex flex-wrap items-end justify-between gap-4 mb-2">
                   <div className="flex gap-5 text-xs" style={{ color: MUTED }}>
@@ -418,8 +418,8 @@ export default function IpcTiempoRealPage() {
             <div className="ml-8">
               <p className="leading-relaxed max-w-2xl mb-3" style={{ color: '#4A4E5C' }}>
                 {isEn
-                  ? 'Every day Qhawarina estimates how much consumer prices in Lima will change during the current month. We use the official INEI weights and add the information of the day: wholesale food markets, chicken and egg prices, fresh fish in supermarkets, fuel and gas cylinder prices registered at Osinergmin, and the electricity tariff in force. For goods and services without daily information we use their latest or seasonal pattern.'
-                  : 'Qhawarina estima cada día cuánto cambiarán los precios al consumidor de Lima durante el mes en curso. Usamos las ponderaciones oficiales del INEI y sumamos la información del día: mercados mayoristas de alimentos, precios del pollo y el huevo, pescado fresco en supermercados, combustibles y balón de gas registrados en Osinergmin, y la tarifa eléctrica vigente. Para los productos y servicios sin información diaria usamos su patrón más reciente o el de su temporada.'}
+                  ? 'Every day Qhawarina estimates how much consumer prices in Lima will change during the current month. The calculation uses the official INEI weights and adds the information of the day: wholesale food markets, chicken and egg prices, fresh fish in supermarkets, fuel and gas cylinder prices registered at Osinergmin, and the electricity tariff in force. For goods and services without daily information it uses their latest or seasonal pattern.'
+                  : 'Qhawarina estima cada día cuánto cambiarán los precios al consumidor de Lima durante el mes en curso. El cálculo usa las ponderaciones oficiales del INEI y suma la información del día: mercados mayoristas de alimentos, precios del pollo y el huevo, pescado fresco en supermercados, combustibles y balón de gas registrados en Osinergmin, y la tarifa eléctrica vigente. Para los productos y servicios sin información diaria toma su patrón más reciente o el de su temporada.'}
               </p>
               <p className="leading-relaxed max-w-2xl mb-5" style={{ color: '#4A4E5C' }}>
                 {isEn

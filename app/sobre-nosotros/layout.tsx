@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 export const metadata: Metadata = {
-  title: 'Sobre Nosotros | Qhawarina',
-  description: 'Qhawarina: nowcasting económico abierto para Perú. Misión, equipo, tecnología y cómo contribuir al proyecto.',
+  title: 'Sobre Qhawarina',
+  description: 'Qué es Qhawarina, de dónde salen sus cifras y cómo escribirle.',
 };
 export default function Layout({ children }: { children: React.ReactNode }) { return <>{children}</>; }

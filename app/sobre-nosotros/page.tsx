@@ -24,8 +24,8 @@ export default function SobreQhawarinaPage() {
 
         <P>
           {en
-            ? 'Qhawarina started in 2026 to answer a simple question: what is happening in Peru while we wait for the official figures?'
-            : 'Qhawarina nació en 2026 para responder una pregunta sencilla: ¿qué está pasando en el Perú mientras esperamos las cifras oficiales?'}
+            ? 'Qhawarina started in 2026 to answer a simple question: what is happening in Peru before the official figures come out?'
+            : 'Qhawarina nació en 2026 para responder una pregunta sencilla: ¿qué está pasando en el Perú antes de que salgan las cifras oficiales?'}
         </P>
         <P>
           {en

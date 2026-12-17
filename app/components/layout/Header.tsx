@@ -143,7 +143,7 @@ const MENUS: Menu[] = [
     ] },
     { es: "Datos", en: "Data", items: [
       { href: "/datos", es: "Descargar datos", en: "Download data" },
-      { href: "/metodologia", es: "Cómo calculamos", en: "How we calculate" },
+      { href: "/metodologia", es: "Cómo se calculan las cifras", en: "How the figures are made" },
     ] },
   ] },
 ];
