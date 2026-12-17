@@ -18,8 +18,8 @@ export default async function CorreccionesPage() {
         <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>{en ? 'Corrections' : 'Correcciones'}</h1>
         <p className="text-[17px] mb-10" style={{ color: '#3A3D4A', lineHeight: 1.6 }}>
           {en
-            ? 'When a figure, chart or text we published was wrong, or we withdraw a product, we say so here: what changed, when and where. Routine data updates are not listed.'
-            : 'Cuando una cifra, un gráfico o un texto que publicamos estaba mal, o retiramos un producto, lo contamos aquí: qué cambió, cuándo y dónde. Las actualizaciones normales de datos no se listan.'}
+            ? 'This page records every published figure, chart or text that was wrong and every product withdrawn, with what changed, when and where. Routine data updates are not listed.'
+            : 'Esta página registra cada cifra, gráfico o texto publicado que estaba mal y cada producto retirado, con qué cambió, cuándo y dónde. Las actualizaciones normales de datos no se listan.'}
         </p>
         <ol>
           {items.map((it, i) => {

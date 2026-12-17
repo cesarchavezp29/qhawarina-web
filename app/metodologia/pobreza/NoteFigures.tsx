@@ -193,7 +193,7 @@ export function MensualFigure({ f }: { f: any }) {
       <Kicker>La pobreza de cada mes</Kicker>
       <Series labels={f.months} values={f.smoothed} lo={f.lo} hi={f.hi} raw={f.measured} fmtLabel={mLabel} title="Pobreza mensual, 2010–2025" unit="% de la población" height={240} />
       <Key items={[{ c: TERRA, t: 'Pobreza mensual suavizada', kind: 'line' }, { c: TERRA, t: 'Margen de error (95%)', kind: 'band' }, { c: GREY, t: 'Medición de cada mes' }]} />
-      <Note>El promedio de los doce meses de cada año es la cifra oficial del INEI. Las cifras mensuales no son oficiales. Fuente: INEI, ENAHO. Elaboración Qhawarina.</Note>
+      <Note>Los doce meses de cada año, ponderados por la población que representan, dan la cifra oficial del INEI. Las cifras mensuales no son oficiales. Fuente: INEI, ENAHO. Elaboración Qhawarina.</Note>
     </div>
   );
 }
@@ -207,7 +207,7 @@ export function PronosticoFigure({ f }: { f: any }) {
         <div className="max-w-[420px]"><Scatter45 xs={f.official} ys={f.forecast} names={f.years} title="Estimación y cifra oficial" xLabel="Cifra oficial del INEI" yLabel="Estimación de Qhawarina" /></div>
         <YearDots rows={rows} title="Año por año" series={[{ k: 'official', c: INK, t: 'Cifra oficial' }, { k: 'forecast', c: TERRA, t: 'Estimación' }, { k: 'previous', c: GREY, t: 'Cifra del año anterior' }]} />
       </div>
-      <Note>Cada estimación usa solo información anterior al año que estima. Sobre la línea punteada, la estimación es igual a la cifra oficial. Error típico: {es(f.rmse_model, 2)} puntos, frente a {es(f.rmse_previous, 2)} de repetir la cifra del año anterior. Sin 2020 ni 2021. Fuente: INEI, BCRP. Elaboración Qhawarina.</Note>
+      <Note>Cada estimación usa un modelo ajustado con los años anteriores y el PBI y la inflación del año que estima. Sobre la línea punteada, la estimación es igual a la cifra oficial. Error típico: {es(f.rmse_model, 2)} puntos, frente a {es(f.rmse_previous, 2)} de repetir la cifra del año anterior. Sin 2020 ni 2021. Fuente: INEI, BCRP. Elaboración Qhawarina.</Note>
     </div>
   );
 }
@@ -232,7 +232,7 @@ export function DistritosFigure({ f }: { f: any }) {
       <div className="max-w-[420px]">
         <Scatter45 xs={f.survey} ys={f.model} names={names} small r={f.r} title="Distritos con al menos 60 hogares entrevistados" xLabel="Pobreza medida por la ENAHO" yLabel="Estimación del modelo" />
       </div>
-      <Note>Cada punto es un distrito, estimado sin usar sus propios datos. Sobre la línea punteada, la estimación es igual a la medición. Error típico: {es(f.rmse)} puntos. Descontado el margen de error de la propia encuesta, unos {es(f.noise)} puntos, el error del modelo es de {es(f.model_error)}. Fuente: INEI, ENAHO 2022–2025, mapa de pobreza distrital y PNUD. Elaboración Qhawarina.</Note>
+      <Note>Cada punto es un distrito, estimado sin usar sus propios datos. Sobre la línea punteada, la estimación es igual a la medición. Error típico: {es(f.rmse)} puntos. La medición de la encuesta tiene en estos distritos un error típico de unos {es(f.noise)} puntos, y si ambos errores son independientes el del modelo sería de {es(f.model_error)}. Fuente: INEI, ENAHO 2022–2025, mapa de pobreza distrital y PNUD. Elaboración Qhawarina.</Note>
     </div>
   );
 }
