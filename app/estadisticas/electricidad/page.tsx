@@ -11,8 +11,8 @@ import PageSkeleton from '../../components/PageSkeleton';
 import { num } from '../../lib/fmt';
 
 interface Sys { dep: string; sys: string; bill: (number | null)[]; kwh: (number | null)[]; last_sheet: string }
-interface Dep { dep: string; bill: (number | null)[]; latest: number; min: number; max: number; n: number }
-interface Data { metadata: { kwh: number; first_month: string; last_month: string; latest_sheet: string; n_systems: number }; months: string[]; national: (number | null)[]; departments: Dep[]; systems: Sys[] }
+interface Dep { dep: string; capital?: string | null; bill: (number | null)[]; latest: number; min: number; max: number; n: number }
+interface Data { metadata: { kwh: number; first_month: string; last_month: string; latest_sheet: string; n_systems: number }; months: string[]; national: (number | null)[]; capitals_median?: (number | null)[]; departments: Dep[]; systems: Sys[] }
 
 const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E', TEAL = '#2A9D8F', RULE = '#E8E4DF', PAPER = '#FFFCF7';
 const SERIF = 'var(--font-serif, Georgia, serif)';
@@ -36,14 +36,16 @@ export default function ElectricidadPage() {
   const top = Math.max(...deps.map(x => x.max)) * 1.05;
   const month = (m: string) => { const [y, k] = m.split('-').map(Number); return `${(en ? MON : MES)[k - 1]} ${y}`; };
   const depData = d.departments.find(x => x.dep === dep);
-  const picked = d.systems.find(s => s.dep === dep && s.sys === sys);
+  const shown = sys || depData?.capital || '';
+  const picked = d.systems.find(s => s.dep === dep && s.sys === shown);
+  const nat = d.national.filter(v => v != null).length >= 3 ? d.national : (d.capitals_median ?? d.national);
   const series = [
-    ...(picked ? [{ key: 'sys', label: picked.sys, color: TEAL, values: picked.bill }] : []),
-    ...(depData ? [{ key: 'dep', label: en ? `${dep}, median` : `${dep}, mediana`, color: TERRA, values: depData.bill }] : []),
-    { key: 'pe', label: en ? 'Peru, median' : 'Perú, mediana', color: INK, values: d.national },
+    ...(picked ? [{ key: 'sys', label: picked.sys + (COMPANY[picked.sys] ? ` (${COMPANY[picked.sys]})` : ''), color: TERRA, values: picked.bill }] : []),
+    ...(depData && depData.bill.filter(v => v != null).length >= 3 ? [{ key: 'dep', label: en ? `${dep}, median` : `${dep}, mediana`, color: TEAL, values: depData.bill }] : []),
+    { key: 'pe', label: nat === d.national ? (en ? 'Peru, median' : 'Perú, mediana') : (en ? 'Peru (capitals)' : 'Perú (capitales)'), color: INK, values: nat },
   ];
   const months = d.months.map(month);
-  const filled = d.national.filter(v => v != null).length;
+  const filled = Math.max(d.national.filter(v => v != null).length, (d.capitals_median ?? []).filter(v => v != null).length);
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
       <div className="max-w-[1100px] mx-auto px-6 pt-10 pb-16">
@@ -77,11 +79,11 @@ export default function ElectricidadPage() {
         <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{en ? `How it changed: ${dep}` : `Cómo cambió: ${dep}`}</h2>
         <p className="text-[15px] mb-4" style={{ color: SOFT }}>
           {en ? 'Monthly bill for 100 kWh. Each sheet holds until the next one.' : 'Recibo de 100 kWh, mes a mes. Cada pliego rige hasta el siguiente.'}
-          {filled < 12 ? (en ? ' The history since 2022 is being added night by night.' : ' La historia desde 2022 se va completando noche a noche.') : ''}
+          {en ? ' The main system of each department has its history since 2022; the others are being added night by night.' : ' El sistema principal de cada departamento ya tiene su historia desde 2022; los demás se van completando noche a noche.'}
         </p>
         <label className="block text-sm font-semibold mb-3">{en ? 'Electric system' : 'Sistema eléctrico'}
           <select value={sys} onChange={e => setSys(e.target.value)} className="block w-full sm:w-96 mt-1 bg-transparent border border-stone-400 rounded-lg px-3 py-2">
-            <option value="">{en ? 'Department median only' : 'Solo la mediana del departamento'}</option>
+            <option value="">{depData?.capital ? (en ? `Main system: ${depData.capital}` : `Sistema principal: ${depData.capital}`) : (en ? 'Department median' : 'Mediana del departamento')}</option>
             {systems.map(s => <option key={s.sys} value={s.sys}>{s.sys}{COMPANY[s.sys] ? ` (${COMPANY[s.sys]})` : ''}</option>)}
           </select>
         </label>
