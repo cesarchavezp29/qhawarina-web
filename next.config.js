@@ -48,6 +48,7 @@ const nextConfig = {
       { source: '/simuladores/salario-minimo/metodologia', destination: '/estadisticas/salario-minimo', permanent: false },
       // the old evolution page drew the model's own copy of the official series, which differed from INEI's
       { source: '/estadisticas/pobreza/graficos', destination: '/estadisticas/pobreza/trimestral', permanent: false },
+      { source: '/correcciones', destination: '/', permanent: false },
     ];
   },
   async headers() {
