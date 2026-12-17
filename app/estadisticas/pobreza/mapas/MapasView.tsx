@@ -87,8 +87,8 @@ export default function MapasView({ data, en }: { data: Data; en: boolean }) {
         </h1>
         <p className="text-[17px] max-w-3xl mb-8" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
           {en
-            ? `${nice(low.name)} has the least, ${n(low.rates[lastS])}%. In the whole country, ${n(data.national[lastS])} of every 100 people were poor in ${lastY}. These are figures measured by the INEI household survey, not estimates.`
-            : `${nice(low.name)} tiene la menor, ${n(low.rates[lastS])}%. En todo el país, ${n(data.national[lastS])} de cada 100 personas eran pobres en ${lastY}. Son cifras medidas por la encuesta de hogares del INEI, no estimaciones.`}
+            ? `${nice(low.name)} has the least, ${n(low.rates[lastS])}%. In the whole country, ${n(data.national[lastS])} of every 100 people were poor in ${lastY}. These are figures measured by the INEI household survey, not estimates. The estimate for ${Number(lastY) + 1} is national only, because the data available so far do not show which departments are improving or worsening this year.`
+            : `${nice(low.name)} tiene la menor, ${n(low.rates[lastS])}%. En todo el país, ${n(data.national[lastS])} de cada 100 personas eran pobres en ${lastY}. Son cifras medidas por la encuesta de hogares del INEI, no estimaciones. La estimación de ${Number(lastY) + 1} es solo nacional, porque los datos disponibles todavía no muestran qué departamentos mejoran o empeoran este año.`}
         </p>
 
         <section className="mb-12" ref={box}>
