@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { LiveChart } from '../../components/home/HomeLive';
 import { num } from '../../lib/fmt';
+import LightViewer, { type Shape, type ViewerMeta } from './LightViewer';
 
 /* Data: scripts/update_ntl_if_due.py in the data repository (NASA Black Marble, monthly since 2012).
    smooth = average of the last twelve months, which removes the seasons and the cloudy months;
@@ -15,8 +16,9 @@ interface Data {
   validation: { r2_cross_section?: number; cross_section_year?: number; r2_growth?: number; growth_years?: string };
   departments: Dep[];
 }
-type Tab = 'donde' | 'cambio' | 'departamento' | 'sirve';
+type Tab = 'imagen' | 'donde' | 'cambio' | 'departamento' | 'sirve';
 const TABS: { key: Tab; es: string; en: string }[] = [
+  { key: 'imagen', es: 'El Perú desde el satélite', en: 'Peru from the satellite' },
   { key: 'donde', es: 'Dónde hay más luz', en: 'Where there is most light' },
   { key: 'cambio', es: 'Dónde aumentó y dónde bajó', en: 'Where it rose and where it fell' },
   { key: 'departamento', es: 'Un departamento, mes a mes', en: 'One department, month by month' },
@@ -26,19 +28,13 @@ const INK = '#2D3142', SOFT = '#5F605B', RULE = '#E4DED5', LINK = '#A9432B';
 const SERIF = 'var(--font-serif, Georgia, serif)';
 const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-/* Night palette: departments are drawn on a night sky; more light is brighter amber, as seen from the satellite. */
-const NIGHT = '#141A2E', NIGHT_EDGE = '#2A3150', NIGHT_EMPTY = '#232842', AMBER = '#D9962B', BLUE = '#3F6FB0';
-const SEQ = ['#3A3850', '#6B5428', '#A8741F', '#E6A62E', '#FFE08A'];                       // little light dark, much light bright yellow
-const DIV = [BLUE, '#8FB0D8', '#3A3F55', '#D9962B', '#FFD56B'];                            // falls blue, rises amber, dark grey = no clear change
-const FLAT_BAR = '#B3B3BF';
-const HATCH = 'repeating-linear-gradient(45deg, #232842 0 3px, #5A6080 3px 5px)';
-const MAP_W = 420, MAP_H = 600, LON0 = -81.6, LON1 = -68.4, LAT0 = 0.2, LAT1 = -18.6;
-const px = (lon: number) => ((lon - LON0) / (LON1 - LON0)) * MAP_W, py = (lat: number) => ((LAT0 - lat) / (LAT0 - LAT1)) * MAP_H;
+const NIGHT = '#05070C', AMBER = '#D9962B', BLUE = '#3F6FB0', FLAT_BAR = '#B3B3BF';
+const HATCH = 'repeating-linear-gradient(45deg, #EDE7DC 0 3px, #B3B3BF 3px 5px)';
 const NICE: Record<string, string> = { ANCASH: 'Áncash', APURIMAC: 'Apurímac', HUANUCO: 'Huánuco', JUNIN: 'Junín', 'SAN MARTIN': 'San Martín', 'LA LIBERTAD': 'La Libertad', 'MADRE DE DIOS': 'Madre de Dios' };
 const nice = (n: string) => NICE[n] ?? n.charAt(0) + n.slice(1).toLowerCase();
 
-export default function LucesView({ data, en }: { data: Data; en: boolean }) {
-  const [tab, setTab] = useState<Tab>('donde');
+export default function LucesView({ data, viewer, history, en }: { data: Data; viewer: ViewerMeta; history: string[]; en: boolean }) {
+  const [tab, setTab] = useState<Tab>('imagen');
   useEffect(() => {
     const read = () => { const h = window.location.hash.slice(1) as Tab; if (TABS.some(t => t.key === h)) setTab(h); };
     read();
@@ -46,32 +42,29 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
     return () => window.removeEventListener('hashchange', read);
   }, []);
   const go = (t: Tab) => { setTab(t); window.history.replaceState(null, '', `#${t}`); };
-  const [shapes, setShapes] = useState<{ name: string; d: string }[]>([]);
+  const [shapes, setShapes] = useState<Shape[]>([]);
   const [measure, setMeasure] = useState<'per' | 'total'>('per');
   const [picked, setPicked] = useState('LIMA');
-  const [hover, setHover] = useState<string | null>(null);
   const [view, setView] = useState<'smooth' | 'monthly' | 'long'>('smooth');
   const [span, setSpan] = useState<1 | 3>(1);
   useEffect(() => {
     fetch('/assets/geo/peru_departamental.geojson').then(r => r.json()).then(fc => setShapes(fc.features.map((ft: any) => {
       const polys: [number, number][][][] = ft.geometry.type === 'Polygon' ? [ft.geometry.coordinates] : ft.geometry.coordinates;
-      return { name: ft.properties.NOMBDEP as string, d: polys.map(p => p[0].map((c, k) => `${k ? 'L' : 'M'}${px(c[0]).toFixed(1)},${py(c[1]).toFixed(1)}`).join('') + 'Z').join('') };
+      return { name: ft.properties.NOMBDEP as string, ring: polys.map(p => p[0]) };
     }))).catch(() => setShapes([]));
   }, []);
 
   const M = data.metadata, last = M.smooth_last;
   const month = (ym: string) => `${(en ? MON : MES)[Number(ym.slice(5)) - 1]}${en ? ' ' : ' de '}${ym.slice(0, 4)}`;
   const by = useMemo(() => Object.fromEntries(data.departments.map(d => [d.name, d])), [data]);
-  const chip = (on: boolean) => ({ background: on ? NIGHT : 'white', color: on ? '#FFE08A' : INK, border: `1px solid ${on ? NIGHT : RULE}`, fontWeight: on ? 700 : 400 });
+  const chip = (on: boolean) => ({ background: on ? NIGHT : 'white', color: on ? '#F5B041' : INK, border: `1px solid ${on ? NIGHT : RULE}`, fontWeight: on ? 700 : 400 });
   const signed = (v: number) => `${Number(Math.abs(v).toFixed(1)) === 0 ? '' : v < 0 ? '−' : '+'}${num(en, Math.abs(v), 1)}%`;
-  const cur = by[picked], shown = by[hover ?? picked];
+  const cur = by[picked];
 
   /* where there is most light */
   const total = data.departments.reduce((s, d) => s + (d.smooth[last] ?? 0), 0);
   const val = (d: Dep) => measure === 'per' ? d.per_thousand_people : (100 * (d.smooth[last] ?? 0)) / total;
   const ranked = [...data.departments].filter(d => val(d) != null).sort((a, b) => (val(b) as number) - (val(a) as number));
-  const cutsSeq = useMemo(() => { const v = ranked.map(d => val(d) as number).sort((a, b) => a - b); return [0.2, 0.4, 0.6, 0.8].map(q => v[Math.floor(q * v.length)]); }, [ranked]);   // five groups of five departments
-  const seq = (v: number) => SEQ[cutsSeq.filter(c => v >= c).length];
   const maxV = Math.max(...ranked.map(d => val(d) as number), 0.001);
   const fmtV = (v: number) => measure === 'per' ? num(en, v, 1) : `${num(en, v, 1)}%`;
   const lima = by.LIMA;
@@ -86,7 +79,6 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
   const chg = (d: Dep) => (span === 1 ? d.yoy : d.yoy3)[last];
   const change = [...data.departments].filter(d => chg(d) != null && !pend(d)).sort((a, b) => chg(b) - chg(a));
   const pending = data.departments.filter(d => chg(d) != null && pend(d));
-  const div = (d: Dep) => { const v = chg(d), m = mg(d); return v <= -2 * m ? DIV[0] : v < -m ? DIV[1] : v <= m ? DIV[2] : v < 2 * m ? DIV[3] : DIV[4]; };
   const cmax = Math.max(...change.map(d => Math.max(Math.abs(chg(d)), mg(d))), 1);
   const up = change.filter(d => chg(d) > mg(d)).length, down = change.filter(d => chg(d) < -mg(d)).length;
   const flat = change.length - up - down;
@@ -134,17 +126,12 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
     return Object.entries(cur[view]).sort(([a], [b]) => a.localeCompare(b)).map(([d, v]) => ({ d, v }));
   }, [cur, view]);
 
-  const Map = ({ colour, value, label }: { colour: (d: Dep) => string; value: (d: Dep) => string; label: string }) => (
-    <div className="rounded-xl p-3 sm:p-4 self-start" style={{ background: NIGHT }}>
-      <div className="flex items-baseline justify-between mb-1 gap-3">
-        <span className="text-[14px] font-bold" style={{ color: '#F2B53A' }}>qhawarina.pe</span>
-        <span className="text-[14px] text-right" style={{ color: '#C9CCDA' }}>{shown && <><b style={{ color: 'white' }}>{nice(shown.name)}</b> · {value(shown)}</>}</span>
-      </div>
-      <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="w-full h-auto" role="img" aria-label={label} onMouseLeave={() => setHover(null)}>
-        <defs><pattern id="porconfirmar" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill={NIGHT_EMPTY} /><line x1="0" y1="0" x2="0" y2="6" stroke="#5A6080" strokeWidth="2" /></pattern></defs>
-        {shapes.map(s => { const d = by[s.name]; return <path key={s.name} d={s.d} fill={d ? colour(d) : NIGHT_EMPTY} stroke={NIGHT_EDGE} strokeWidth="1" style={{ cursor: 'pointer' }} onMouseEnter={() => setHover(s.name)} onClick={() => d && setPicked(s.name)} />; })}
-        {shapes.filter(s => s.name === picked || s.name === hover).map(s => <path key={`o-${s.name}`} d={s.d} fill="none" stroke="white" strokeWidth="2" pointerEvents="none" />)}
-      </svg>
+  /* the satellite's picture of the chosen department, beside the figures */
+  const Photo = ({ value, look }: { value: (d: Dep) => string; look: 'luz' | 'nueva' }) => (
+    <div className="self-start lg:sticky lg:top-24">
+      <p className="text-[17px] mb-2">{cur && <><b>{nice(cur.name)}</b> <span style={{ color: SOFT }}>· {value(cur)}</span></>}</p>
+      <LightViewer meta={viewer} shapes={shapes} en={en} focus={picked} look={look} height={460} tools={false} />
+      <p className="text-[13px] mt-2" style={{ color: SOFT }}>{look === 'nueva' ? (en ? 'Gold, the light already there in 2012. Blue, the light added since then.' : 'En dorado, la luz que ya había en 2012. En celeste, la que apareció después.') : (en ? 'Satellite picture of the last twelve months. Choose a department in the list.' : 'Imagen del satélite de los últimos doce meses. Elige un departamento en la lista.')}</p>
     </div>
   );
 
@@ -163,6 +150,16 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
           {TABS.map(t => <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => go(t.key)} className="text-[15px] px-4 py-2 rounded-full" style={chip(tab === t.key)}>{en ? t.en : t.es}</button>)}
         </div>
 
+        {tab === 'imagen' && (
+          <section>
+            <LightViewer meta={viewer} history={history} shapes={shapes} en={en} height={680} />
+            <p className="text-[14px] mt-4 max-w-3xl" style={{ color: SOFT, lineHeight: 1.55 }}>
+              {en ? `Each picture is the median of the twelve months of the year, which takes out clouds, storms and burning fields. A point counts as lit from ${viewer.threshold_nw} units of light on, about the edge of a town. The pictures since 1992 join several older satellites with the current one. In 2013, the year both measure, they agree, but there are jumps in other years, such as 1995 and 2012, that are not growth, and from 2014 to 2024 that series doubles while NASA’s rises 46%. They serve to see where the light arrived and not to measure how much it grew.`
+                  : `Cada imagen es la mediana de los doce meses del año, que quita nubes, tormentas y quemas. Un punto cuenta como iluminado desde ${viewer.threshold_nw} unidades de luz, más o menos el borde de un pueblo. Las imágenes desde 1992 unen varios satélites antiguos con el actual. En 2013, el año que ambos miden, coinciden, pero en otros años hay saltos que no son crecimiento, como en 1995 y 2012, y de 2014 a 2024 esa serie se duplica mientras que la de la NASA sube 46%. Sirven para ver adónde llegó la luz y no para medir cuánto creció.`}
+            </p>
+          </section>
+        )}
+
         {tab === 'donde' && (
           <section>
             <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.8rem' }}>
@@ -179,13 +176,13 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
               <button onClick={() => setMeasure('per')} className="text-[15px] px-3.5 py-1.5 rounded-full" style={chip(measure === 'per')}>{en ? 'Light per inhabitant' : 'Luz por habitante'}</button>
               <button onClick={() => setMeasure('total')} className="text-[15px] px-3.5 py-1.5 rounded-full" style={chip(measure === 'total')}>{en ? 'Share of the country’s light' : 'Parte de la luz del país'}</button>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,400px),1fr] gap-10">
-              <Map colour={d => seq(val(d) as number)} value={d => fmtV(val(d) as number)} label={en ? 'Map of night light by department' : 'Mapa de la luz nocturna por departamento'} />
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,440px),1fr] gap-10">
+              <Photo value={d => `${fmtV(val(d) as number)}${measure === 'per' ? (en ? ' units per thousand people' : ' unidades por mil habitantes') : (en ? ' of the country’s light' : ' de la luz del país')}`} look="luz" />
               <div>
                 {ranked.map(d => (
-                  <button key={d.code} onClick={() => setPicked(d.name)} onMouseEnter={() => setHover(d.name)} onMouseLeave={() => setHover(null)} className="w-full grid grid-cols-[minmax(0,118px),1fr] items-center gap-3 py-[3px] text-left" style={{ background: d.name === picked ? '#F3EEE6' : 'transparent' }}>
+                  <button key={d.code} onClick={() => setPicked(d.name)} className="w-full grid grid-cols-[minmax(0,118px),1fr] items-center gap-3 py-[3px] text-left" style={{ background: d.name === picked ? '#F3EEE6' : 'transparent' }}>
                     <span className="text-[14px] truncate" style={{ fontWeight: d.name === picked ? 700 : 400 }}>{nice(d.name)}</span>
-                    <span className="flex items-center gap-2"><span className="h-3.5 rounded-r" style={{ width: `${((val(d) as number) / maxV) * 80}%`, minWidth: 2, background: seq(val(d) as number), border: '1px solid #2A3150' }} /><span className="text-[14px] tabular-nums font-bold">{fmtV(val(d) as number)}</span></span>
+                    <span className="flex items-center gap-2"><span className="h-[7px] rounded-full" style={{ width: `${((val(d) as number) / maxV) * 80}%`, minWidth: 2, background: d.name === picked ? AMBER : '#CFC6B6' }} /><span className="text-[14px] tabular-nums font-bold">{fmtV(val(d) as number)}</span></span>
                   </button>
                 ))}
                 <p className="text-[13px] mt-2" style={{ color: SOFT }}>{measure === 'per' ? (en ? `Units of light per thousand inhabitants, average of the twelve months to ${month(last)}. Population of 2020. The unit only serves to compare departments.` : `Unidades de luz por cada mil habitantes, promedio de los doce meses hasta ${month(last)}. Población de 2020. La unidad solo sirve para comparar departamentos.`) : (en ? `Per cent of the national total, average of the twelve months to ${month(last)}.` : `Porcentaje del total nacional, promedio de los doce meses hasta ${month(last)}.`)}</p>
@@ -215,8 +212,8 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
               <button onClick={() => setSpan(1)} className="text-[15px] px-3.5 py-1.5 rounded-full" style={chip(span === 1)}>{en ? 'In one year' : 'En un año'}</button>
               <button onClick={() => setSpan(3)} className="text-[15px] px-3.5 py-1.5 rounded-full" style={chip(span === 3)}>{en ? 'In three years' : 'En tres años'}</button>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,400px),1fr] gap-10">
-              <Map colour={d => chg(d) == null ? NIGHT_EMPTY : pend(d) ? 'url(#porconfirmar)' : div(d)} value={d => chg(d) == null ? (en ? 'no figure' : 'sin dato') : pend(d) ? (en ? 'to be confirmed' : 'por confirmar') : signed(chg(d))} label={en ? 'Map of the change in night light by department' : 'Mapa del cambio de la luz nocturna por departamento'} />
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,440px),1fr] gap-10">
+              <Photo value={d => chg(d) == null ? (en ? 'no figure' : 'sin dato') : pend(d) ? (en ? 'to be confirmed' : 'por confirmar') : signed(chg(d))} look="nueva" />
               <div>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mb-2 text-[14px]">
                   <span className="flex items-center gap-1.5"><span className="inline-block w-3.5 h-3.5 rounded-sm" style={{ background: AMBER }} />{en ? 'Rose' : 'Aumentó'}</span>
@@ -227,12 +224,12 @@ export default function LucesView({ data, en }: { data: Data; en: boolean }) {
                 {change.map(d => {
                   const v = chg(d), margin = mg(d), w = (Math.abs(v) / cmax) * 40, clear = Math.abs(v) > margin;
                   return (
-                    <button key={d.code} onClick={() => setPicked(d.name)} onMouseEnter={() => setHover(d.name)} onMouseLeave={() => setHover(null)} className="w-full grid grid-cols-[minmax(0,118px),1fr] items-center gap-3 py-[3px] text-left" style={{ background: d.name === picked ? '#F3EEE6' : 'transparent' }}>
+                    <button key={d.code} onClick={() => setPicked(d.name)} className="w-full grid grid-cols-[minmax(0,118px),1fr] items-center gap-3 py-[3px] text-left" style={{ background: d.name === picked ? '#F3EEE6' : 'transparent' }}>
                       <span className="text-[14px] truncate" style={{ fontWeight: d.name === picked ? 700 : 400 }}>{nice(d.name)}</span>
                       <span className="relative block h-5">
                         <span className="absolute top-0 bottom-0" style={{ left: `${50 - (margin / cmax) * 40}%`, width: `${(margin / cmax) * 80}%`, background: '#EFE9DF' }} />
                         <span className="absolute top-0 bottom-0" style={{ left: '50%', width: 1, background: INK, opacity: 0.45 }} />
-                        <span className="absolute top-[3px] h-3.5" style={{ [v < 0 ? 'right' : 'left']: '50%', width: `${w}%`, minWidth: 2, background: !clear ? FLAT_BAR : v < 0 ? BLUE : AMBER, borderRadius: v < 0 ? '4px 0 0 4px' : '0 4px 4px 0' }} />
+                        <span className="absolute top-[7px] h-[7px]" style={{ [v < 0 ? 'right' : 'left']: '50%', width: `${w}%`, minWidth: 2, background: !clear ? FLAT_BAR : v < 0 ? BLUE : AMBER, borderRadius: 99 }} />
                         <span className="absolute top-0 text-[14px] tabular-nums font-bold" style={v < 0 ? { right: `calc(50% + ${w}% + 6px)` } : { left: `calc(50% + ${w}% + 6px)` }}>{signed(v)}</span>
                       </span>
                     </button>
