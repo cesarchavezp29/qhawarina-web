@@ -219,7 +219,7 @@ export function EncuestaFigure({ f }: { f: any }) {
       <YearDots rows={f.rows} title="Estimación con los hogares de enero a junio frente a la cifra oficial" series={[
         { k: 'official', c: INK, t: 'Cifra oficial' }, { k: 'annual_weights', c: TERRA, t: 'Con factores anuales' },
         { k: 'quarterly_weights', c: '#D9A441', t: 'Con factores trimestrales' }, { k: 'previous', c: GREY, t: 'Cifra del año anterior' }]} />
-      <Note>Cada estimación usa la versión trimestral de la ENAHO de enero a junio y un modelo entrenado con el año anterior. Los dos sesgos que muestra el gráfico todavía no están resueltos. Fuente: INEI, ENAHO. Elaboración Qhawarina.</Note>
+      <Note>Cada estimación usa la versión trimestral de la ENAHO de enero a junio y un modelo entrenado con el año anterior. Ninguna de las dos versiones acierta más que repetir la cifra del año anterior. Fuente: INEI, ENAHO. Elaboración Qhawarina.</Note>
     </div>
   );
 }
