@@ -416,7 +416,7 @@
       "n_control": 909,
       "attrition_treat": 0.0,
       "attrition_ctrl": 0.0,
-      "ipw_pseudoR2": Infinity
+      "ipw_pseudoR2": null
     },
     "verdict": "FAIL (differential attrition by treatment group)"
   },

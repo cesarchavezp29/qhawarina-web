@@ -71,18 +71,18 @@ const ENDPOINTS = [
   },
   {
     path: '/assets/data/poverty_nowcast.json',
-    nameEn: 'Poverty Nowcast',
-    nameEs: 'Nowcast Pobreza',
-    descEn: 'Annual monetary poverty rate nowcast for Peru and 24 departments using Gradient Boosting + NTL satellite data. Updated annually.',
-    descEs: 'Nowcast anual de tasa de pobreza monetaria para Perú y 24 departamentos con GBR + datos NTL satelital. Actualizado anualmente.',
-    keysEn: ['national.poverty_rate', 'metadata.target_year', 'backtest_metrics', 'departments[]', 'historical_series[]'],
+    nameEn: "Poverty",
+    nameEs: "Pobreza",
+    descEn: 'Official monetary poverty rates since 2004 (INEI, national and by department) and the Qhawarina estimate for the current year, with its interval.',
+    descEs: 'Tasas oficiales de pobreza monetaria desde 2004 (INEI, nacional y por departamento) y la estimación de Qhawarina para el año en curso, con su intervalo.',
+    keysEn: ['national.poverty_rate', 'metadata.target_year', 'historical_series[]', 'departments[]', 'past_projections[]'],
     update: 'Annual',
     updateEs: 'Anual',
     response: `{
-  "metadata": { "target_year": 2025, "generated_at": "2026-01-15T00:00:00Z" },
-  "national": { "poverty_rate": 26.0, "extreme_poverty_rate": 4.8 },
-  "backtest_metrics": { "rmse": 2.54, "relative_rmse_vs_ar1": 0.953 },
-  "departments": [ { "code": "15", "name": "Lima", "poverty_rate_2024": 13.8, "poverty_rate_2025_nowcast": 13.5, "change_pp": -0.3 } ]
+  "metadata": { "target_year": 2026, "last_official_enaho_year": 2025 },
+  "national": { "poverty_rate": 26.4, "lower_bound": 24.5, "upper_bound": 28.3, "rmse_pp": 1.0 },
+  "historical_series": [ { "year": 2025, "official": 25.7 } ],
+  "departments": [ { "code": "01", "name": "AMAZONAS", "year": 2025, "poverty_rate": 20.4, "standard_error": 2.0 } ]
 }`,
   },
   {

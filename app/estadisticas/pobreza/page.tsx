@@ -28,7 +28,10 @@ export default async function PobrezaPage() {
   const tie = top.rates[String(lastY)] - second.rates[String(lastY)] < 1.96 * top.se[String(lastY)];
   const n = (v: number) => num(en, v, 1);
   const first = years[0];
-  const oldProj: number | undefined = O?.national?.poverty_rate, oldYear: number | undefined = O?.metadata?.target_year;
+  // what was really published as a projection for the last measured year, with its date
+  const past: { target_year: number; published: string; poverty_rate: number }[] = (O.past_projections ?? []).filter((p: any) => p.target_year === lastY);
+  const when = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(en ? 'en-US' : 'es-PE', { month: 'long', year: 'numeric' });
+  const p0 = past[0], p1 = past[past.length - 1];
   const cards = [
     { href: '/estadisticas/pobreza/trimestral', es: 'Evolución', en: 'Over time', dEs: 'La pobreza trimestre a trimestre desde 2004 y la estimación del año en curso.', dEn: 'Poverty quarter by quarter since 2004 and the estimate for the current year.' },
     { href: '/estadisticas/pobreza/mapas', es: 'Por departamento', en: 'By department',
@@ -85,13 +88,13 @@ export default async function PobrezaPage() {
           ))}
         </div>
 
-        {oldProj != null && oldYear === lastY && (
+        {p0 && (
           <section className="mb-10 pt-4 max-w-3xl" style={{ borderTop: `1px solid ${RULE}` }}>
-            <h2 className="text-[16px] font-bold mb-1">{en ? 'How earlier estimates did' : 'Cómo nos fue con las estimaciones anteriores'}</h2>
+            <h2 className="text-[16px] font-bold mb-1">{en ? 'How earlier estimates did' : 'Qué tan cerca estuvieron las estimaciones anteriores'}</h2>
             <p className="text-[15px]" style={{ color: '#3A3D4A', lineHeight: 1.6 }}>
               {en
-                ? `For ${lastY} an earlier Qhawarina model projected ${n(oldProj)}%. INEI then measured ${n(official)}%: the projection was ${n(Math.abs(official - oldProj))} points too ${oldProj < official ? 'low' : 'high'}. That model has been replaced by the one used for the current estimate.`
-                : `Para ${lastY}, un modelo anterior de Qhawarina proyectó ${n(oldProj)}%. El INEI midió después ${n(official)}%: la proyección quedó ${n(Math.abs(official - oldProj))} puntos por ${oldProj < official ? 'debajo' : 'encima'}. Ese modelo fue reemplazado por el que se usa para la estimación vigente.`}
+                ? `For ${lastY}, Qhawarina projected ${n(p0.poverty_rate)}% in ${when(p0.published)}${p1 !== p0 ? ` and changed it to ${n(p1.poverty_rate)}% in ${when(p1.published)}` : ''}. INEI then measured ${n(official)}%, ${n(Math.abs(official - p1.poverty_rate))} points ${p1.poverty_rate < official ? 'above' : 'below'} the last projection. That model has been replaced by the one used for the current estimate.`
+                : `Para ${lastY}, Qhawarina proyectó ${n(p0.poverty_rate)}% en ${when(p0.published)}${p1 !== p0 ? ` y la cambió a ${n(p1.poverty_rate)}% en ${when(p1.published)}` : ''}. El INEI midió después ${n(official)}%, ${n(Math.abs(official - p1.poverty_rate))} puntos por ${p1.poverty_rate < official ? 'encima' : 'debajo'} de la última proyección. Ese modelo fue reemplazado por el que se usa para la estimación vigente.`}
             </p>
           </section>
         )}

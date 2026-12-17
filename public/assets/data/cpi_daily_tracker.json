@@ -7,9 +7,9 @@
   "end_of_month_rmse_pp": 0.45,
   "months_evaluated": 9,
   "record": "Cada día se calcula una sola vez y no se revisa. live = calculado ese mismo día; backfill = reconstruido después con los boletines fechados hasta ese día",
-  "live_days": 6,
+  "live_days": 7,
   "fallback_days": 0,
-  "generated_at": "2026-12-15T22:01:38"
+  "generated_at": "2026-12-17T01:51:11"
  },
  "daily": [
   {
@@ -2621,31 +2621,49 @@
    "vintage": "live",
    "model": "class_bottom_up",
    "early": false
+  },
+  {
+   "date": "2026-12-16",
+   "month": "2026-12",
+   "nowcast": 0.845,
+   "official": null,
+   "vintage": "backfill",
+   "model": "class_bottom_up",
+   "early": false
+  },
+  {
+   "date": "2026-12-17",
+   "month": "2026-12",
+   "nowcast": 0.845,
+   "official": null,
+   "vintage": "live",
+   "model": "class_bottom_up",
+   "early": false
   }
  ],
  "latest": {
-  "date": "2026-12-15",
+  "date": "2026-12-17",
   "month": "2026-12",
-  "nowcast": 0.857,
+  "nowcast": 0.845,
   "vintage": "live",
   "model": "class_bottom_up",
   "contributions": {
-   "01.1.7": 0.4748,
-   "01.1.2": 0.1908,
+   "01.1.7": 0.4596,
+   "01.1.2": 0.2024,
    "07.3.2": 0.1666,
    "08.3": -0.1024,
-   "07.2.2": -0.0919,
+   "07.2.2": -0.0908,
    "07.3.3": 0.0648,
-   "01.1.4": -0.0538,
-   "11.1.1": 0.0528
+   "01.1.3": -0.0559,
+   "01.1.4": -0.055
   },
   "contributions_all": {
    "01.1.1": 0.0255,
-   "01.1.2": 0.1908,
-   "01.1.3": -0.05,
-   "01.1.4": -0.0538,
-   "01.1.6": 0.0265,
-   "01.1.7": 0.4748,
+   "01.1.2": 0.2024,
+   "01.1.3": -0.0559,
+   "01.1.4": -0.055,
+   "01.1.6": 0.0273,
+   "01.1.7": 0.4596,
    "01.1.8": 0.0088,
    "01.1.9": 0.0175,
    "01.2.1": 0.0016,
@@ -2660,7 +2678,7 @@
    "04.3": 0.0001,
    "04.4*": 0.0066,
    "04.5.1": -0.0032,
-   "04.5.2": 0.0217,
+   "04.5.2": 0.0193,
    "05.2": 0.0002,
    "05.3": 0.0015,
    "05.5": -0.0003,
@@ -2675,7 +2693,7 @@
    "07.1*": -0.0004,
    "07.1.1": 0.0116,
    "07.2*": 0.0001,
-   "07.2.2": -0.0919,
+   "07.2.2": -0.0908,
    "07.3*": -0.0005,
    "07.3.2": 0.1666,
    "07.3.3": 0.0648,
@@ -2778,15 +2796,19 @@
    "12.7": "OTROS SERVICIOS NO ESPECIFICADOS"
   },
   "change_since_previous_day": {
-   "total": 0.009,
+   "total": 0.0,
    "drivers": [
     {
      "code": "01.1.2",
-     "change": 0.0084
+     "change": 0.0054
+    },
+    {
+     "code": "01.1.3",
+     "change": -0.0035
     }
    ]
   },
-  "implied_12m": 6.93,
+  "implied_12m": 6.92,
   "last_official": {
    "month": "2026-11",
    "value": 1.08
@@ -2796,64 +2818,64 @@
     "name": "Papa blanca",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
-    "price": 2.63,
-    "price_date": "2026-12-15",
-    "change_pct": 75.8
+    "price": 2.7,
+    "price_date": "2026-12-16",
+    "change_pct": 72.0
    },
    {
     "name": "Papa amarilla",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
     "price": 4.43,
-    "price_date": "2026-12-15",
-    "change_pct": 4.1
+    "price_date": "2026-12-16",
+    "change_pct": 4.7
    },
    {
     "name": "Cebolla roja",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
-    "price": 3.35,
-    "price_date": "2026-12-15",
-    "change_pct": 30.3
+    "price": 3.45,
+    "price_date": "2026-12-16",
+    "change_pct": 31.3
    },
    {
     "name": "Tomate",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
-    "price": 3.15,
-    "price_date": "2026-12-15",
-    "change_pct": 7.4
+    "price": 3.43,
+    "price_date": "2026-12-16",
+    "change_pct": 6.0
    },
    {
     "name": "Limón",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
     "price": 1.66,
-    "price_date": "2026-12-15",
-    "change_pct": 10.3
+    "price_date": "2026-12-16",
+    "change_pct": 9.8
    },
    {
     "name": "Zanahoria",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
-    "price": 1.92,
-    "price_date": "2026-12-15",
-    "change_pct": -7.6
+    "price": 1.77,
+    "price_date": "2026-12-16",
+    "change_pct": -13.6
    },
    {
     "name": "Pollo",
     "unit": "S/ por kg, en mercados",
     "source": "MIDAGRI",
-    "price": 11.57,
-    "price_date": "2026-12-15",
-    "change_pct": 14.7
+    "price": 11.53,
+    "price_date": "2026-12-16",
+    "change_pct": 15.0
    },
    {
     "name": "Huevo",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
     "price": 4.63,
-    "price_date": "2026-12-15",
+    "price_date": "2026-12-16",
     "change_pct": -12.7
    },
    {
@@ -2861,23 +2883,23 @@
     "unit": "S/ por balón",
     "source": "Osinergmin",
     "price": 58.92,
-    "price_date": "2026-12-14",
-    "change_pct": 2.8
+    "price_date": "2026-12-15",
+    "change_pct": 2.5
    },
    {
     "name": "Gasohol regular",
     "unit": "S/ por galón",
     "source": "Osinergmin",
-    "price": 18.99,
-    "price_date": "2026-12-14",
-    "change_pct": -9.5
+    "price": 18.98,
+    "price_date": "2026-12-15",
+    "change_pct": -9.2
    },
    {
     "name": "Diésel",
     "unit": "S/ por galón",
     "source": "Osinergmin",
-    "price": 22.69,
-    "price_date": "2026-12-14",
+    "price": 22.5,
+    "price_date": "2026-12-15",
     "change_pct": -7.4
    }
   ]

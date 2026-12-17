@@ -297,7 +297,7 @@
       "missing_pp": 1.21812105178833,
       "excess_pp": 0.13903926312923431,
       "ratio": 0.11414240300655365,
-      "ratio_net": Infinity
+      "ratio_net": null
     },
     "PLACEBO_1400→1500": {
       "fake_mw_old": 1400,

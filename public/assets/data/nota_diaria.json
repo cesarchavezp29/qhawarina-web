@@ -1,24 +1,24 @@
 {
-  "date": "2026-12-15",
-  "headline_es": "Precios supermercado +0.65% desde febrero · Nowcast PBI +3.13%",
-  "headline_en": "Supermarket prices +0.65% since February · GDP nowcast +3.13%",
+  "date": "2026-12-17",
+  "headline_es": "Precios supermercado +0.89% desde febrero · Nowcast PBI +3.13%",
+  "headline_en": "Supermarket prices +0.89% since February · GDP nowcast +3.13%",
   "body_es": "Datos de alta frecuencia actualizados. Revisa las páginas de estadísticas para el detalle completo.",
   "body_en": "High-frequency data updated. Visit the statistics pages for full detail.",
   "highlights": [
     {
       "icon": "🛒",
-      "text_es": "Precios de supermercado subió 0.65% desde febrero.",
-      "text_en": "Supermarket prices rose 0.65% since February."
+      "text_es": "Precios de supermercado subió 0.89% desde febrero.",
+      "text_en": "Supermarket prices rose 0.89% since February."
     },
     {
-      "icon": "📉",
-      "text_es": "Cuidado Personal: -1.2% hoy.",
-      "text_en": "Personal Care: -1.2% today."
+      "icon": "📈",
+      "text_es": "Carnes: +1.2% hoy.",
+      "text_en": "Meat: +1.2% today."
     },
     {
-      "icon": "📉",
-      "text_es": "Pan y Harinas: -1.1% hoy.",
-      "text_en": "Bread & Flour: -1.1% today."
+      "icon": "📈",
+      "text_es": "Verduras: +0.6% hoy.",
+      "text_en": "Vegetables: +0.6% today."
     },
     {
       "icon": "📊",
@@ -27,9 +27,9 @@
     },
     {
       "icon": "💹",
-      "text_es": "Nowcast inflación mensual: +0.86% (IPC mensual estimado).",
-      "text_en": "Monthly inflation nowcast: +0.86% (estimated monthly CPI)."
+      "text_es": "Nowcast inflación mensual: +0.84% (IPC mensual estimado).",
+      "text_en": "Monthly inflation nowcast: +0.84% (estimated monthly CPI)."
     }
   ],
-  "updated_at": "2026-12-16T03:10:22.691491+00:00"
+  "updated_at": "2026-12-17T07:18:08.029989+00:00"
 }

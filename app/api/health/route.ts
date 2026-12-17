@@ -52,7 +52,6 @@ export async function GET(req: NextRequest) {
         gdp_nowcast: checks[0].status,
         inflation_nowcast: checks[1].status,
         poverty_nowcast: checks[2].status,
-        political_index: checks[3].status,
       },
       data_freshness: checks.map((c) => ({
         indicator: c.file.replace("_nowcast.json", "").replace("_daily.json", ""),
