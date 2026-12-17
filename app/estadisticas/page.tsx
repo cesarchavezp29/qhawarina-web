@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import TopicIcon from '@/app/components/TopicIcon';
 import Link from "next/link";
 import { useLocale } from "next-intl";
 import { motion, MotionConfig } from "framer-motion";
@@ -174,7 +175,7 @@ export default function EstadisticasPage() {
                 {sec.cards.map((c, i) => (
                   <motion.div key={c.href} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.03 * i, duration: 0.3 }} whileHover={{ y: -3 }}>
                     <Link href={c.href} className="block h-full rounded-2xl p-5 transition-shadow hover:shadow-md" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
-                      <div className="text-[11px] uppercase tracking-wide mb-3" style={{ color: MUTED }}>{c.title}</div>
+                      <div className="flex items-center gap-2.5 mb-3"><TopicIcon href={c.href} size={34} /><span className="text-[11px] uppercase tracking-wide" style={{ color: MUTED }}>{c.title}</span></div>
                       <div className="leading-none mb-3" style={{ fontFamily: SERIF, fontSize: "2.4rem", color: c.color ?? INK }}>{c.value}</div>
                       <div className="text-sm" style={{ color: INK }}>{c.caption}</div>
                       {c.note && <div className="text-xs mt-1" style={{ color: MUTED }}>{c.note}</div>}

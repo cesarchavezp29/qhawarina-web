@@ -1,5 +1,6 @@
 "use client";
 
+import TopicIcon from "../TopicIcon";
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
@@ -219,12 +220,15 @@ export default function Header() {
                           )}
                           {g.items.map(item => (
                             <Link key={item.href} href={item.href} onClick={closeMobile}
-                              className="block px-4 py-1.5 transition-colors hover:bg-[#fdf3f0]"
+                              className="flex items-start gap-2.5 px-4 py-1.5 transition-colors hover:bg-[#fdf3f0]"
                               style={item.href === current ? { background: "#fdf3f0" } : undefined}>
-                              <span className="block text-sm" style={item.href === current ? active : ink}>{label(item)}</span>
-                              {item.noteEs && (
-                                <span className="block text-xs" style={{ color: "#6B7280" }}>{isEn ? item.noteEn : item.noteEs}</span>
-                              )}
+                              <TopicIcon href={item.href} size={26} className="mt-0.5" />
+                              <span className="min-w-0">
+                                <span className="block text-sm" style={item.href === current ? active : ink}>{label(item)}</span>
+                                {item.noteEs && (
+                                  <span className="block text-xs" style={{ color: "#6B7280" }}>{isEn ? item.noteEn : item.noteEs}</span>
+                                )}
+                              </span>
                             </Link>
                           ))}
                         </div>
@@ -287,8 +291,9 @@ export default function Header() {
                           )}
                           {g.items.map(item => (
                             <Link key={item.href} href={item.href} onClick={closeMobile}
-                              className="block px-3 py-1.5 text-sm rounded-sm hover:bg-[#fdf3f0] transition-colors"
+                              className="flex items-center gap-2.5 px-3 py-1.5 text-sm rounded-sm hover:bg-[#fdf3f0] transition-colors"
                               style={item.href === current ? active : ink}>
+                              <TopicIcon href={item.href} size={24} />
                               {label(item)}
                             </Link>
                           ))}
