@@ -73,6 +73,8 @@ const MENUS: Menu[] = [
         noteEs: "Compara las ciudades del Perú", noteEn: "Compare Peru's cities" },
       { href: "/estadisticas/electricidad", es: "Precio de la electricidad", en: "Electricity prices",
         noteEs: "Recibo de luz en cada zona del Perú", noteEn: "Electricity bill in each area of Peru" },
+      { href: "/estadisticas/agua", es: "Precio del agua", en: "Water prices",
+        noteEs: "Recibo de agua en cada ciudad", noteEn: "Water bill in each city" },
     ] },
     { es: "Supermercados", en: "Supermarkets", items: [
       { href: "/estadisticas/precios-diarios", es: "Precios en supermercados", en: "Supermarket prices",
