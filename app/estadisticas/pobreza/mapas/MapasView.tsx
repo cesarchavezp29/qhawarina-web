@@ -19,6 +19,7 @@ const px = (lon: number) => ((lon - LON0) / (LON1 - LON0)) * MAP_W, py = (lat: n
 const NICE: Record<string, string> = { ANCASH: 'Áncash', APURIMAC: 'Apurímac', HUANUCO: 'Huánuco', JUNIN: 'Junín', 'SAN MARTIN': 'San Martín', 'LA LIBERTAD': 'La Libertad', 'MADRE DE DIOS': 'Madre de Dios' };
 const nice = (n: string) => NICE[n] ?? n.charAt(0) + n.slice(1).toLowerCase();
 const STEP = 700, REST = 3500;
+const BASE = '2019', TEAL = '#2B7A78', GREY = '#A9A59C';
 
 export default function MapasView({ data, en }: { data: Data; en: boolean }) {
   const years = data.years, lastY = years[years.length - 1];
@@ -71,6 +72,15 @@ export default function MapasView({ data, en }: { data: Data; en: boolean }) {
   const first = String(years[0]);
   const line = useMemo(() => years.filter(yy => cur.rates[String(yy)] != null).map(yy => ({ d: String(yy), v: cur.rates[String(yy)] })), [cur, years]);
   const lastS = String(lastY);
+  /* Change since the last year before the pandemic. One-year changes are not shown: two halves of the survey's own sample
+     do not agree on them (check_department_change_reliability.py), over several years they do. */
+  const moved = useMemo(() => data.departments.filter(d => d.rates[BASE] != null).map(d => {
+    const diff = d.rates[lastS] - d.rates[BASE], margin = 1.96 * Math.hypot(d.se[BASE], d.se[lastS]);
+    return { name: d.name, a: d.rates[BASE], b: d.rates[lastS], diff, margin, side: diff > margin ? 1 : diff < -margin ? -1 : 0 };
+  }).sort((p, q) => q.diff - p.diff), [data, lastS]);
+  const up = moved.filter(m => m.side > 0).length, down = moved.filter(m => m.side < 0).length;
+  const most = moved[0], least = moved[moved.length - 1];
+  const MAXR = 45;
 
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
@@ -150,6 +160,49 @@ export default function MapasView({ data, en }: { data: Data; en: boolean }) {
               })}
               <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? `Order: from most to least poverty in ${lastY}. It stays fixed so that each bar can be followed.` : `Orden: de más a menos pobreza en ${lastY}. Se mantiene fijo para poder seguir cada barra.`}</p>
             </div>
+          </div>
+        </section>
+
+        <section className="mb-14">
+          <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? `What changed since ${BASE}, before the pandemic` : `Qué cambió desde ${BASE}, antes de la pandemia`}</h2>
+          <p className="text-[16px] mb-5 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+            {en
+              ? `Poverty is higher than in ${BASE} in ${up} departments and lower in ${down}. In the other ${moved.length - up - down} the difference is within the survey's margin of error. The largest rise is in ${nice(most.name)}, from ${n(most.a)}% to ${n(most.b)}%, and the largest fall in ${nice(least.name)}, from ${n(least.a)}% to ${n(least.b)}%.`
+              : `La pobreza es mayor que en ${BASE} en ${up} departamentos y menor en ${down}. En los otros ${moved.length - up - down} la diferencia está dentro del margen de error de la encuesta. La mayor subida es la de ${nice(most.name)}, de ${n(most.a)}% a ${n(most.b)}%, y la mayor bajada la de ${nice(least.name)}, de ${n(least.a)}% a ${n(least.b)}%.`}
+          </p>
+          <div className="max-w-[820px]">
+            {moved.map(m => {
+              const c = m.side > 0 ? TERRA : m.side < 0 ? TEAL : GREY, x = (v: number) => `${(v / MAXR) * 100}%`;
+              return (
+                <button key={m.name} onClick={() => setPicked(m.name)} className="w-full grid grid-cols-[minmax(0,108px),1fr,64px] sm:grid-cols-[130px,1fr,72px] items-center gap-3 py-[5px] text-left"
+                  style={{ background: m.name === picked ? '#F3EEE6' : 'transparent' }}
+                  aria-label={en ? `${nice(m.name)}: ${n(m.a)}% in ${BASE}, ${n(m.b)}% in ${lastY}` : `${nice(m.name)}: ${n(m.a)}% en ${BASE}, ${n(m.b)}% en ${lastY}`}>
+                  <span className="text-[14px] truncate" style={{ fontWeight: m.side || m.name === picked ? 700 : 400 }}>{nice(m.name)}</span>
+                  <span className="relative block h-4">
+                    <span className="absolute top-1/2 left-0 right-0 h-px" style={{ background: RULE }} />
+                    <span className="absolute top-1/2 -translate-y-1/2 h-[3px]" style={{ left: x(Math.min(m.a, m.b)), width: x(Math.abs(m.diff)), background: c }} />
+                    <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-[11px] h-[11px] rounded-full" style={{ left: x(m.a), background: '#FAF8F4', border: `2px solid ${c}` }} />
+                    <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-[12px] h-[12px] rounded-full" style={{ left: x(m.b), background: c }} />
+                  </span>
+                  <span className="text-[14px] tabular-nums text-right font-bold" style={{ color: m.side ? c : SOFT }}>{m.diff > 0 ? '+' : '−'}{n(Math.abs(m.diff))}</span>
+                </button>
+              );
+            })}
+            <div className="grid grid-cols-[minmax(0,108px),1fr,64px] sm:grid-cols-[130px,1fr,72px] gap-3 text-[13px] mt-1" style={{ color: SOFT }}>
+              <span /><span className="flex justify-between"><span>0%</span><span>15%</span><span>30%</span><span>45%</span></span><span className="text-right">{en ? 'points' : 'puntos'}</span>
+            </div>
+            <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-[14px]" style={{ color: SOFT }}>
+              <span className="flex items-center gap-1.5"><span className="inline-block w-[11px] h-[11px] rounded-full" style={{ border: `2px solid ${INK}` }} />{BASE}</span>
+              <span className="flex items-center gap-1.5"><span className="inline-block w-[12px] h-[12px] rounded-full" style={{ background: INK }} />{lastY}</span>
+              <span className="flex items-center gap-1.5"><span className="inline-block w-5 h-[3px]" style={{ background: TERRA }} />{en ? 'higher' : 'mayor'}</span>
+              <span className="flex items-center gap-1.5"><span className="inline-block w-5 h-[3px]" style={{ background: TEAL }} />{en ? 'lower' : 'menor'}</span>
+              <span className="flex items-center gap-1.5"><span className="inline-block w-5 h-[3px]" style={{ background: GREY }} />{en ? 'no clear change' : 'sin cambio claro'}</span>
+            </div>
+            <p className="text-[14px] mt-3" style={{ color: SOFT, lineHeight: 1.6 }}>
+              {en
+                ? 'The change from one year to the next is not shown because the survey interviews too few households in each department to measure it.'
+                : 'No se muestra el cambio de un año al siguiente porque la encuesta entrevista muy pocos hogares en cada departamento para medirlo.'}
+            </p>
           </div>
         </section>
 
