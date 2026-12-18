@@ -1198,3 +1198,74 @@ export function ConflictsBox({ data, en }: { data: Conflicts; en: boolean }) {
     </div>
   );
 }
+
+/* ── Where the active conflicts are: number per province, from the case cards of the latest Defensoría report ── */
+const CBREAKS = [1, 2, 3, 5];
+const DEP_ES: Record<string, string> = { ANCASH: 'Áncash', APURIMAC: 'Apurímac', HUANUCO: 'Huánuco', JUNIN: 'Junín', 'SAN MARTIN': 'San Martín' };
+const depLabel = (k: string) => DEP_ES[k] ?? titleCase(k);
+const CRAMP = ['#EFE9E1', '#F6D7BF', '#EFB38C', '#E08A5C', '#C65D3B'];
+type CaseRow = { name: string; type: string | null; events: boolean; district: string | null };
+export function ConflictsMap({ en }: { en: boolean }) {
+  const region = useRegion();
+  const [geo, setGeo] = useState<{ w: number; h: number; provinces: { u: string; dep: string; prov: string; d: string; c: [number, number] }[]; departments: { dep: string; d: string }[] } | null>(null);
+  const [data, setData] = useState<{ metadata: any; provinces: Record<string, { dep: string; prov: string; n: number; cases: CaseRow[] }>; unplaced: any[] } | null>(null);
+  const [sel, setSel] = useState<string | null>(null);
+  useEffect(() => {
+    fetch('/assets/geo/peru_provincias.json').then(r => r.json()).then(setGeo).catch(() => setGeo(null));
+    fetch('/assets/data/conflicts_map.json').then(r => r.json()).then(setData).catch(() => setData(null));
+  }, []);
+  if (!geo || !data) return null;
+  const P = data.provinces, m = data.metadata;
+  const cls = (n: number) => { let k = 0; while (k < CBREAKS.length && n >= CBREAKS[k]) k++; return k; };
+  const ranked = Object.entries(P).sort((a, b) => b[1].n - a[1].n || a[1].prov.localeCompare(b[1].prov));
+  const mine = region ? ranked.filter(([, v]) => depKey(v.dep) === region) : [];
+  const cur = sel ?? (mine[0]?.[0] ?? ranked[0]?.[0]);
+  const s = cur ? P[cur] : null;
+  const top = (mine.length ? mine : ranked).slice(0, 8), maxn = Math.max(top[0]?.[1].n ?? 1, 1);
+  const MES = en ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    : ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'];
+  const mes = MES[+m.month.slice(5) - 1], off = m.active - m.placed;
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-[minmax(0,420px),minmax(0,1fr)] gap-8 items-start font-sans">
+      <div>
+        <svg viewBox={`0 0 ${geo.w} ${geo.h}`} className="w-full h-auto" role="img" aria-label={en ? 'Active social conflicts by province' : 'Conflictos sociales activos por provincia'}>
+          {geo.provinces.map(z => { const n = P[z.u]?.n ?? 0, on = cur === z.u;
+            return <path key={z.u} d={z.d} fill={CRAMP[cls(n)]} stroke={PAPER} strokeWidth={0.6}
+              onPointerEnter={() => n && setSel(z.u)} onPointerDown={() => n && setSel(z.u)} style={{ cursor: n ? 'pointer' : 'default' }} />; })}
+          {geo.departments.map(z => <path key={z.dep} d={z.d} fill="none" pointerEvents="none"
+            stroke={region && depKey(z.dep) === region ? INK : '#9A9184'} strokeWidth={region && depKey(z.dep) === region ? 2 : 0.8} />)}
+          {cur && geo.provinces.filter(z => z.u === cur).map(z => <path key="sel" d={z.d} fill="none" stroke={INK} strokeWidth={2.2} pointerEvents="none" />)}
+          {geo.provinces.filter(z => P[z.u]).map(z => <text key={`t${z.u}`} x={z.c[0]} y={z.c[1] + 4} textAnchor="middle" fontSize="11.5" fontWeight={700}
+            fill={cls(P[z.u].n) >= 3 ? 'white' : INK} pointerEvents="none">{P[z.u].n}</text>)}
+        </svg>
+        <div className="flex items-center gap-3 mt-2 text-[12.5px] flex-wrap" style={{ color: SOFT }}>
+          {[[0, en ? 'none' : 'ninguno'], [1, '1'], [2, '2'], [3, '3-4'], [4, en ? '5 or more' : '5 o más']].map(([k, l]) =>
+            <span key={String(k)} className="flex items-center gap-1"><span className="inline-block w-3.5 h-3.5 rounded-sm" style={{ background: CRAMP[k as number] }} />{l}</span>)}
+        </div>
+      </div>
+      <div className="min-w-0">
+        <div className="mb-5 min-h-[120px]">
+          {s && <>
+            <p className="text-[13px] uppercase tracking-[0.1em] font-bold" style={{ color: SOFT }}>{depLabel(s.dep)}</p>
+            <p style={{ fontFamily: SERIF, fontSize: '1.7rem', lineHeight: 1.15 }}>{en ? `Province of ${titleCase(s.prov)}` : `Provincia de ${titleCase(s.prov)}`}</p>
+            <p className="text-[15px] mb-2">{en ? `${s.n} active ${s.n === 1 ? 'conflict' : 'conflicts'}` : `${s.n} ${s.n === 1 ? 'conflicto activo' : 'conflictos activos'}`}</p>
+            <ul className="text-[14.5px] space-y-1">
+              {s.cases.map((c, i) => <li key={i} className="leading-snug">
+                <span className="font-semibold">{c.name}</span>
+                <span style={{ color: SOFT }}>{c.district ? ` · ${titleCase(c.district)}` : ''}{c.type ? ` · ${c.type.replace(/^Asuntos de /, en ? '' : 'asuntos de ').replace(/^Conflictos en /, '')}` : ''}{c.events ? '' : (en ? ' · no events this month' : ' · sin hechos en el mes')}</span></li>)}
+            </ul>
+          </>}
+        </div>
+        <p className="font-semibold text-[15px] mb-2">{mine.length ? (en ? `Provinces of ${depLabel(mine[0][1].dep)}` : `Provincias de ${depLabel(mine[0][1].dep)}`) : (en ? 'Provinces with most active conflicts' : 'Provincias con más conflictos activos')}</p>
+        {top.map(([k, v]) => <button key={k} onClick={() => setSel(k)} className="w-full grid grid-cols-[minmax(0,150px),1fr,32px] sm:grid-cols-[minmax(0,220px),1fr,40px] items-center gap-2 py-1 text-[15px] text-left rounded"
+          style={cur === k ? { background: '#F3E3D9', fontWeight: 700 } : undefined}>
+          <span className="truncate">{titleCase(v.prov)}<span style={{ color: SOFT }}> ({depLabel(v.dep)})</span></span>
+          <span className="h-3 rounded-sm" style={{ width: `${Math.max(4, (100 * v.n) / maxn)}%`, background: TERRA }} />
+          <span className="text-right tabular-nums">{v.n}</span></button>)}
+        <p className="text-[12.5px] mt-3" style={{ color: SOFT }}>{en
+          ? `Defensoría del Pueblo, report ${m.report}, ${mes} ${m.month.slice(0, 4)}. Each case is placed where the report locates it, or by the place in its name. ${off} of the ${m.active} active conflicts are not on the map: they span several regions or the whole country, or the report gives only the department.`
+          : `Defensoría del Pueblo, reporte ${m.report}, ${mes} de ${m.month.slice(0, 4)}. Cada caso va donde lo ubica el reporte, o por el lugar que lleva en su nombre. ${off} de los ${m.active} conflictos activos no están en el mapa: abarcan varias regiones o todo el país, o el reporte solo indica el departamento.`}</p>
+      </div>
+    </div>
+  );
+}

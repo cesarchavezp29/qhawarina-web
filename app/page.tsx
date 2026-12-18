@@ -4,7 +4,7 @@ import { getLocale } from 'next-intl/server';
 // The daily edition is written by the pipeline (scripts/build_home_edition.py in the data repository)
 // and bundled at build time: the page arrives with its content, no loading state.
 import edition from '../public/assets/data/home_edition.json';
-import { StoryDeck, PricePicker, DengueMap, LiveChart, Ticker, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap, IncomeTool, BillTool, MoneyTool, RegionBar, ShelfVsWholesale, DengueDistricts, NinoOverlay, GdpMonthsBox, SinceYesterday, ConflictsBox } from './components/home/HomeLive';
+import { StoryDeck, PricePicker, DengueMap, LiveChart, Ticker, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap, IncomeTool, BillTool, MoneyTool, RegionBar, ShelfVsWholesale, DengueDistricts, NinoOverlay, GdpMonthsBox, SinceYesterday, ConflictsBox, ConflictsMap } from './components/home/HomeLive';
 import HomeTabs from './components/home/HomeTabs';
 import { num, loc } from './lib/fmt';
 
@@ -319,6 +319,9 @@ export default async function HomePage() {
     ...(e.tools?.conflicts ? [{ key: 'conflictos', label: en ? 'Conflicts' : 'Conflictos', panel: <>
       {wrap(<>{head(en ? 'Conflicts' : 'Conflictos', en ? 'Social conflicts in Peru, month by month' : 'Los conflictos sociales en el Perú, mes a mes')}
         <ConflictsBox data={e.tools.conflicts} en={en} /></>, true)}
+      {wrap(<>{head(en ? 'Map' : 'Mapa', en ? 'Where the active conflicts are' : 'Dónde están los conflictos activos',
+        en ? 'Number of active social conflicts in each province. Touch a province to see its cases.' : 'Número de conflictos sociales activos en cada provincia. Toca una provincia para ver sus casos.')}
+        <ConflictsMap en={en} /></>)}
     </> }] : []),
   ];
 
