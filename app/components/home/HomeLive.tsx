@@ -30,6 +30,57 @@ const dShort = (iso: string, en: boolean, year = false) => {
   const s = en ? `${MEN[m - 1]} ${d}` : `${d} ${MES[m - 1]}`;
   return year ? `${s} ${y}` : s;
 };
+const MLONG = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'];
+const MLONG_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const dLong = (iso: string, en: boolean) => {        // the date as a sentence writes it: "17 de diciembre de 2026", "octubre de 2026"
+  const q = /^(\d{4})-Q([1-4])$/.exec(iso);
+  if (q) return en ? `Q${q[2]} ${q[1]}` : `${['primer', 'segundo', 'tercer', 'cuarto'][+q[2] - 1]} trimestre de ${q[1]}`;
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!m) return String(y);
+  if (!d) return en ? `${MLONG_EN[m - 1]} ${y}` : `${MLONG[m - 1]} de ${y}`;
+  return en ? `${MLONG_EN[m - 1]} ${d}, ${y}` : `${d} de ${MLONG[m - 1]} de ${y}`;
+};
+/* The sentence a journalist can paste: what, value, date, source. An estimate says so. The "as of" date of the source is dropped,
+   since the chosen point may be another day. */
+export type CitePeriod = 'week' | 'quarter' | 'rolling';
+function datePhrase(iso: string, en: boolean, period?: CitePeriod) {
+  const [y, m] = iso.split('-').map(Number);
+  if (period === 'week') return en ? `week of ${dLong(iso, en)}` : `semana del ${dLong(iso, en)}`;
+  if (period === 'quarter' && /^\d{4}-\d{2}$/.test(iso)) return dLong(`${y}-Q${Math.ceil(m / 3)}`, en);
+  if (period === 'rolling' && /^\d{4}-\d{2}$/.test(iso)) {       // INEI's moving quarter: the three months ending in this one
+    const m0 = m - 2, y0 = m0 < 1 ? y - 1 : y, a = (m0 + 11) % 12;
+    const M = en ? MLONG_EN : MLONG;
+    return en ? `${M[a]}${y0 !== y ? ` ${y0}` : ''}-${M[m - 1]} ${y}` : `trimestre ${M[a]}${y0 !== y ? ` de ${y0}` : ''}-${M[m - 1]} de ${y}`;
+  }
+  return dLong(iso, en);
+}
+function CiteLine({ what, source, sourceEst, p, est, fmt, en, period }: { what: string; source: string; sourceEst?: string; p: Point; est: boolean; fmt: (v: number) => string; en: boolean; period?: CitePeriod }) {
+  const [ok, setOk] = useState(false);
+  const src = (est && sourceEst ? sourceEst : source).replace(/,? (al|as of) \d+ de \w+$|,? as of \w+ \d+$/, '').replace(/\. (Cifra oficial|Official figure)$/, '').replace(/\.$/, '');
+  const txt = en
+    ? `${what}: ${fmt(p.v)} (${datePhrase(p.d, en, period)}${est ? ', Qhawarina estimate' : ''}). Source: ${src} (qhawarina.pe)`
+    : `${what}: ${fmt(p.v)} (${datePhrase(p.d, en, period)}${est ? ', estimación de Qhawarina' : ''}). Fuente: ${src} (qhawarina.pe)`;
+  const copy = () => { navigator.clipboard?.writeText(txt).then(() => { setOk(true); setTimeout(() => setOk(false), 2000); }).catch(() => {}); };
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[13.5px]" style={{ color: SOFT }}>
+      <span className="tabular-nums">{en ? 'Marked:' : 'Dato marcado:'} <span style={{ color: INK, fontWeight: 600 }}>{period === 'quarter' && /^\d{4}-\d{2}$/.test(p.d) ? dShort(`${p.d.slice(0, 4)}-Q${Math.ceil(+p.d.slice(5) / 3)}`, en) : dShort(p.d, en, true)} · {fmt(p.v)}</span></span>
+      <button onClick={copy} className="underline underline-offset-4 hover:opacity-80" title={txt} aria-live="polite">
+        {ok ? (en ? 'Copied' : 'Frase copiada') : (en ? 'Copy as a sentence' : 'Copiar como frase')}</button>
+    </div>
+  );
+}
+// what the sentence names for each front-page story (the chart label is written for the chart, not for a quote)
+function storyCite(s: { topic: string; chart: { label: L10n }; source: L10n }, en: boolean): { what: string; source: string; sourceEst?: string; period?: CitePeriod } {
+  const t = (x: L10n) => (en ? x.en : x.es), base = t(s.chart.label).split(',')[0];
+  switch (s.topic) {
+    case 'cpi': return { what: en ? "This month's inflation in Lima, Qhawarina estimate" : 'Inflación del mes en Lima estimada por Qhawarina', source: en ? 'Qhawarina, not an official figure' : 'Qhawarina, no es una cifra oficial' };
+    case 'gdp': return { what: en ? 'GDP growth against the same quarter a year earlier' : 'Crecimiento del PBI frente al mismo trimestre del año anterior', source: en ? 'INEI and BCRP' : 'INEI y BCRP', sourceEst: en ? 'Qhawarina, not an official figure' : 'Qhawarina, no es una cifra oficial', period: 'quarter' };
+    case 'jobs': return { what: en ? 'Unemployment in Lima' : 'Desempleo en Lima', source: t(s.source), period: 'rolling' };
+    case 'dengue': return { what: en ? 'Dengue cases in Peru' : 'Casos de dengue en el Perú', source: t(s.source).split(',')[0], period: 'week' };
+    case 'wholesale': return { what: en ? `${base}, wholesale price per kilo in Lima` : `${base}, precio mayorista por kilo en Lima`, source: t(s.source).split(',')[0] };
+    default: return { what: base, source: t(s.source) };
+  }
+}
 const FORMAT: Record<string, { dec: number; pre: string; suf: string }> = {
   wholesale: { dec: 2, pre: 'S/ ', suf: '' }, dengue: { dec: 0, pre: '', suf: '' }, sea: { dec: 1, pre: '', suf: ' °C' }, cpi: { dec: 1, pre: '', suf: '%' },
 };
@@ -101,8 +152,8 @@ export function downloadPng(svg: SVGSVGElement, id: string, W: number, H: number
 }
 
 /* ── A chart that answers the cursor ───────────────────────────────────────── */
-export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans, estimateFrom, estimateColor = TERRA, downloads = true, refLine, interval }:
-  { points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][]; estimateFrom?: string; estimateColor?: string; downloads?: boolean; interval?: [number,number]; refLine?: { v: number; label: string } }) {
+export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans, estimateFrom, estimateColor = TERRA, downloads = true, refLine, interval, cite }:
+  { cite?: { what: string; source: string; sourceEst?: string; period?: CitePeriod }; points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][]; estimateFrom?: string; estimateColor?: string; downloads?: boolean; interval?: [number,number]; refLine?: { v: number; label: string } }) {
   const [span, setSpan] = useState(spans?.[0]?.[0]===31 ? 31 : 0);                       // 0 = everything
   const [hi, setHi] = useState<number | null>(null);
   const ref = useRef<SVGSVGElement>(null);
@@ -164,8 +215,8 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
         </div>
       )}
       <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="w-full font-sans h-auto touch-pan-y select-none" style={{ cursor: 'crosshair' }}
-        onPointerMove={move} onPointerDown={move} onPointerLeave={() => setHi(null)} role="img" tabIndex={0}
-        onKeyDown={e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); setHi(h => Math.max(0, Math.min(pts.length - 1, (h ?? pts.length - 1) + (e.key === 'ArrowLeft' ? -1 : 1)))); } }} onBlur={() => setHi(null)}
+        onPointerMove={move} onPointerDown={move} onPointerLeave={() => { if (!cite) setHi(null); }} role="img" tabIndex={0}
+        onKeyDown={e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); setHi(h => Math.max(0, Math.min(pts.length - 1, (h ?? pts.length - 1) + (e.key === 'ArrowLeft' ? -1 : 1)))); } }} onBlur={() => { if (!cite) setHi(null); }}
         aria-label={en ? `Chart. Latest value ${fmt(pts[pts.length - 1].v)}` : `Gráfico. Último valor ${fmt(pts[pts.length - 1].v)}`}>
         {grid.map((g, i) => (
           <g key={i}>
@@ -206,6 +257,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
           <text key={i} x={x(i)} y={H - 8} fontSize="13" fill={SOFT} textAnchor={i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}>{dShort(pts[i].d, en, pts.length > 200)}</text>
         ))}
       </svg>
+      {cite && <CiteLine what={cite.what} source={cite.source} sourceEst={cite.sourceEst} period={cite.period} p={pts[cur]} est={cut >= 0 && cur >= cut} fmt={fmt} en={en} />}
       {downloads && <SeriesTable key={id+'-'+span} pts={pts} fmt={fmt} en={en} cut={cut} />}
       {downloads && (
         <p className="text-sm mt-2 flex flex-wrap gap-x-3 justify-end" style={{ color: SOFT }}>
@@ -308,7 +360,7 @@ export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
               ? <div className="max-w-[440px]"><SeaLoop en={en} /></div>
               : <><p className="text-[14px] font-semibold mb-2">{t(s.chart.label)}</p>
                   <LiveChart id={s.key} ranges={(s.chart.points[0]?.d.length ?? 0) === 10} spans={s.topic==='wholesale' && s.big_label.es==='en 30 días' && s.chart.points.length>=31 ? [[31,en?'30 days':'30 días'],[91,en?'90 days':'90 días'],[0,en?'All':'Todo']] : undefined} points={s.chart.points} bars={s.chart.bars} en={en} dec={f.dec} pre={f.pre} suf={f.suf} downloads={false}
-                    estimateFrom={s.chart.estimate_from} estimateColor="#9AA0AE" />
+                    estimateFrom={s.chart.estimate_from} estimateColor="#9AA0AE" cite={storyCite(s, en)} />
                   {s.chart.estimate_from && <p className="text-[13px] mt-1" style={{ color: SOFT }}>{en ? 'Grey: Qhawarina estimate.' : 'En gris: estimación de Qhawarina.'}</p>}</>}
             <p className="text-[13px] mt-1" style={{ color: SOFT }}>
               {en ? 'Source' : 'Fuente'}: {t(s.source)}. {s.topic === 'sea' ? (en ? 'The film shows the last twelve months.' : 'La película muestra los últimos doce meses.') : (en ? 'Move over the chart to read each value.' : 'Toca el gráfico o usa las flechas para explorar.')}
@@ -634,7 +686,9 @@ function ExtraLine({ b, k, en }: { b: Extra; k: number; en: boolean }) {
         </div>}
       <LiveChart id={`extra-${k}-${t(b.title)}-${o}`} points={pts} en={en} dec={b.dec} pre={b.pre ?? ''} suf={b.suf ?? ''} height={230} downloads={false} ranges={false}
         refLine={b.band ? { v: b.band[1], label: en ? `Target ceiling, ${b.band[1]}%` : `Techo de la meta, ${b.band[1]}%` } : undefined}
-        estimateFrom={b.estimate_last ? pts[pts.length - 1]?.d : undefined} estimateColor="#9AA0AE" />
+        estimateFrom={b.estimate_last ? pts[pts.length - 1]?.d : undefined} estimateColor="#9AA0AE"
+        cite={{ what: t(b.title).split(',')[0].replace(/ (frente a la meta|against the target)$/, '') + (b.options && b.options.length > 1 ? ` (${t(b.options[o].label).toLowerCase()})` : ''),
+          source: t(b.source), period: /EPE/.test(b.source.es) ? 'rolling' : undefined }} />
       {b.estimate_last && <p className="text-[13px] mt-1" style={{ color: SOFT }}>{en ? 'Grey: estimate, not yet official.' : 'En gris: estimación, todavía no oficial.'}</p>}
     </>
   );
@@ -1192,7 +1246,8 @@ export function ConflictsBox({ data, en }: { data: Conflicts; en: boolean }) {
             style={{ background: which === k ? INK : 'white', color: which === k ? 'white' : INK, border: `1px solid ${which === k ? INK : RULE}` }}>
             {k === 'active' ? (en ? 'Active conflicts' : 'Conflictos activos') : (en ? 'Protest actions' : 'Acciones de protesta')}</button>)}
         </div>
-        <LiveChart id={`conflicts-${which}`} points={which === 'active' ? data.active_points : data.protest_points} en={en} dec={0} height={280} ranges={false} />
+        <LiveChart id={`conflicts-${which}`} points={which === 'active' ? data.active_points : data.protest_points} en={en} dec={0} height={280} ranges={false}
+          cite={{ what: which === 'active' ? (en ? 'Active social conflicts' : 'Conflictos sociales activos') : (en ? 'Collective protest actions in the month' : 'Acciones colectivas de protesta en el mes'), source: en ? 'Defensoría del Pueblo, monthly social conflict report' : 'Defensoría del Pueblo, reporte mensual de conflictos sociales' }} />
         <p className="text-[13px] mt-1" style={{ color: SOFT }}>{en ? 'Each month, since August 2018. Months without a downloaded report are joined by the line.' : 'Cada mes, desde agosto de 2018. Los meses sin reporte descargado quedan unidos por la línea.'}</p>
       </div>
     </div>
