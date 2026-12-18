@@ -59,7 +59,11 @@ export default async function HomePage() {
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-6 pb-8 sm:pt-9 sm:pb-12">
           <p className="text-xs tracking-[0.08em] uppercase font-semibold mb-4" style={{ color: SOFT }}>
             <span style={{ color: TERRA }}>{en ? 'Peru’s economy, day by day' : 'La economía peruana, día a día'}</span>
-            <span className="mx-2">·</span>{longDate(e.edition_date, en)}
+            <span className="mx-2">·</span>{en ? 'Edition of ' : 'Edición del '}{longDate(e.edition_date, en)}{(() => {
+              const d = new Date(e.edition_date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1);
+              const dd = d.getUTCDate(), mm = d.getUTCMonth();
+              return en ? `, with data to the close of ${MONTHS_EN[mm]} ${dd}` : `, con datos al cierre del ${dd} de ${MONTHS_ES[mm]}`;
+            })()}
           </p>
           <StoryDeck stories={list} en={en} />
         </div>
