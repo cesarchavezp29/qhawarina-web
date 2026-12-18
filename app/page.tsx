@@ -4,7 +4,7 @@ import { getLocale } from 'next-intl/server';
 // The daily edition is written by the pipeline (scripts/build_home_edition.py in the data repository)
 // and bundled at build time: the page arrives with its content, no loading state.
 import edition from '../public/assets/data/home_edition.json';
-import { StoryDeck, PricePicker, DengueMap, LiveChart, Ticker, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap, IncomeTool, BillTool, MoneyTool, RegionBar, ShelfVsWholesale } from './components/home/HomeLive';
+import { StoryDeck, PricePicker, DengueMap, LiveChart, Ticker, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap, IncomeTool, BillTool, MoneyTool, RegionBar, ShelfVsWholesale, DengueDistricts, NinoOverlay } from './components/home/HomeLive';
 import HomeTabs from './components/home/HomeTabs';
 import { num, loc } from './lib/fmt';
 
@@ -246,7 +246,15 @@ export default async function HomePage() {
           <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.15 }}>{en ? 'How dengue moved across Peru since 2023' : 'Cómo se movió el dengue por el Perú desde 2023'}</h2>
           <p className="max-w-xl mb-5" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{en ? 'Press play or drag the bar to any week.' : 'Pulsa reproducir o mueve la barra hasta cualquier semana.'}</p>
           <DengueFilmMap film={e.dengue_film} en={en} />
+          <p className="text-[14px] mt-4"><a href="/assets/media/dengue_departamentos.mp4" download className="font-semibold underline underline-offset-4" style={{ color: TERRA }}>{en ? 'Download this film as a video (MP4, 1 MB)' : 'Descargar esta animación como video (MP4, 1 MB)'} ↓</a>
+            <span style={{ color: SOFT }}>{en ? ' Free to use citing Qhawarina and CDC-MINSA.' : ' Libre para usar citando a Qhawarina y al CDC-MINSA.'}</span></p>
       </div>)}
+      {e.stories?.find((x: any) => x.topic === 'dengue')?.box && wrap(<div>
+          <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'District by district' : 'Distrito por distrito'}</p>
+          <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.15 }}>{en ? 'Dengue in every district of a department' : 'El dengue en cada distrito'}</h2>
+          <p className="max-w-xl mb-5" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{en ? 'Choose a department and touch a district.' : 'Elige un departamento y toca un distrito.'}</p>
+          <DengueDistricts departments={e.stories.find((x: any) => x.topic === 'dengue').box.departments.map((d: any) => ({ key: d.key, name: d.name }))} en={en} />
+      </div>, true)}
       {more('salud')}
     </> },
     { key: 'clima', label: en ? 'Climate' : 'Clima', panel: <>
@@ -272,6 +280,12 @@ export default async function HomePage() {
             <p className="text-[13px] mt-2 mb-3" style={{ color: SOFT }}>{t(sea.note)}</p>
             <Link href={sea.href} className="text-[15px] font-semibold underline underline-offset-4" style={{ color: TERRA }}>{t(sea.link)} →</Link>
           </div>
+      </div>, true)}
+      {e.tools?.nino?.events?.length > 0 && wrap(<div className="max-w-[820px]">
+          <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Against the past' : 'Frente al pasado'}</p>
+          <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.15 }}>{en ? 'This El Niño beside 1997-98, 2017 and 2023' : 'Este Niño frente a los de 1997-98, 2017 y 2023'}</h2>
+          <p className="max-w-xl mb-5" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{en ? 'Touch a year in the legend to highlight it.' : 'Toca un año en la leyenda para resaltarlo.'}</p>
+          <NinoOverlay data={e.tools.nino} en={en} />
       </div>, true)}
       {more('clima')}
     </> },

@@ -983,3 +983,103 @@ export function ShelfVsWholesale({ data, en }: { data: Shelf; en: boolean }) {
     </div>
   );
 }
+
+/* ── Dengue by district: one department at a time, cases per 100 thousand this year ── */
+const DBREAKS = [50, 200, 500, 1000, 2000, 4000];
+const dClass = (v: number) => { if (!v) return 0; const i = DBREAKS.findIndex(b => v <= b); return i === -1 ? FRAMP.length - 1 : i + 1; };
+const titleCase = (s: string) => s.toLowerCase().split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ').replace(/\b(De|Del|La|Las|Los|Y|El)\b/g, w => w.toLowerCase()).replace(/^./, c => c.toUpperCase());
+export function DengueDistricts({ departments, en }: { departments: { key: string; name: string }[]; en: boolean }) {
+  const region = useRegion();
+  const [dep, setDep] = useState<string | null>(null);
+  const [data, setData] = useState<{ meta: any; rows: any[][] } | null>(null);
+  const [shape, setShape] = useState<{ w: number; h: number; districts: { prov: string; dist: string; d: string }[] } | null>(null);
+  const [sel, setSel] = useState<string | null>(null);
+  const cur = dep ?? (region && departments.some(d => depKey(d.key) === region) ? departments.find(d => depKey(d.key) === region)!.key : departments[0]?.key);
+  useEffect(() => { fetch('/assets/data/dengue_districts.json').then(r => r.json()).then(j => setData({ meta: j.metadata, rows: j.rows })).catch(() => setData(null)); }, []);
+  useEffect(() => { if (!cur) return; setShape(null); setSel(null); fetch(`/assets/geo/dist/${encodeURIComponent(cur)}.json`).then(r => r.json()).then(setShape).catch(() => setShape(null)); }, [cur]);
+  const by = useMemo(() => {
+    const m: Record<string, { prov: string; dist: string; cases: number; pop: number; inc: number; deaths: number }> = {};
+    for (const r of data?.rows ?? []) if (r[0] === cur) m[`${r[1]}|${r[2]}`] = { prov: r[1], dist: r[2], cases: r[3], pop: r[4], inc: r[5], deaths: r[6] };
+    return m;
+  }, [data, cur]);
+  if (!data) return null;
+  const list = Object.values(by).sort((a, b) => b.cases - a.cases);
+  const top = list.slice(0, 8), maxc = Math.max(top[0]?.cases ?? 1, 1);
+  const s = sel ? by[sel] : null;
+  const depName = departments.find(d => d.key === cur)?.name ?? cur;
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-[minmax(0,360px),minmax(0,1fr)] gap-8 items-start font-sans">
+      <div>
+        <select value={cur} onChange={e => setDep(e.target.value)} className="block w-full mb-3 rounded-lg px-3 py-2 text-base font-semibold bg-transparent" style={{ border: `1.5px solid ${INK}` }}>
+          {[...departments].sort((a, b) => a.name.localeCompare(b.name, 'es')).map(d => <option key={d.key} value={d.key}>{d.name}</option>)}
+        </select>
+        {shape ? <svg viewBox={`0 0 ${shape.w} ${shape.h}`} className="w-full h-auto" role="img" aria-label={en ? `Dengue by district, ${depName}` : `Dengue por distrito, ${depName}`}>
+          {shape.districts.map(z => { const k = `${z.prov}|${z.dist}`, v = by[k], on = sel === k;
+            return <path key={k} d={z.d} fill={FRAMP[dClass(v?.inc ?? 0)]} stroke={on ? INK : PAPER} strokeWidth={on ? 2 : 0.6}
+              onPointerEnter={() => setSel(k)} onPointerDown={() => setSel(k)} style={{ cursor: 'pointer' }} />; })}
+        </svg> : <div style={{ height: 300 }} />}
+        <div className="flex items-center gap-1 mt-2 text-[12px]" style={{ color: SOFT }}>
+          <span>0</span>{FRAMP.map(c => <span key={c} className="h-2.5 flex-1 rounded-sm" style={{ background: c }} />)}<span>4.000+</span>
+        </div>
+        <p className="text-[12.5px] mt-1" style={{ color: SOFT }}>{en ? `Cases per 100 thousand people in ${data.meta.year}` : `Casos por 100 mil habitantes en ${data.meta.year}`}</p>
+      </div>
+      <div className="min-w-0">
+        <div className="mb-4 min-h-[86px]">
+          {s ? <>
+            <p className="text-[13px] uppercase tracking-[0.1em] font-bold" style={{ color: SOFT }}>{titleCase(s.prov)} · {depName}</p>
+            <p style={{ fontFamily: SERIF, fontSize: '1.7rem', lineHeight: 1.15 }}>{titleCase(s.dist)}</p>
+            <p className="text-[15px]">{en ? `${num(en, s.cases, 0)} cases in ${data.meta.year}, ${num(en, s.inc, 0)} per 100 thousand people` : `${num(en, s.cases, 0)} casos en ${data.meta.year}, ${num(en, s.inc, 0)} por 100 mil habitantes`}{s.deaths ? (en ? `, ${s.deaths} deaths` : `, ${s.deaths} ${s.deaths === 1 ? 'muerte' : 'muertes'}`) : ''}.</p>
+          </> : <p className="text-[15px]" style={{ color: SOFT }}>{en ? 'Touch a district on the map.' : 'Toca un distrito en el mapa.'}</p>}
+        </div>
+        <p className="font-semibold text-[15px] mb-2">{en ? `Districts with most cases in ${depName}` : `Distritos con más casos en ${depName}`}</p>
+        {top.map(r => { const k = `${r.prov}|${r.dist}`;
+          return <button key={k} onClick={() => setSel(k)} className="w-full grid grid-cols-[minmax(0,130px),1fr,64px] sm:grid-cols-[minmax(0,190px),1fr,72px] items-center gap-2 py-1 text-[15px] text-left rounded" style={sel === k ? { background: '#F3E3D9', fontWeight: 700 } : undefined}>
+            <span className="truncate">{titleCase(r.dist)}</span>
+            <span className="h-3 rounded-sm" style={{ width: `${Math.max(2, (100 * r.cases) / maxc)}%`, background: TERRA }} />
+            <span className="text-right tabular-nums">{num(en, r.cases, 0)}</span></button>; })}
+        <p className="text-[12.5px] mt-3" style={{ color: SOFT }}>{en ? `Confirmed and probable cases up to week ${data.meta.cut_week}, CDC-MINSA.` : `Casos confirmados y probables hasta la semana ${data.meta.cut_week}, CDC-MINSA.`}</p>
+      </div>
+    </div>
+  );
+}
+
+/* ── This coastal El Niño beside the past ones, on one calendar (January of the year the warming began onward) ── */
+export interface NinoEvents { last_week: string; events: { y0: number; label: string; points: [number, number][]; peak: number | null; current: boolean }[] }
+const NINO_COLORS = ['#8AA8C8', '#9BB58A', '#C9A46A'];
+export function NinoOverlay({ data, en }: { data: NinoEvents; en: boolean }) {
+  const [hi, setHi] = useState<number | null>(null);
+  const W = 720, H = 320, L = 34, R = 10, T = 14, B = 30;
+  const all = data.events.flatMap(e => e.points.map(p => p[1]));
+  const lo = Math.floor(Math.min(-1, ...all)), top = Math.ceil(Math.max(...all) + 0.3);
+  const x = (w: number) => L + (w / 104.3) * (W - L - R), y = (v: number) => T + ((top - v) / (top - lo)) * (H - T - B);
+  const path = (pts: [number, number][]) => pts.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
+  const past = data.events.filter(e => !e.current);
+  const color = (e: NinoEvents['events'][number]) => e.current ? TERRA : NINO_COLORS[past.indexOf(e) % NINO_COLORS.length];
+  const name = (e: NinoEvents['events'][number]) => e.current ? (en ? `${e.y0}, ongoing` : `${e.y0}, en curso`) : e.label;
+  const MON = en ? ['Jan', 'Apr', 'Jul', 'Oct'] : ['ene', 'abr', 'jul', 'oct'];
+  const cur = data.events.find(e => e.current);
+  const ticks = []; for (let v = Math.ceil(lo); v <= top; v += 2) ticks.push(v);
+  return (
+    <div className="font-sans">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={en ? 'Sea temperature off northern Peru in past El Niño events' : 'Temperatura del mar frente al norte del Perú en Niños pasados'}>
+        {ticks.map(v => <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={v === 0 ? '#BDB6AA' : RULE} strokeWidth={v === 0 ? 1.2 : 1} />
+          <text x={L - 6} y={y(v) + 4} fontSize="12" fill={SOFT} textAnchor="end">{v > 0 ? `+${v}` : v}</text></g>)}
+        {[0, 1].map(yr => [0, 13, 26, 39].map((w, k) => <text key={`${yr}-${k}`} x={x(yr * 52.15 + w)} y={H - 10} fontSize="12" fill={SOFT}>{MON[k]}{k === 0 ? (en ? ` yr ${yr + 1}` : ` año ${yr + 1}`) : ''}</text>))}
+        <line x1={x(52.15)} x2={x(52.15)} y1={T} y2={H - B} stroke={RULE} strokeDasharray="0" />
+        {data.events.map((e, i) => <path key={e.y0} d={path(e.points)} fill="none" stroke={color(e)} strokeWidth={e.current ? 3 : hi === i ? 2.6 : 1.8}
+          opacity={hi === null || hi === i || e.current ? 1 : 0.35} strokeLinejoin="round" />)}
+        {cur && cur.points.length > 0 && <circle cx={x(cur.points[cur.points.length - 1][0])} cy={y(cur.points[cur.points.length - 1][1])} r="5" fill={TERRA} stroke={PAPER} strokeWidth="2" />}
+        <text x={L + 4} y={T + 12} fontSize="13" fontWeight="700" fill={TERRA} opacity="0.8">qhawarina.pe</text>
+      </svg>
+      <div className="flex flex-wrap gap-x-5 gap-y-2 mt-2 text-[14px]">
+        {data.events.map((e, i) => <button key={e.y0} onPointerEnter={() => setHi(i)} onPointerLeave={() => setHi(null)} onClick={() => setHi(hi === i ? null : i)} className="flex items-center gap-2">
+          <span className="inline-block w-5 h-[3px] rounded" style={{ background: color(e) }} />
+          <span style={{ fontWeight: e.current ? 700 : 500 }}>{name(e)}</span>
+          <span style={{ color: SOFT }}>{en ? 'peak' : 'máximo'} {e.peak != null ? `${e.peak > 0 ? '+' : ''}${num(en, e.peak, 1)} °C` : ''}</span></button>)}
+      </div>
+      <p className="text-[13px] mt-3" style={{ color: SOFT }}>{en
+        ? `Degrees above or below normal in the Niño 1+2 region, off northern Peru, week by week from January of the year each warming began. NOAA CPC, weekly, against 1991-2020, up to the week of ${data.last_week}.`
+        : `Grados por encima o por debajo de lo normal en la región Niño 1+2, frente al norte del Perú, semana a semana desde enero del año en que empezó cada calentamiento. NOAA CPC, semanal, frente a 1991-2020, hasta la semana del ${data.last_week.split('-').reverse().join('/')}.`}</p>
+    </div>
+  );
+}
