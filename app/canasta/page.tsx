@@ -218,7 +218,7 @@ export default function CanastaPage() {
 function initial(d: Data): Record<string, number> {
   const out: Record<string, number> = {};
   for (const [start, kg] of DEFAULT) {
-    const hits = d.products.filter(p => p.name.toLowerCase().startsWith(start.toLowerCase()) && p.price_date === d.metadata.last_date).sort((a, b) => b.prices.length - a.prices.length || a.name.localeCompare(b.name));
+    const hits = d.products.filter(p => p.name.toLowerCase().startsWith(start.toLowerCase()) && p.price_date >= new Date(new Date(`${d.metadata.last_date}T12:00:00`).getTime() - 7 * 864e5).toISOString().slice(0, 10)).sort((a, b) => b.prices.length - a.prices.length || a.name.localeCompare(b.name));
     if (hits[0]) out[hits[0].id] = kg;
   }
   return out;
