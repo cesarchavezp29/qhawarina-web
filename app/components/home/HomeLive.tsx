@@ -12,9 +12,9 @@ export type L10n = { es: string; en: string };
 export interface Point { d: string; v: number }
 export interface Story {
   topic: string; key: string; kicker: L10n; headline: L10n; summary: L10n; big: string; big_label: L10n;
-  href: string; link: L10n; source: L10n; chart: { unit: string; label: L10n; points: Point[]; bars?: boolean; dec?: number; pre?: string; suf?: string };
+  href: string; link: L10n; source: L10n; chart: { unit: string; label: L10n; points: Point[]; bars?: boolean; dec?: number; pre?: string; suf?: string; estimate_from?: string };
 }
-export interface BasketItem { id: string; name: L10n; price: number; change_30d: number; change_1y?: number | null; points: Point[] }
+export interface BasketItem { id: string; name: L10n; price: number; change_30d: number; change_1y?: number | null; points: Point[]; subs?: string[] }
 export interface DengueDept { name: string; incidence_recent: number; cases_recent: number; cases_year: number; spark: number[] }
 
 const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E', TEAL = '#1F776C', RULE = '#E4DFD6', PAPER = '#FAF8F4';
@@ -181,7 +181,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
         <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={INK} strokeOpacity="0.45" />
         {hi === null && <text x={L} y={16} fontSize="13" fontWeight="700" fill={TERRA} opacity="0.8" style={{ letterSpacing: '0.02em' }}>qhawarina.pe</text>}
         {bars
-          ? pts.map((p, i) => <rect key={i} x={L + i * bw} y={y(p.v)} width={Math.max(bw - 1, 1)} height={Math.max(H - B - y(p.v), 0)} fill={color} opacity={hi === null || hi === i ? 0.9 : 0.4} />)
+          ? pts.map((p, i) => <rect key={i} x={L + i * bw} y={y(p.v)} width={Math.max(bw - 1, 1)} height={Math.max(H - B - y(p.v), 0)} fill={cut >= 0 && i >= cut ? estimateColor : color} opacity={hi === null || hi === i ? 0.9 : 0.4} />)
           : <>
               {fromZero && <motion.path key={`a${id}${span}`} d={area} fill={color} initial={{ opacity: 0 }} animate={{ opacity: 0.1 }} transition={{ duration: 0.9, delay: 0.3 }} />}
               <motion.path key={`l${id}${span}`} d={path} fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"
@@ -268,7 +268,7 @@ export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
 
   return (
     <div onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
-      <label className="sm:hidden block text-sm font-semibold mb-5">
+      {stories.length > 1 && <><label className="sm:hidden block text-sm font-semibold mb-5">
         {en?'Explore today’s stories':'Explora las noticias del día'}
         <select className="block w-full bg-transparent border border-stone-400 rounded-lg text-base px-3 py-2 mt-1" value={i} onChange={e=>{setI(+e.target.value);setStill(true)}}>
           {stories.map((st,k)=><option key={st.key} value={k}>{t(st.kicker)}</option>)}
@@ -284,9 +284,9 @@ export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
           </button>
         ))}
         <button onClick={() => setStill(v => !v)} className="text-[13px] font-semibold px-3 py-2 underline underline-offset-4" style={{ color: SOFT }}>
-          {still ? (en ? 'Play' : 'Reproducir') : (en ? 'Pause' : 'Pausar')}
+          {still ? (en ? 'Cycle the stories' : 'Pasar las historias') : (en ? 'Stop the stories' : 'Detener las historias')}
         </button>
-      </div>
+      </div></>}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={s.key} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}
           className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr),minmax(0,1fr)] gap-10 items-center lg:min-h-[410px]">
@@ -305,7 +305,9 @@ export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
             {s.topic === 'sea'
               ? <div className="max-w-[440px]"><SeaLoop en={en} /></div>
               : <><p className="text-[14px] font-semibold mb-2">{t(s.chart.label)}</p>
-                  <LiveChart id={s.key} spans={s.topic==='wholesale' && s.big_label.es==='en 30 días' && s.chart.points.length>=31 ? [[31,en?'30 days':'30 días'],[91,en?'90 days':'90 días'],[0,en?'All':'Todo']] : undefined} points={s.chart.points} bars={s.chart.bars} en={en} dec={f.dec} pre={f.pre} suf={f.suf} downloads={false} /></>}
+                  <LiveChart id={s.key} ranges={(s.chart.points[0]?.d.length ?? 0) === 10} spans={s.topic==='wholesale' && s.big_label.es==='en 30 días' && s.chart.points.length>=31 ? [[31,en?'30 days':'30 días'],[91,en?'90 days':'90 días'],[0,en?'All':'Todo']] : undefined} points={s.chart.points} bars={s.chart.bars} en={en} dec={f.dec} pre={f.pre} suf={f.suf} downloads={false}
+                    estimateFrom={s.chart.estimate_from} estimateColor="#9AA0AE" />
+                  {s.chart.estimate_from && <p className="text-[13px] mt-1" style={{ color: SOFT }}>{en ? 'Grey: Qhawarina estimate.' : 'En gris: estimación de Qhawarina.'}</p>}</>}
             <p className="text-[13px] mt-1" style={{ color: SOFT }}>
               {en ? 'Source' : 'Fuente'}: {t(s.source)}. {s.topic === 'sea' ? (en ? 'The film shows the last twelve months.' : 'La película muestra los últimos doce meses.') : (en ? 'Move over the chart to read each value.' : 'Toca el gráfico o usa las flechas para explorar.')}
             </p>
@@ -317,9 +319,18 @@ export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
 }
 
 /* ── Pick a product, see its price ─────────────────────────────────────────── */
+// round axis marks (1, 2, 2,5, 5 times a power of ten) inside [lo, hi]
+function niceTicks(lo: number, hi: number): number[] {
+  const raw = (hi - lo) / 3 || 1, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(v => v >= raw) ?? raw;
+  const out: number[] = [];
+  for (let g = Math.ceil(lo / step) * step; g <= hi + 1e-9 && out.length < 6; g += step) out.push(Math.round(g * 1000) / 1000);
+  return out;
+}
+
 export function PricePicker({ basket, en }: { basket: BasketItem[]; en: boolean }) {
   const [first, pick] = useState(basket[0]?.id);
-  const [second, compare] = useState(basket[1]?.id ?? '');
+  const [second, compare] = useState(basket[0]?.subs?.[0] ?? '');     // a food is compared with what can take its place
   const [days, period] = useState(30);
   const [cursor, inspect] = useState<number | null>(null);
   const items = basket.filter(b => b.points.length);
@@ -348,7 +359,7 @@ export function PricePicker({ basket, en }: { basket: BasketItem[]; en: boolean 
       {[a,b].map((item,k) => <label key={k} className="min-w-0 text-sm font-semibold" style={{color:colors[k]}}>
         {k ? (en?'Compare with':'Comparar con') : (en?'Food':'Alimento')}
         <select className="block w-full rounded-lg border border-stone-300 text-base py-2 px-1 my-2 bg-transparent text-slate-900" value={item?.id ?? ''}
-          onChange={e => {inspect(null); if(k) compare(e.target.value); else {if(e.target.value===second) compare(a.id);pick(e.target.value)}}}>
+          onChange={e => {inspect(null); if(k) compare(e.target.value); else {const nx=items.find(v=>v.id===e.target.value); compare(nx?.subs?.[0] ?? (e.target.value===second ? a.id : second)); pick(e.target.value)}}}>
           {k===1 && <option value="">{en?'None':'Sin comparar'}</option>}
           {items.filter(v=>!k || v!==a).map(v=><option key={v.id} value={v.id}>{name(v)}</option>)}
         </select>
@@ -376,8 +387,8 @@ export function PricePicker({ basket, en }: { basket: BasketItem[]; en: boolean 
       <svg viewBox="0 0 480 202" className="w-full touch-pan-y cursor-crosshair" aria-hidden="true"
         onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();inspect(Math.max(0,Math.min(last,Math.round(((e.clientX-r.left)*480/r.width-8)*last/407))))}}
         onPointerLeave={()=>inspect(null)}>
-        {[0,.333,.667,1].map(t=><g key={t} transform={'translate(0 '+y(low+t*(high-low))+')'}>
-          <path d="M8 0H415" stroke="#e7e5e4"/><text x="475" y="5" textAnchor="end" fill={SOFT} fontSize="18">{num(en,low+t*(high-low),2)}</text>
+        {niceTicks(low,high).map(g=><g key={g} transform={'translate(0 '+y(g)+')'}>
+          <path d="M8 0H415" stroke="#e7e5e4"/><text x="475" y="5" textAnchor="end" fill={SOFT} fontSize="18">{num(en,g,g%1?1:0)}</text>
         </g>)}
         <line x1={x(at)} x2={x(at)} y1="10" y2="188" stroke={SOFT} strokeDasharray="3 4"/>
         {series.map((v,k)=><g key={v.id+days} stroke={colors[k]}>
@@ -460,7 +471,7 @@ export function DengueMap({ departments, weekFrom, weekTo, en }: { departments: 
           </svg>
           <p className="text-[12px]" style={{ color: SOFT }}>{en ? 'Cases per week, last 26 weeks' : 'Casos por semana, últimas 26 semanas'}</p>
         </div>
-        <p className="text-[14px] font-semibold mb-2">{en ? 'Where dengue is most intense now' : 'Dónde el dengue es más intenso ahora'}</p>
+        <p className="text-[14px] font-semibold mb-2">{en ? 'Where dengue is most intense now, cases per 100 thousand in four weeks' : 'Dónde el dengue es más intenso ahora, casos por 100 mil en cuatro semanas'}</p>
         {top.map(d => (
           <button key={d.name} onPointerEnter={() => setSel(d.name)} onFocus={() => setSel(d.name)} onClick={() => setSel(d.name)}
             className="w-full grid grid-cols-[110px,1fr,48px] items-center gap-2 py-1 text-left text-[15px]" style={{ fontWeight: cur.name === d.name ? 700 : 400 }}>
@@ -477,4 +488,274 @@ export function DengueMap({ departments, weekFrom, weekTo, en }: { departments: 
 /* Figures are written at once. (They used to count up from zero, which showed wrong values on the way.) */
 export function CountUp({ text }: { text: string }) {
   return <span className="tabular-nums">{text}</span>;
+}
+
+/* ── A band of the figures that change every day, moving across the top of the page ── */
+export interface Tick { label: L10n; value: string; change: number | null; pct: boolean; href: string }
+export function Ticker({ items, en }: { items: Tick[]; en: boolean }) {
+  const [still, setStill] = useState(false);
+  useEffect(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setStill(true); }, []);
+  if (!items.length) return null;
+  const one = (k: string) => items.map((t, i) => {
+    const c = t.change, flat = c == null || Math.abs(c) < 0.05;
+    return (
+      <Link key={k + i} href={t.href} className="inline-flex items-baseline gap-2 px-5 whitespace-nowrap hover:underline underline-offset-4" style={{ borderRight: `1px solid ${RULE}` }}>
+        <span className="text-[13px]" style={{ color: SOFT }}>{en ? t.label.en : t.label.es}</span>
+        <b className="text-[15px] tabular-nums" style={{ color: INK }}>{loc(en, t.value)}</b>
+        {c != null && <span className="text-[13px] font-semibold tabular-nums" style={{ color: flat ? SOFT : c > 0 ? TERRA : TEAL }}>
+          {flat ? '=' : `${c > 0 ? '▲' : '▼'} ${num(en, Math.abs(c), t.pct ? 1 : 2)}${t.pct ? '%' : (en ? ' pts' : ' pts')}`}</span>}
+      </Link>
+    );
+  });
+  return (
+    <div className="font-sans relative overflow-hidden" style={{ background: '#FFFCF7', borderBottom: `1px solid ${RULE}` }}
+      onPointerEnter={() => setStill(true)} onPointerLeave={() => setStill(false)} aria-label={en ? 'Today’s figures' : 'Las cifras de hoy'}>
+      <style>{`@keyframes qh-band{from{transform:translateX(0)}to{transform:translateX(-50%)}}`}</style>
+      <div className={still ? 'overflow-x-auto' : ''}>
+        <div className="inline-flex py-2.5" style={{ animation: `qh-band ${items.length * 5}s linear infinite`, animationPlayState: still ? 'paused' : 'running' }}>
+          {one('a')}<span aria-hidden="true" className="inline-flex">{one('b')}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── What a Lima household's monthly basket of fresh food costs, day by day ── */
+export interface TypicalItem { id: string; name: L10n; kg: number; price: number; subs: string[] }
+export interface Typical { date: string; cost: number; change_30d: number | null; items: TypicalItem[]; points: Point[] }
+export function TypicalBasket({ data, basket, en }: { data: Typical; basket: BasketItem[]; en: boolean }) {
+  const t = (s: L10n) => (en ? s.en : s.es);
+  const label = new Map(basket.map(b => [b.id, t(b.name)]));
+  const c = data.change_30d, up = (c ?? 0) > 0;
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr),minmax(0,1fr)] gap-12 items-start">
+      <div className="min-w-0 lg:sticky lg:top-36">
+        <p className="text-[13px] tracking-[0.12em] uppercase font-bold mb-1" style={{ color: SOFT }}>{en ? 'A month of fresh food for a Lima household, at wholesale prices' : 'Un mes de alimentos frescos de un hogar limeño, a precios mayoristas'}</p>
+        <p className="mb-1"><span style={{ fontFamily: SERIF, fontSize: 'clamp(2.6rem, 6vw, 3.6rem)', lineHeight: 1, color: TERRA }}>S/ {num(en, data.cost, 2)}</span></p>
+        {c != null && <p className="mb-5 text-[1.0625rem]">{en ? 'The same basket costs ' : 'La misma canasta cuesta '}<b style={{ color: up ? TERRA : TEAL }}>{num(en, Math.abs(c), 1)}% {up ? (en ? 'more' : 'más') : (en ? 'less' : 'menos')}</b>{en ? ' than a month ago.' : ' que hace un mes.'}</p>}
+        <p className="text-[15px] font-semibold mb-1">{en ? 'The cost of the basket, day by day' : 'El costo de la canasta, día a día'}</p>
+        <LiveChart id="typical-basket" points={data.points} en={en} dec={2} pre="S/ " height={260} downloads={false}
+          spans={[[30, en ? '1 month' : '1 mes'], [90, en ? '3 months' : '3 meses'], [0, en ? 'A year' : 'Un año']]} />
+        <p className="text-[13px] mt-3" style={{ color: SOFT, lineHeight: 1.5 }}>
+          {en ? 'Quantities: what a Lima household buys in a month, INEI household survey (ENAHO 2025). Prices: MIDAGRI Lima wholesale, chicken at retail markets. Quantities stay fixed, so the line shows the change in prices. At the shop the total is higher: the figure shows how much it rises or falls.'
+            : 'Cantidades: lo que compra un hogar de Lima en un mes, según la Encuesta Nacional de Hogares del INEI (ENAHO 2025). Precios: mayoristas de Lima del MIDAGRI, el pollo en mercados minoristas. Las cantidades no cambian, así que la línea muestra el cambio de los precios. En la bodega o el mercado el total es más alto: la cifra sirve para ver cuánto sube o baja.'}
+        </p>
+      </div>
+      <div className="min-w-0">
+        <p className="text-[15px] font-semibold mb-2">{en ? 'What goes in the basket' : 'Qué lleva la canasta'}</p>
+        <div style={{ borderTop: `1px solid ${RULE}` }}>
+          {data.items.map(it => (
+            <div key={it.id} className="py-2.5" style={{ borderBottom: `1px solid ${RULE}` }}>
+              <div className="flex items-baseline justify-between gap-3 text-[16px]">
+                <span className="min-w-0 truncate">{t(it.name)} <span className="text-[14px]" style={{ color: SOFT }}>· {num(en, it.kg, 1)} kg</span></span>
+                <span className="tabular-nums whitespace-nowrap"><b>S/ {num(en, it.kg * it.price, 2)}</b> <span className="text-[13px]" style={{ color: SOFT }}>(S/ {num(en, it.price, 2)} {en ? 'a kilo' : 'el kilo'})</span></span>
+              </div>
+              {it.subs.length > 0 && <p className="text-[13px] mt-0.5" style={{ color: SOFT }}>{en ? 'If it rises, switch to ' : 'Si sube, se puede cambiar por '}{it.subs.map(s => label.get(s)).filter(Boolean).join(', ')}</p>}
+            </div>
+          ))}
+        </div>
+        <Link href="/canasta" className="inline-block mt-5 text-[15px] px-5 py-2.5 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
+          {en ? 'Build your own basket' : 'Arma tu propia canasta'} →
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+/* ── Electricity and water bills in Lima, month by month: one chart each ── */
+export interface Utility { points: Point[]; source: L10n; kwh?: number; m3?: number }
+export function Utilities({ data, en }: { data: { electricity?: Utility; water?: Utility }; en: boolean }) {
+  const parts: [Utility | undefined, string, string, string][] = [
+    [data.electricity, en ? 'Electricity' : 'Luz', en ? 'Monthly bill for 100 kWh in Lima' : 'Recibo mensual por 100 kWh en Lima', '/estadisticas/electricidad'],
+    [data.water, en ? 'Water' : 'Agua', en ? 'Monthly bill for 15 m³ of water and sewerage, Sedapal' : 'Recibo mensual por 15 m³ de agua y alcantarillado, Sedapal', '/estadisticas/agua']];
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      {parts.map(([u, kicker, title, href]) => u && u.points.length > 1 && (
+        <div key={kicker} className="min-w-0">
+          <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{kicker}</p>
+          <h3 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.5rem', lineHeight: 1.2 }}>{title}</h3>
+          <p className="mb-3"><span style={{ fontFamily: SERIF, fontSize: '2.75rem', lineHeight: 1, color: TERRA }}>S/ {num(en, u.points[u.points.length - 1].v, 2)}</span>
+            <span className="text-[15px] ml-2" style={{ color: SOFT }}>{en ? 'a month, VAT included' : 'al mes, con IGV'}</span></p>
+          <LiveChart id={`utility-${kicker}`} points={u.points} en={en} dec={2} pre="S/ " height={240} downloads={false} ranges={false} />
+          <p className="text-[13px] mt-2 mb-3" style={{ color: SOFT }}>{en ? 'Source' : 'Fuente'}: {en ? u.source.en : u.source.es}.</p>
+          <Link href={href} className="text-[15px] font-semibold underline underline-offset-4" style={{ color: TERRA }}>{en ? 'See every city' : 'Ver todas las ciudades'} →</Link>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ── More figures for a theme: dated lines and rankings, two to a row ── */
+export interface Extra { kind: 'line' | 'bars'; title: L10n; text: L10n; points?: Point[]; options?: { label: L10n; points: Point[] }[]; band?: [number, number]; estimate_last?: boolean; bars?: { label: string; v: number }[]; dec: number; pre?: string; suf?: string; signed?: boolean; source: L10n; href: string }
+export function ExtraBlocks({ blocks, en }: { blocks: Extra[]; en: boolean }) {
+  const t = (s: L10n) => (en ? s.en : s.es);
+  if (!blocks.length) return null;
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-14">
+      {blocks.map((b, k) => (
+        <div key={k} className="min-w-0 pt-4" style={{ borderTop: `3px solid ${INK}` }}>
+          <h3 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.35rem', lineHeight: 1.2 }}>{t(b.title)}</h3>
+          <p className="text-[15px] mb-3" style={{ color: SOFT, lineHeight: 1.5 }}>{t(b.text)}</p>
+          {b.kind === 'line' && b.points && b.points.length > 1 && <ExtraLine b={b} k={k} en={en} />}
+          {b.kind === 'bars' && b.bars && <Bars rows={b.bars} dec={b.dec} suf={b.suf ?? ''} signed={!!b.signed} en={en} />}
+          <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'Source' : 'Fuente'}: {t(b.source)}. <Link href={b.href} className="font-semibold underline underline-offset-4" style={{ color: TERRA }}>{en ? 'See more' : 'Ver más'} →</Link></p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ExtraLine({ b, k, en }: { b: Extra; k: number; en: boolean }) {
+  const t = (s: L10n) => (en ? s.en : s.es);
+  const [o, setO] = useState(0);
+  const pts = b.options?.[o]?.points ?? b.points!;
+  return (
+    <>
+      {b.options && b.options.length > 1 &&
+        <div className="flex flex-wrap gap-2 mb-2">
+          {b.options.map((op, j) => (
+            <button key={j} onClick={() => setO(j)} className="px-3 py-1 rounded-full text-[14px] font-semibold border"
+              style={{ background: j === o ? INK : 'transparent', color: j === o ? PAPER : INK, borderColor: j === o ? INK : '#C9C4BB' }}>{t(op.label)}</button>
+          ))}
+        </div>}
+      <LiveChart id={`extra-${k}-${t(b.title)}-${o}`} points={pts} en={en} dec={b.dec} pre={b.pre ?? ''} suf={b.suf ?? ''} height={230} downloads={false} ranges={false}
+        refLine={b.band ? { v: b.band[1], label: en ? `Target ceiling, ${b.band[1]}%` : `Techo de la meta, ${b.band[1]}%` } : undefined}
+        estimateFrom={b.estimate_last ? pts[pts.length - 1]?.d : undefined} estimateColor="#9AA0AE" />
+      {b.estimate_last && <p className="text-[13px] mt-1" style={{ color: SOFT }}>{en ? 'Grey: estimate, not yet official.' : 'En gris: estimación, todavía no oficial.'}</p>}
+    </>
+  );
+}
+
+function Bars({ rows, dec, suf, signed, en }: { rows: { label: string; v: number }[]; dec: number; suf: string; signed: boolean; en: boolean }) {
+  const [open, setOpen] = useState(false);
+  const top = Math.max(...rows.map(r => Math.abs(r.v)), 1e-9);
+  const shown = open ? rows : rows.slice(0, 10);
+  return (
+    <div className="font-sans">
+      {shown.map(r => {
+        const w = (Math.abs(r.v) / top) * (signed ? 50 : 100);
+        const color = signed ? (r.v >= 0 ? TERRA : TEAL) : TERRA;
+        return (
+          <div key={r.label} className="grid grid-cols-[minmax(0,200px),1fr,72px] items-center gap-2 py-1 text-[15px]">
+            <span className="truncate">{r.label}</span>
+            <span className="relative h-4">
+              {signed && <span className="absolute top-0 bottom-0 w-px" style={{ left: '50%', background: INK, opacity: 0.35 }} />}
+              <span className="absolute top-0.5 bottom-0.5 rounded-sm" style={{ background: color, width: `${w}%`, left: signed ? (r.v >= 0 ? '50%' : `${50 - w}%`) : 0 }} />
+            </span>
+            <span className="tabular-nums text-right font-semibold">{signed && r.v > 0 ? '+' : ''}{num(en, r.v, dec)}{suf}</span>
+          </div>
+        );
+      })}
+      {rows.length > 10 && <button onClick={() => setOpen(v => !v)} className="text-[14px] font-semibold underline underline-offset-4 mt-2" style={{ color: TERRA }}>
+        {open ? (en ? 'Show fewer' : 'Ver menos') : (en ? `Show all ${rows.length}` : `Ver los ${rows.length}`)}</button>}
+    </div>
+  );
+}
+
+/* ── Dengue week by week: map with play button and a week slider. Fixed colour scale between frames; the last
+   weeks are marked because the source is still filling them in. Opens on the latest complete week. ── */
+export interface DengueFilm { weeks: string[]; starts: string[]; incomplete: number; departments: { name: string; inc: number[] }[]; national: number[] }
+const FRAMP = ['#EFE9E1', '#F6D7BF', '#EFB38C', '#E08A5C', '#C65D3B', '#9A3F24', '#6B2614'];
+const FBREAKS = [1, 5, 15, 40, 80, 150];
+const fclass = (v: number) => (v <= 0 ? 0 : FBREAKS.findIndex(b => v < b) === -1 ? 6 : FBREAKS.findIndex(b => v < b));
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
+const MONTHS3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export function DengueFilmMap({ film, en }: { film: DengueFilm; en: boolean }) {
+  const n = film.weeks.length, lastFull = n - 1 - film.incomplete;
+  const [shapes, setShapes] = useState<{ name: string; d: string }[]>([]);
+  const [i, setI] = useState(lastFull);
+  const [playing, setPlaying] = useState(false);
+  const [sel, setSel] = useState<string | null>(null);
+  useEffect(() => {
+    fetch('/assets/geo/peru_departamental.geojson').then(r => r.json()).then(fc => {
+      setShapes(fc.features.map((ft: any) => {
+        const polys: [number, number][][][] = ft.geometry.type === 'Polygon' ? [ft.geometry.coordinates] : ft.geometry.coordinates;
+        return { name: ft.properties.NOMBDEP as string, d: polys.map(p => p[0].map((c, k) => `${k ? 'L' : 'M'}${px(c[0]).toFixed(1)},${py(c[1]).toFixed(1)}`).join('') + 'Z').join('') };
+      }));
+    }).catch(() => setShapes([]));
+  }, []);
+  useEffect(() => {
+    if (!playing) return;
+    const t = setInterval(() => setI(v => { if (v >= n - 1) { setPlaying(false); return v; } return v + 1; }), 170);
+    return () => clearInterval(t);
+  }, [playing, n]);
+  const by = useMemo(() => Object.fromEntries(film.departments.map(d => [d.name, d])), [film]);
+  const rank = [...film.departments].sort((a, b) => b.inc[i] - a.inc[i]).slice(0, 8);
+  const max = Math.max(rank[0]?.inc[i] ?? 1, 1);
+  const cur = sel ? by[sel] : null;
+  const [y, m, d] = film.starts[i].split('-');
+  const label = en ? `Week ${+film.weeks[i].slice(5)} of ${y} · from ${MONTHS3[+m - 1]} ${+d}` : `Semana ${+film.weeks[i].slice(5)} de ${y} · desde el ${+d} ${MESES[+m - 1]}`;
+  const late = i > lastFull;
+  const natMax = Math.max(...film.national, 1);
+  const W = 600, H = 90;
+  const linePts = (arr: number[], top: number) => arr.slice(0, i + 1).map((v, k) => `${(k / (n - 1)) * W},${H - (v / top) * (H - 8)}`).join(' ');
+  const curMax = cur ? Math.max(...cur.inc, 1) : 1;
+  // from the default frame (or the end) playing starts in 2023, from any other week it continues
+  const play = () => { if (!playing && i >= lastFull) setI(0); setPlaying(p => !p); };
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-center gap-4 mb-4">
+        <button onClick={play} className="px-4 py-2 rounded-full text-white font-semibold text-[15px]" style={{ background: TERRA }} aria-label={playing ? 'Pausa' : 'Reproducir'}>
+          {playing ? (en ? '❚❚ Pause' : '❚❚ Pausa') : (en ? '▶ Play since 2023' : '▶ Reproducir desde 2023')}
+        </button>
+        <p className="font-bold text-[17px]" style={{ color: TERRA }}>{label}</p>
+        {late && <p className="text-[13px] italic" style={{ color: SOFT }}>{en ? 'Recent week: the count is still being filled in' : 'Semana reciente: la cifra aún se completa'}</p>}
+      </div>
+      <input type="range" min={0} max={n - 1} value={i} onChange={e => { setPlaying(false); setI(+e.target.value); }} className="w-full mb-6" style={{ accentColor: TERRA }} aria-label={en ? 'Week' : 'Semana'} />
+      <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,320px),minmax(0,1fr)] gap-8 items-start">
+        <div>
+          <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="w-full h-auto" role="img" aria-label={en ? 'Dengue map by week' : 'Mapa del dengue por semana'}>
+            {shapes.map(s => {
+              const a = by[s.name], on = sel === s.name;
+              return <path key={s.name} d={s.d} fill={a ? FRAMP[fclass(a.inc[i])] : '#D9D5CE'} stroke={on ? INK : PAPER} strokeWidth={on ? 2.4 : 1}
+                opacity={late ? 0.75 : 1} style={{ cursor: 'pointer', transition: 'fill 120ms linear' }}
+                onPointerEnter={() => setSel(s.name)} onPointerDown={() => setSel(s.name)} />;
+            })}
+            <text x={MAP_W - 6} y={MAP_H - 10} fontSize="13" fontWeight="700" fill={TERRA} opacity="0.75" textAnchor="end">qhawarina.pe</text>
+          </svg>
+          <div className="flex items-center gap-1 mt-2 text-[12px]" style={{ color: SOFT }}>
+            {FRAMP.map((c, k) => <span key={c} className="flex-1"><span className="block h-2.5 rounded-sm" style={{ background: c }} /><span>{['0', '1', '5', '15', '40', '80', '150+'][k]}</span></span>)}
+          </div>
+          <p className="text-[12px] mt-1" style={{ color: SOFT }}>{en ? 'Cases per 100 thousand people in the week. Same colour scale every week.' : 'Casos por 100 mil habitantes en la semana. La escala de color es la misma todas las semanas.'}</p>
+        </div>
+        <div className="min-w-0">
+          {cur ? (
+            <div className="pb-4 mb-4" style={{ borderBottom: `1px solid ${RULE}` }}>
+              <p className="text-[13px] tracking-[0.14em] uppercase font-bold" style={{ color: SOFT }}>{nice(cur.name)}</p>
+              <p style={{ fontFamily: SERIF, fontSize: '2.2rem', lineHeight: 1.1 }}>{num(en, cur.inc[i], 1)} <span className="text-[15px]" style={{ color: SOFT }}>{en ? 'cases per 100 thousand this week' : 'casos por 100 mil esa semana'}</span></p>
+              <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-20 mt-2" aria-hidden="true">
+                <polyline points={cur.inc.map((v, k) => `${(k / (n - 1)) * W},${H - (v / curMax) * (H - 8)}`).join(' ')} fill="none" stroke="#D9D5CE" strokeWidth="2" />
+                <polyline points={linePts(cur.inc, curMax)} fill="none" stroke={TERRA} strokeWidth="2.5" />
+              </svg>
+              <p className="text-[12px]" style={{ color: SOFT }}>{en ? 'Its weekly curve since 2023' : 'Su curva semanal desde 2023'}. <button className="underline" onClick={() => setSel(null)}>{en ? 'Back to the ranking' : 'Volver al ranking'}</button></p>
+            </div>
+          ) : (
+            <>
+              <p className="text-[14px] font-semibold mb-2">{en ? 'Most cases per inhabitant that week' : 'Más casos por habitante esa semana'}</p>
+              {rank.map(r => (
+                <button key={r.name} onClick={() => setSel(r.name)} className="w-full grid grid-cols-[130px,1fr,56px] items-center gap-2 py-1 text-left text-[15px]">
+                  <span className="truncate">{nice(r.name)}</span>
+                  <span className="h-3 rounded-r" style={{ width: `${Math.max((r.inc[i] / max) * 100, 1)}%`, background: FRAMP[fclass(r.inc[i])], transition: 'width 120ms linear' }} />
+                  <span className="tabular-nums text-right">{num(en, r.inc[i], 0)}</span>
+                </button>
+              ))}
+              <p className="text-[12px] mt-1" style={{ color: SOFT }}>{en ? 'Cases per 100 thousand. Touch a department to see its curve.' : 'Casos por 100 mil. Toca un departamento para ver su curva.'}</p>
+            </>
+          )}
+          <p className="text-[14px] font-semibold mt-5 mb-1">{en ? 'Cases in the whole country each week' : 'Casos en todo el país cada semana'}: {num(en, film.national[i], 0)}</p>
+          <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-20" aria-hidden="true">
+            <polyline points={film.national.map((v, k) => `${(k / (n - 1)) * W},${H - (v / natMax) * (H - 8)}`).join(' ')} fill="none" stroke="#D9D5CE" strokeWidth="2" />
+            <polyline points={linePts(film.national, natMax)} fill="none" stroke={TERRA} strokeWidth="2.5" />
+            <rect x={((lastFull + 1) / (n - 1)) * W} y={0} width={W - ((lastFull + 1) / (n - 1)) * W} height={H} fill={SOFT} opacity="0.12" />
+          </svg>
+          <div className="relative h-4 text-[12px]" style={{ color: SOFT }}>
+            {film.weeks.map((w, k) => w.endsWith('-01') ? <span key={w} className="absolute" style={{ left: `${(k / (n - 1)) * 100}%` }}>{w.slice(0, 4)}</span> : null)}
+          </div>
+          <p className="text-[12px] mt-1" style={{ color: SOFT }}>{en ? 'Shaded: recent weeks still being filled in. Source: CDC-MINSA.' : 'En gris: semanas recientes que aún se completan. Fuente: CDC-MINSA.'}</p>
+        </div>
+      </div>
+    </div>
+  );
 }

@@ -4,7 +4,8 @@ import { getLocale } from 'next-intl/server';
 // The daily edition is written by the pipeline (scripts/build_home_edition.py in the data repository)
 // and bundled at build time: the page arrives with its content, no loading state.
 import edition from '../public/assets/data/home_edition.json';
-import { StoryDeck, PricePicker, DengueMap, LiveChart } from './components/home/HomeLive';
+import { StoryDeck, PricePicker, DengueMap, LiveChart, Ticker, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap } from './components/home/HomeLive';
+import HomeTabs from './components/home/HomeTabs';
 import { num, loc } from './lib/fmt';
 
 type L10n = { es: string; en: string };
@@ -33,49 +34,49 @@ export default async function HomePage() {
   const money = (v: number) => num(en, v, 2);
   const pct0 = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(0)}%`;
 
-  return (
-    <div style={{ background: PAPER, color: INK }}>
-      {/* ── The story of the day ── */}
+  const card = (topic: string) => {
+    const x = (e.economy as any[]).find(c => c.topic === topic);
+    return x ? (
+              <div className="pt-4" style={{ borderTop: `3px solid ${INK}` }}>
+                <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: SOFT }}>{t(x.kicker)}</p>
+                <p className="mb-2" style={{ fontFamily: SERIF, fontSize: '3.25rem', lineHeight: 1 }}>{loc(en, x.big)}</p>
+                <p className="text-sm mb-2 font-semibold" style={{color:TEAL}}>{x.topic==='isml'?(en?'Index · 2023–25 average = 100':'Índice · promedio 2023–25 = 100'):(en?'Qhawarina estimate':'Estimación de Qhawarina')}</p>
+                <p className="max-w-md mb-2" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{t(x.text)}</p>
+                <p className="text-[13px] mb-3" style={{ color: SOFT }}>{t(x.note).replace(/(?:Not an official figure|No es una cifra oficial)\.?$/i,'').trim().replace(/\.$/,'')}. {en ? 'Not an official figure.' : 'No es una cifra oficial.'}</p>
+                <Link href={x.href} className="text-[15px] font-semibold underline underline-offset-4" style={{ color: TERRA }}>{t(x.link)} →</Link>
+              </div>
+    ) : null;
+  };
+  const wrap = (children: React.ReactNode, tint = false) => (
+    <section style={{ background: tint ? '#FFFCF7' : PAPER, borderBottom: `1px solid ${RULE}` }}>
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">{children}</div>
+    </section>
+  );
+  const stories = (topics: string[]) => {
+    const list = (e.stories as any[]).filter(x => topics.includes(x.topic));
+    return list.length ? (
       <section style={{ borderBottom: `1px solid ${RULE}` }}>
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-6 pb-8 sm:pt-9 sm:pb-12">
           <p className="text-xs tracking-[0.08em] uppercase font-semibold mb-4" style={{ color: SOFT }}>
             <span style={{ color: TERRA }}>{en ? 'Peru’s economy, day by day' : 'La economía peruana, día a día'}</span>
             <span className="mx-2">·</span>{longDate(e.edition_date, en)}
           </p>
-          <StoryDeck stories={e.stories} en={en} />
+          <StoryDeck stories={list} en={en} />
         </div>
       </section>
-
-      {/* ── What does it cost today ── */}
-      <section style={{ background: '#FFFCF7', borderBottom: `1px solid ${RULE}` }}>
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-4 items-end mb-10 pb-10" style={{ borderBottom: `1px solid ${RULE}` }}>
-            <div>
-              <h2 className="mb-3" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{en ? 'What does it cost today?' : '¿Cuánto cuesta hoy?'}</h2>
-              <p style={{ fontSize: '1.0625rem', lineHeight: 1.6, color: '#3A3D4A' }}>
-                {en
-                  ? `Look up the price of ${num(en, e.supermarket.n_products)} listings across supermarkets, collected on ${longDate(e.supermarket.date, true)}.`
-                  : `Consulta ${num(en, e.supermarket.n_products)} precios por producto y supermercado, registrados el ${longDate(e.supermarket.date, false)}.`}
-              </p>
-            </div>
-            <div>
-            <form action="/precios" method="get" className="font-sans flex gap-2 mb-4">
-                <input type="search" name="q" placeholder={en ? 'Search a product: rice, milk, oil…' : 'Busca un producto'}
-                  aria-label={en ? 'Search a supermarket product' : 'Buscar un producto de supermercado'}
-                  className="flex-1 min-w-0 px-5 py-3.5 rounded-full outline-none focus:ring-2"
-                  style={{ background: 'white', border: `1.5px solid ${INK}`, color: INK, fontSize: '1.0625rem' }} />
-                <button type="submit" className="px-6 py-3.5 rounded-full font-semibold" style={{ background: INK, color: 'white', fontSize: '1rem' }}>
-                  {en ? 'Search' : 'Buscar'}
-                </button>
-              </form>
-              <div className="flex flex-wrap gap-2">
-                {(e.supermarket.chips as string[]).map(c => (
-                  <Link key={c} href={`/precios?q=${encodeURIComponent(c)}`} className="text-[15px] px-4 py-1.5 rounded-full capitalize" style={{ border: `1px solid ${RULE}`, color: INK, background: PAPER }}>{c}</Link>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr),minmax(0,1fr)] gap-12">
+    ) : null;
+  };
+  const head = (kicker: string, title: string, text?: string) => (
+    <div className="mb-8">
+      <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{kicker}</p>
+      <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: 'clamp(1.9rem, 4vw, 2.6rem)', lineHeight: 1.12 }}>{title}</h2>
+      {text && <p className="max-w-2xl" style={{ fontSize: '1.0625rem', lineHeight: 1.6, color: '#3A3D4A' }}>{text}</p>}
+    </div>
+  );
+  const typical = e.typical_basket;
+  const more = (key: string) => ((e.extras?.[key] ?? []).length ? wrap(<ExtraBlocks blocks={e.extras[key]} en={en} />) : null);
+  const movers = (
+    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr),minmax(0,1fr)] gap-12">
           <div>
             <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.5rem', lineHeight: 1.2 }}>{en ? 'Compare food prices' : 'Compara precios de alimentos'}</h2>
             <p className="text-[15px] mb-4" style={{ color: SOFT }}>{en ? 'Lima prices per kg. Chicken is retail, other prices are wholesale.' : 'Precios por kilo en Lima. El pollo se mide al por menor y los demás alimentos al por mayor.'}</p>
@@ -116,55 +117,71 @@ export default async function HomePage() {
             </p>
             <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'Source: MIDAGRI. Wholesale prices, not what a household pays at a shop.' : 'Fuente: MIDAGRI. Son precios mayoristas, no lo que paga una familia en la bodega.'}</p>
           </div>
-          </div>
-        </div>
-      </section>
+    </div>
+  );
+  // the tab of today's lead opens the page
+  const TAB_OF: Record<string, string> = { wholesale: 'canasta', cpi: 'precios', supermarket: 'precios', dollar: 'precios', gdp: 'crecimiento', jobs: 'empleo', income: 'ingresos', dengue: 'salud', sea: 'clima' };
+  const start = TAB_OF[(e.stories as any[])[0]?.topic] ?? 'canasta';
 
-      {/* ── The economy in figures ── */}
-      <section style={{ borderBottom: `1px solid ${RULE}` }}>
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
-          <h2 className="mb-7" style={{ fontFamily: SERIF, fontSize: '2rem' }}>{en ? 'The economy in figures' : 'La economía en cifras'}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-            {(e.economy as any[]).map(x => (
-              <div key={x.topic} className="pt-4" style={{ borderTop: `3px solid ${INK}` }}>
-                <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: SOFT }}>{t(x.kicker)}</p>
-                <p className="mb-2" style={{ fontFamily: SERIF, fontSize: '3.25rem', lineHeight: 1 }}>{loc(en, x.big)}</p>
-                <p className="text-sm mb-2 font-semibold" style={{color:TEAL}}>{x.topic==='isml'?(en?'Index · 2023–25 average = 100':'Índice · promedio 2023–25 = 100'):(en?'Qhawarina estimate':'Estimación de Qhawarina')}</p>
-                <p className="max-w-md mb-2" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{t(x.text)}</p>
-                <p className="text-[13px] mb-3" style={{ color: SOFT }}>{t(x.note).replace(/(?:Not an official figure|No es una cifra oficial)\.?$/i,'').trim().replace(/\.$/,'')}. {en ? 'Not an official figure.' : 'No es una cifra oficial.'}</p>
-                <Link href={x.href} className="text-[15px] font-semibold underline underline-offset-4" style={{ color: TERRA }}>{t(x.link)} →</Link>
+  const tabs = [
+    { key: 'canasta', label: en ? 'Basket' : 'Canasta', panel: <>
+      {stories(['wholesale'])}
+      {typical && wrap(<>{head(en ? 'Basket' : 'Canasta', en ? 'What a Lima household’s fresh food costs' : 'Lo que cuestan los alimentos frescos de un hogar limeño')}<TypicalBasket data={typical} basket={e.basket} en={en} /></>, true)}
+      {wrap(movers)}
+      {more('canasta')}
+    </> },
+    { key: 'precios', label: en ? 'Prices' : 'Precios', panel: <>
+      {stories(['cpi', 'supermarket', 'dollar'])}
+      {wrap(<div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">{card('cpi')}<div>
+        <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Supermarkets' : 'Supermercados'}</p>
+          <div className="grid grid-cols-1 gap-y-4">
+            <div>
+              <h2 className="mb-3" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{en ? 'What does it cost today?' : '¿Cuánto cuesta hoy?'}</h2>
+              <p style={{ fontSize: '1.0625rem', lineHeight: 1.6, color: '#3A3D4A' }}>
+                {en
+                  ? `Look up the price of ${num(en, e.supermarket.n_products)} listings across supermarkets, collected on ${longDate(e.supermarket.date, true)}.`
+                  : `Consulta ${num(en, e.supermarket.n_products)} precios por producto y supermercado, registrados el ${longDate(e.supermarket.date, false)}.`}
+              </p>
+            </div>
+            <div>
+            <form action="/precios" method="get" className="font-sans flex gap-2 mb-4">
+                <input type="search" name="q" placeholder={en ? 'Search a product: rice, milk, oil…' : 'Busca un producto'}
+                  aria-label={en ? 'Search a supermarket product' : 'Buscar un producto de supermercado'}
+                  className="flex-1 min-w-0 px-5 py-3.5 rounded-full outline-none focus:ring-2"
+                  style={{ background: 'white', border: `1.5px solid ${INK}`, color: INK, fontSize: '1.0625rem' }} />
+                <button type="submit" className="px-6 py-3.5 rounded-full font-semibold" style={{ background: INK, color: 'white', fontSize: '1rem' }}>
+                  {en ? 'Search' : 'Buscar'}
+                </button>
+              </form>
+              <div className="flex flex-wrap gap-2">
+                {(e.supermarket.chips as string[]).map(c => (
+                  <Link key={c} href={`/precios?q=${encodeURIComponent(c)}`} className="text-[15px] px-4 py-1.5 rounded-full capitalize" style={{ border: `1px solid ${RULE}`, color: INK, background: PAPER }}>{c}</Link>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── Peru on the map ── */}
-      <section style={{ background: '#FFFCF7', borderBottom: `1px solid ${RULE}` }}>
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr),minmax(0,1fr)] gap-14">
-          <div>
-            <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Health' : 'Salud'}</p>
-            <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{t(dengue.headline).replace('del año pasado','del mismo periodo del año pasado').replace("times last year's","times those in the same weeks last year")}</h2>
-            <p className="max-w-xl mb-6" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>
-              <b>{loc(en, dengue.big)}</b> {en ? `confirmed and probable cases this year. Touch a department.` : `casos confirmados y probables este año. Toca un departamento.`}
-            </p>
-            <DengueMap departments={e.dengue_map.departments} weekFrom={e.dengue_map.week_from} weekTo={e.dengue_map.week_to} en={en} />
-            <p className="text-[13px] mt-4 mb-3" style={{ color: SOFT }}>{t(dengue.note)}</p>
-            <Link href={dengue.href} className="text-[15px] font-semibold underline underline-offset-4" style={{ color: TERRA }}>{t(dengue.link)} →</Link>
-          </div>
-          <div>
-            <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Climate' : 'Clima'}</p>
-            <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{t(sea.headline)}</h2>
-            <p className="mb-1"><span style={{ fontFamily: SERIF, fontSize: '3.25rem', lineHeight: 1, color: TERRA }}>{loc(en, sea.big)}</span></p>
-            <p className="max-w-md mb-4" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{en ? `${sea.big.startsWith('−') ? 'below' : 'above'} normal in the Niño 1+2 region. The line shows the last twelve months, day by day.` : `${sea.big.startsWith('−') ? 'por debajo' : 'por encima'} de lo normal en la región Niño 1+2. La línea muestra los últimos doce meses, día a día.`}</p>
-            {seaStory && <LiveChart id="sea-home" points={seaStory.chart.points.filter((p:{d:string})=>Date.parse(seaStory.chart.points[seaStory.chart.points.length-1].d)-Date.parse(p.d)<365*86400000)} en={en} dec={1} suf=" °C" height={260} downloads={false} />}
-            <p className="text-[13px] mt-2 mb-3" style={{ color: SOFT }}>{t(sea.note)}</p>
-            <Link href={sea.href} className="text-[15px] font-semibold underline underline-offset-4" style={{ color: TERRA }}>{t(sea.link)} →</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── How the country has changed: the Observatorio ── */}
+      </div></div>, true)}
+      {wrap(movers)}
+      {more('precios')}
+    </> },
+    { key: 'crecimiento', label: en ? 'Growth' : 'Crecimiento', panel: <>
+      {stories(['gdp'])}
+      {more('crecimiento')}
+    </> },
+    { key: 'empleo', label: en ? 'Jobs' : 'Empleo', panel: <>
+      {stories(['jobs'])}
+      {more('empleo')}
+    </> },
+    { key: 'ingresos', label: en ? 'Income' : 'Ingresos', panel: <>
+      {stories(['income'])}
+      {wrap(<div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">{card('poverty')}<div className="pt-4" style={{ borderTop: `3px solid ${INK}` }}>
+          <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: SOFT }}>{en ? 'What being poor means' : 'Qué significa ser pobre'}</p>
+          <p className="mb-3" style={{ fontFamily: SERIF, fontSize: '2.4rem', lineHeight: 1.1 }}>S/ 462 <span className="text-[15px]" style={{ fontFamily: 'inherit', color: SOFT }}>{en ? 'per person a month' : 'por persona al mes'}</span></p>
+          <p style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{en
+            ? 'INEI counts as poor whoever lives in a household that spends less than that per member: about S/ 1,850 a month for a family of four. The line is the cost of a basic basket of food and services, and it changes by region.'
+            : 'El INEI cuenta como pobre a quien vive en un hogar que gasta menos que eso por cada miembro: unos S/ 1.850 al mes para una familia de cuatro. La línea es el costo de una canasta básica de alimentos y servicios, y cambia según la región.'}</p>
+          <p className="text-[13px] mt-3" style={{ color: SOFT }}>{en ? 'National average of the 2025 line, ENAHO.' : 'Promedio nacional de la línea de 2025, ENAHO del INEI.'}</p>
+        </div></div>, true)}
       <section style={{ borderBottom: `1px solid ${RULE}` }}>
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr),minmax(0,1.1fr)] gap-10 items-center">
           <div>
@@ -192,6 +209,58 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {more('ingresos')}
+    </> },
+    { key: 'salud', label: en ? 'Health' : 'Salud', panel: <>
+      {stories(['dengue'])}
+      {wrap(<div className="max-w-[760px]">
+          <div>
+            <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Health' : 'Salud'}</p>
+            <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{en ? 'Where dengue is now' : 'Dónde está el dengue ahora'}</h2>
+            <p className="max-w-xl mb-6" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>
+              <b>{loc(en, dengue.big)}</b> {en ? `confirmed and probable cases this year. Touch a department.` : `casos confirmados y probables este año. Toca un departamento.`}
+            </p>
+            <DengueMap departments={e.dengue_map.departments} weekFrom={e.dengue_map.week_from} weekTo={e.dengue_map.week_to} en={en} />
+            <p className="text-[13px] mt-4 mb-3" style={{ color: SOFT }}>{t(dengue.note)}</p>
+            <Link href={dengue.href} className="text-[15px] font-semibold underline underline-offset-4" style={{ color: TERRA }}>{t(dengue.link)} →</Link>
+          </div>
+      </div>, true)}
+      {e.dengue_film && wrap(<div>
+          <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Week by week' : 'Semana a semana'}</p>
+          <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.15 }}>{en ? 'How dengue moved across Peru since 2023' : 'Cómo se movió el dengue por el Perú desde 2023'}</h2>
+          <p className="max-w-xl mb-5" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{en ? 'Press play or drag the bar to any week.' : 'Pulsa reproducir o mueve la barra hasta cualquier semana.'}</p>
+          <DengueFilmMap film={e.dengue_film} en={en} />
+      </div>)}
+      {more('salud')}
+    </> },
+    { key: 'clima', label: en ? 'Climate' : 'Clima', panel: <>
+      {stories(['sea'])}
+      {wrap(<div className="max-w-[760px]">
+          <div>
+            <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Climate' : 'Clima'}</p>
+            <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{t(sea.headline)}</h2>
+            <p className="mb-1"><span style={{ fontFamily: SERIF, fontSize: '3.25rem', lineHeight: 1, color: TERRA }}>{loc(en, sea.big)}</span></p>
+            <p className="max-w-md mb-4" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{en ? `${sea.big.startsWith('−') ? 'below' : 'above'} normal in the Niño 1+2 region. The line shows the last twelve months, day by day.` : `${sea.big.startsWith('−') ? 'por debajo' : 'por encima'} de lo normal en la región Niño 1+2. La línea muestra los últimos doce meses, día a día.`}</p>
+            {seaStory && <LiveChart id="sea-home" points={seaStory.chart.points.filter((p:{d:string})=>Date.parse(seaStory.chart.points[seaStory.chart.points.length-1].d)-Date.parse(p.d)<365*86400000)} en={en} dec={1} suf=" °C" height={260} downloads={false} />}
+            <p className="text-[13px] mt-2 mb-3" style={{ color: SOFT }}>{t(sea.note)}</p>
+            <Link href={sea.href} className="text-[15px] font-semibold underline underline-offset-4" style={{ color: TERRA }}>{t(sea.link)} →</Link>
+          </div>
+      </div>, true)}
+      {more('clima')}
+    </> },
+    { key: 'luz-agua', label: en ? 'Power/Water' : 'Luz/Agua', panel: <>
+      {wrap(<>{head(en ? 'Power and water' : 'Luz y agua', en ? 'What a Lima household pays for electricity and water' : 'Lo que paga un hogar de Lima por luz y agua',
+        en ? 'Bills for a typical amount each month, from the tariffs in force. VAT included, no other charges.' : 'El recibo de un consumo típico cada mes, con las tarifas vigentes. Con IGV, sin otros cargos.')}
+        <Utilities data={e.utilities ?? {}} en={en} /></>)}
+      {more('luz-agua')}
+    </> },
+  ];
+
+  return (
+    <div style={{ background: PAPER, color: INK }}>
+      <Ticker items={e.ticker ?? []} en={en} />
+      <HomeTabs tabs={tabs} start={start} en={en} />
 
       {/* ── The data behind the figures ── */}
       <section>
