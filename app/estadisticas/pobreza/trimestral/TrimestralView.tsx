@@ -80,6 +80,7 @@ export default function TrimestralView({ data, monthly, en }: { data: Data; mont
           </div>
           <LiveChart id={`pov-${view}`} points={points} en={en} dec={1} suf="%" height={330} color={INK}
             estimateFrom={view === 'year' ? firstEst : undefined} estimateColor={TERRA}
+            cite={{ what: view === 'year' ? (en ? 'Monetary poverty in Peru, last four quarters' : 'Pobreza monetaria en el Perú, últimos cuatro trimestres') : view === 'quarter' ? (en ? 'Monetary poverty in Peru in the quarter' : 'Pobreza monetaria en el Perú en el trimestre') : (en ? 'Monetary poverty in Peru in the month' : 'Pobreza monetaria en el Perú en el mes'), source: en ? 'INEI, ENAHO, rates computed by Qhawarina' : 'INEI, ENAHO, tasas calculadas por Qhawarina', sourceEst: en ? 'Qhawarina, with INEI data' : 'Qhawarina, con datos del INEI', period: view === 'month' ? undefined : 'quarter' }}
             spans={view === 'month' ? [[60, en ? '5 years' : '5 años'], [120, en ? '10 years' : '10 años'], [0, en ? 'Since 2010' : 'Desde 2010']] : [[20, en ? '5 years' : '5 años'], [40, en ? '10 years' : '10 años'], [0, en ? 'Since 2004' : 'Desde 2004']]} />
         </section>
 

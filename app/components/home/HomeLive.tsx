@@ -58,8 +58,8 @@ function CiteLine({ what, source, sourceEst, p, est, fmt, en, period }: { what: 
   const [ok, setOk] = useState(false);
   const src = (est && sourceEst ? sourceEst : source).replace(/,? (al|as of) \d+ de \w+$|,? as of \w+ \d+$/, '').replace(/\. (Cifra oficial|Official figure)$/, '').replace(/\.$/, '');
   const txt = en
-    ? `${what}: ${fmt(p.v)} (${datePhrase(p.d, en, period)}${est ? ', Qhawarina estimate' : ''}). Source: ${src} (qhawarina.pe)`
-    : `${what}: ${fmt(p.v)} (${datePhrase(p.d, en, period)}${est ? ', estimación de Qhawarina' : ''}). Fuente: ${src} (qhawarina.pe)`;
+    ? `${what}: ${fmt(p.v)} (${datePhrase(p.d, en, period)}${est ? ', Qhawarina estimate, not an official figure' : ''}). Source: ${src} (qhawarina.pe)`
+    : `${what}: ${fmt(p.v)} (${datePhrase(p.d, en, period)}${est ? ', estimación de Qhawarina, no es una cifra oficial' : ''}). Fuente: ${src} (qhawarina.pe)`;
   const copy = () => { navigator.clipboard?.writeText(txt).then(() => { setOk(true); setTimeout(() => setOk(false), 2000); }).catch(() => {}); };
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[13.5px]" style={{ color: SOFT }}>
@@ -74,7 +74,7 @@ function storyCite(s: { topic: string; chart: { label: L10n }; source: L10n }, e
   const t = (x: L10n) => (en ? x.en : x.es), base = t(s.chart.label).split(',')[0];
   switch (s.topic) {
     case 'cpi': return { what: en ? "This month's inflation in Lima, Qhawarina estimate" : 'Inflación del mes en Lima estimada por Qhawarina', source: en ? 'Qhawarina, not an official figure' : 'Qhawarina, no es una cifra oficial' };
-    case 'gdp': return { what: en ? 'GDP growth against the same quarter a year earlier' : 'Crecimiento del PBI frente al mismo trimestre del año anterior', source: en ? 'INEI and BCRP' : 'INEI y BCRP', sourceEst: en ? 'Qhawarina, not an official figure' : 'Qhawarina, no es una cifra oficial', period: 'quarter' };
+    case 'gdp': return { what: en ? 'GDP growth against the same quarter a year earlier' : 'Crecimiento del PBI frente al mismo trimestre del año anterior', source: en ? 'INEI and BCRP' : 'INEI y BCRP', sourceEst: en ? 'Qhawarina, with INEI and BCRP data' : 'Qhawarina, con datos del INEI y el BCRP', period: 'quarter' };
     case 'jobs': return { what: en ? 'Unemployment in Lima' : 'Desempleo en Lima', source: t(s.source), period: 'rolling' };
     case 'dengue': return { what: en ? 'Dengue cases in Peru' : 'Casos de dengue en el Perú', source: t(s.source).split(',')[0], period: 'week' };
     case 'wholesale': return { what: en ? `${base}, wholesale price per kilo in Lima` : `${base}, precio mayorista por kilo en Lima`, source: t(s.source).split(',')[0] };

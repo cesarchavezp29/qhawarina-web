@@ -309,7 +309,8 @@ export default function SalarioMinimoView({ data, epen, en }: { data: Data; epen
                   ? `Share of employees earning less than ${soles(M.floor)}, from the quarterly employment survey (EPEN), with a margin of ${num(en, qLast.below_margin[F], 1)} points either way. This survey gives somewhat lower figures than the annual one used on the rest of this page (about three points lower in 2025): they interview different samples and ask about pay in slightly different ways.`
                   : `Proporción de asalariados que gana menos de ${soles(M.floor)}, según la encuesta trimestral de empleo (EPEN), con un margen de ${num(en, qLast.below_margin[F], 1)} puntos hacia arriba o hacia abajo. Esta encuesta da cifras algo menores que la anual usada en el resto de la página (unos tres puntos menos en 2025): entrevistan muestras distintas y preguntan por el pago de forma algo diferente.`}
               </p>
-              <LiveChart id="mw-epen" points={qPoints} en={en} dec={1} suf="%" height={280} color={INK} ranges={false} />
+              <LiveChart id="mw-epen" points={qPoints} en={en} dec={1} suf="%" height={280} color={INK} ranges={false}
+                cite={{ what: en ? `Employees earning less than ${soles(M.floor)}` : `Asalariados que ganan menos de ${soles(M.floor)}`, source: en ? 'INEI, EPEN, computed by Qhawarina' : 'INEI, EPEN, cálculo de Qhawarina', period: /^\d{4}-\d{2}$/.test(qPoints[0]?.d ?? '') ? 'quarter' : undefined }} />
             </div>
 
             <div className="mb-10 max-w-3xl">

@@ -5,10 +5,11 @@ import Link from 'next/link';
 import { LiveChart } from '../../components/home/HomeLive';
 
 /* A long official series, optionally closed by Qhawarina's estimate for the period that has no official figure yet. */
-export interface Serie { key: string; es: string; en: string; noteEs: string; noteEn: string; points: { d: string; v: number }[]; estimateFrom?: string }
+export interface Serie { key: string; es: string; en: string; noteEs: string; noteEn: string; points: { d: string; v: number }[]; estimateFrom?: string; citeEs?: string; citeEn?: string }
 interface Props {
   en: boolean; back: { href: string; es: string; en: string }; kickerEs: string; kickerEn: string; titleEs: string; titleEn: string;
   leadEs: string; leadEn: string; series: Serie[]; dec: number; spans: [number, string, string][]; sourceEs: string; sourceEn: string; download: string;
+  citeSrc?: { es: string; en: string; estEs?: string; estEn?: string };
 }
 const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E', RULE = '#E4DED5', LINK = '#A9432B';
 const SERIF = 'var(--font-serif, Georgia, serif)';
@@ -35,6 +36,7 @@ export default function EvolucionView(p: Props) {
         )}
         <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>{en ? s.noteEn : s.noteEs}</p>
         <LiveChart id={`evo-${s.key}`} points={s.points} en={en} dec={p.dec} suf="%" height={360} color={INK} estimateFrom={s.estimateFrom} estimateColor={TERRA}
+          cite={p.citeSrc && s.citeEs ? { what: (en ? s.citeEn : s.citeEs)!, source: en ? p.citeSrc.en : p.citeSrc.es, sourceEst: en ? p.citeSrc.estEn : p.citeSrc.estEs } : undefined}
           spans={p.spans.map(([n, es, e]) => [n, en ? e : es] as [number, string])} />
         <p className="text-[14px] max-w-3xl mt-8" style={{ color: SOFT, lineHeight: 1.6 }}>
           {en ? p.sourceEn : p.sourceEs}{' '}

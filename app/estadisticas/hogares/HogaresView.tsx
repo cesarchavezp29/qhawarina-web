@@ -32,7 +32,8 @@ function Picker({ years, options, en, id }: { years: number[]; options: Opt[]; e
           </button>
         ))}
       </div>
-      <LiveChart id={`${id}-${key}`} points={points} en={en} dec={o.dec} pre={o.pre ?? ''} suf={o.suf ?? ''} height={300} ranges={false} />
+      <LiveChart id={`${id}-${key}`} points={points} en={en} dec={o.dec} pre={o.pre ?? ''} suf={o.suf ?? ''} height={300} ranges={false}
+        cite={{ what: `${en ? o.en : o.es}${en ? ', Peru' : ' en el Perú'}`, source: en ? 'INEI, ENAHO, computed from the microdata' : 'INEI, ENAHO, calculado sobre los microdatos' }} />
     </div>
   );
 }
