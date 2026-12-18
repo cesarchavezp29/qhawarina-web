@@ -70,9 +70,32 @@ function IncomePicker({ years, options, en, initial = ['median'], id = 'inc' }: 
         })}
       </div>
       {alone
-        ? <LiveChart id={`${id}-${alone.key}`} points={points} en={en} dec={alone.dec} pre={alone.pre ?? ''} suf={alone.suf ?? ''} height={300} ranges={false} />
-        : <MultiLineChart id={`${id}-${sel.join('-')}`} x={years.map(String)} en={en} dec={0} pre="S/ "
-            series={shown.map(o => ({ key: o.key, label: en ? o.short.en : o.short.es, color: o.color, values: o.values, dashed: o.dashed }))} />}
+        ? <LiveChart id={`${id}-${alone.key}`} points={points} en={en} dec={alone.dec} pre={alone.pre ?? ''} suf={alone.suf ?? ''} height={300} ranges={false}
+            cite={{ what: `${en ? alone.en : alone.es}${en ? ', Peru' : ' en el Perú'}`, source: en ? 'INEI, ENAHO, computed from the microdata' : 'INEI, ENAHO, calculado sobre los microdatos' }} />
+        : <>
+            <MultiLineChart id={`${id}-${sel.join('-')}`} x={years.map(String)} en={en} dec={0} pre="S/ "
+              series={shown.map(o => ({ key: o.key, label: en ? o.short.en : o.short.es, color: o.color, values: o.values, dashed: o.dashed }))} />
+            <MultiCite years={years} shown={shown} en={en} />
+          </>}
+    </div>
+  );
+}
+
+/* Citable sentence for the income lines shown: the latest year of each, in one sentence. */
+function MultiCite({ years, shown, en }: { years: number[]; shown: IOpt[]; en: boolean }) {
+  const [ok, setOk] = useState(false);
+  const parts = shown.flatMap(o => {
+    const i = o.values.map((v, k) => (v == null ? -1 : k)).filter(k => k >= 0).pop();
+    return i == null ? [] : [`${(en ? o.short.en : o.short.es).toLowerCase()} S/ ${num(en, o.values[i] as number, 0)} (${years[i]})`];
+  });
+  if (!parts.length) return null;
+  const txt = en ? `Monthly income per person in Peru, in 2025 soles: ${parts.join(', ')}. Source: INEI, ENAHO, computed from the microdata (qhawarina.pe)`
+    : `Ingreso mensual por persona en el Perú, en soles de 2025: ${parts.join(', ')}. Fuente: INEI, ENAHO, calculado sobre los microdatos (qhawarina.pe)`;
+  const copy = () => { navigator.clipboard?.writeText(txt).then(() => { setOk(true); setTimeout(() => setOk(false), 2000); }).catch(() => {}); };
+  return (
+    <div className="mt-1.5 text-[13.5px]" style={{ color: SOFT }}>
+      <button onClick={copy} className="underline underline-offset-4 hover:opacity-80" title={txt} aria-live="polite">
+        {ok ? (en ? 'Copied' : 'Frase copiada') : (en ? 'Copy as a sentence' : 'Copiar como frase')}</button>
     </div>
   );
 }
