@@ -636,7 +636,7 @@ function Bars({ rows, dec, suf, signed, en }: { rows: { label: string; v: number
         const w = (Math.abs(r.v) / top) * (signed ? 50 : 100);
         const color = signed ? (r.v >= 0 ? TERRA : TEAL) : TERRA;
         return (
-          <div key={r.label} className="grid grid-cols-[minmax(0,200px),1fr,72px] items-center gap-2 py-1 text-[15px]">
+          <div key={r.label} className="grid grid-cols-[minmax(0,118px),1fr,64px] sm:grid-cols-[minmax(0,200px),1fr,72px] items-center gap-2 py-1 text-[15px]">
             <span className="truncate">{r.label}</span>
             <span className="relative h-4">
               {signed && <span className="absolute top-0 bottom-0 w-px" style={{ left: '50%', background: INK, opacity: 0.35 }} />}
