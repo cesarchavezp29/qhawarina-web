@@ -5,8 +5,8 @@
     "classification_version": "2026-12-13.v4",
     "base_date": "2026-02-10",
     "base_value": 100,
-    "last_date": "2026-12-17",
-    "n_days": 311,
+    "last_date": "2026-12-18",
+    "n_days": 312,
     "stores": [
       "Plaza Vea",
       "Metro",
@@ -9117,90 +9117,119 @@
       "index_cuidado_personal": 98.14250000000004,
       "index_alcohol_tabaco": 97.5669,
       "index_other": 104.71049999999995
+    },
+    {
+      "date": "2026-12-18",
+      "index_all": 100.61990987950749,
+      "index_all_unweighted": null,
+      "index_food": 101.74883103401025,
+      "index_nonfood": 97.0928259184333,
+      "var_all": -0.9225,
+      "var_food": -0.8662,
+      "cum_pct": 0.6199,
+      "yoy_inflation": null,
+      "mom_inflation": 0.6791,
+      "interpolated": false,
+      "n_matched": 40529,
+      "status": "observed",
+      "index_arroz_cereales": 98.17790000000002,
+      "index_pan_harinas": 99.11849999999997,
+      "index_carnes": 98.0661,
+      "index_pescados_mariscos": 99.60640000000004,
+      "index_lacteos": 103.44219999999997,
+      "index_frutas": 108.08389999999999,
+      "index_verduras": 108.58199999999997,
+      "index_aceites_grasas": 104.37460000000004,
+      "index_azucar_dulces": 100.20770000000003,
+      "index_bebidas": 99.92710000000004,
+      "index_limpieza": 97.9445,
+      "index_cuidado_personal": 96.91440000000004,
+      "index_alcohol_tabaco": 96.84009999999996,
+      "index_other": 104.07660000000001
     }
   ],
   "latest": {
-    "date": "2026-12-17",
-    "index_all": 101.55679017999523,
-    "index_food": 102.63785103903186,
-    "cum_pct": 1.5568,
-    "var_all": 0.6585,
+    "date": "2026-12-18",
+    "index_all": 100.61990987950749,
+    "index_food": 101.74883103401025,
+    "cum_pct": 0.6199,
+    "var_all": -0.9225,
     "yoy_inflation": null,
-    "mom_inflation": 0.7802,
-    "n_products_today": 40696,
+    "mom_inflation": 0.6791,
+    "n_products_today": 40529,
     "top_movers": [
       {
-        "category": "frutas",
-        "label_es": "Frutas",
-        "label_en": "Fruits",
-        "var": 3.09
+        "category": "carnes",
+        "label_es": "Carnes",
+        "label_en": "Meat",
+        "var": -1.75
       },
       {
-        "category": "pan_harinas",
-        "label_es": "Pan y Harinas",
-        "label_en": "Bread & Flour",
-        "var": 1.5
+        "category": "arroz_cereales",
+        "label_es": "Arroz y Cereales",
+        "label_en": "Rice & Cereals",
+        "var": -1.3
       },
       {
-        "category": "pescados_mariscos",
-        "label_es": "Pescados y Mariscos",
-        "label_en": "Fish & Seafood",
-        "var": 0.76
+        "category": "cuidado_personal",
+        "label_es": "Cuidado Personal",
+        "label_en": "Personal Care",
+        "var": -1.25
       },
       {
         "category": "limpieza",
         "label_es": "Limpieza",
         "label_en": "Cleaning",
-        "var": 0.75
+        "var": -1.09
       }
     ],
     "product_movers": [
       {
-        "name": "Loción Termoprotectora Elvive Colágen...",
-        "store": "metro",
-        "category": "cuidado_personal",
-        "var": 99.53
-      },
-      {
-        "name": "Papa Blanca Cocktail Malla x kg",
-        "store": "plazavea",
-        "category": "verduras",
-        "var": 99.23
-      },
-      {
-        "name": "Mini Panetón para Decorar Bauducco To...",
+        "name": "Tamales Wong de La Casa Relleno de Pollo",
         "store": "wong",
-        "category": "pan_harinas",
-        "var": 97.46
+        "category": "other",
+        "var": 97.62
       },
       {
-        "name": "Mini Panetón para Decorar Bauducco To...",
+        "name": "Tamales Wong de La Casa Relleno de Cerdo",
+        "store": "wong",
+        "category": "other",
+        "var": 97.62
+      },
+      {
+        "name": "Cebolla China x atado",
         "store": "metro",
-        "category": "pan_harinas",
-        "var": 97.46
+        "category": "verduras",
+        "var": 71.63
+      },
+      {
+        "name": "Papa Blanca Yungay Metro x kg",
+        "store": "metro",
+        "category": "verduras",
+        "var": 67.67
       }
     ],
     "stores_coverage": {
-      "makro": 6519,
-      "metro": 13029,
-      "plazavea": 10556,
-      "tottus": 4632,
-      "wong": 17209
+      "makro": 6455,
+      "metro": 13053,
+      "plazavea": 10604,
+      "tottus": 4816,
+      "wong": 17235
     },
     "categories_coverage": {
-      "aceites_grasas": 678,
-      "alcohol_tabaco": 6460,
-      "arroz_cereales": 1295,
-      "azucar_dulces": 4653,
-      "bebidas": 3932,
-      "carnes": 2980,
-      "cuidado_personal": 7830,
-      "frutas": 788,
-      "lacteos": 3410,
-      "limpieza": 4788,
-      "pan_harinas": 4583,
-      "pescados_mariscos": 739,
-      "verduras": 1640
+      "aceites_grasas": 675,
+      "alcohol_tabaco": 6461,
+      "arroz_cereales": 1298,
+      "azucar_dulces": 4658,
+      "bebidas": 3866,
+      "carnes": 2983,
+      "cuidado_personal": 7963,
+      "frutas": 793,
+      "lacteos": 3426,
+      "limpieza": 4790,
+      "pan_harinas": 4585,
+      "pescados_mariscos": 756,
+      "verduras": 1668
     }
   }
 }
