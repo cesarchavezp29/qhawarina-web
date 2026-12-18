@@ -89,9 +89,11 @@ export default function CanastaPage() {
   const maxDiff = Math.max(...parts.map(x => Math.abs(x.diff)), 0.01);
   const series = cost.map((v, i) => ({ d: data.dates[i], v })).filter((x): x is { d: string; v: number } => x.v != null).slice(-400);
   const longDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString(en ? 'en-US' : 'es-PE', { day: 'numeric', month: 'long', year: 'numeric' });
+  const recentCut = new Date(new Date(`${data.metadata.last_date}T12:00:00`).getTime() - 7 * 864e5).toISOString().slice(0, 10);
   const needle = q.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const list = data.products
-    .filter(p => p.price_date === data.metadata.last_date || (qty[p.id] ?? 0) > 0)
+    // quoted in the last week: the poultry and wholesale bulletins arrive at different hours
+    .filter(p => p.price_date >= recentCut || (qty[p.id] ?? 0) > 0)
     .filter(p => (!group || p.group === group) && (!needle || `${p.name} ${p.name_en ?? ''}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(needle)))
     .sort((a, b) => ((qty[b.id] ?? 0) > 0 ? 1 : 0) - ((qty[a.id] ?? 0) > 0 ? 1 : 0) || short(a).localeCompare(short(b), en ? 'en' : 'es'));
   const bump = (id: string, d: number) => setQty(c => { const v = Math.max(0, Math.round(((c[id] ?? 0) + d) * 2) / 2); const n = { ...c }; if (v > 0) n[id] = v; else delete n[id]; return n; });
