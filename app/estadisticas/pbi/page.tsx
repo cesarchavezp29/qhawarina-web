@@ -25,6 +25,15 @@ export default async function PBIPage() {
   const rows = (d.recent_quarters as { quarter: string; official: number | null; nowcast: number | null }[]).slice(-9)
     .map(r => ({ label: `${en ? 'Q' : 'T'}${r.quarter.slice(-1)} ${r.quarter.slice(2, 4)}`, official: r.official, estimate: r.nowcast, pending: r.official == null }));
   const monthsWord = (k: number, e: boolean) => k === 0 ? (e ? 'no month of the quarter published by INEI' : 'ningún mes del trimestre publicado por el INEI') : k === 1 ? (e ? 'one month of the quarter published' : 'un mes del trimestre publicado') : (e ? 'two months of the quarter published' : 'dos meses del trimestre publicados');
+  // monthly GDP: each month that has ended and INEI has not yet published (INEI publishes about 45 days after)
+  const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const mname = (s: string, e: boolean) => `${(e ? MON : MES)[Number(s.slice(5, 7)) - 1]}${e ? ' ' : ' de '}${s.slice(0, 4)}`;
+  const ml = d.monthly ?? {};
+  const mest: { month: string; value: number; days_after: number; typical_miss: number | null }[] = ml.estimates ?? [];
+  const mrec = ((ml.record ?? []) as { month: string; official: number; estimate: number }[])
+    .map(r => ({ label: `${(en ? MON : MES)[Number(r.month.slice(5, 7)) - 1].slice(0, 3)} ${r.month.slice(2, 4)}`, official: r.official, estimate: r.estimate, pending: false }));
+  const mrecMiss = mrec.length ? mrec.reduce((a, r) => a + Math.abs(r.estimate - r.official), 0) / mrec.length : null;
   const cards = [
     { href: '/estadisticas/pbi/graficos', es: 'Evolución', en: 'Over time', dEs: 'El crecimiento trimestre a trimestre desde 2004.', dEn: 'Growth quarter by quarter since 2004.' },
     { href: '/estadisticas/pbi/sectores', es: 'Sectores', en: 'Sectors', dEs: 'Qué sectores crecen y cuáles caen: construcción, minería, pesca, servicios y los demás.', dEn: 'Which sectors grow and which fall: construction, mining, fishing, services and the rest.' },
@@ -59,6 +68,36 @@ export default async function PBIPage() {
             <p className="text-[13px] mt-1" style={{ color: SOFT }}>INEI</p>
           </div>
         </div>
+
+        {mest.length > 0 && (
+          <section className="mb-12">
+            <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? 'Month by month' : 'Mes a mes'}</h2>
+            <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+              {en
+                ? 'INEI publishes the growth of each month about 45 days after it ends. Until then, Qhawarina estimates it from electricity use, production by sector and other data that come out earlier.'
+                : 'El INEI publica el crecimiento de cada mes unos 45 días después de que termina. Mientras tanto, Qhawarina lo estima con el consumo de electricidad, la producción de cada sector y otros datos que salen antes.'}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+              {mest.map(m => (
+                <div key={m.month} className="pt-4" style={{ borderTop: `3px solid ${TERRA}` }}>
+                  <p style={{ fontFamily: SERIF, fontSize: '3.2rem', lineHeight: 1, color: TERRA }}>{n(m.value)}%</p>
+                  <p className="text-[16px] mt-2">{en ? `Estimated growth in ${mname(m.month, true)}, against the same month a year before.` : `Crecimiento estimado de ${mname(m.month, false)}, frente al mismo mes del año anterior.`}</p>
+                  {m.typical_miss != null && <p className="text-[13px] mt-1" style={{ color: SOFT }}>{en ? `${m.days_after} days after the month ended, the estimate has been off by ${n(m.typical_miss)} points on average. Not official.` : `A ${m.days_after} días del cierre del mes, la estimación se ha alejado ${n(m.typical_miss)} puntos en promedio. No es oficial.`}</p>}
+                </div>
+              ))}
+            </div>
+            {mrec.length > 0 && (
+              <>
+                <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
+                  {en
+                    ? `Each month against INEI's first figure. The estimate is what the current method would have said 26 days after the month ended; it is a reconstruction, not a record of what was published then.${mrecMiss != null ? ` Over these months it was off by ${n(mrecMiss)} points on average.` : ''}`
+                    : `Cada mes frente a la primera cifra del INEI. La estimación es lo que el método actual habría dicho 26 días después del cierre del mes; es una reconstrucción, no un registro de lo publicado entonces.${mrecMiss != null ? ` En estos meses se alejó ${n(mrecMiss)} puntos en promedio.` : ''}`}
+                </p>
+                <PairBars rows={mrec} en={en} dec={2} aria={en ? 'Official monthly growth and Qhawarina estimate' : 'Crecimiento mensual oficial y estimación de Qhawarina'} />
+              </>
+            )}
+          </section>
+        )}
 
         <section className="mb-12">
           <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? 'How the estimate has done' : 'Cómo le ha ido a la estimación'}</h2>
