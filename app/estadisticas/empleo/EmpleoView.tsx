@@ -46,6 +46,9 @@ function Picker({ data, options, en, id }: { data: Data; options: Opt[]; en: boo
         ))}
       </div>
       <LiveChart id={`${id}-${key}`} points={points} en={en} dec={o.dec} pre={o.pre ?? ''} suf={o.suf ?? ''} height={320}
+        cite={{ what: id === 'rate'
+          ? (en ? `Unemployment rate${o.key === 'unemployment' ? '' : `, ${o.en.toLowerCase()}`}, Metropolitan Lima` : `Tasa de desempleo${o.key === 'unemployment' ? '' : ` (${o.es.toLowerCase()})`} en Lima Metropolitana`)
+          : `${en ? o.en : o.es}${en ? ', Metropolitan Lima' : ' en Lima Metropolitana'}`, source: en ? 'INEI, Permanent Employment Survey' : 'INEI, Encuesta Permanente de Empleo', period: 'rolling' }}
         spans={[[60, en ? '5 years' : '5 años'], [120, en ? '10 years' : '10 años'], [0, en ? 'Since 2001' : 'Desde 2001']]} />
     </div>
   );

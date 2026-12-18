@@ -269,7 +269,8 @@ export default function MapasView({ data, next, en }: { data: Data; next: Next; 
               </button>
             ))}
           </div>
-          <LiveChart id={`dep-${cur.code}`} points={line} en={en} dec={1} suf="%" height={320} color={INK} ranges={false} />
+          <LiveChart id={`dep-${cur.code}`} points={line} en={en} dec={1} suf="%" height={320} color={INK} ranges={false}
+            cite={{ what: `${en ? 'Monetary poverty in' : 'Pobreza monetaria en'} ${nice(cur.name)}`, source: en ? 'INEI, ENAHO, rates computed by Qhawarina' : 'INEI, ENAHO, tasas calculadas por Qhawarina' }} />
         </section>
 
         <p className="text-[14px] max-w-3xl" style={{ color: SOFT, lineHeight: 1.6 }}>

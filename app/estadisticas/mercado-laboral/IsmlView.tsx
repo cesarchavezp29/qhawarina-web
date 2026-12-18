@@ -57,7 +57,9 @@ export default function IsmlView({ data, en }: { data: Data; en: boolean }) {
             {en ? 'Each point is a week, dated by the Sunday it starts. Move over the chart to see each week.'
               : 'Cada punto es una semana, con la fecha del domingo en que empieza. Pasa el cursor por el gráfico para ver cada semana.'}
           </p>
-          <LiveChart id="isml" points={points} en={en} dec={1} height={340} refLine={{ v: 100, label: en ? '2023–2025 average = 100' : 'Promedio 2023–2025 = 100' }}
+          <LiveChart id="isml" points={points} en={en} dec={1} height={340}
+            cite={{ what: en ? 'Labour market indicator of Qhawarina (2023–2025 average = 100)' : 'Indicador semanal del mercado laboral de Qhawarina (promedio 2023–2025 = 100)', source: en ? 'Qhawarina, with online job postings' : 'Qhawarina, con avisos de empleo en línea', period: 'week' }}
+            refLine={{ v: 100, label: en ? '2023–2025 average = 100' : 'Promedio 2023–2025 = 100' }}
             spans={[[52, en ? '1 year' : '1 año'], [156, en ? '3 years' : '3 años'], [0, en ? 'Since 2023' : 'Desde 2023']]} />
           <p className="text-[14px] mt-3 max-w-3xl" style={{ color: INK, lineHeight: 1.6 }}>
             {en ? 'The values of the latest weeks can change when new official data are published.'

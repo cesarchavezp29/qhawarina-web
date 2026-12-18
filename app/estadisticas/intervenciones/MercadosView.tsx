@@ -130,7 +130,8 @@ export default function MercadosView({ data, extra, last, en, view = 'dolar' }: 
           <section>
             <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{en ? 'Soles per dollar, day by day' : 'Soles por dólar, día a día'}</h2>
             <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>{en ? 'When the line goes up, the dollar costs more soles.' : 'Cuando la línea sube, el dólar cuesta más soles.'}</p>
-            <LiveChart id="fx" points={fx} en={en} dec={3} pre="S/ " height={330} color={INK} spans={SPANS} />
+            <LiveChart id="fx" points={fx} en={en} dec={3} pre="S/ " height={330} color={INK} spans={SPANS}
+              cite={{ what: en ? 'Interbank dollar (sell)' : 'Dólar interbancario (venta)', source: 'BCRP' }} />
           </section>
         )}
 
@@ -175,7 +176,8 @@ export default function MercadosView({ data, extra, last, en, view = 'dolar' }: 
             <div className="flex flex-wrap gap-2 mb-4">
               {RATES.map(r => <button key={r.key} onClick={() => setRate(r.key)} aria-pressed={rate === r.key} className="text-[14px] px-3 py-1.5 rounded-full" style={chip(rate === r.key)}>{en ? r.en : r.es}</button>)}
             </div>
-            <LiveChart id={`rate-${rate}`} points={rates} en={en} dec={rDef.bps ? 0 : 2} suf={rDef.bps ? (en ? ' pts' : ' pb') : '%'} height={330} color={INK} spans={SPANS} />
+            <LiveChart id={`rate-${rate}`} points={rates} en={en} dec={rDef.bps ? 0 : 2} suf={rDef.bps ? (en ? ' pts' : ' pb') : '%'} height={330} color={INK} spans={SPANS}
+              cite={{ what: en ? rDef.en : rDef.es, source: rate === 'sbs_soles_2y' ? 'SBS' : rate === 'embig_peru' ? (en ? 'J.P. Morgan EMBIG via BCRP' : 'EMBIG de J.P. Morgan, vía BCRP') : 'BCRP' }} />
           </section>
         )}
 
@@ -188,7 +190,8 @@ export default function MercadosView({ data, extra, last, en, view = 'dolar' }: 
             <div className="flex flex-wrap gap-2 mb-4">
               {EXPS.map(x => <button key={x.key} onClick={() => setExp(x.key)} aria-pressed={exp === x.key} className="text-[14px] px-3 py-1.5 rounded-full" style={chip(exp === x.key)}>{en ? x.en : x.es}</button>)}
             </div>
-            <LiveChart id={`exp-${exp}`} points={exps} en={en} dec={eDef.dec} pre={eDef.pre} suf={eDef.suf} height={330} color={INK} spans={eDef.monthly ? MSPANS(en) : SPANS} />
+            <LiveChart id={`exp-${exp}`} points={exps} en={en} dec={eDef.dec} pre={eDef.pre} suf={eDef.suf} height={330} color={INK} spans={eDef.monthly ? MSPANS(en) : SPANS}
+              cite={{ what: en ? eDef.en : eDef.es, source: eDef.monthly ? (en ? 'BCRP expectations survey' : 'encuesta de expectativas del BCRP') : (en ? 'SBS curves, Qhawarina calculation' : 'curvas de la SBS, cálculo de Qhawarina') }} />
             <p className="text-[13px] mt-1" style={{ color: SOFT }}>{eDef.monthly ? (en ? 'Central Bank survey of macroeconomic expectations, median, monthly.' : 'Encuesta de expectativas macroeconómicas del Banco Central, mediana, mensual.') : (en ? 'Soles zero-coupon rate minus inflation-adjusted (VAC) zero-coupon rate, SBS curves, daily.' : 'Tasa cupón cero en soles menos tasa cupón cero ajustada por inflación (VAC), curvas de la SBS, diaria.')}</p>
           </section>
         )}
@@ -201,7 +204,8 @@ export default function MercadosView({ data, extra, last, en, view = 'dolar' }: 
             <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
               {en ? `General index of the Lima Stock Exchange: ${num(en, bvL.v, 0)} points on ${day(bvL.d)}. It follows the prices of the main listed companies, many of them mining companies.` : `Índice general de la Bolsa de Valores de Lima: ${num(en, bvL.v, 0)} puntos el ${day(bvL.d)}. Sigue el precio de las principales empresas que cotizan, muchas de ellas mineras.`}
             </p>
-            <LiveChart id="bvl" points={bvl} en={en} dec={0} height={330} color={INK} spans={SPANS} />
+            <LiveChart id="bvl" points={bvl} en={en} dec={0} height={330} color={INK} spans={SPANS}
+              cite={{ what: en ? 'Lima Stock Exchange general index' : 'Índice general de la Bolsa de Valores de Lima', source: en ? 'BVL via BCRP' : 'BVL, vía BCRP' }} />
           </section>
         )}
 

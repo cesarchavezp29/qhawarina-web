@@ -190,7 +190,8 @@ export default function CiudadesView({ data, en }: { data: Data; en: boolean }) 
             {key === 'monthly' ? (en ? 'Monthly change.' : 'Variación mensual.') : (en ? 'Change over the last twelve months.' : 'Variación de los últimos doce meses.')}{' '}
             {en ? 'Peru' : 'Perú'}: {n(data.national[key][lastM])}%.
           </p>
-          <LiveChart id={`city-${cur.name}-${key}`} points={line} en={en} dec={key === 'monthly' ? 2 : 1} suf="%" height={300} color={INK} ranges={false} />
+          <LiveChart id={`city-${cur.name}-${key}`} points={line} en={en} dec={key === 'monthly' ? 2 : 1} suf="%" height={300} color={INK} ranges={false}
+            cite={{ what: `${en ? 'Inflation in' : 'Inflación en'} ${cur.name}, ${key === 'monthly' ? (en ? 'change in the month' : 'variación mensual') : (en ? 'change over twelve months' : 'variación en doce meses')}`, source: 'INEI' }} />
         </section>
 
         <p className="text-[14px] max-w-3xl" style={{ color: SOFT, lineHeight: 1.6 }}>

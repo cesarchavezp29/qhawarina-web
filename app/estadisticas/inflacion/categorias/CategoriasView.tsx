@@ -82,6 +82,7 @@ export default function CategoriasView({ data, en }: { data: Data; en: boolean }
             {en ? NAMES[cur.id].whatEn : NAMES[cur.id].whatEs} {mode === 'values_12m' ? (en ? 'Change against twelve months before.' : 'Cambio frente a doce meses antes.') : (en ? 'Change against the month before.' : 'Cambio frente al mes anterior.')}
           </p>
           <LiveChart id={`cat-${cur.id}-${mode}`} points={points} en={en} dec={mode === 'values_monthly' ? 2 : 1} suf="%" height={320} color={INK}
+            cite={{ what: `${nm(cur)} ${en ? `in Lima, change ${mode === 'values_12m' ? 'over twelve months' : 'in the month'}` : `en Lima, variación ${mode === 'values_12m' ? 'en doce meses' : 'mensual'}`}`, source: 'INEI' }}
             spans={[[36, en ? '3 years' : '3 años'], [120, en ? '10 years' : '10 años'], [0, en ? 'All' : 'Todo']]} />
         </section>
 

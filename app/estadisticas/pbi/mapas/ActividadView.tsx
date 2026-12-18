@@ -133,7 +133,8 @@ export default function ActividadView({ data, en }: { data: Data; en: boolean })
           <section className="mb-12">
             <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{nice(cur.name)}: {en ? ind.en.toLowerCase() : ind.es.toLowerCase()}</h2>
             <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>{en ? 'Change against a year before, period by period.' : 'Cambio frente a un año antes, periodo a periodo.'}</p>
-            <LiveChart id={`act-${key}-${cur.name}`} points={line} en={en} dec={1} suf="%" height={300} color={INK} ranges={false} />
+            <LiveChart id={`act-${key}-${cur.name}`} points={line} en={en} dec={1} suf="%" height={300} color={INK} ranges={false}
+              cite={{ what: `${nice(cur.name)}, ${(en ? ind.en : ind.es).toLowerCase()} ${en ? 'against a year before' : 'frente a un año antes'}`, source: key === 'gdp' ? 'INEI' : (en ? 'BCRP, by department' : 'BCRP, por departamento') }} />
           </section>
         )}
 

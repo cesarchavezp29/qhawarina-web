@@ -88,6 +88,7 @@ export default function SectoresView({ data, en }: { data: Data; en: boolean }) 
           <h2 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.7rem' }}>{nm(cur)}</h2>
           <p className="text-[16px] mb-4 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>{en ? WHAT[cur.id]?.en : WHAT[cur.id]?.es} {en ? 'Growth against the same quarter a year before.' : 'Crecimiento frente al mismo trimestre un año antes.'}</p>
           <LiveChart id={`sec-${cur.id}`} points={points} en={en} dec={1} suf="%" height={320} color={INK}
+            cite={{ what: `${nm(cur)}, ${en ? 'growth against the same quarter a year before' : 'crecimiento frente al mismo trimestre del año anterior'}`, source: en ? 'INEI via BCRP' : 'INEI, vía BCRP', period: 'quarter' }}
             spans={[[20, en ? '5 years' : '5 años'], [40, en ? '10 years' : '10 años'], [0, en ? 'All' : 'Todo']]} />
         </section>
 

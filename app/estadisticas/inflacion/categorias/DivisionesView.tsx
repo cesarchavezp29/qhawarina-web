@@ -96,6 +96,7 @@ export default function DivisionesView({ data, en }: { data: Data; en: boolean }
             {cur.name !== cur.name_official.charAt(0) + cur.name_official.slice(1).toLowerCase() && <span>{' '}INEI: {cur.name_official.toLowerCase()}.</span>}
           </p>
           <LiveChart id={`div-${cur.code}-${mode}`} points={points} en={en} dec={dec} suf="%" height={300} color={TERRA}
+            cite={{ what: `${cur.name} ${en ? `in Lima, change ${mode === 'var_12m' ? 'over twelve months' : 'in the month'}` : `en Lima, variación ${mode === 'var_12m' ? 'en doce meses' : 'mensual'}`}`, source: 'INEI' }}
             spans={[[12, en ? '1 year' : '1 año'], [0, en ? '2 years' : '2 años']]} />
         </section>
 
