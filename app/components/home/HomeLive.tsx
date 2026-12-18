@@ -526,19 +526,29 @@ export function Ticker({ items, en }: { items: Tick[]; en: boolean }) {
 
 /* ── What a Lima household's monthly basket of fresh food costs, day by day ── */
 export interface TypicalItem { id: string; name: L10n; kg: number; price: number; subs: string[] }
-export interface Typical { date: string; cost: number; change_30d: number | null; items: TypicalItem[]; points: Point[] }
+export interface Typical { date: string; cost: number; change_30d: number | null; items: TypicalItem[]; points: Point[]; persons?: number }
 export function TypicalBasket({ data, basket, en }: { data: Typical; basket: BasketItem[]; en: boolean }) {
   const t = (s: L10n) => (en ? s.en : s.es);
   const label = new Map(basket.map(b => [b.id, t(b.name)]));
   const c = data.change_30d, up = (c ?? 0) > 0;
+  // quantities are those of the average Lima household; a household of n people is scaled in proportion
+  const avg = data.persons ?? 3.4;
+  const [n, setN] = useState<number | null>(null);
+  const k = n == null ? 1 : n / avg;
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr),minmax(0,1fr)] gap-12 items-start">
       <div className="min-w-0 lg:sticky lg:top-36">
         <p className="text-[13px] tracking-[0.12em] uppercase font-bold mb-1" style={{ color: SOFT }}>{en ? 'A month of fresh food for a Lima household, at wholesale prices' : 'Un mes de alimentos frescos de un hogar limeño, a precios mayoristas'}</p>
-        <p className="mb-1"><span style={{ fontFamily: SERIF, fontSize: 'clamp(2.6rem, 6vw, 3.6rem)', lineHeight: 1, color: TERRA }}>S/ {num(en, data.cost, 2)}</span></p>
+        <p className="mb-1"><span style={{ fontFamily: SERIF, fontSize: 'clamp(2.6rem, 6vw, 3.6rem)', lineHeight: 1, color: TERRA }}>S/ {num(en, data.cost * k, 2)}</span></p>
+        <div className="flex flex-wrap items-center gap-2 mb-3 text-[14px]">
+          <span style={{ color: SOFT }}>{en ? 'People at home:' : 'Personas en el hogar:'}</span>
+          {[null, 1, 2, 3, 4, 5, 6].map(v => <button key={String(v)} onClick={() => setN(v)} aria-pressed={n === v} className="px-3 py-1 rounded-full font-semibold"
+            style={{ background: n === v ? INK : 'white', color: n === v ? 'white' : INK, border: `1px solid ${n === v ? INK : RULE}` }}>{v == null ? (en ? `Average (${num(en, avg, 1)})` : `Promedio (${num(en, avg, 1)})`) : v === 6 ? '6+' : v}</button>)}
+        </div>
+        {n != null && <p className="text-[13px] -mt-1 mb-3" style={{ color: SOFT }}>{en ? `Approximate: the average Lima household (${num(en, avg, 1)} people) scaled in proportion.` : `Aproximado: el hogar limeño promedio (${num(en, avg, 1)} personas) llevado en proporción.`}</p>}
         {c != null && <p className="mb-5 text-[1.0625rem]">{en ? 'The same basket costs ' : 'La misma canasta cuesta '}<b style={{ color: up ? TERRA : TEAL }}>{num(en, Math.abs(c), 1)}% {up ? (en ? 'more' : 'más') : (en ? 'less' : 'menos')}</b>{en ? ' than a month ago.' : ' que hace un mes.'}</p>}
         <p className="text-[15px] font-semibold mb-1">{en ? 'The cost of the basket, day by day' : 'El costo de la canasta, día a día'}</p>
-        <LiveChart id="typical-basket" points={data.points} en={en} dec={2} pre="S/ " height={260} downloads={false}
+        <LiveChart id="typical-basket" points={k === 1 ? data.points : data.points.map(p => ({ ...p, v: p.v * k }))} en={en} dec={2} pre="S/ " height={260} downloads={false}
           spans={[[30, en ? '1 month' : '1 mes'], [90, en ? '3 months' : '3 meses'], [0, en ? 'A year' : 'Un año']]} />
         <p className="text-[13px] mt-3" style={{ color: SOFT, lineHeight: 1.5 }}>
           {en ? 'Quantities: what a Lima household buys in a month, INEI household survey (ENAHO 2025). Prices: MIDAGRI Lima wholesale, chicken at retail markets. Quantities stay fixed, so the line shows the change in prices. At the shop the total is higher: the figure shows how much it rises or falls.'
@@ -551,8 +561,8 @@ export function TypicalBasket({ data, basket, en }: { data: Typical; basket: Bas
           {data.items.map(it => (
             <div key={it.id} className="py-2.5" style={{ borderBottom: `1px solid ${RULE}` }}>
               <div className="flex items-baseline justify-between gap-3 text-[16px]">
-                <span className="min-w-0 truncate">{t(it.name)} <span className="text-[14px]" style={{ color: SOFT }}>· {num(en, it.kg, 1)} kg</span></span>
-                <span className="tabular-nums whitespace-nowrap"><b>S/ {num(en, it.kg * it.price, 2)}</b> <span className="text-[13px]" style={{ color: SOFT }}>(S/ {num(en, it.price, 2)} {en ? 'a kilo' : 'el kilo'})</span></span>
+                <span className="min-w-0 truncate">{t(it.name)} <span className="text-[14px]" style={{ color: SOFT }}>· {num(en, it.kg * k, 1)} kg</span></span>
+                <span className="tabular-nums whitespace-nowrap"><b>S/ {num(en, it.kg * k * it.price, 2)}</b> <span className="text-[13px]" style={{ color: SOFT }}>(S/ {num(en, it.price, 2)} {en ? 'a kilo' : 'el kilo'})</span></span>
               </div>
               {it.subs.length > 0 && <p className="text-[13px] mt-0.5" style={{ color: SOFT }}>{en ? 'If it rises, switch to ' : 'Si sube, se puede cambiar por '}{it.subs.map(s => label.get(s)).filter(Boolean).join(', ')}</p>}
             </div>
