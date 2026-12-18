@@ -506,7 +506,7 @@ export function Ticker({ items, en }: { items: Tick[]; en: boolean }) {
       <Link key={k + i} href={t.href} className="inline-flex items-baseline gap-2 px-5 whitespace-nowrap hover:underline underline-offset-4" style={{ borderRight: `1px solid ${RULE}` }}>
         <span className="text-[13px]" style={{ color: SOFT }}>{en ? t.label.en : t.label.es}</span>
         <b className="text-[15px] tabular-nums" style={{ color: INK }}>{loc(en, t.value)}</b>
-        {c != null && <span className="text-[13px] font-semibold tabular-nums" style={{ color: flat ? SOFT : c > 0 ? TERRA : TEAL }}>
+        {c != null && <span className="text-[13px] font-semibold tabular-nums" style={{ color: flat ? SOFT : INK }}>
           {flat ? '=' : `${c > 0 ? '▲' : '▼'} ${num(en, Math.abs(c), t.pct ? 1 : 2)}${t.pct ? '%' : (en ? ' pts' : ' pts')}`}</span>}
       </Link>
     );
@@ -815,27 +815,39 @@ export function IncomeTool({ data, en }: { data: NonNullable<Tools['income']>; e
 }
 
 // the Lima power bill for any monthly consumption, tier by tier as the tariff sheet prices it, VAT included
-export function BillTool({ power, water, en }: { power?: Tools['power']; water?: Tools['water']; en: boolean }) {
+type Levels = { city: string; eps?: string; points: [number, number][] };
+const interp = (P: [number, number][], x: number) => {           // straight line between published bill levels; past the last one, the last step's slope
+  const k = Math.min(P.length - 1, Math.max(1, P.findIndex(([q]) => q >= x)));
+  const [a, b] = [P[k - 1], P[k]];
+  return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]);
+};
+export function BillTool({ power, water, regions, en }: { power?: Tools['power']; water?: Tools['water']; regions?: Record<string, RegionFacts>; en: boolean }) {
   const [kwh, setKwh] = useState(100), [m3, setM3] = useState(15);
+  const region = useRegion();
+  const R = region && region !== 'LIMA' && region !== 'CALLAO' ? regions?.[region] : undefined;
+  const pl = R?.power_levels, wl = R?.water_levels;
   const p = power;
-  const pw = p ? (kwh <= 30 ? p.fixed_le140 + p.energy_0_30 * kwh / 100 : kwh <= 140 ? p.fixed_31_140 + p.first30_soles + p.energy_31_140 * (kwh - 30) / 100 : p.fixed_gt140 + p.energy_gt140 * kwh / 100) * p.igv : null;
-  const W = water?.points ?? [];
-  let wb: number | null = null;
-  if (W.length > 1) { const k = Math.max(1, W.findIndex(([q]) => q >= m3)); const [a, b] = [W[k - 1], W[k]]; wb = (a[1] + (b[1] - a[1]) * (m3 - a[0]) / (b[0] - a[0])) * (water!.igv); }
+  const pw = pl ? interp(pl.points, kwh) : p ? (kwh <= 30 ? p.fixed_le140 + p.energy_0_30 * kwh / 100 : kwh <= 140 ? p.fixed_31_140 + p.first30_soles + p.energy_31_140 * (kwh - 30) / 100 : p.fixed_gt140 + p.energy_gt140 * kwh / 100) * p.igv : null;
+  const W = wl ? wl.points : (water?.points ?? []).map(([q, v]) => [q, v * water!.igv] as [number, number]);
+  const wb = W.length > 1 ? interp(W, m3) : null;
+  const pcity = pl ? pl.city : 'Lima', wname = wl ? `${wl.eps?.replace(/ S\.?A\.?$/i, '') ?? ''} (${wl.city})` : 'Sedapal';
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
       {pw != null && <div>
         <p className="font-semibold text-[15px] mb-1">{en ? 'Electricity used in a month' : 'Luz que usas en un mes'}: {kwh} kWh</p>
         <input type="range" min={10} max={300} step={5} value={kwh} onChange={e => setKwh(+e.target.value)} className="w-full" style={{ accentColor: TERRA }} />
         <p style={{ fontFamily: SERIF, fontSize: '2.4rem', lineHeight: 1.1, color: TERRA }}>S/ {num(en, pw, 2)}</p>
-        <p className="text-[14px]" style={{ color: SOFT }}>{en ? 'a month in Lima, VAT included. Above 140 kWh every kWh is charged at the higher rate.' : 'al mes en Lima, con IGV. Por encima de 140 kWh todos los kWh se cobran a la tarifa más alta.'}</p>
+        <p className="text-[14px]" style={{ color: SOFT }}>{pl
+          ? (en ? `a month in ${pcity}, VAT included. Residential tariff of the city's power system (Osinergmin).` : `al mes en ${pcity}, con IGV. Tarifa residencial del sistema eléctrico de la ciudad (Osinergmin).`)
+          : (en ? 'a month in Lima, VAT included. Above 140 kWh every kWh is charged at the higher rate.' : 'al mes en Lima, con IGV. Por encima de 140 kWh todos los kWh se cobran a la tarifa más alta.')}</p>
       </div>}
       {wb != null && <div>
         <p className="font-semibold text-[15px] mb-1">{en ? 'Water used in a month' : 'Agua que usas en un mes'}: {m3} m³</p>
-        <input type="range" min={W[0][0]} max={W[W.length - 1][0]} step={1} value={m3} onChange={e => setM3(+e.target.value)} className="w-full" style={{ accentColor: TERRA }} />
+        <input type="range" min={W[0][0]} max={W[W.length - 1][0]} step={1} value={Math.min(m3, W[W.length - 1][0])} onChange={e => setM3(+e.target.value)} className="w-full" style={{ accentColor: TERRA }} />
         <p style={{ fontFamily: SERIF, fontSize: '2.4rem', lineHeight: 1.1, color: TERRA }}>S/ {num(en, wb, 2)}</p>
-        <p className="text-[14px]" style={{ color: SOFT }}>{en ? 'a month with Sedapal, water and sewerage, VAT included.' : 'al mes con Sedapal, agua y alcantarillado, con IGV.'}</p>
+        <p className="text-[14px]" style={{ color: SOFT }}>{en ? `a month with ${wname}, water and sewerage, VAT included.` : `al mes con ${wname}, agua y alcantarillado, con IGV.`}</p>
       </div>}
+      {region && !R && region !== 'LIMA' && region !== 'CALLAO' && <p className="text-[13px] md:col-span-2" style={{ color: SOFT }}>{en ? 'No tariff for your region yet: showing Lima.' : 'Aún no hay tarifas para tu región: se muestra Lima.'}</p>}
     </div>
   );
 }
@@ -891,7 +903,7 @@ function setRegion(k: string | null) {
   window.history.replaceState(window.history.state, '', u.toString());
   window.dispatchEvent(new Event('qh-region'));
 }
-export interface RegionFacts { name: string; poverty?: number; dengue_recent?: number; dengue_year?: number; gdp?: number; cpi_city?: string; cpi?: number; power?: number; water?: number; rain?: number }
+export interface RegionFacts { name: string; poverty?: number; dengue_recent?: number; dengue_year?: number; gdp?: number; cpi_city?: string; cpi?: number; power?: number; water?: number; rain?: number; power_levels?: Levels; water_levels?: Levels }
 
 export function RegionBar({ regions, en }: { regions: Record<string, RegionFacts>; en: boolean }) {
   const r = useRegion();
@@ -1005,6 +1017,7 @@ export function DengueDistricts({ departments, en }: { departments: { key: strin
   const [shape, setShape] = useState<{ w: number; h: number; districts: { prov: string; dist: string; d: string }[] } | null>(null);
   const [sel, setSel] = useState<string | null>(null);
   const cur = dep ?? (region && departments.some(d => depKey(d.key) === region) ? departments.find(d => depKey(d.key) === region)!.key : departments[0]?.key);
+  const [inc, setInc] = useState(false);
   useEffect(() => { fetch('/assets/data/dengue_districts.json').then(r => r.json()).then(j => setData({ meta: j.metadata, rows: j.rows })).catch(() => setData(null)); }, []);
   useEffect(() => { if (!cur) return; setShape(null); setSel(null); fetch(`/assets/geo/dist/${encodeURIComponent(cur)}.json`).then(r => r.json()).then(setShape).catch(() => setShape(null)); }, [cur]);
   const by = useMemo(() => {
@@ -1013,8 +1026,12 @@ export function DengueDistricts({ departments, en }: { departments: { key: strin
     return m;
   }, [data, cur]);
   if (!data) return null;
-  const list = Object.values(by).sort((a, b) => b.cases - a.cases);
-  const top = list.slice(0, 8), maxc = Math.max(top[0]?.cases ?? 1, 1);
+  // one measure for map and list at a time; by rate, districts with fewer than 20 cases are left out of the list (a handful of cases in a village gives a huge rate)
+  const val = (r?: { cases: number; inc: number }) => r ? (inc ? r.inc ?? 0 : r.cases) : 0;
+  const list = Object.values(by).filter(r => !inc || r.cases >= 20).sort((a, b) => val(b) - val(a));
+  const top = list.slice(0, 8), maxc = Math.max(val(top[0]) || 1, 1);
+  const breaks = inc ? DBREAKS : [20, 100, 300, 700, 1500, 3000];
+  const cls = (v: number) => { let k = 0; while (k < breaks.length && v >= breaks[k]) k++; return k; };
   const s = sel ? by[sel] : null;
   const depName = departments.find(d => d.key === cur)?.name ?? cur;
   return (
@@ -1023,15 +1040,19 @@ export function DengueDistricts({ departments, en }: { departments: { key: strin
         <select value={cur} onChange={e => setDep(e.target.value)} className="block w-full mb-3 rounded-lg px-3 py-2 text-base font-semibold bg-transparent" style={{ border: `1.5px solid ${INK}` }}>
           {[...departments].sort((a, b) => a.name.localeCompare(b.name, 'es')).map(d => <option key={d.key} value={d.key}>{d.name}</option>)}
         </select>
+        <div className="flex gap-2 mb-3 text-[14px]">
+          {[false, true].map(m => <button key={String(m)} onClick={() => setInc(m)} aria-pressed={inc === m} className="px-3 py-1 rounded-full font-semibold"
+            style={{ background: inc === m ? INK : 'white', color: inc === m ? 'white' : INK, border: `1px solid ${inc === m ? INK : RULE}` }}>{m ? (en ? 'Per 100 thousand' : 'Por 100 mil habitantes') : (en ? 'Cases' : 'Casos')}</button>)}
+        </div>
         {shape ? <svg viewBox={`0 0 ${shape.w} ${shape.h}`} className="w-full h-auto" role="img" aria-label={en ? `Dengue by district, ${depName}` : `Dengue por distrito, ${depName}`}>
           {shape.districts.map(z => { const k = `${z.prov}|${z.dist}`, v = by[k], on = sel === k;
-            return <path key={k} d={z.d} fill={FRAMP[dClass(v?.inc ?? 0)]} stroke={on ? INK : PAPER} strokeWidth={on ? 2 : 0.6}
+            return <path key={k} d={z.d} fill={FRAMP[Math.min(FRAMP.length - 1, cls(val(v)))]} stroke={on ? INK : PAPER} strokeWidth={on ? 2 : 0.6}
               onPointerEnter={() => setSel(k)} onPointerDown={() => setSel(k)} style={{ cursor: 'pointer' }} />; })}
         </svg> : <div style={{ height: 300 }} />}
         <div className="flex items-center gap-1 mt-2 text-[12px]" style={{ color: SOFT }}>
-          <span>0</span>{FRAMP.map(c => <span key={c} className="h-2.5 flex-1 rounded-sm" style={{ background: c }} />)}<span>4.000+</span>
+          <span>0</span>{FRAMP.map(c => <span key={c} className="h-2.5 flex-1 rounded-sm" style={{ background: c }} />)}<span>{num(en, breaks[breaks.length - 1], 0)}+</span>
         </div>
-        <p className="text-[12.5px] mt-1" style={{ color: SOFT }}>{en ? `Cases per 100 thousand people in ${data.meta.year}` : `Casos por 100 mil habitantes en ${data.meta.year}`}</p>
+        <p className="text-[12.5px] mt-1" style={{ color: SOFT }}>{inc ? (en ? `Cases per 100 thousand people in ${data.meta.year}` : `Casos por 100 mil habitantes en ${data.meta.year}`) : (en ? `Cases in ${data.meta.year}` : `Casos en ${data.meta.year}`)}</p>
       </div>
       <div className="min-w-0">
         <div className="mb-4 min-h-[86px]">
@@ -1041,12 +1062,12 @@ export function DengueDistricts({ departments, en }: { departments: { key: strin
             <p className="text-[15px]">{en ? `${num(en, s.cases, 0)} cases in ${data.meta.year}, ${num(en, s.inc, 0)} per 100 thousand people` : `${num(en, s.cases, 0)} casos en ${data.meta.year}, ${num(en, s.inc, 0)} por 100 mil habitantes`}{s.deaths ? (en ? `, ${s.deaths} deaths` : `, ${s.deaths} ${s.deaths === 1 ? 'muerte' : 'muertes'}`) : ''}.</p>
           </> : <p className="text-[15px]" style={{ color: SOFT }}>{en ? 'Touch a district on the map.' : 'Toca un distrito en el mapa.'}</p>}
         </div>
-        <p className="font-semibold text-[15px] mb-2">{en ? `Districts with most cases in ${depName}` : `Distritos con más casos en ${depName}`}</p>
+        <p className="font-semibold text-[15px] mb-2">{inc ? (en ? `Highest rate in ${depName} (20 cases or more)` : `Mayor tasa en ${depName} (20 casos o más)`) : (en ? `Districts with most cases in ${depName}` : `Distritos con más casos en ${depName}`)}</p>
         {top.map(r => { const k = `${r.prov}|${r.dist}`;
           return <button key={k} onClick={() => setSel(k)} className="w-full grid grid-cols-[minmax(0,130px),1fr,64px] sm:grid-cols-[minmax(0,190px),1fr,72px] items-center gap-2 py-1 text-[15px] text-left rounded" style={sel === k ? { background: '#F3E3D9', fontWeight: 700 } : undefined}>
-            <span className="truncate">{titleCase(r.dist)}</span>
-            <span className="h-3 rounded-sm" style={{ width: `${Math.max(2, (100 * r.cases) / maxc)}%`, background: TERRA }} />
-            <span className="text-right tabular-nums">{num(en, r.cases, 0)}</span></button>; })}
+            <span className="truncate">{titleCase(r.dist)}{list.filter(o => o.dist === r.dist).length > 1 && <span style={{ color: SOFT }}> ({titleCase(r.prov)})</span>}</span>
+            <span className="h-3 rounded-sm" style={{ width: `${Math.max(2, (100 * val(r)) / maxc)}%`, background: TERRA }} />
+            <span className="text-right tabular-nums">{num(en, val(r), 0)}</span></button>; })}
         <p className="text-[12.5px] mt-3" style={{ color: SOFT }}>{en ? `Confirmed and probable cases up to week ${data.meta.cut_week}, CDC-MINSA.` : `Casos confirmados y probables hasta la semana ${data.meta.cut_week}, CDC-MINSA.`}</p>
       </div>
     </div>
@@ -1054,8 +1075,8 @@ export function DengueDistricts({ departments, en }: { departments: { key: strin
 }
 
 /* ── This coastal El Niño beside the past ones, on one calendar (January of the year the warming began onward) ── */
-export interface NinoEvents { last_week: string; events: { y0: number; label: string; points: [number, number][]; peak: number | null; current: boolean }[] }
-const NINO_COLORS = ['#8AA8C8', '#9BB58A', '#C9A46A'];
+export interface NinoEvents { last_week: string; last_month?: string; events: { y0: number; label: string; points: [number, number][]; peak: number | null; current: boolean }[] }
+const NINO_COLORS = ['#B59AC0', '#8AA8C8', '#9BB58A', '#C9A46A'];
 export function NinoOverlay({ data, en }: { data: NinoEvents; en: boolean }) {
   const [hi, setHi] = useState<number | null>(null);
   const W = 720, H = 320, L = 34, R = 10, T = 14, B = 30;
@@ -1088,18 +1109,18 @@ export function NinoOverlay({ data, en }: { data: NinoEvents; en: boolean }) {
           <span style={{ color: SOFT }}>{en ? 'peak' : 'máximo'} {e.peak != null ? `${e.peak > 0 ? '+' : ''}${num(en, e.peak, 1)} °C` : ''}</span></button>)}
       </div>
       <p className="text-[13px] mt-3" style={{ color: SOFT }}>{en
-        ? `Degrees above or below normal in the Niño 1+2 region, off northern Peru, week by week from January of the year each warming began. NOAA CPC, weekly, against 1991-2020, up to the week of ${data.last_week}.`
-        : `Grados por encima o por debajo de lo normal en la región Niño 1+2, frente al norte del Perú, semana a semana desde enero del año en que empezó cada calentamiento. NOAA CPC, semanal, frente a 1991-2020, hasta la semana del ${data.last_week.split('-').reverse().join('/')}.`}</p>
+        ? `Degrees above or below normal in the Niño 1+2 region, off northern Peru, month by month from January of the year each warming began. Monthly averages, so every event is compared alike (a single week runs higher). NOAA CPC, against 1991-2020, up to ${data.last_month ?? data.last_week}.`
+        : `Grados por encima o por debajo de lo normal en la región Niño 1+2, frente al norte del Perú, mes a mes desde enero del año en que empezó cada calentamiento. Promedios mensuales, para comparar todos los Niños por igual (una sola semana llega más alto). NOAA CPC, frente a 1991-2020, hasta ${data.last_month ? `${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'][+data.last_month.slice(5) - 1]} de ${data.last_month.slice(0, 4)}` : data.last_week}.`}</p>
     </div>
   );
 }
 
 /* ── What the quarter's GDP estimate stands on: months INEI has published, months still estimated ── */
-export interface GdpMonths { quarter: string; value: number; typical_miss: number | null; months: { month: string; kind: 'official' | 'estimate' | 'pending'; value: number | null }[] }
+export interface GdpMonths { quarter: string; value: number; typical_miss: number | null; months: { month: string; kind: 'official' | 'estimate' | 'projection' | 'pending'; value: number | null }[] }
 export function GdpMonthsBox({ data, en }: { data: GdpMonths; en: boolean }) {
   const MES = en ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
     : ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'];
-  const kind = { official: en ? 'Published by INEI' : 'Publicado por el INEI', estimate: en ? 'Qhawarina estimate' : 'Estimación de Qhawarina', pending: en ? 'No data yet' : 'Todavía sin datos' };
+  const kind = { official: en ? 'Published by INEI' : 'Publicado por el INEI', estimate: en ? 'Qhawarina estimate' : 'Estimación de Qhawarina', projection: en ? 'Projection, no data yet' : 'Proyección, aún sin datos', pending: en ? 'No data yet' : 'Todavía sin datos' };
   const n = data.months.filter(m => m.kind === 'official').length;
   return (
     <div className="font-sans">
@@ -1107,7 +1128,7 @@ export function GdpMonthsBox({ data, en }: { data: GdpMonths; en: boolean }) {
         {data.months.map(m => (
           <div key={m.month} className="rounded-xl px-4 py-3" style={{ background: m.kind === 'official' ? 'white' : 'transparent', border: `1.5px ${m.kind === 'official' ? 'solid' : 'dashed'} ${m.kind === 'official' ? INK : '#B9B2A6'}` }}>
             <p className="text-[13px] uppercase tracking-[0.1em] font-bold" style={{ color: SOFT }}>{MES[+m.month.slice(5) - 1]}</p>
-            <p style={{ fontSize: '1.7rem', fontWeight: 650, lineHeight: 1.15, color: m.kind === 'official' ? INK : m.kind === 'estimate' ? '#7D8392' : '#B9B2A6' }}>
+            <p style={{ fontSize: '1.7rem', fontWeight: 650, lineHeight: 1.15, color: m.kind === 'official' ? INK : m.kind === 'pending' ? '#B9B2A6' : '#7D8392' }}>
               {m.value == null ? '–' : `${m.value > 0 ? '+' : ''}${num(en, m.value, 1)}%`}</p>
             <p className="text-[12.5px] leading-tight" style={{ color: SOFT }}>{kind[m.kind]}</p>
           </div>))}
@@ -1116,7 +1137,7 @@ export function GdpMonthsBox({ data, en }: { data: GdpMonths; en: boolean }) {
         ? `The estimate of ${num(en, data.value, 1)}% for the quarter rests on ${n} official month${n === 1 ? '' : 's'}; the rest comes from indicators already released (electricity, cement, fishing, mining, taxes and others).`
         : `La estimación de ${num(en, data.value, 1)}% para el trimestre se apoya en ${n === 1 ? 'un mes oficial' : `${n} meses oficiales`}. El resto sale de indicadores que ya se publicaron (electricidad, cemento, pesca, minería, impuestos y otros).`}
         {data.typical_miss != null && (en ? ` With ${n} official month${n === 1 ? '' : 's'} the estimate has missed INEI's figure by ${num(en, data.typical_miss, 1)} points on average.` : ` Con ${n === 1 ? 'un mes oficial' : `${n} meses oficiales`}, la estimación se ha alejado en promedio ${num(en, data.typical_miss, 1)} puntos de la cifra del INEI.`)}</p>
-      <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'Each month against the same month a year earlier. The quarter is not the simple average of these three figures: the estimate combines two methods.' : 'Cada mes frente al mismo mes del año anterior. El trimestre no es el promedio simple de estas tres cifras: la estimación combina dos métodos.'}</p>
+      <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'Each month against the same month a year earlier. The quarter is the average of its three months.' + (data.months.some(m => m.kind === 'projection') ? ' The month without data shows what it would need to grow for the quarter to reach the estimate.' : '') : 'Cada mes frente al mismo mes del año anterior. El trimestre es el promedio de sus tres meses.' + (data.months.some(m => m.kind === 'projection') ? ' El mes sin datos muestra cuánto tendría que crecer para que el trimestre llegue a la estimación.' : '')}</p>
     </div>
   );
 }

@@ -288,7 +288,14 @@ export default async function HomePage() {
       </div>, true)}
       {e.tools?.nino?.events?.length > 0 && wrap(<div className="max-w-[820px]">
           <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Against the past' : 'Frente al pasado'}</p>
-          <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.15 }}>{en ? 'This El Niño beside 1997-98, 2017 and 2023' : 'Este Niño frente a los de 1997-98, 2017 y 2023'}</h2>
+          <h2 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.15 }}>{(() => {
+            const ev = e.tools.nino.events as { label: string; peak: number | null; current: boolean }[];
+            const cur = ev.find(x => x.current), past = ev.filter(x => !x.current);
+            const beaten = cur?.peak != null && past.every(x => x.peak == null || cur.peak! > x.peak);
+            const names = past.map(x => x.label.replace(/^(\d{4})-\d{2}(\d{2})$/, '$1-$2'));
+            const list = names.slice(0, -1).join(', ') + (en ? ' and ' : ' y ') + names[names.length - 1];
+            return beaten ? (en ? `The sea off the north is already warmer than in ${list}` : `El mar frente al norte ya está más caliente que en ${list}`) : (en ? `This El Niño beside ${list}` : `Este Niño frente a los de ${list}`);
+          })()}</h2>
           <p className="max-w-xl mb-5" style={{ fontSize: '1.0625rem', lineHeight: 1.55 }}>{en ? 'Touch a year in the legend to highlight it.' : 'Toca un año en la leyenda para resaltarlo.'}</p>
           <NinoOverlay data={e.tools.nino} en={en} />
       </div>, true)}
@@ -301,7 +308,7 @@ export default async function HomePage() {
       {(e.tools?.power || e.tools?.water) && wrap(<div className="max-w-[820px]">
           <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Try it' : 'Pruébalo'}</p>
           <h2 className="text-balance mb-5" style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.15 }}>{en ? 'Your bill for what you use' : 'Tu recibo según lo que consumes'}</h2>
-          <BillTool power={e.tools?.power} water={e.tools?.water} en={en} />
+          <BillTool power={e.tools?.power} water={e.tools?.water} regions={e.regions} en={en} />
       </div>, true)}
       {more('luz-agua')}
     </> },
