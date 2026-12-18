@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-17T02:18:35",
+ "checked_at": "2026-12-17T11:40:27",
  "items": [
   {
    "name": "Inflación (IPC Lima)",
@@ -60,9 +60,9 @@
    "file": "rainfall_departments.json",
    "frequency": "M",
    "published": "2026-11",
-   "available": null,
-   "status": "sin fuente",
-   "why": "no se pudo consultar la fuente: IndexError"
+   "available": "2026-11",
+   "status": "al día",
+   "why": null
   },
   {
    "name": "Pobreza (ENAHO anual)",
@@ -95,9 +95,9 @@
    "name": "Precios en supermercados",
    "file": "supermarket_daily_index.json",
    "frequency": "D",
-   "published": "2026-12-16",
+   "published": "2026-12-17",
    "available": "hasta 2 días de antigüedad",
-   "age_days": 1,
+   "age_days": 0,
    "status": "al día",
    "why": null
   },
@@ -165,9 +165,9 @@
    "name": "Indicador semanal del mercado laboral",
    "file": "isml.json",
    "frequency": "D",
-   "published": "2026-12-16",
+   "published": "2026-12-17",
    "available": "hasta 10 días de antigüedad",
-   "age_days": 1,
+   "age_days": 0,
    "status": "al día",
    "why": null
   },
@@ -205,9 +205,9 @@
    "name": "Captura de supermercados",
    "file": null,
    "frequency": "D",
-   "published": "2026-12-16",
+   "published": "2026-12-17",
    "available": "hasta 1 días de antigüedad",
-   "age_days": 1,
+   "age_days": 0,
    "status": "al día",
    "why": null
   },
@@ -225,9 +225,9 @@
    "name": "Avisos de empleo (nube)",
    "file": null,
    "frequency": "D",
-   "published": "2026-12-16",
+   "published": "2026-12-17",
    "available": "hasta 3 días de antigüedad",
-   "age_days": 1,
+   "age_days": 0,
    "status": "al día",
    "why": null
   }
