@@ -1093,3 +1093,30 @@ export function NinoOverlay({ data, en }: { data: NinoEvents; en: boolean }) {
     </div>
   );
 }
+
+/* ── What the quarter's GDP estimate stands on: months INEI has published, months still estimated ── */
+export interface GdpMonths { quarter: string; value: number; typical_miss: number | null; months: { month: string; kind: 'official' | 'estimate' | 'pending'; value: number | null }[] }
+export function GdpMonthsBox({ data, en }: { data: GdpMonths; en: boolean }) {
+  const MES = en ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    : ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'];
+  const kind = { official: en ? 'Published by INEI' : 'Publicado por el INEI', estimate: en ? 'Qhawarina estimate' : 'Estimación de Qhawarina', pending: en ? 'No data yet' : 'Todavía sin datos' };
+  const n = data.months.filter(m => m.kind === 'official').length;
+  return (
+    <div className="font-sans">
+      <div className="grid grid-cols-3 gap-3">
+        {data.months.map(m => (
+          <div key={m.month} className="rounded-xl px-4 py-3" style={{ background: m.kind === 'official' ? 'white' : 'transparent', border: `1.5px ${m.kind === 'official' ? 'solid' : 'dashed'} ${m.kind === 'official' ? INK : '#B9B2A6'}` }}>
+            <p className="text-[13px] uppercase tracking-[0.1em] font-bold" style={{ color: SOFT }}>{MES[+m.month.slice(5) - 1]}</p>
+            <p style={{ fontSize: '1.7rem', fontWeight: 650, lineHeight: 1.15, color: m.kind === 'official' ? INK : m.kind === 'estimate' ? '#7D8392' : '#B9B2A6' }}>
+              {m.value == null ? '–' : `${m.value > 0 ? '+' : ''}${num(en, m.value, 1)}%`}</p>
+            <p className="text-[12.5px] leading-tight" style={{ color: SOFT }}>{kind[m.kind]}</p>
+          </div>))}
+      </div>
+      <p className="text-[15px] mt-4">{en
+        ? `The estimate of ${num(en, data.value, 1)}% for the quarter rests on ${n} official month${n === 1 ? '' : 's'}; the rest comes from indicators already released (electricity, cement, fishing, mining, taxes and others).`
+        : `La estimación de ${num(en, data.value, 1)}% para el trimestre se apoya en ${n === 1 ? 'un mes oficial' : `${n} meses oficiales`}. El resto sale de indicadores que ya se publicaron (electricidad, cemento, pesca, minería, impuestos y otros).`}
+        {data.typical_miss != null && (en ? ` With ${n} official month${n === 1 ? '' : 's'} the estimate has missed INEI's figure by ${num(en, data.typical_miss, 1)} points on average.` : ` Con ${n === 1 ? 'un mes oficial' : `${n} meses oficiales`}, la estimación se ha alejado en promedio ${num(en, data.typical_miss, 1)} puntos de la cifra del INEI.`)}</p>
+      <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'Each month against the same month a year earlier. The quarter is not the simple average of these three figures: the estimate combines two methods.' : 'Cada mes frente al mismo mes del año anterior. El trimestre no es el promedio simple de estas tres cifras: la estimación combina dos métodos.'}</p>
+    </div>
+  );
+}

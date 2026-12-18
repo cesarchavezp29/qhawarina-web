@@ -4,7 +4,7 @@ import { getLocale } from 'next-intl/server';
 // The daily edition is written by the pipeline (scripts/build_home_edition.py in the data repository)
 // and bundled at build time: the page arrives with its content, no loading state.
 import edition from '../public/assets/data/home_edition.json';
-import { StoryDeck, PricePicker, DengueMap, LiveChart, Ticker, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap, IncomeTool, BillTool, MoneyTool, RegionBar, ShelfVsWholesale, DengueDistricts, NinoOverlay } from './components/home/HomeLive';
+import { StoryDeck, PricePicker, DengueMap, LiveChart, Ticker, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap, IncomeTool, BillTool, MoneyTool, RegionBar, ShelfVsWholesale, DengueDistricts, NinoOverlay, GdpMonthsBox } from './components/home/HomeLive';
 import HomeTabs from './components/home/HomeTabs';
 import { num, loc } from './lib/fmt';
 
@@ -176,6 +176,11 @@ export default async function HomePage() {
     </> },
     { key: 'crecimiento', label: en ? 'Growth' : 'Crecimiento', panel: <>
       {stories(['gdp'])}
+      {e.tools?.gdp_months && wrap(<div className="max-w-[760px]">
+          <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Behind the estimate' : 'Detrás de la estimación'}</p>
+          <h2 className="text-balance mb-5" style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.15 }}>{en ? 'Which months of the quarter are already official' : 'Qué meses del trimestre ya son oficiales'}</h2>
+          <GdpMonthsBox data={e.tools.gdp_months} en={en} />
+      </div>, true)}
       {more('crecimiento')}
     </> },
     { key: 'empleo', label: en ? 'Jobs' : 'Empleo', panel: <>
