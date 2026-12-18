@@ -651,11 +651,12 @@ function Bars({ rows, dec, suf, signed, en }: { rows: { label: string; v: number
     <div className="font-sans">
       {shown.map(r => {
         const w = (Math.abs(r.v) / top) * (signed ? 50 : 100);
-        const color = signed ? (r.v >= 0 ? TERRA : TEAL) : TERRA;
+        const color = signed ? (r.v >= 0 ? TERRA : '#7D8392') : TERRA;     // direction by side of the axis, no good/bad colour
+        const rank = rows.indexOf(r) + 1;
         return (
           <div key={r.label} className="grid grid-cols-[minmax(0,118px),1fr,64px] sm:grid-cols-[minmax(0,200px),1fr,72px] items-center gap-2 py-1 text-[15px] rounded"
             style={mine(r) ? { background: '#F3E3D9', fontWeight: 700, outline: `1.5px solid ${TERRA}` } : undefined}>
-            <span className="truncate">{mine(r) ? '● ' : ''}{r.label}</span>
+            <span className="truncate">{mine(r) ? '● ' : ''}{r.label}{mine(r) && rank > 10 && !open && <span className="font-normal text-[13px]" style={{ color: SOFT }}> {en ? `(#${rank})` : `(${rank}.º)`}</span>}</span>
             <span className="relative h-4">
               {signed && <span className="absolute top-0 bottom-0 w-px" style={{ left: '50%', background: INK, opacity: 0.35 }} />}
               <span className="absolute top-0.5 bottom-0.5 rounded-sm" style={{ background: color, width: `${w}%`, left: signed ? (r.v >= 0 ? '50%' : `${50 - w}%`) : 0 }} />
@@ -809,7 +810,7 @@ export function IncomeTool({ data, en }: { data: NonNullable<Tools['income']>; e
           <input type="number" min={1} max={20} value={n} onChange={e => setN(Math.min(20, Math.max(1, +e.target.value)))} className="block w-full mt-1 rounded-lg px-3 py-2" style={box} /></label>
       </div>
       <p style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.25 }}>{en ? 'That is ' : 'Son '}<span style={{ color: TERRA }}>S/ {num(en, pp, 0)}</span>{en ? ' per person a month: ' : ' por persona al mes: '}{txt}.</p>
-      <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? `Compared with the income per person of all Peruvians in ${data.year}, ENAHO (INEI). Nothing you type leaves your browser.` : `Comparado con el ingreso por persona de todos los peruanos en ${data.year}, ENAHO del INEI. Lo que escribes no sale de tu navegador.`}</p>
+      <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? `Compared with the income per person of all Peruvians in ${data.year}, ENAHO (INEI). The survey counts every income of the household, not only wages: transfers, what it produces for itself and the rent it would pay if it owns its home. Add them, or your household will look poorer than it is. Nothing you type leaves your browser.` : `Comparado con el ingreso por persona de todos los peruanos en ${data.year}, ENAHO del INEI. La encuesta cuenta todos los ingresos del hogar, no solo los sueldos: transferencias, lo que produce para su propio consumo y el alquiler que pagaría si la vivienda es propia. Súmalos, o tu hogar parecerá más pobre de lo que es. Lo que escribes no sale de tu navegador.`}</p>
     </div>
   );
 }
