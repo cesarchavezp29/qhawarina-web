@@ -547,7 +547,7 @@ export function CountUp({ text }: { text: string }) {
 }
 
 /* ── A band of the figures that change every day, moving across the top of the page ── */
-export interface Tick { label: L10n; value: string; change: number | null; pct: boolean; href: string }
+export interface Tick { label: L10n; value: string; change: number | null; pct: boolean; href: string; when?: L10n }   // when: the figure is older than the edition's close
 export function Ticker({ items, en }: { items: Tick[]; en: boolean }) {
   const [still, setStill] = useState(false);
   useEffect(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setStill(true); }, []);
@@ -558,6 +558,7 @@ export function Ticker({ items, en }: { items: Tick[]; en: boolean }) {
       <Link key={k + i} href={t.href} className="inline-flex items-baseline gap-2 px-5 whitespace-nowrap hover:underline underline-offset-4" style={{ borderRight: `1px solid ${RULE}` }}>
         <span className="text-[13px]" style={{ color: SOFT }}>{en ? t.label.en : t.label.es}</span>
         <b className="text-[15px] tabular-nums" style={{ color: INK }}>{loc(en, t.value)}</b>
+        {t.when && <span className="text-[12px]" style={{ color: SOFT }}>{en ? t.when.en : t.when.es}</span>}
         {c != null && <span className="text-[13px] font-semibold tabular-nums" style={{ color: flat ? SOFT : INK }}>
           {flat ? '=' : `${c > 0 ? '▲' : '▼'} ${num(en, Math.abs(c), t.pct ? 1 : 2)}${t.pct ? '%' : (en ? ' pts' : ' pts')}`}</span>}
       </Link>
