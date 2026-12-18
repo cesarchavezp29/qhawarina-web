@@ -83,6 +83,8 @@ const MENUS: Menu[] = [
         noteEs: "Busca productos, marcas y precios", noteEn: "Search products, brands and prices" },
     ] },
     { es: "Mercados", en: "Markets", items: [
+      { href: "/estadisticas/precios-supermercados", es: "Precio habitual en supermercados", en: "Usual price in supermarkets",
+        noteEs: "Envasados en Plaza Vea, Metro y Wong frente al INEI", noteEn: "Packaged goods in Plaza Vea, Metro and Wong against INEI" },
       { href: "/estadisticas/precios-diarios/mayoristas", es: "Precios en mercados mayoristas", en: "Wholesale market prices",
         noteEs: "Evolución de precios de alimentos", noteEn: "Food price changes" },
       { href: "/estadisticas/precios-diarios/mayoristas/productos", es: "Productos de mercados mayoristas", en: "Wholesale market products",

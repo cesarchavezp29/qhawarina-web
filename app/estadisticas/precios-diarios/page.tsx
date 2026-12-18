@@ -250,6 +250,9 @@ export default function PreciosSupermercadosPage() {
               <Link href="/estadisticas/inflacion/tiempo-real" className="text-sm px-4 py-2 rounded-full font-semibold transition-transform hover:-translate-y-0.5" style={{ background: TERRA, color: 'white' }}>
                 {isEn ? "This month's inflation" : 'Inflación de este mes'}
               </Link>
+              <Link href="/estadisticas/precios-supermercados" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
+                {isEn ? 'Usual price against INEI' : 'Precio habitual frente al INEI'}
+              </Link>
               <Link href="/estadisticas/precios-diarios/mayoristas" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: `1px solid ${RULE}`, color: INK }}>
                 {isEn ? 'Wholesale market prices' : 'Precios en mercados mayoristas'}
               </Link>
