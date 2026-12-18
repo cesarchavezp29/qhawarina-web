@@ -21,7 +21,7 @@
     "unit": "percent_monthly_var",
     "bridge_r2": 0.808,
     "gnv_shock_active": false,
-    "gnv_scarcity_score": NaN
+    "gnv_scarcity_score": null
   },
   "model_breakdown": {
     "bottom_up": 0.4,
