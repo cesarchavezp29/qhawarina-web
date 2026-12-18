@@ -12,7 +12,7 @@ export type L10n = { es: string; en: string };
 export interface Point { d: string; v: number }
 export interface Story {
   topic: string; key: string; kicker: L10n; headline: L10n; summary: L10n; big: string; big_label: L10n;
-  href: string; link: L10n; source: L10n; chart: { unit: string; label: L10n; points: Point[]; bars?: boolean; dec?: number; pre?: string; suf?: string; estimate_from?: string };
+  href: string; link: L10n; source: L10n; chart: { unit: string; label: L10n; points: Point[]; bars?: boolean; dec?: number; pre?: string; suf?: string; estimate_from?: string }; box?: DengueBox;
 }
 export interface BasketItem { id: string; name: L10n; price: number; change_30d: number; change_1y?: number | null; points: Point[]; subs?: string[] }
 export interface DengueDept { name: string; incidence_recent: number; cases_recent: number; cases_year: number; spark: number[] }
@@ -31,7 +31,7 @@ const dShort = (iso: string, en: boolean, year = false) => {
   return year ? `${s} ${y}` : s;
 };
 const FORMAT: Record<string, { dec: number; pre: string; suf: string }> = {
-  wholesale: { dec: 2, pre: 'S/ ', suf: '' }, dengue: { dec: 0, pre: '', suf: '' }, sea: { dec: 1, pre: '', suf: ' °C' }, cpi: { dec: 2, pre: '', suf: '%' },
+  wholesale: { dec: 2, pre: 'S/ ', suf: '' }, dengue: { dec: 0, pre: '', suf: '' }, sea: { dec: 1, pre: '', suf: ' °C' }, cpi: { dec: 1, pre: '', suf: '%' },
 };
 
 /* ── Downloads: the chart as an image and its numbers as a table, for newsrooms ── */
@@ -120,7 +120,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
   useEffect(() => setHi(null), [id, span]);
   if (pts.length < 2) return null;
 
-  const W = chartWidth, H = height, L = 6, R = 84, T = 34, B = 28;
+  const W = chartWidth, H = height, L = 6, R = bars ? 6 : 84, T = 34, B = 28;   // bar charts carry their axis numbers inside, so the bars reach the column's edge
   const vals = pts.map(p => p.v).concat(refLine ? [refLine.v] : [],interval ?? []);       // a reference line stays inside the frame
   const vmin = Math.min(...vals), vmax = Math.max(...vals);
   const lo = bars || vmin >= 0 && vmin < vmax * 0.5 ? Math.min(0, vmin) : vmin - (vmax - vmin) * 0.12;
@@ -171,12 +171,13 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
           <g key={i}>
             <line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke={INK} strokeOpacity="0.09" />
             {/* axis figures share the right margin with the latest value: the one that would touch it is left out */}
-            {(bars || Math.abs(y(g) - y(pts[pts.length - 1].v)) > 15) && <text x={W - R + 10} y={y(g) + 4} fontSize="13" fill={SOFT}>{num(en, g, Math.min(dec, stepDec))}</text>}
+            {bars ? <text x={L + 2} y={y(g) - 5} fontSize="13" fill={SOFT} stroke={PAPER} strokeWidth="3" paintOrder="stroke">{num(en, g, Math.min(dec, stepDec))}</text>
+            : Math.abs(y(g) - y(pts[pts.length - 1].v)) > 15 && <text x={W - R + 10} y={y(g) + 4} fontSize="13" fill={SOFT}>{num(en, g, Math.min(dec, stepDec))}</text>}
           </g>
         ))}
         {refLine && <g>
           <line x1={L} x2={W - R} y1={y(refLine.v)} y2={y(refLine.v)} stroke={INK} strokeOpacity="0.55" strokeDasharray="5 5" />
-          <text x={W - R - 4} y={y(refLine.v) + 16} fontSize="13" fill={SOFT} textAnchor="end">{refLine.label}</text>
+          <text x={L + 4} y={y(refLine.v) - 6} fontSize="13" fill={SOFT} stroke={PAPER} strokeWidth="3" paintOrder="stroke">{refLine.label}</text>
         </g>}
         <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={INK} strokeOpacity="0.45" />
         {hi === null && <text x={L} y={16} fontSize="13" fontWeight="700" fill={TERRA} opacity="0.8" style={{ letterSpacing: '0.02em' }}>qhawarina.pe</text>}
@@ -199,7 +200,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
             <rect x={tipX} y={2} width={tipW} height={26} rx={13} fill={INK} />
             <text x={tipX + tipW / 2} y={20} fontSize="13.5" fill="white" textAnchor="middle" fontWeight="600">{dShort(pts[cur].d, en, true)} · {fmt(pts[cur].v)}</text>
           </g>
-        ) : bars ? <text x={x(cur)} y={y(pts[cur].v) - 6} fontSize="14.5" fontWeight="700" fill={INK} textAnchor="middle">{fmt(pts[cur].v)}</text>
+        ) : bars ? null      /* a bar chart writes no number until a bar is touched: a value floating on the last bar collides with the axis */
           : <text x={x(cur) + 10} y={y(pts[cur].v) + 5} fontSize="14.5" fontWeight="700" fill={INK}>{fmt(pts[cur].v)}</text>}
         {[0, Math.floor(pts.length / 2), pts.length - 1].map(i => (
           <text key={i} x={x(i)} y={H - 8} fontSize="13" fill={SOFT} textAnchor={i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}>{dShort(pts[i].d, en, pts.length > 200)}</text>
@@ -298,10 +299,11 @@ export function StoryDeck({ stories, en }: { stories: Story[]; en: boolean }) {
             </Link>
           </div>
           <div className="min-w-0 font-sans tabular-nums">
+            {s.box ? <DengueSummary box={s.box} en={en} /> :
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
               <span style={{ fontWeight: 650, whiteSpace:'nowrap', letterSpacing:'-0.035em', fontSize: 'clamp(2.2rem, 5vw, 3.5rem)', lineHeight: 1, color: TERRA }}>{s.topic==='wholesale' && s.chart.points.length ? 'S/ '+num(en,s.chart.points[s.chart.points.length-1].v,2) : loc(en, s.big.replace(/^[−-](?=0(?:\.0+)?%$)/,''))}</span>
               <span className="text-[15px]" style={{ color: SOFT }}>{s.topic==='wholesale' ? (en?'per kg':'por kilo') : t(s.big_label)}</span>
-            </div>
+            </div>}
             {s.topic === 'sea'
               ? <div className="max-w-[440px]"><SeaLoop en={en} /></div>
               : <><p className="text-[14px] font-semibold mb-2">{t(s.chart.label)}</p>
@@ -431,8 +433,10 @@ export function DengueMap({ departments, weekFrom, weekTo, en }: { departments: 
   }, []);
   const by = useMemo(() => Object.fromEntries(departments.map(d => [d.name, d])), [departments]);
   const rank = useMemo(() => [...departments].sort((a, b) => b.incidence_recent - a.incidence_recent), [departments]);
+  const region = useRegion();
   if (!rank.length) return null;
-  const cur = by[sel ?? rank[0].name] ?? rank[0];
+  const mineName = region ? departments.find(d => depKey(d.name) === region)?.name : undefined;
+  const cur = by[sel ?? mineName ?? rank[0].name] ?? rank[0];
   const top = rank.slice(0, 7), max = top[0].incidence_recent || 1;
   const sMax = Math.max(...cur.spark, 1);
 
@@ -586,7 +590,7 @@ export function Utilities({ data, en }: { data: { electricity?: Utility; water?:
 }
 
 /* ── More figures for a theme: dated lines and rankings, two to a row ── */
-export interface Extra { kind: 'line' | 'bars'; title: L10n; text: L10n; points?: Point[]; options?: { label: L10n; points: Point[] }[]; band?: [number, number]; estimate_last?: boolean; bars?: { label: string; v: number }[]; dec: number; pre?: string; suf?: string; signed?: boolean; source: L10n; href: string }
+export interface Extra { kind: 'line' | 'bars'; title: L10n; text: L10n; points?: Point[]; bars_dep?: never; options?: { label: L10n; points: Point[] }[]; band?: [number, number]; estimate_last?: boolean; bars?: { label: string; v: number; dep?: string }[]; dec: number; pre?: string; suf?: string; signed?: boolean; source: L10n; href: string }
 export function ExtraBlocks({ blocks, en }: { blocks: Extra[]; en: boolean }) {
   const t = (s: L10n) => (en ? s.en : s.es);
   if (!blocks.length) return null;
@@ -626,18 +630,22 @@ function ExtraLine({ b, k, en }: { b: Extra; k: number; en: boolean }) {
   );
 }
 
-function Bars({ rows, dec, suf, signed, en }: { rows: { label: string; v: number }[]; dec: number; suf: string; signed: boolean; en: boolean }) {
+function Bars({ rows, dec, suf, signed, en }: { rows: { label: string; v: number; dep?: string }[]; dec: number; suf: string; signed: boolean; en: boolean }) {
   const [open, setOpen] = useState(false);
+  const region = useRegion();
+  const mine = (r: { dep?: string }) => !!region && r.dep === region;
   const top = Math.max(...rows.map(r => Math.abs(r.v)), 1e-9);
-  const shown = open ? rows : rows.slice(0, 10);
+  const first = rows.slice(0, 10);
+  const shown = open ? rows : first.concat(rows.slice(10).filter(mine));
   return (
     <div className="font-sans">
       {shown.map(r => {
         const w = (Math.abs(r.v) / top) * (signed ? 50 : 100);
         const color = signed ? (r.v >= 0 ? TERRA : TEAL) : TERRA;
         return (
-          <div key={r.label} className="grid grid-cols-[minmax(0,118px),1fr,64px] sm:grid-cols-[minmax(0,200px),1fr,72px] items-center gap-2 py-1 text-[15px]">
-            <span className="truncate">{r.label}</span>
+          <div key={r.label} className="grid grid-cols-[minmax(0,118px),1fr,64px] sm:grid-cols-[minmax(0,200px),1fr,72px] items-center gap-2 py-1 text-[15px] rounded"
+            style={mine(r) ? { background: '#F3E3D9', fontWeight: 700, outline: `1.5px solid ${TERRA}` } : undefined}>
+            <span className="truncate">{mine(r) ? '● ' : ''}{r.label}</span>
             <span className="relative h-4">
               {signed && <span className="absolute top-0 bottom-0 w-px" style={{ left: '50%', background: INK, opacity: 0.35 }} />}
               <span className="absolute top-0.5 bottom-0.5 rounded-sm" style={{ background: color, width: `${w}%`, left: signed ? (r.v >= 0 ? '50%' : `${50 - w}%`) : 0 }} />
@@ -683,7 +691,9 @@ export function DengueFilmMap({ film, en }: { film: DengueFilm; en: boolean }) {
   const by = useMemo(() => Object.fromEntries(film.departments.map(d => [d.name, d])), [film]);
   const rank = [...film.departments].sort((a, b) => b.inc[i] - a.inc[i]).slice(0, 8);
   const max = Math.max(rank[0]?.inc[i] ?? 1, 1);
-  const cur = sel ? by[sel] : null;
+  const region = useRegion();
+  const mine = region ? film.departments.find(x => depKey(x.name) === region)?.name : undefined;
+  const cur = sel ? by[sel] : mine ? by[mine] : null;
   const [y, m, d] = film.starts[i].split('-');
   const label = en ? `Week ${+film.weeks[i].slice(5)} of ${y} · from ${MONTHS3[+m - 1]} ${+d}` : `Semana ${+film.weeks[i].slice(5)} de ${y} · desde el ${+d} ${MESES[+m - 1]}`;
   const late = i > lastFull;
@@ -756,6 +766,185 @@ export function DengueFilmMap({ film, en }: { film: DengueFilm; en: boolean }) {
           <p className="text-[12px] mt-1" style={{ color: SOFT }}>{en ? 'Shaded: recent weeks still being filled in. Source: CDC-MINSA.' : 'En gris: semanas recientes que aún se completan. Fuente: CDC-MINSA.'}</p>
         </div>
       </div>
+    </div>
+  );
+}
+
+/* ── Small tools: the reader types or slides, the page answers with a sentence ── */
+export interface Tools {
+  income?: { year: number; points: [number, number][] };
+  power?: { date: string; igv: number; fixed_le140: number; energy_0_30: number; fixed_31_140: number; first30_soles: number; energy_31_140: number; fixed_gt140: number; energy_gt140: number };
+  water?: { igv: number; points: [number, number][] };
+  cpi?: { index: [string, number][] };
+}
+const box = { background: 'white', border: `1.5px solid ${INK}`, color: INK, fontSize: '1.125rem' } as const;
+
+// where a monthly income per person falls among Peruvians: linear between the ENAHO percentiles, open at the ends
+export function IncomeTool({ data, en }: { data: NonNullable<Tools['income']>; en: boolean }) {
+  const [inc, setInc] = useState(3000), [n, setN] = useState(4);
+  const pp = inc / Math.max(n, 1), P = data.points;
+  let share: number | null = null, txt = '';
+  if (pp < P[0][1]) txt = en ? 'less than 10% of Peruvians have less' : 'menos del 10% de los peruanos tiene menos';
+  else if (pp > P[P.length - 1][1]) txt = en ? 'more than 90% of Peruvians have less' : 'más del 90% de los peruanos tiene menos';
+  else {
+    for (let k = 1; k < P.length; k++) if (pp <= P[k][1]) { share = P[k - 1][0] + (P[k][0] - P[k - 1][0]) * (pp - P[k - 1][1]) / (P[k][1] - P[k - 1][1]); break; }
+    txt = en ? `about ${Math.round(share!)}% of Peruvians have less` : `alrededor del ${Math.round(share!)}% de los peruanos tiene menos`;
+  }
+  return (
+    <div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+        <label className="font-semibold text-[15px]">{en ? 'Household income a month (S/)' : 'Ingreso del hogar al mes (S/)'}
+          <input type="number" min={0} step={100} value={inc} onChange={e => setInc(Math.max(0, +e.target.value))} className="block w-full mt-1 rounded-lg px-3 py-2" style={box} /></label>
+        <label className="font-semibold text-[15px]">{en ? 'People in the household' : 'Personas en el hogar'}
+          <input type="number" min={1} max={20} value={n} onChange={e => setN(Math.min(20, Math.max(1, +e.target.value)))} className="block w-full mt-1 rounded-lg px-3 py-2" style={box} /></label>
+      </div>
+      <p style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.25 }}>{en ? 'That is ' : 'Son '}<span style={{ color: TERRA }}>S/ {num(en, pp, 0)}</span>{en ? ' per person a month: ' : ' por persona al mes: '}{txt}.</p>
+      <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? `Compared with the income per person of all Peruvians in ${data.year}, ENAHO (INEI). Nothing you type leaves your browser.` : `Comparado con el ingreso por persona de todos los peruanos en ${data.year}, ENAHO del INEI. Lo que escribes no sale de tu navegador.`}</p>
+    </div>
+  );
+}
+
+// the Lima power bill for any monthly consumption, tier by tier as the tariff sheet prices it, VAT included
+export function BillTool({ power, water, en }: { power?: Tools['power']; water?: Tools['water']; en: boolean }) {
+  const [kwh, setKwh] = useState(100), [m3, setM3] = useState(15);
+  const p = power;
+  const pw = p ? (kwh <= 30 ? p.fixed_le140 + p.energy_0_30 * kwh / 100 : kwh <= 140 ? p.fixed_31_140 + p.first30_soles + p.energy_31_140 * (kwh - 30) / 100 : p.fixed_gt140 + p.energy_gt140 * kwh / 100) * p.igv : null;
+  const W = water?.points ?? [];
+  let wb: number | null = null;
+  if (W.length > 1) { const k = Math.max(1, W.findIndex(([q]) => q >= m3)); const [a, b] = [W[k - 1], W[k]]; wb = (a[1] + (b[1] - a[1]) * (m3 - a[0]) / (b[0] - a[0])) * (water!.igv); }
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+      {pw != null && <div>
+        <p className="font-semibold text-[15px] mb-1">{en ? 'Electricity used in a month' : 'Luz que usas en un mes'}: {kwh} kWh</p>
+        <input type="range" min={10} max={300} step={5} value={kwh} onChange={e => setKwh(+e.target.value)} className="w-full" style={{ accentColor: TERRA }} />
+        <p style={{ fontFamily: SERIF, fontSize: '2.4rem', lineHeight: 1.1, color: TERRA }}>S/ {num(en, pw, 2)}</p>
+        <p className="text-[14px]" style={{ color: SOFT }}>{en ? 'a month in Lima, VAT included. Above 140 kWh every kWh is charged at the higher rate.' : 'al mes en Lima, con IGV. Por encima de 140 kWh todos los kWh se cobran a la tarifa más alta.'}</p>
+      </div>}
+      {wb != null && <div>
+        <p className="font-semibold text-[15px] mb-1">{en ? 'Water used in a month' : 'Agua que usas en un mes'}: {m3} m³</p>
+        <input type="range" min={W[0][0]} max={W[W.length - 1][0]} step={1} value={m3} onChange={e => setM3(+e.target.value)} className="w-full" style={{ accentColor: TERRA }} />
+        <p style={{ fontFamily: SERIF, fontSize: '2.4rem', lineHeight: 1.1, color: TERRA }}>S/ {num(en, wb, 2)}</p>
+        <p className="text-[14px]" style={{ color: SOFT }}>{en ? 'a month with Sedapal, water and sewerage, VAT included.' : 'al mes con Sedapal, agua y alcantarillado, con IGV.'}</p>
+      </div>}
+    </div>
+  );
+}
+
+// what S/ 100 of a past month is worth today, with the Lima CPI
+export function MoneyTool({ data, en }: { data: NonNullable<Tools['cpi']>; en: boolean }) {
+  const I = data.index, last = I[I.length - 1];
+  const [from, setFrom] = useState(I[Math.max(0, I.length - 13)][0]);
+  const [amt, setAmt] = useState(100);
+  const base = I.find(([m]) => m === from)?.[1] ?? last[1];
+  const today = amt * last[1] / base;
+  const years = Array.from(new Set(I.map(([m]) => m.slice(0, 4))));
+  const [y, mo] = from.split('-');
+  const MESES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'];
+  const MONTHS_L = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const lastLabel = en ? `${MONTHS_L[+last[0].slice(5) - 1]} ${last[0].slice(0, 4)}` : `${MESES_L[+last[0].slice(5) - 1]} de ${last[0].slice(0, 4)}`;
+  return (
+    <div>
+      <div className="flex flex-wrap items-end gap-3 mb-5 text-[15px] font-semibold">
+        <label>{en ? 'Amount (S/)' : 'Monto (S/)'}<input type="number" min={1} value={amt} onChange={e => setAmt(Math.max(1, +e.target.value))} className="block w-28 mt-1 rounded-lg px-3 py-2" style={box} /></label>
+        <label>{en ? 'Month' : 'Mes'}<select value={+mo} onChange={e => { const m = `${y}-${String(e.target.value).padStart(2, '0')}`; if (I.some(([q]) => q === m)) setFrom(m); }} className="block mt-1 rounded-lg px-3 py-2" style={box}>
+          {(en ? MONTHS_L : MESES_L).map((n, k) => <option key={n} value={k + 1}>{n}</option>)}</select></label>
+        <label>{en ? 'Year' : 'Año'}<select value={y} onChange={e => { const m = `${e.target.value}-${mo}`; setFrom(I.some(([q]) => q === m) ? m : I.filter(([q]) => q.startsWith(e.target.value))[0][0]); }} className="block mt-1 rounded-lg px-3 py-2" style={box}>
+          {years.map(n => <option key={n} value={n}>{n}</option>)}</select></label>
+      </div>
+      <p style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.25 }}>{en ? `S/ ${num(en, amt, 0)} of ${MONTHS_L[+mo - 1]} ${y} buy what ` : `S/ ${num(en, amt, 0)} de ${MESES_L[+mo - 1]} de ${y} compran lo que hoy cuesta `}<span style={{ color: TERRA }}>S/ {num(en, today, 2)}</span>{en ? ' costs today.' : '.'}</p>
+      <p className="text-[14px] mt-1">{en ? `Prices rose ${num(en, 100 * (today / amt - 1), 1)}% since then.` : `Los precios subieron ${num(en, 100 * (today / amt - 1), 1)}% desde entonces.`}</p>
+      <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? `Lima consumer price index (INEI), up to ${lastLabel}.` : `Índice de precios al consumidor de Lima (INEI), hasta ${lastLabel}.`}</p>
+    </div>
+  );
+}
+
+
+/* ── "Mi región": one choice for the whole page. Kept in the browser and in the address (?region=); every ranking and
+   map marks that department, and a strip gathers its figures. It highlights, it never replaces the national news. ── */
+export const depKey = (s: string) => s.split(' (')[0].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
+export function useRegion(): string | null {
+  const [r, setR] = useState<string | null>(null);
+  useEffect(() => {
+    const url = new URLSearchParams(window.location.search).get('region');
+    if (url) localStorage.setItem('qh_region', url);
+    const read = () => setR(localStorage.getItem('qh_region'));
+    read();
+    window.addEventListener('qh-region', read);
+    return () => window.removeEventListener('qh-region', read);
+  }, []);
+  return r;
+}
+function setRegion(k: string | null) {
+  if (k) localStorage.setItem('qh_region', k); else localStorage.removeItem('qh_region');
+  const u = new URL(window.location.href);
+  if (k) u.searchParams.set('region', k); else u.searchParams.delete('region');
+  window.history.replaceState(window.history.state, '', u.toString());
+  window.dispatchEvent(new Event('qh-region'));
+}
+export interface RegionFacts { name: string; poverty?: number; dengue_recent?: number; dengue_year?: number; gdp?: number; cpi_city?: string; cpi?: number; power?: number; water?: number; rain?: number }
+
+export function RegionBar({ regions, en }: { regions: Record<string, RegionFacts>; en: boolean }) {
+  const r = useRegion();
+  const f = r ? regions[r] : null;
+  const keys = Object.keys(regions).sort((a, b) => regions[a].name.localeCompare(regions[b].name, 'es'));
+  const item = (label: string, value: string | null, note?: string) => value == null ? null : (
+    <div className="min-w-0"><p className="text-[12px] uppercase tracking-[0.1em] font-bold" style={{ color: SOFT }}>{label}</p>
+      <p className="text-[1.25rem] font-semibold tabular-nums" style={{ color: INK }}>{value}</p>{note && <p className="text-[12px]" style={{ color: SOFT }}>{note}</p>}</div>);
+  return (
+    <section className="font-sans" style={{ background: '#F3EEE6', borderBottom: `1px solid ${RULE}` }}>
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="text-[15px] font-semibold" htmlFor="qh-region">{en ? 'My region' : 'Mi región'}</label>
+          <select id="qh-region" value={r ?? ''} onChange={e => setRegion(e.target.value || null)} className="rounded-full px-4 py-2 text-[15px] font-semibold" style={{ background: 'white', border: `1.5px solid ${INK}` }}>
+            <option value="">{en ? 'Choose a department' : 'Elige un departamento'}</option>
+            {keys.map(k => <option key={k} value={k}>{regions[k].name}</option>)}
+          </select>
+          {!f && <p className="text-[14px]" style={{ color: SOFT }}>{en ? 'Your department is marked in every map and ranking on the page.' : 'Tu departamento se marca en todos los mapas y rankings de la página.'}</p>}
+          {f && <button onClick={() => setRegion(null)} className="text-[14px] underline underline-offset-4" style={{ color: SOFT }}>{en ? 'Remove' : 'Quitar'}</button>}
+        </div>
+        {f && <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-3 mt-4">
+          {item(en ? 'Poverty 2026, estimate' : 'Pobreza 2026, estimación', f.poverty != null ? `${num(en, f.poverty, 0)}%` : null)}
+          {item(en ? 'Growth, estimate' : 'Crecimiento, estimación', f.gdp != null ? `${f.gdp > 0 ? '+' : ''}${num(en, f.gdp, 1)}%` : null, en ? 'this quarter' : 'este trimestre')}
+          {item(en ? 'Inflation, 12 months' : 'Inflación, 12 meses', f.cpi != null ? `${num(en, f.cpi, 1)}%` : null, f.cpi_city)}
+          {item(en ? 'Dengue, 4 weeks' : 'Dengue, 4 semanas', f.dengue_recent != null ? num(en, f.dengue_recent, 0) : null, en ? 'cases per 100 thousand' : 'casos por 100 mil')}
+          {item(en ? 'Power bill, 100 kWh' : 'Luz, 100 kWh', f.power != null ? `S/ ${num(en, f.power, 2)}` : null, en ? 'VAT included' : 'con IGV')}
+          {item(en ? 'Rain against normal' : 'Lluvia frente a lo normal', f.rain != null ? `${f.rain > 0 ? '+' : ''}${num(en, f.rain, 0)} mm` : null, en ? 'last month' : 'último mes')}
+        </div>}
+      </div>
+    </section>
+  );
+}
+
+
+/* ── The dengue summary: Peru or one department, the main counts side by side ── */
+interface DengueRow { name: string; key: string; year: number; last_week: number | null; recent: number; last_year: number; deaths: number; deaths_inv: number }
+export interface DengueBox { week: number; date: string; year: number; recent_weeks: number; national: DengueRow; departments: DengueRow[] }
+export function DengueSummary({ box, en }: { box: DengueBox; en: boolean }) {
+  const region = useRegion();
+  const [sel, setSel] = useState<string | null>(null);
+  const key = sel ?? (region && box.departments.some(d => depKey(d.key) === region) ? box.departments.find(d => depKey(d.key) === region)!.key : 'PERU');
+  const r = key === 'PERU' ? box.national : box.departments.find(d => d.key === key) ?? box.national;
+  const ratio = r.last_year ? r.year / r.last_year : null;
+  const cell = (v: string, label: string, strong = false) => (
+    <div className="min-w-0"><p style={{ fontSize: strong ? '1.65rem' : '1.3rem', fontWeight: 650, lineHeight: 1.1, color: strong ? TERRA : INK, letterSpacing: '-0.02em' }}>{v}</p>
+      <p className="text-[12.5px] leading-tight" style={{ color: SOFT }}>{label}</p></div>);
+  const top = box.departments.slice(0, 4);
+  return (
+    <div className="mb-4 pb-3" style={{ borderBottom: `1px solid ${RULE}` }}>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <select value={key} onChange={e => setSel(e.target.value)} className="rounded-full px-3 py-1 text-[14px] font-semibold bg-transparent" style={{ border: `1.5px solid ${INK}` }}>
+          <option value="PERU">{en ? 'All of Peru' : 'Todo el Perú'}</option>
+          {[...box.departments].sort((a, b) => a.name.localeCompare(b.name, 'es')).map(d => <option key={d.key} value={d.key}>{d.name}</option>)}
+        </select>
+        {ratio != null && <span className="text-[13px]" style={{ color: SOFT }}>{en ? `${ratio >= 1 ? num(en, ratio, 1) + '×' : num(en, 100 * ratio, 0) + '% of'} same weeks of ${box.year - 1}` : `${ratio >= 1 ? num(en, ratio, 1) + ' veces' : num(en, 100 * ratio, 0) + '% de'} las mismas semanas de ${box.year - 1}`}</span>}
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2">
+        {cell(num(en, r.year, 0), en ? `cases in ${box.year}` : `casos en ${box.year}`, true)}
+        {cell(num(en, r.deaths, 0), en ? `deaths${r.deaths_inv ? ` (+${r.deaths_inv} under review)` : ''}` : `muertes${r.deaths_inv ? ` (+${r.deaths_inv} en investigación)` : ''}`, true)}
+        {cell(r.last_week != null ? num(en, r.last_week, 0) : '–', en ? `cases, week ${box.week}` : `casos, semana ${box.week}`)}
+        {cell(num(en, r.recent, 0), en ? `cases, last ${box.recent_weeks} weeks` : `casos, últimas ${box.recent_weeks} semanas`)}
+      </div>
+      {key === 'PERU' && <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'Most cases: ' : 'Más contagiados: '}{top.map((d, k) => <span key={d.key}>{k ? ', ' : ''}<button onClick={() => setSel(d.key)} className="underline underline-offset-2" style={{ color: INK }}>{d.name}</button> {num(en, d.year, 0)}</span>)}</p>}
     </div>
   );
 }

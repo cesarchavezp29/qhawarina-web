@@ -22,7 +22,11 @@ function FromAddress(props: { tabs: HomeTab[]; start: string; en: boolean }) {
 function Tabs({ tabs, en, chosen }: { tabs: HomeTab[]; start: string; en: boolean; chosen: string }) {
   const router = useRouter();
   const key = chosen;
-  const choose = (k: string) => router.push(`/?tema=${k}`, { scroll: true });
+  // the chosen region travels with the theme, so a shared link opens the same page for the same region
+  const choose = (k: string) => {
+    const r = typeof window !== 'undefined' ? localStorage.getItem('qh_region') : null;
+    router.push(`/?tema=${k}${r ? `&region=${encodeURIComponent(r)}` : ''}`, { scroll: true });
+  };
   const tab = tabs.find(t => t.key === key) ?? tabs[0];
   return (
     <>

@@ -4,7 +4,7 @@ import { getLocale } from 'next-intl/server';
 // The daily edition is written by the pipeline (scripts/build_home_edition.py in the data repository)
 // and bundled at build time: the page arrives with its content, no loading state.
 import edition from '../public/assets/data/home_edition.json';
-import { StoryDeck, PricePicker, DengueMap, LiveChart, Ticker, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap } from './components/home/HomeLive';
+import { StoryDeck, PricePicker, DengueMap, LiveChart, Ticker, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap, IncomeTool, BillTool, MoneyTool, RegionBar } from './components/home/HomeLive';
 import HomeTabs from './components/home/HomeTabs';
 import { num, loc } from './lib/fmt';
 
@@ -162,6 +162,11 @@ export default async function HomePage() {
           </div>
       </div></div>, true)}
       {wrap(movers)}
+      {e.tools?.cpi && wrap(<div className="max-w-[820px]">
+          <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Try it' : 'Pruébalo'}</p>
+          <h2 className="text-balance mb-5" style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.15 }}>{en ? 'How much is S/ 100 from back then worth today?' : '¿Cuánto valen hoy S/ 100 de antes?'}</h2>
+          <MoneyTool data={e.tools.cpi} en={en} />
+      </div>, true)}
       {more('precios')}
     </> },
     { key: 'crecimiento', label: en ? 'Growth' : 'Crecimiento', panel: <>
@@ -210,6 +215,11 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {e.tools?.income && wrap(<div className="max-w-[820px]">
+          <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Try it' : 'Pruébalo'}</p>
+          <h2 className="text-balance mb-5" style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.15 }}>{en ? 'Where does your household stand?' : '¿Dónde está tu hogar?'}</h2>
+          <IncomeTool data={e.tools.income} en={en} />
+      </div>, true)}
       {more('ingresos')}
     </> },
     { key: 'salud', label: en ? 'Health' : 'Salud', panel: <>
@@ -236,6 +246,17 @@ export default async function HomePage() {
     </> },
     { key: 'clima', label: en ? 'Climate' : 'Clima', panel: <>
       {stories(['sea'])}
+      {e.enfen && wrap(<div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr),minmax(0,1.4fr)] gap-x-12 gap-y-4 items-center">
+          <div className="rounded-2xl px-6 py-5" style={{ background: e.enfen.status?.startsWith('Alerta') ? '#F6E0D6' : '#EFE9E1', border: `2px solid ${e.enfen.status?.startsWith('Alerta') ? TERRA : RULE}` }}>
+            <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-1" style={{ color: SOFT }}>{en ? 'Official status, ENFEN commission' : 'Estado oficial, comisión ENFEN'}</p>
+            <p style={{ fontFamily: SERIF, fontSize: '1.9rem', lineHeight: 1.15, color: e.enfen.status?.startsWith('Alerta') ? TERRA : INK }}>{e.enfen.status ?? (en ? 'See the communiqué' : 'Ver el comunicado')}</p>
+          </div>
+          <div>
+            {e.enfen.title && <p className="mb-2" style={{ fontSize: '1.125rem', lineHeight: 1.5 }}>{e.enfen.title}.</p>}
+            <p className="text-[14px]" style={{ color: SOFT }}>{en ? `ENFEN official communiqué ${e.enfen.number}, ${e.enfen.date}. The commission (IMARPE, SENAMHI, ANA, INDECI and others) declares the alert; the sea figures on this page are Qhawarina's reading of NOAA data.` : `Comunicado oficial ENFEN N° ${e.enfen.number}, del ${e.enfen.date.split('-').reverse().join('/')}. La comisión (IMARPE, SENAMHI, ANA, INDECI y otras entidades) declara la alerta; las cifras del mar de esta página son la lectura de Qhawarina de los datos de NOAA.`}{' '}
+              <a href={e.enfen.href} className="font-semibold underline underline-offset-4" style={{ color: TERRA }}>{en ? 'Read the communiqués' : 'Leer los comunicados'} →</a></p>
+          </div>
+      </div>)}
       {wrap(<div className="max-w-[760px]">
           <div>
             <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Climate' : 'Clima'}</p>
@@ -253,6 +274,11 @@ export default async function HomePage() {
       {wrap(<>{head(en ? 'Power and water' : 'Luz y agua', en ? 'What a Lima household pays for electricity and water' : 'Lo que paga un hogar de Lima por luz y agua',
         en ? 'Bills for a typical amount each month, from the tariffs in force. VAT included, no other charges.' : 'El recibo de un consumo típico cada mes, con las tarifas vigentes. Con IGV, sin otros cargos.')}
         <Utilities data={e.utilities ?? {}} en={en} /></>)}
+      {(e.tools?.power || e.tools?.water) && wrap(<div className="max-w-[820px]">
+          <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Try it' : 'Pruébalo'}</p>
+          <h2 className="text-balance mb-5" style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.15 }}>{en ? 'Your bill for what you use' : 'Tu recibo según lo que consumes'}</h2>
+          <BillTool power={e.tools?.power} water={e.tools?.water} en={en} />
+      </div>, true)}
       {more('luz-agua')}
     </> },
   ];
@@ -260,6 +286,7 @@ export default async function HomePage() {
   return (
     <div style={{ background: PAPER, color: INK }}>
       <Ticker items={e.ticker ?? []} en={en} />
+      {e.regions && Object.keys(e.regions).length > 0 && <RegionBar regions={e.regions} en={en} />}
       <HomeTabs tabs={tabs} start={start} en={en} />
 
       {/* ── The data behind the figures ── */}
