@@ -948,3 +948,38 @@ export function DengueSummary({ box, en }: { box: DengueBox; en: boolean }) {
     </div>
   );
 }
+
+/* ── The same product at the wholesale market and on the supermarket shelf: one row per product, a dot for each ── */
+export interface Shelf { date: string; rows: { name: L10n; wholesale: number; wholesale_date: string; store: number; low: number; high: number; stores: [string, number][] }[] }
+export function ShelfVsWholesale({ data, en }: { data: Shelf; en: boolean }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const top = Math.max(...data.rows.map(r => r.high)) * 1.05;
+  const pc = (v: number) => `${(100 * v) / top}%`;
+  return (
+    <div className="font-sans">
+      <div className="flex gap-5 text-[13.5px] mb-3" style={{ color: SOFT }}>
+        <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-3 rounded-full" style={{ background: TEAL }} />{en ? 'Wholesale market' : 'Mercado mayorista'}</span>
+        <span className="flex items-center gap-1.5"><span className="inline-block w-3 h-3 rounded-full" style={{ background: TERRA }} />{en ? 'Supermarket (median)' : 'Supermercado (mediana)'}</span>
+      </div>
+      {data.rows.map((r, k) => (
+        <div key={r.name.es} className="py-1.5" style={{ borderBottom: `1px solid ${RULE}` }}>
+          <button onClick={() => setOpen(open === k ? null : k)} className="w-full grid grid-cols-[minmax(0,112px),1fr,58px] sm:grid-cols-[minmax(0,170px),1fr,72px] items-center gap-2 text-left text-[15px]">
+            <span className="truncate">{en ? r.name.en : r.name.es}</span>
+            <span className="relative h-5">
+              <span className="absolute top-1/2 h-[3px] -translate-y-1/2 rounded" style={{ left: pc(r.wholesale), width: `calc(${pc(r.store)} - ${pc(r.wholesale)})`, background: '#E7D3C8' }} />
+              <span className="absolute top-1/2 w-3 h-3 rounded-full -translate-y-1/2 -translate-x-1/2" style={{ left: pc(r.wholesale), background: TEAL }} />
+              <span className="absolute top-1/2 w-3 h-3 rounded-full -translate-y-1/2 -translate-x-1/2" style={{ left: pc(r.store), background: TERRA }} />
+            </span>
+            <span className="text-right font-semibold tabular-nums">{num(en, r.store / r.wholesale, 1)}×</span>
+          </button>
+          {open === k && <p className="text-[14px] mt-1 mb-1" style={{ color: SOFT }}>
+            {en ? `Wholesale S/ ${num(en, r.wholesale, 2)} per kg. On the shelf: ` : `Mayorista S/ ${num(en, r.wholesale, 2)} el kilo. En tienda: `}
+            {r.stores.map(([s, p], i) => `${i ? ', ' : ''}${s} S/ ${num(en, p, 2)}`).join('')}.</p>}
+        </div>
+      ))}
+      <p className="text-[13px] mt-3" style={{ color: SOFT }}>{en
+        ? `How many times the wholesale price the supermarket charges per kilo. Touch a product to see each store. Wholesale: MIDAGRI, Lima markets. Shelf: store web sites, ${data.date}. The gap includes transport, losses, sorting and the store's margin.`
+        : `Cuántas veces el precio mayorista cobra el supermercado por kilo. Toca un producto para ver cada tienda. Mayorista: MIDAGRI, mercados de Lima. Tienda: páginas web de los supermercados, ${data.date.split('-').reverse().join('/')}. La diferencia incluye transporte, mermas, selección y el margen de la tienda.`}</p>
+    </div>
+  );
+}

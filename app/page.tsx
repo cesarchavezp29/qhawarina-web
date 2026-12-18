@@ -4,7 +4,7 @@ import { getLocale } from 'next-intl/server';
 // The daily edition is written by the pipeline (scripts/build_home_edition.py in the data repository)
 // and bundled at build time: the page arrives with its content, no loading state.
 import edition from '../public/assets/data/home_edition.json';
-import { StoryDeck, PricePicker, DengueMap, LiveChart, Ticker, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap, IncomeTool, BillTool, MoneyTool, RegionBar } from './components/home/HomeLive';
+import { StoryDeck, PricePicker, DengueMap, LiveChart, Ticker, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap, IncomeTool, BillTool, MoneyTool, RegionBar, ShelfVsWholesale } from './components/home/HomeLive';
 import HomeTabs from './components/home/HomeTabs';
 import { num, loc } from './lib/fmt';
 
@@ -128,6 +128,11 @@ export default async function HomePage() {
       {stories(['wholesale'])}
       {typical && wrap(<>{head(en ? 'Basket' : 'Canasta', en ? 'What a Lima household’s fresh food costs' : 'Lo que cuestan los alimentos frescos de un hogar limeño')}<TypicalBasket data={typical} basket={e.basket} en={en} /></>, true)}
       {wrap(movers)}
+      {e.tools?.shelf?.rows?.length > 0 && wrap(<div className="max-w-[820px]">
+          <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Market and shelf' : 'Mercado y góndola'}</p>
+          <h2 className="text-balance mb-5" style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.15 }}>{en ? 'The same kilo, wholesale and in the supermarket' : 'El mismo kilo, al por mayor y en el supermercado'}</h2>
+          <ShelfVsWholesale data={e.tools.shelf} en={en} />
+      </div>, true)}
       {more('canasta')}
     </> },
     { key: 'precios', label: en ? 'Prices' : 'Precios', panel: <>
