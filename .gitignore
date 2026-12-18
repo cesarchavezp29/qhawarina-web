@@ -32,3 +32,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# research working files and local logs, never published (2026-12-17)
+public/assets/data/pkg1b_*
+public/assets/data/ARCHIVE_*
+public/assets/data/mw_code_audit*
+public/assets/data/event_study_master*
+public/assets/data/peak_events_cache*
+*.log
