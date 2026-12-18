@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "generated_at": "2026-12-17T21:14:27.426348",
+    "generated_at": "2026-12-18T01:18:28.024380",
     "model": "ClassBottomUpCPI",
     "model_used": "class_bottom_up",
     "methodology": "Sum of Lima CPI classes with official INEI weights; daily proxies for fresh food, poultry, fish, fuels, gas and electricity; remaining classes repeat their latest or seasonal change",
-    "legacy_ensemble_nowcast": 0.4732285200094818,
+    "legacy_ensemble_nowcast": 0.39975226517809975,
     "model_params": {
       "primary": "BottomUpInflationNowcaster (Ridge, block-structured features)",
       "secondary": "NowcastDFM + MLNowcaster (lasso, enet, gbm)",
@@ -13,58 +13,57 @@
       "ragged_edge": "forward-fill 2 months (no truncation for primary model)"
     },
     "data_vintage": "2026-12",
-    "series_coverage": "36/26"
+    "series_coverage": "30/26"
   },
   "nowcast": {
     "target_period": "2026-12",
-    "value": 0.839,
+    "value": 0.852,
     "unit": "percent_monthly_var",
     "bridge_r2": 0.808,
     "gnv_shock_active": false,
-    "gnv_scarcity_score": 0.656
+    "gnv_scarcity_score": NaN
   },
   "model_breakdown": {
-    "bottom_up": 0.473,
+    "bottom_up": 0.4,
     "ar1_nowcast": 0.508,
-    "phillips_nowcast": 1.261,
-    "fuel_shock_zscore": 0.925
+    "phillips_nowcast": 1.249
   },
   "forecasts": [
     {
       "month": "2026-12",
-      "value": 0.398,
-      "lower": -0.222,
-      "upper": 1.019
+      "value": 0.409,
+      "lower": -0.209,
+      "upper": 1.027
     },
     {
       "month": "2027-01",
-      "value": 0.333,
-      "lower": -0.287,
-      "upper": 0.953
+      "value": 0.351,
+      "lower": -0.267,
+      "upper": 0.969
     },
     {
       "month": "2027-02",
-      "value": 0.327,
-      "lower": -0.294,
-      "upper": 0.947
+      "value": 0.345,
+      "lower": -0.273,
+      "upper": 0.963
     },
     {
       "month": "2027-03",
-      "value": 0.325,
-      "lower": -0.295,
-      "upper": 0.945
+      "value": 0.343,
+      "lower": -0.275,
+      "upper": 0.961
     },
     {
       "month": "2027-04",
-      "value": 0.324,
-      "lower": -0.296,
-      "upper": 0.944
+      "value": 0.341,
+      "lower": -0.277,
+      "upper": 0.959
     },
     {
       "month": "2027-05",
-      "value": 0.323,
-      "lower": -0.297,
-      "upper": 0.943
+      "value": 0.338,
+      "lower": -0.279,
+      "upper": 0.956
     }
   ],
   "monthly_series": [

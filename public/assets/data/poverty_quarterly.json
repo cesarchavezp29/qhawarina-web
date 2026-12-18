@@ -17,7 +17,7 @@
     "regression_only_rmse_pp": 1.28,
     "naive_rmse_pp": 1.81,
     "interval": "+/- 1.96 x pseudo-OOS RMSE of the same horizon",
-    "generated_at": "2026-12-17T21:14:28"
+    "generated_at": "2026-12-18T01:18:28"
   },
   "national_quarterly": [
     {
@@ -944,11 +944,11 @@
     {
       "quarter": "2026-T4",
       "nowcast": 26.4,
-      "lower": 24.5,
+      "lower": 24.6,
       "upper": 28.3,
       "same_quarter_prev_year": 25.7,
       "gdp_source": "nowcast",
-      "regression_only": 27.1,
+      "regression_only": 27.2,
       "weight_last_measured": 0.5,
       "typical_error_pp": 1.0
     }

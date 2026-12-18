@@ -1,6 +1,6 @@
 {
  "metadata": {
-  "generated_at": "2026-12-17T21:14:28",
+  "generated_at": "2026-12-18T01:18:28",
   "last_official_enaho_year": 2025,
   "target_year": 2026,
   "source": "INEI, ENAHO (official rates, person weighted); Qhawarina (estimate for the current year)",
@@ -8,7 +8,7 @@
  },
  "national": {
   "poverty_rate": 26.4,
-  "lower_bound": 24.5,
+  "lower_bound": 24.6,
   "upper_bound": 28.3,
   "rmse_pp": 1.0,
   "unit": "percent"

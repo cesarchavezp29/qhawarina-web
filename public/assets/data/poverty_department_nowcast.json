@@ -3,7 +3,7 @@
   "year": 2026,
   "last_measured": 2025,
   "national": 26.4,
-  "national_lower": 24.5,
+  "national_lower": 24.6,
   "national_upper": 28.3,
   "backtest": {
    "years": 9,
@@ -14,7 +14,7 @@
    "inside_95": 95,
    "cases": 225
   },
-  "generated_at": "2026-12-17T21:14:34"
+  "generated_at": "2026-12-18T01:18:31"
  },
  "departments": [
   {

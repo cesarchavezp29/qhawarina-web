@@ -1157,3 +1157,44 @@ export function SinceYesterday({ items, en }: { items: { es: string; en: string;
     </section>
   );
 }
+
+/* ── Social conflicts registered by the Defensoría del Pueblo: a count from its monthly report, not an index ── */
+export interface Conflicts { month: string; active: number; latent: number; total: number; dialogue: number | null; new: number | null; protests: number | null;
+  active_year_ago: number | null; protests_year_ago: number | null; active_points: Point[]; protest_points: Point[] }
+export function ConflictsBox({ data, en }: { data: Conflicts; en: boolean }) {
+  const [which, setWhich] = useState<'active' | 'protests'>('active');
+  const MES = en ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    : ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'];
+  const mes = MES[+data.month.slice(5) - 1], d = data.active_year_ago != null ? data.active - data.active_year_ago : null;
+  const cell = (v: number | null, l: string) => v == null ? null : (
+    <div><p style={{ fontSize: '2rem', fontWeight: 650, lineHeight: 1.1 }}>{num(en, v, 0)}</p><p className="text-[13.5px] leading-tight" style={{ color: SOFT }}>{l}</p></div>);
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr),minmax(0,1.3fr)] gap-10 items-start font-sans">
+      <div>
+        <p style={{ fontFamily: SERIF, fontSize: 'clamp(1.6rem, 3.4vw, 2.2rem)', lineHeight: 1.15 }} className="text-balance mb-3">
+          {en ? `The Ombudsman registers ${num(en, data.active, 0)} active social conflicts` : `La Defensoría registra ${num(en, data.active, 0)} conflictos sociales activos`}
+          {d != null && d !== 0 && (en ? `, ${num(en, Math.abs(d), 0)} ${d > 0 ? 'more' : 'fewer'} than a year earlier` : `, ${num(en, Math.abs(d), 0)} ${d > 0 ? 'más' : 'menos'} que hace un año`)}</p>
+        <p className="text-[1.0625rem] mb-6">{en
+          ? `In ${mes} ${data.new ?? 0} new conflicts emerged${data.protests != null ? ` and there were ${num(en, data.protests, 0)} collective protest actions` : ''}.`
+          : `En ${mes} surgieron ${data.new ?? 0} conflictos nuevos${data.protests != null ? ` y hubo ${num(en, data.protests, 0)} acciones colectivas de protesta` : ''}.`}</p>
+        <div className="grid grid-cols-3 gap-4 pt-4" style={{ borderTop: `1px solid ${RULE}` }}>
+          {cell(data.active, en ? 'active' : 'activos')}
+          {cell(data.dialogue, en ? 'in dialogue' : 'en diálogo')}
+          {cell(data.new, en ? `new in ${mes}` : `nuevos en ${mes}`)}
+        </div>
+        <p className="text-[13px] mt-4" style={{ color: SOFT }}>{en
+          ? `Defensoría del Pueblo, monthly social conflict report, ${mes} ${data.month.slice(0, 4)}. Besides the active ones it follows ${data.latent} latent conflicts. A count of its register: it changes when the Defensoría changes its criteria.`
+          : `Defensoría del Pueblo, reporte mensual de conflictos sociales, ${mes} de ${data.month.slice(0, 4)}. Además de los activos sigue ${data.latent} conflictos latentes. Es un conteo de su registro: cambia cuando la Defensoría cambia de criterio.`}</p>
+      </div>
+      <div>
+        <div className="flex gap-2 mb-3 text-[14px]">
+          {(['active', 'protests'] as const).map(k => <button key={k} onClick={() => setWhich(k)} aria-pressed={which === k} className="px-3 py-1 rounded-full font-semibold"
+            style={{ background: which === k ? INK : 'white', color: which === k ? 'white' : INK, border: `1px solid ${which === k ? INK : RULE}` }}>
+            {k === 'active' ? (en ? 'Active conflicts' : 'Conflictos activos') : (en ? 'Protest actions' : 'Acciones de protesta')}</button>)}
+        </div>
+        <LiveChart id={`conflicts-${which}`} points={which === 'active' ? data.active_points : data.protest_points} en={en} dec={0} height={280} ranges={false} />
+        <p className="text-[13px] mt-1" style={{ color: SOFT }}>{en ? 'Each month, since August 2018. Months without a downloaded report are joined by the line.' : 'Cada mes, desde agosto de 2018. Los meses sin reporte descargado quedan unidos por la línea.'}</p>
+      </div>
+    </div>
+  );
+}
