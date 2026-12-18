@@ -210,7 +210,9 @@ export default function IpcTiempoRealPage() {
     if (!data) return null;
     const byMonth = new Map<string, Day[]>();
     data.daily.forEach(d => { byMonth.set(d.month, [...(byMonth.get(d.month) ?? []), d]); });
-    const current = byMonth.get(data.latest.month) ?? [];
+    // day 1 carries no price of the new month yet: every class repeats last month's change, so it is left out
+    const all0 = byMonth.get(data.latest.month) ?? [];
+    const current = all0.length > 1 ? all0.filter(d => d.date.slice(8) !== '01') : all0;
     const past = Array.from(byMonth.values())
       .filter(rows => rows[0].official != null)
       .map(rows => ({ month: rows[0].month, est: rows[rows.length - 1].nowcast, official: rows[0].official as number }))
@@ -266,6 +268,20 @@ export default function IpcTiempoRealPage() {
 
   const prices = [...(L.prices ?? [])].sort((a, b) => b.change_pct - a.change_pct);
   const priceMax = Math.max(...prices.map(p => Math.abs(p.change_pct)), 1);
+  const rebuilt = (() => {               // days not published on the day: say which, as ranges ("2 al 9 y 16")
+    const ds = view.current.filter(d => d.vintage === 'backfill').map(d => Number(d.date.slice(8)));
+    if (!ds.length) return '';
+    const rs: string[] = [];
+    for (let i = 0; i < ds.length; i++) {
+      let j = i;
+      while (j + 1 < ds.length && ds[j + 1] === ds[j] + 1) j++;
+      rs.push(i === j ? `${ds[i]}` : isEn ? `${ds[i]} to ${ds[j]}` : `${ds[i]} al ${ds[j]}`);
+      i = j;
+    }
+    const list = rs.length > 1 ? `${rs.slice(0, -1).join(', ')} ${isEn ? 'and' : 'y'} ${rs[rs.length - 1]}` : rs[0];
+    return isEn ? `Days ${list} are reconstructions made later; the rest are the figures published each day.`
+      : `Los días ${list} son reconstrucciones hechas después; el resto, la cifra publicada cada día.`;
+  })();
   const firstEst = view.current[0]?.nowcast, drift = firstEst != null ? L.nowcast - firstEst : 0;
   const pathSub = firstEst == null ? '' : isEn
     ? `On day ${Number(view.current[0].date.slice(8))} it was ${pct(firstEst).replace('+', '')}, today ${pct(L.nowcast).replace('+', '')}.`
@@ -333,7 +349,7 @@ export default function IpcTiempoRealPage() {
 
           {view.current.length > 1 && (
             <Section n="01" title={isEn ? 'How the estimate has moved' : 'Evolución de la estimación'}
-              sub={<>{isEn ? 'Estimates published during the month.' : 'Estimaciones publicadas durante el mes.'} {pathSub}</>}>
+              sub={<>{isEn ? 'Estimates during the month, from day 2 (on day 1 no price of the month is known yet).' : 'Estimaciones durante el mes, desde el día 2 (el día 1 aún no hay ningún precio del mes).'} {pathSub} {rebuilt}</>}>
               <div className="py-4" >
                 <EstimatePath rows={view.current} fmt={pct} isEn={isEn} />
               </div>
