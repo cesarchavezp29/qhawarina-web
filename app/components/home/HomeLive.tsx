@@ -1120,3 +1120,18 @@ export function GdpMonthsBox({ data, en }: { data: GdpMonths; en: boolean }) {
     </div>
   );
 }
+
+/* ── What moved since the previous figure of each series, plus the official news of the day ── */
+export function SinceYesterday({ items, en }: { items: { es: string; en: string; href?: string }[]; en: boolean }) {
+  if (!items?.length) return null;
+  return (
+    <section className="font-sans" style={{ borderBottom: `1px solid ${RULE}` }}>
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[14px]">
+        <span className="text-[12px] uppercase tracking-[0.12em] font-bold" style={{ color: TERRA }}>{en ? 'Since the previous figure' : 'Desde el dato anterior'}</span>
+        {items.map((x, i) => x.href
+          ? <Link key={i} href={x.href} className="hover:underline underline-offset-4" style={{ color: INK }}>{en ? x.en : x.es}</Link>
+          : <span key={i} style={{ color: INK }}>{en ? x.en : x.es}</span>)}
+      </div>
+    </section>
+  );
+}

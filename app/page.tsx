@@ -4,7 +4,7 @@ import { getLocale } from 'next-intl/server';
 // The daily edition is written by the pipeline (scripts/build_home_edition.py in the data repository)
 // and bundled at build time: the page arrives with its content, no loading state.
 import edition from '../public/assets/data/home_edition.json';
-import { StoryDeck, PricePicker, DengueMap, LiveChart, Ticker, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap, IncomeTool, BillTool, MoneyTool, RegionBar, ShelfVsWholesale, DengueDistricts, NinoOverlay, GdpMonthsBox } from './components/home/HomeLive';
+import { StoryDeck, PricePicker, DengueMap, LiveChart, Ticker, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap, IncomeTool, BillTool, MoneyTool, RegionBar, ShelfVsWholesale, DengueDistricts, NinoOverlay, GdpMonthsBox, SinceYesterday } from './components/home/HomeLive';
 import HomeTabs from './components/home/HomeTabs';
 import { num, loc } from './lib/fmt';
 
@@ -310,6 +310,7 @@ export default async function HomePage() {
   return (
     <div style={{ background: PAPER, color: INK }}>
       <Ticker items={e.ticker ?? []} en={en} />
+      <SinceYesterday items={e.since_yesterday ?? []} en={en} />
       {e.regions && Object.keys(e.regions).length > 0 && <RegionBar regions={e.regions} en={en} />}
       <HomeTabs tabs={tabs} start={start} en={en} />
 
