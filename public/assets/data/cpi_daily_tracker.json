@@ -2,14 +2,20 @@
  "metadata": {
   "title": "IPC de Lima en tiempo real",
   "definition": "Estimación diaria de la variación mensual del IPC de Lima Metropolitana con la información disponible cada día",
-  "method": "Suma de clases del IPC con pesos oficiales INEI (base dic-2021); alimentos frescos MIDAGRI, pollo y huevo, pescado fresco, combustibles, balón de gas y tarifa eléctrica de Osinergmin",
+  "method": "Suma de clases del IPC con pesos oficiales INEI (base dic-2021); alimentos frescos MIDAGRI, pollo y huevo, pescado fresco en supermercados y en los mercados mayoristas pesqueros (PRODUCE), combustibles, balón de gas y tarifa eléctrica de Osinergmin",
+  "model_changes": [
+   {
+    "date": "2026-12-19",
+    "what": "Fish: average of the supermarket and the wholesale fish market proxies. Calendar classes: median of the same month in every earlier year instead of the same month last year. Backtest of 34 months, mean absolute error 0.237 -> 0.200 points; December 2026 moved 0.82% -> 0.84%."
+   }
+  ],
   "end_of_month_rmse_note": "Reconstrucción retrospectiva con datos revisados mientras no haya meses completos en vivo. No es precisión demostrada en tiempo real",
   "end_of_month_rmse_pp": 0.45,
   "months_evaluated": 9,
   "record": "Cada día se calcula una sola vez y no se revisa. live = calculado ese mismo día; backfill = reconstruido después con los boletines fechados hasta ese día",
-  "live_days": 8,
+  "live_days": 9,
   "fallback_days": 0,
-  "generated_at": "2026-12-18T23:36:20"
+  "generated_at": "2026-12-19T15:27:24"
  },
  "daily": [
   {
@@ -2648,31 +2654,40 @@
    "vintage": "live",
    "model": "class_bottom_up",
    "early": false
+  },
+  {
+   "date": "2026-12-19",
+   "month": "2026-12",
+   "nowcast": 0.836,
+   "official": null,
+   "vintage": "live",
+   "model": "class_bottom_up",
+   "early": false
   }
  ],
  "latest": {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "month": "2026-12",
-  "nowcast": 0.837,
+  "nowcast": 0.836,
   "vintage": "live",
   "model": "class_bottom_up",
   "contributions": {
-   "01.1.7": 0.4515,
-   "01.1.2": 0.2142,
-   "07.3.2": 0.1666,
+   "01.1.7": 0.4561,
+   "01.1.2": 0.2072,
+   "07.3.2": 0.1601,
    "08.3": -0.1024,
-   "07.2.2": -0.0906,
-   "07.3.3": 0.0648,
-   "01.1.3": -0.0628,
-   "01.1.4": -0.0551
+   "07.2.2": -0.0897,
+   "07.3.3": 0.0556,
+   "01.1.4": -0.0547,
+   "11.1.1": 0.0528
   },
   "contributions_all": {
    "01.1.1": 0.0255,
-   "01.1.2": 0.2142,
-   "01.1.3": -0.0628,
-   "01.1.4": -0.0551,
-   "01.1.6": 0.0227,
-   "01.1.7": 0.4515,
+   "01.1.2": 0.2072,
+   "01.1.3": -0.0252,
+   "01.1.4": -0.0547,
+   "01.1.6": 0.0093,
+   "01.1.7": 0.4561,
    "01.1.8": 0.0088,
    "01.1.9": 0.0175,
    "01.2.1": 0.0016,
@@ -2685,9 +2700,9 @@
    "03.2.1": 0.0062,
    "04.1.1": 0.0037,
    "04.3": 0.0001,
-   "04.4*": 0.0066,
+   "04.4*": 0.0011,
    "04.5.1": -0.0032,
-   "04.5.2": 0.0185,
+   "04.5.2": 0.0177,
    "05.2": 0.0002,
    "05.3": 0.0015,
    "05.5": -0.0003,
@@ -2702,10 +2717,10 @@
    "07.1*": -0.0004,
    "07.1.1": 0.0116,
    "07.2*": 0.0001,
-   "07.2.2": -0.0906,
-   "07.3*": -0.0005,
-   "07.3.2": 0.1666,
-   "07.3.3": 0.0648,
+   "07.2.2": -0.0897,
+   "07.3*": -0.0007,
+   "07.3.2": 0.1601,
+   "07.3.3": 0.0556,
    "08*": -0.0002,
    "08.2": 0.008,
    "08.3": -0.1024,
@@ -2716,7 +2731,7 @@
    "09.4*": 0.0084,
    "09.4.2": 0.0003,
    "09.5*": 0.0001,
-   "09.6": 0.0032,
+   "09.6": 0.002,
    "10*": 0.0037,
    "11.1*": -0.0006,
    "11.1.1": 0.0528,
@@ -2805,19 +2820,19 @@
    "12.7": "OTROS SERVICIOS NO ESPECIFICADOS"
   },
   "change_since_previous_day": {
-   "total": -0.008,
+   "total": -0.001,
    "drivers": [
     {
-     "code": "01.1.2",
-     "change": 0.0118
-    },
-    {
-     "code": "01.1.7",
-     "change": -0.0081
-    },
-    {
      "code": "01.1.3",
-     "change": -0.0069
+     "change": 0.0376
+    },
+    {
+     "code": "01.1.6",
+     "change": -0.0134
+    },
+    {
+     "code": "07.3.3",
+     "change": -0.0092
     }
    ]
   },
@@ -2833,7 +2848,7 @@
     "source": "MIDAGRI",
     "price": 2.7,
     "price_date": "2026-12-18",
-    "change_pct": 68.6
+    "change_pct": 67.3
    },
    {
     "name": "Papa amarilla",
@@ -2841,7 +2856,7 @@
     "source": "MIDAGRI",
     "price": 4.4,
     "price_date": "2026-12-18",
-    "change_pct": 4.5
+    "change_pct": 5.3
    },
    {
     "name": "Cebolla roja",
@@ -2849,7 +2864,7 @@
     "source": "MIDAGRI",
     "price": 3.48,
     "price_date": "2026-12-18",
-    "change_pct": 33.1
+    "change_pct": 33.6
    },
    {
     "name": "Tomate",
@@ -2857,7 +2872,7 @@
     "source": "MIDAGRI",
     "price": 3.61,
     "price_date": "2026-12-18",
-    "change_pct": 6.0
+    "change_pct": 5.4
    },
    {
     "name": "Limón",
@@ -2865,7 +2880,7 @@
     "source": "MIDAGRI",
     "price": 1.78,
     "price_date": "2026-12-18",
-    "change_pct": 9.8
+    "change_pct": 10.4
    },
    {
     "name": "Zanahoria",
@@ -2873,7 +2888,7 @@
     "source": "MIDAGRI",
     "price": 1.19,
     "price_date": "2026-12-18",
-    "change_pct": -18.2
+    "change_pct": -18.3
    },
    {
     "name": "Pollo",
@@ -2881,7 +2896,7 @@
     "source": "MIDAGRI",
     "price": 11.61,
     "price_date": "2026-12-18",
-    "change_pct": 14.9
+    "change_pct": 14.5
    },
    {
     "name": "Huevo",
@@ -2889,30 +2904,30 @@
     "source": "MIDAGRI",
     "price": 4.7,
     "price_date": "2026-12-18",
-    "change_pct": -12.9
+    "change_pct": -12.6
    },
    {
     "name": "Balón de gas de 10 kg",
     "unit": "S/ por balón",
     "source": "Osinergmin",
     "price": 58.9,
-    "price_date": "2026-12-17",
-    "change_pct": 2.4
+    "price_date": "2026-12-18",
+    "change_pct": 2.3
    },
    {
     "name": "Gasohol regular",
     "unit": "S/ por galón",
     "source": "Osinergmin",
     "price": 18.98,
-    "price_date": "2026-12-17",
-    "change_pct": -9.1
+    "price_date": "2026-12-18",
+    "change_pct": -9.0
    },
    {
     "name": "Diésel",
     "unit": "S/ por galón",
     "source": "Osinergmin",
-    "price": 22.4,
-    "price_date": "2026-12-17",
+    "price": 22.35,
+    "price_date": "2026-12-18",
     "change_pct": -7.6
    }
   ]

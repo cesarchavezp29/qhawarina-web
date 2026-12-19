@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-18",
+ "checked": "2026-12-19",
  "last_month": "2026-11",
  "last_week": "2026-12-09",
  "nino12_weekly_sst": 29.0,
@@ -19,9 +19,7 @@
   "Arequipa, Moquegua y Tacna": 3.43
  },
  "headline_holds": true,
- "new_alerts": [
-  "El mar frente a Ecuador y al norte del Perú promedió 29,0 grados en la semana del 9 de diciembre: la semana más caliente desde 1981"
- ],
+ "new_alerts": [],
  "issued": {
   "weekly_record_29.0": {
    "date": "2026-12-18",
