@@ -6,8 +6,8 @@ import MultiLineChart from '../../components/MultiLineChart';
 import { num } from '../../lib/fmt';
 
 interface Data {
-  metadata: { last_day: string; freeze_commit: string };
-  daily: { d: string; usual: number; day: number }[];
+  metadata: { last_day: string; freeze_commit: string; splice_last: string };
+  daily: { d: string; usual: number; day: number; offer: number | null }[];
   monthly: { m: string; ours: number; inei: number | null; ours_change: number | null; inei_change: number | null }[];
   by_class: { code: string; es: string; en: string; month: string; change_pct: number }[];
 }
@@ -28,6 +28,8 @@ export default function SupermercadosView({ data, en }: { data: Data; en: boolea
   const yearAgoTxt = M[0];
   const sinceApril = (last.usual / 100 - 1) * 100;
   const usualPts = D.map(p => ({ d: p.d, v: p.usual }));
+  const offers = D.slice(-7).map(p => p.offer).filter((v): v is number => v != null);
+  const offer7 = offers.length ? offers.reduce((a, b) => a + b, 0) / offers.length : null;
   const dayPts = D.map(p => ({ d: p.d, v: p.day }));
   const mx = M.map(x => (en ? MSHORT : MCORTO)[+x.m.slice(5, 7) - 1]);
   const cls = [...data.by_class].sort((a, b) => b.change_pct - a.change_pct);
@@ -61,6 +63,10 @@ export default function SupermercadosView({ data, en }: { data: Data; en: boolea
             {en ? 'For each product, the usual price is the one it was sold at most often over the last four weeks. A one-day offer does not move it, a new regular price does. Index, April 2026 = 100.'
               : 'Para cada producto, el precio habitual es el que más se repitió en las últimas cuatro semanas. Una oferta de un día no lo mueve, un nuevo precio regular sí. Índice, abril de 2026 = 100.'}
           </p>
+          <p className="text-[14px] mb-3 max-w-3xl" style={{ color: SOFT, lineHeight: 1.55 }}>
+            {en ? `Up to ${day(data.metadata.splice_last, en)} the line is a reconstruction: the final method applied afterwards to the stored catalogues. From the next day each point is the one produced that day, written in a record that is never recalculated. Only that second stretch is evaluated in 2027.`
+              : `Hasta el ${day(data.metadata.splice_last, en)} la línea es una reconstrucción: el método final aplicado después a los catálogos guardados. Desde el día siguiente cada punto es el que se produjo ese día, escrito en un registro que no se vuelve a calcular. Solo ese segundo tramo se evalúa en 2027.`}
+          </p>
           <LiveChart id="usual-price" points={usualPts} en={en} dec={2} height={320}
             cite={{ what: en ? 'Usual-price index of packaged products in online supermarkets in Lima (April 2026 = 100)' : 'Índice de precio habitual de productos envasados en supermercados en línea de Lima (abril de 2026 = 100)',
               source: en ? 'Qhawarina, with the online catalogues of Plaza Vea, Metro and Wong' : 'Qhawarina, con los catálogos en línea de Plaza Vea, Metro y Wong' }} />
@@ -78,8 +84,8 @@ export default function SupermercadosView({ data, en }: { data: Data; en: boolea
               { key: 'inei', label: 'INEI', color: INK, values: M.map(x => x.inei) },
             ]} />
           <p className="text-[14px] mt-3 max-w-3xl" style={{ color: SOFT, lineHeight: 1.55 }}>
-            {en ? `The comparison starts in ${mon(yearAgoTxt.m, en)} 2026. The months before December 2026 were computed afterwards, with the final method. Whether this series anticipates INEI will be judged on January to July 2027, with a rule fixed beforehand.`
-              : `La comparación empieza en ${mon(yearAgoTxt.m, en)} de 2026. Los meses anteriores a diciembre de 2026 se calcularon después, con el método final. Si esta serie anticipa al INEI se evaluará con enero a julio de 2027, con una regla fijada antes.`}
+            {en ? `The comparison starts in ${mon(yearAgoTxt.m, en)} 2026, with months computed afterwards. The total looks close to INEI's partly because errors offset each other: only bread and cereals match INEI group by group. Whether the series matches INEI month by month will be judged on January to July 2027, with a rule fixed beforehand.`
+              : `La comparación empieza en ${mon(yearAgoTxt.m, en)} de 2026, con meses calculados después. El total se parece al del INEI en parte porque los errores se compensan: grupo por grupo solo pan y cereales coincide. Si la serie coincide con el INEI mes a mes se evaluará con enero a julio de 2027, con una regla fijada antes.`}
           </p>
         </section>
 
@@ -88,6 +94,8 @@ export default function SupermercadosView({ data, en }: { data: Data; en: boolea
           <p className="text-[15px] mb-4 max-w-3xl" style={{ color: SOFT, lineHeight: 1.55 }}>
             {en ? 'What products actually cost each day, offers included, as a 7-day average and on the same scale. It falls with big promotions (Fiestas Patrias, Black Friday) and goes back to the usual price when they end.'
               : 'Lo que costaron los productos cada día, con ofertas, en promedio de 7 días y en la misma escala. Baja con las grandes promociones (Fiestas Patrias, Black Friday) y vuelve al precio habitual cuando terminan.'}
+            {offer7 != null && (en ? ` In the last 7 days, on average ${num(en, offer7, 0)}% of products were on offer, at least 1% below their usual price.`
+              : ` En los últimos 7 días, en promedio ${num(en, offer7, 0)}% de los productos estaba en oferta, al menos 1% por debajo de su precio habitual.`)}
           </p>
           <LiveChart id="day-price" points={dayPts} en={en} dec={2} height={280} color="#6E7491"
             cite={{ what: en ? 'Price of the day of packaged products in online supermarkets in Lima, 7-day average (April 2026 = 100)' : 'Precio del día de productos envasados en supermercados en línea de Lima, promedio de 7 días (abril de 2026 = 100)',
@@ -114,14 +122,17 @@ export default function SupermercadosView({ data, en }: { data: Data; en: boolea
         <section className="max-w-3xl">
           <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.6rem' }}>{en ? 'What this series is and is not' : 'Qué es y qué no es esta serie'}</h2>
           <p className="text-[16px] mb-3" style={{ lineHeight: 1.6 }}>
-            {en ? 'It measures prices in three online supermarkets in Lima, not the prices of markets, bodegas or the whole country, and it leaves out fresh food. It is not the official inflation figure: that is published by INEI.'
-              : 'Mide precios en tres supermercados en línea de Lima, no los de mercados, bodegas ni de todo el país, y deja fuera los alimentos frescos. No es la cifra oficial de inflación: esa la publica el INEI.'}
+            {en ? 'It measures prices in three online supermarkets in Lima, not the prices of markets, bodegas or the whole country, and it leaves out fresh food. Its seven groups are about 14% of the INEI basket, and every product weighs the same however much it sells. It is not the official inflation figure: that is published by INEI.'
+              : 'Mide precios en tres supermercados en línea de Lima, no los de mercados, bodegas ni de todo el país, y deja fuera los alimentos frescos. Sus siete grupos son cerca de 14% de la canasta del INEI, y cada producto pesa lo mismo, se venda mucho o poco. No es la cifra oficial de inflación: esa la publica el INEI.'}
           </p>
           <p className="text-[16px] mb-3" style={{ lineHeight: 1.6 }}>
-            {en ? `The method was fixed on December 18, 2026 (commit ${data.metadata.freeze_commit}) and is not changed while it is being evaluated. If between January and July 2027 it follows INEI month by month better than a simple rule does, it will be presented as an early signal of inflation. If not, it stays as what it is today: prices in online supermarkets.`
-              : `El método quedó fijado el 18 de diciembre de 2026 (commit ${data.metadata.freeze_commit}) y no se cambia mientras se evalúa. Si entre enero y julio de 2027 sigue al INEI mes a mes mejor que una regla simple, se presentará como señal adelantada de inflación. Si no, queda como lo que es hoy: precios en supermercados en línea.`}
+            {en ? `The method was fixed on December 18, 2026 (commit ${data.metadata.freeze_commit}) and is not changed while it is being evaluated. If between January and July 2027 it matches INEI month by month better than a simple rule does, it will be compared with INEI saying how much it matched and in which months. If not, it stays as what it is today, prices in online supermarkets, and the INEI line leaves the chart.`
+              : `El método quedó fijado el 18 de diciembre de 2026 (commit ${data.metadata.freeze_commit}) y no se cambia mientras se evalúa. Si entre enero y julio de 2027 coincide con el INEI mes a mes mejor que una regla simple, se comparará con el INEI diciendo cuánto coincidió y en qué meses. Si no, queda como lo que es hoy, precios en supermercados en línea, y la línea del INEI sale del gráfico.`}
           </p>
-          {/* link to /metodologia/precios-supermercados goes here once the methods note is published */}
+          <p className="text-[15px] mt-6">
+            <Link href="/metodologia/precios-supermercados" className="font-semibold underline underline-offset-4" style={{ color: TERRA }}>
+              {en ? 'How it is calculated (methods note, in Spanish)' : 'Cómo se calcula'}</Link>
+          </p>
         </section>
       </div>
     </div>
