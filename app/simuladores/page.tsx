@@ -12,7 +12,7 @@ export default async function SimuladoresPage() {
   const en = (await getLocale()) === 'en';
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
-      <div className="max-w-[1000px] mx-auto px-6 pt-10 pb-20">
+      <div className="max-w-[1600px] mx-auto px-6 pt-10 pb-20">
         <h1 className="mb-3" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>{en ? 'Simulators' : 'Simuladores'}</h1>
         <p className="text-[17px] mb-8" style={{ color: '#3A3D4A' }}>{en ? 'You make the decision and the data answer.' : 'Tú tomas la decisión y los datos responden.'}</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

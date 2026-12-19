@@ -224,7 +224,7 @@ export default function ElNinoPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen pb-14" style={{ backgroundColor: '#FAF8F4', color: INK }}>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
           <nav className="text-sm mb-8" style={{ color: MUTED }}>
             <Link href="/estadisticas" className="hover:underline">{isEn ? 'Statistics' : 'Estadísticas'}</Link>
           </nav>

@@ -4,7 +4,7 @@ import { getLocale } from 'next-intl/server';
 // The daily edition is written by the pipeline (scripts/build_home_edition.py in the data repository)
 // and bundled at build time: the page arrives with its content, no loading state.
 import edition from '../public/assets/data/home_edition.json';
-import { StoryDeck, PricePicker, DengueMap, LiveChart, Ticker, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap, IncomeTool, BillTool, MoneyTool, RegionBar, ShelfVsWholesale, DengueDistricts, NinoOverlay, GdpMonthsBox, SinceYesterday, ConflictsBox, ConflictsMap } from './components/home/HomeLive';
+import { StoryDeck, PricePicker, DengueMap, LiveChart, TypicalBasket, Utilities, ExtraBlocks, DengueFilmMap, IncomeTool, BillTool, MoneyTool, RegionBar, ShelfVsWholesale, DengueDistricts, NinoOverlay, GdpMonthsBox, SinceYesterday, ConflictsBox, ConflictsMap } from './components/home/HomeLive';
 import HomeTabs from './components/home/HomeTabs';
 import { num, loc } from './lib/fmt';
 
@@ -49,14 +49,14 @@ export default async function HomePage() {
   };
   const wrap = (children: React.ReactNode, tint = false) => (
     <section style={{ background: tint ? '#FFFCF7' : PAPER, borderBottom: `1px solid ${RULE}` }}>
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">{children}</div>
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-12">{children}</div>
     </section>
   );
   const stories = (topics: string[]) => {
     const list = (e.stories as any[]).filter(x => topics.includes(x.topic));
     return list.length ? (
       <section style={{ borderBottom: `1px solid ${RULE}` }}>
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-6 pb-8 sm:pt-9 sm:pb-12">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 pt-6 pb-8 sm:pt-9 sm:pb-12">
           <p className="text-xs tracking-[0.08em] uppercase font-semibold mb-4" style={{ color: SOFT }}>
             <span style={{ color: TERRA }}>{en ? 'Peru’s economy, day by day' : 'La economía peruana, día a día'}</span>
             <span className="mx-2">·</span>{en ? 'Edition of ' : 'Edición del '}{longDate(e.edition_date, en)}{(() => {
@@ -202,7 +202,7 @@ export default async function HomePage() {
           <p className="text-[13px] mt-3" style={{ color: SOFT }}>{en ? 'National average of the 2025 line, ENAHO.' : 'Promedio nacional de la línea de 2025, ENAHO del INEI.'}</p>
         </div></div>, true)}
       <section style={{ borderBottom: `1px solid ${RULE}` }}>
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr),minmax(0,1.1fr)] gap-10 items-center">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr),minmax(0,1.1fr)] gap-10 items-center">
           <div>
             <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-2" style={{ color: TERRA }}>{en ? 'Beyond today' : 'Más allá de hoy'}</p>
             <h2 className="text-balance mb-3" style={{ fontFamily: SERIF, fontSize: '2rem', lineHeight: 1.15 }}>{en ? 'How Peru has changed in twenty years' : 'Cómo ha cambiado el Perú en veinte años'}</h2>
@@ -327,14 +327,13 @@ export default async function HomePage() {
 
   return (
     <div style={{ background: PAPER, color: INK }}>
-      <Ticker items={e.ticker ?? []} en={en} />
       <SinceYesterday items={e.since_yesterday ?? []} en={en} />
       {e.regions && Object.keys(e.regions).length > 0 && <RegionBar regions={e.regions} en={en} />}
       <HomeTabs tabs={tabs} start={start} en={en} />
 
       {/* ── The data behind the figures ── */}
       <section>
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-12">
           <h2 className="mb-3" style={{ fontFamily: SERIF, fontSize: '1.6rem' }}>{en ? 'The data behind the figures' : 'Los datos detrás de las cifras'}</h2>
           <p className="max-w-2xl mb-4" style={{ fontSize: '1.0625rem', lineHeight: 1.6 }}>
             {en

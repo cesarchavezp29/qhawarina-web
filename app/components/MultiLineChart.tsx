@@ -68,7 +68,7 @@ export default function MultiLineChart({ x, series, en, dec = 0, pre = '', suf =
   };
 
   return (
-    <div style={{ maxWidth: 820 }}>
+    <div style={{ maxWidth: 1200 }}>
       <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto touch-pan-y select-none" style={{ cursor: 'crosshair' }} role="img"
         onPointerMove={move} onPointerDown={move} onPointerLeave={() => setHi(null)}
         aria-label={ser.map(s => `${s.label}: ${fmt(s.v[s.v.length - 1] ?? NaN)}`).join('. ')}>

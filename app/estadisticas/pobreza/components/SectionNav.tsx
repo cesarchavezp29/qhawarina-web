@@ -25,7 +25,7 @@ export default function PobrezaSectionNav() {
       WebkitBackdropFilter: 'blur(8px)',
       boxShadow: '0 -2px 12px rgba(0,0,0,0.06)',
     }}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 overflow-x-auto">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 overflow-x-auto">
         <div className="flex gap-1.5 py-2.5 min-w-max">
           {LINKS.map(l => {
             const active = l.exact ? pathname === l.href : pathname.startsWith(l.href);

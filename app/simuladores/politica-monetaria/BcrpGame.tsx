@@ -74,7 +74,7 @@ export default function BcrpGame({ data, irf, en }: { data: RuleData; irf: IrfDa
 
   return (
     <div style={{ background: BG, color: INK }}>
-      <div className="max-w-[1000px] mx-auto px-6 pt-10 pb-16">
+      <div className="max-w-[1600px] mx-auto px-6 pt-10 pb-16">
         <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Simulator' : 'Simulador'}</p>
         <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>{en ? 'You run the central bank' : 'Tú diriges el BCRP'}</h1>
         <p className="text-[17px] max-w-3xl mb-10" style={{ color: BODY, lineHeight: 1.55 }}>

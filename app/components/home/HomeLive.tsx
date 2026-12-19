@@ -205,7 +205,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
   const options: [number, string][] = spans ?? [[30, en ? '1 month' : '1 mes'], [90, en ? '3 months' : '3 meses'], [0, en ? 'All' : 'Todo']];
 
   return (
-    <div style={{ maxWidth: 820 }}>
+    <div style={{ maxWidth: 1200 }}>
       {ranges && !bars && points.length > 45 && (
         <div className="flex flex-wrap gap-1.5 mb-2" role="group" aria-label={en ? 'Period' : 'Periodo'}>
           {options.map(([n, label]) => (
@@ -979,7 +979,7 @@ export function RegionBar({ regions, en }: { regions: Record<string, RegionFacts
       <p className="text-[1.25rem] font-semibold tabular-nums" style={{ color: INK }}>{value}</p>{note && <p className="text-[12px]" style={{ color: SOFT }}>{note}</p>}</div>);
   return (
     <section className="font-sans" style={{ background: '#F3EEE6', borderBottom: `1px solid ${RULE}` }}>
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-4">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4">
         <div className="flex flex-wrap items-center gap-3">
           <label className="text-[15px] font-semibold" htmlFor="qh-region">{en ? 'My region' : 'Mi región'}</label>
           <select id="qh-region" value={r ?? ''} onChange={e => setRegion(e.target.value || null)} className="rounded-full px-4 py-2 text-[15px] font-semibold" style={{ background: 'white', border: `1.5px solid ${INK}` }}>
@@ -1212,8 +1212,8 @@ export function SinceYesterday({ items, en }: { items: { es: string; en: string;
   if (!items?.length) return null;
   return (
     <section className="font-sans" style={{ borderBottom: `1px solid ${RULE}` }}>
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[14px]">
-        <span className="text-[12px] uppercase tracking-[0.12em] font-bold" style={{ color: TERRA }}>{en ? 'Since the previous figure' : 'Desde el dato anterior'}</span>
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[14px]">
+        <span className="text-[12px] uppercase tracking-[0.12em] font-bold" style={{ color: TERRA }}>{en ? 'What changed since yesterday' : 'Lo que cambió desde ayer'}</span>
         {items.map((x, i) => x.href
           ? <Link key={i} href={x.href} className="hover:underline underline-offset-4" style={{ color: INK }}>{en ? x.en : x.es}</Link>
           : <span key={i} style={{ color: INK }}>{en ? x.en : x.es}</span>)}

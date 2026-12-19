@@ -1,7 +1,7 @@
 export default function ReportesLoading() {
   return (
     <div className="min-h-screen bg-white">
-      <main className="max-w-5xl mx-auto px-6 py-8">
+      <main className="max-w-[1600px] mx-auto px-6 py-8">
         <div className="animate-pulse">
           <div className="h-7 bg-gray-200 rounded w-32 mb-2" />
           <div className="h-4 bg-gray-100 rounded w-96 mb-6" />

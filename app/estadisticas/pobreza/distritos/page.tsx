@@ -99,7 +99,7 @@ export default function DistritosPage() {
 
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
-      <div className="max-w-[1100px] mx-auto px-6 pt-10 pb-16">
+      <div className="max-w-[1600px] mx-auto px-6 pt-10 pb-16">
         <nav className="text-sm mb-8" style={{ color: SOFT }}>
           <Link href="/estadisticas" className="hover:underline">{en ? 'Statistics' : 'Estadísticas'}</Link>
           {' / '}<Link href="/estadisticas/pobreza" className="hover:underline">{en ? 'Poverty' : 'Pobreza'}</Link>

@@ -63,7 +63,7 @@ export default function PreciosAltaFrecuenciaPage() {
 
   if (!data || data.daily_series.length === 0) return (
     <div className="min-h-screen py-10" style={{ backgroundColor: '#FAF8F4', backgroundImage: WATERMARK }}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <nav className="text-sm text-gray-500 mb-6">
           <Link href="/estadisticas" className="hover:underline">{isEn ? 'Statistics' : 'Estadísticas'}</Link>
           {' / '}
@@ -85,7 +85,7 @@ export default function PreciosAltaFrecuenciaPage() {
 
   return (
     <div className="min-h-screen py-10" style={{ backgroundColor: '#FAF8F4', backgroundImage: WATERMARK }}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <nav className="text-sm text-gray-500 mb-6">
           <Link href="/estadisticas" className="hover:underline">{isEn ? 'Statistics' : 'Estadísticas'}</Link>

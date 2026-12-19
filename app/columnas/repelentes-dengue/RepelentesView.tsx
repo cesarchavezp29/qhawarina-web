@@ -49,7 +49,7 @@ export default function RepelentesView({ d, live, en }: { d: Note; live: Note; e
 
   return (
     <article style={{ background: BG, color: INK }}>
-      <div className="max-w-[900px] mx-auto px-6 pt-10 pb-16">
+      <div className="max-w-[1600px] mx-auto px-6 pt-10 pb-16">
         <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Health and prices' : 'Salud y precios'}</p>
         <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>{en ? 'Dengue rises and repellents sell out in online stores' : 'El dengue sube y los repelentes se agotan en las tiendas en línea'}</h1>
         <p className="text-[20px] mb-3 max-w-[740px]" style={{ color: BODY, lineHeight: 1.5 }}>

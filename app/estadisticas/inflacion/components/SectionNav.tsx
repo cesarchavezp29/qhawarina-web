@@ -21,7 +21,7 @@ export default function InflacionSectionNav() {
       background: '#FAF8F4',
       borderBottom: '1px solid #E8E4DF',
     }}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 overflow-x-auto">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 overflow-x-auto">
         <div className="flex gap-1.5 py-2.5 min-w-max">
           {LINKS.map(l => {
             const active = l.exact ? pathname === l.href : pathname.startsWith(l.href);

@@ -650,7 +650,7 @@ export default function ReportesPage() {
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#FAF8F4', backgroundImage: WATERMARK }}>
-      <main className="max-w-5xl mx-auto px-6 py-8">
+      <main className="max-w-[1600px] mx-auto px-6 py-8">
         {/* Title */}
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900 tracking-tight mb-1">{isEn ? 'Reports' : 'Reportes'}</h1>

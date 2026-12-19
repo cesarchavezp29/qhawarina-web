@@ -64,7 +64,7 @@ export default function Footer() {
 
   return (
     <footer style={{ background: "#2D3142", borderTop: "1px solid #3d4258", marginTop: 64 }}>
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8">
 
           {/* Col 1: Brand */}

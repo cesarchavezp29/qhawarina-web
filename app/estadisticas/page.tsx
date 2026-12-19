@@ -150,7 +150,7 @@ export default function EstadisticasPage() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen pb-14" style={{ backgroundColor: "#FAF8F4", color: INK }}>
         <BreadcrumbJsonLd crumbs={[{ name: "Qhawarina", href: "/" }, { name: isEn ? "Statistics" : "Estadísticas", href: "/estadisticas" }]} />
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-10">
           <header className="mb-10">
             <span className="text-xs tracking-[0.18em] uppercase font-semibold" style={{ color: TERRA, fontFamily: MONO }}>
               {isEn ? "Qhawarina · Indicators" : "Qhawarina · Indicadores"}

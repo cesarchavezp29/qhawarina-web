@@ -77,7 +77,7 @@ export default async function MetodologiaPage() {
 
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
-      <div className="max-w-[900px] mx-auto px-6 pt-10 pb-16">
+      <div className="max-w-[1600px] mx-auto px-6 pt-10 pb-16">
         <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'How it is made' : 'Cómo se hace'}</p>
         <h1 className="text-balance mb-4" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
           {en ? 'Where each figure comes from' : 'De dónde sale cada cifra'}

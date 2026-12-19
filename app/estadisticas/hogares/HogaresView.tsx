@@ -217,7 +217,7 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
   const Sub = ({ children }: { children: React.ReactNode }) => <p className="text-[16px] mb-5 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>{children}</p>;
   return (
     <div style={{ background: PAPER, color: INK }}>
-      <div className="max-w-[1000px] mx-auto px-6 pt-10 pb-16">
+      <div className="max-w-[1600px] mx-auto px-6 pt-10 pb-16">
         <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Society · Households' : 'Sociedad · Hogares'}</p>
         <h1 className="text-balance mb-2" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>{en ? V.en : V.es}</h1>
         <p className="text-[17px] max-w-3xl mb-2" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>{en ? V.subEn : V.subEs}</p>

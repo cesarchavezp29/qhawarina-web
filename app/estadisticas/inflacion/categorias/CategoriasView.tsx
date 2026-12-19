@@ -44,7 +44,7 @@ export default function CategoriasView({ data, en }: { data: Data; en: boolean }
 
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
-      <div className="max-w-[1000px] mx-auto px-6 pt-10 pb-16">
+      <div className="max-w-[1600px] mx-auto px-6 pt-10 pb-16">
         <nav className="text-sm mb-8" style={{ color: SOFT }}>
           <Link href="/estadisticas" className="hover:underline">{en ? 'Statistics' : 'Estadísticas'}</Link>
           {' / '}<Link href="/estadisticas/inflacion/categorias" className="hover:underline">{en ? 'Inflation by category' : 'Inflación por rubros'}</Link>

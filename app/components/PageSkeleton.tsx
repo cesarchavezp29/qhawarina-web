@@ -1,7 +1,7 @@
 export default function PageSkeleton({ cards = 3 }: { cards?: number }) {
   return (
     <div className="bg-gray-50 min-h-screen py-12 animate-pulse">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <div className="h-4 bg-gray-200 rounded w-40 mb-6" />
         {/* Title */}

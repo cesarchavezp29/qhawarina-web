@@ -31,7 +31,7 @@ function Tabs({ tabs, en, chosen }: { tabs: HomeTab[]; start: string; en: boolea
   return (
     <>
       <nav className="sticky top-14 z-40 font-sans" style={{ background: 'rgba(250,248,244,0.96)', backdropFilter: 'blur(6px)', borderBottom: `1px solid ${RULE}` }} aria-label={en ? 'Themes' : 'Temas'}>
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-3 flex gap-2 overflow-x-auto whitespace-nowrap" role="tablist">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex gap-2 overflow-x-auto whitespace-nowrap" role="tablist">
           {tabs.map(t => (
             <button key={t.key} role="tab" aria-selected={t.key === tab.key} onClick={() => choose(t.key)}
               className="shrink-0 text-[15px] font-semibold px-4 py-2 rounded-full transition-colors"

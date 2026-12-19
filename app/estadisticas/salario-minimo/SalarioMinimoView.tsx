@@ -140,7 +140,7 @@ export default function SalarioMinimoView({ data, epen, en }: { data: Data; epen
 
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
-      <div className="max-w-[1100px] mx-auto px-6 pt-10 pb-16">
+      <div className="max-w-[1600px] mx-auto px-6 pt-10 pb-16">
         <nav className="text-sm mb-8" style={{ color: SOFT }}><Link href="/estadisticas/empleo" className="hover:underline">{en ? 'Employment and wages' : 'Empleo y salarios'}</Link></nav>
         <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'The minimum wage in Peru' : 'El salario mínimo en el Perú'}</p>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr,minmax(0,520px)] gap-8 items-end mb-8">
