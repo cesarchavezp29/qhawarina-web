@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-18T15:27:55",
+ "checked_at": "2026-12-18T23:47:43",
  "items": [
   {
    "name": "Inflación (IPC Lima)",
@@ -69,9 +69,9 @@
    "file": "rainfall_departments.json",
    "frequency": "M",
    "published": "2026-11",
-   "available": "2026-11",
-   "status": "al día",
-   "why": null
+   "available": null,
+   "status": "sin fuente",
+   "why": "no se pudo consultar la fuente: ConnectTimeout"
   },
   {
    "name": "Pobreza (ENAHO anual)",
@@ -134,9 +134,9 @@
    "name": "Mercados y bolsa",
    "file": "markets_extended.json",
    "frequency": "D",
-   "published": "2026-12-17",
+   "published": "2026-12-18",
    "available": "hasta 4 días de antigüedad",
-   "age_days": 1,
+   "age_days": 0,
    "status": "al día",
    "why": null
   },
@@ -194,9 +194,9 @@
    "name": "Noticias recogidas en la nube",
    "file": null,
    "frequency": "D",
-   "published": "2026-12-18",
+   "published": "2026-12-19",
    "available": "hasta 1 días de antigüedad",
-   "age_days": 0,
+   "age_days": -1,
    "status": "al día",
    "why": null
   },
