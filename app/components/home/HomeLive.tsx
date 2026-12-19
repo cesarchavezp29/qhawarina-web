@@ -152,8 +152,8 @@ export function downloadPng(svg: SVGSVGElement, id: string, W: number, H: number
 }
 
 /* ── A chart that answers the cursor ───────────────────────────────────────── */
-export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans, estimateFrom, estimateColor = TERRA, downloads = true, refLine, interval, cite }:
-  { cite?: { what: string; source: string; sourceEst?: string; period?: CitePeriod }; points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][]; estimateFrom?: string; estimateColor?: string; downloads?: boolean; interval?: [number,number]; refLine?: { v: number; label: string } }) {
+export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans, estimateFrom, estimateColor = TERRA, downloads = true, refLine, interval, cite, vLine }:
+  { cite?: { what: string; source: string; sourceEst?: string; period?: CitePeriod }; points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][]; estimateFrom?: string; estimateColor?: string; downloads?: boolean; interval?: [number,number]; refLine?: { v: number; label: string }; vLine?: { d: string; label: string } }) {
   const [span, setSpan] = useState(spans?.[0]?.[0]===31 ? 31 : 0);                       // 0 = everything
   const [hi, setHi] = useState<number | null>(null);
   const ref = useRef<SVGSVGElement>(null);
@@ -226,6 +226,15 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
             : Math.abs(y(g) - y(pts[pts.length - 1].v)) > 15 && <text x={W - R + 10} y={y(g) + 4} fontSize="13" fill={SOFT}>{num(en, g, Math.min(dec, stepDec))}</text>}
           </g>
         ))}
+        {vLine && (() => {             // a thin vertical mark on a date (the line itself stays continuous)
+          const k = pts.findIndex(p => p.d >= vLine.d);
+          if (k <= 0) return null;
+          const xv = x(k), right = xv > (W - R) * 0.6;
+          return <g>
+            <line x1={xv} x2={xv} y1={T - 6} y2={H - B} stroke={INK} strokeOpacity="0.4" strokeWidth="1" />
+            <text x={right ? xv - 6 : xv + 6} y={T - 10} fontSize="12.5" fill={SOFT} textAnchor={right ? 'end' : 'start'} stroke={PAPER} strokeWidth="3" paintOrder="stroke">{vLine.label}</text>
+          </g>;
+        })()}
         {refLine && <g>
           <line x1={L} x2={W - R} y1={y(refLine.v)} y2={y(refLine.v)} stroke={INK} strokeOpacity="0.55" strokeDasharray="5 5" />
           <text x={L + 4} y={y(refLine.v) - 6} fontSize="13" fill={SOFT} stroke={PAPER} strokeWidth="3" paintOrder="stroke">{refLine.label}</text>

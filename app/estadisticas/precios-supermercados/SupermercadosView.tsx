@@ -68,6 +68,7 @@ export default function SupermercadosView({ data, en }: { data: Data; en: boolea
               : `Hasta el ${day(data.metadata.splice_last, en)} la línea es una reconstrucción: el método final aplicado después a los catálogos guardados. Desde el día siguiente cada punto es el que se produjo ese día, escrito en un registro que no se vuelve a calcular. Solo ese segundo tramo se evalúa en 2027.`}
           </p>
           <LiveChart id="usual-price" points={usualPts} en={en} dec={2} height={320}
+            vLine={D.some(p => p.d > data.metadata.splice_last) ? { d: D.find(p => p.d > data.metadata.splice_last)!.d, label: en ? 'from here, produced each day' : 'desde aquí, producido cada día' } : undefined}
             cite={{ what: en ? 'Usual-price index of packaged products in online supermarkets in Lima (April 2026 = 100)' : 'Índice de precio habitual de productos envasados en supermercados en línea de Lima (abril de 2026 = 100)',
               source: en ? 'Qhawarina, with the online catalogues of Plaza Vea, Metro and Wong' : 'Qhawarina, con los catálogos en línea de Plaza Vea, Metro y Wong' }} />
         </section>
