@@ -9,7 +9,7 @@
   "last_date": "2026-12-18",
   "n_products": 47,
   "n_displayed_products": 50,
-  "generated_at": "2026-12-18T14:31:14"
+  "generated_at": "2026-12-18T21:19:45"
  },
  "groups": {
   "tuberculos": "Tubérculos",
@@ -7528,14 +7528,6 @@
    "change_30d": 35.0
   },
   {
-   "name": "Pollo vivo (mayorista)",
-   "group": "aves",
-   "price": 7.4,
-   "price_date": "2026-12-17",
-   "change_7d": 5.7,
-   "change_30d": 32.1
-  },
-  {
    "name": "Vainita",
    "group": "hortalizas",
    "price": 4.88,
@@ -7552,12 +7544,12 @@
    "change_30d": 24.9
   },
   {
-   "name": "Pollo (en mercados)",
+   "name": "Pollo vivo (mayorista)",
    "group": "aves",
-   "price": 11.53,
-   "price_date": "2026-12-17",
-   "change_7d": 3.4,
-   "change_30d": 18.1
+   "price": 7.4,
+   "price_date": "2026-12-18",
+   "change_7d": 0.0,
+   "change_30d": 19.4
   },
   {
    "name": "Limón",
@@ -7574,6 +7566,14 @@
    "price_date": "2026-12-18",
    "change_7d": -7.9,
    "change_30d": 12.7
+  },
+  {
+   "name": "Pollo (en mercados)",
+   "group": "aves",
+   "price": 11.61,
+   "price_date": "2026-12-18",
+   "change_7d": 1.2,
+   "change_30d": 12.2
   },
   {
    "name": "Papa amarilla",
@@ -7776,20 +7776,20 @@
    "change_30d": -6.5
   },
   {
+   "name": "Huevo (mayorista)",
+   "group": "aves",
+   "price": 4.7,
+   "price_date": "2026-12-18",
+   "change_7d": 0.0,
+   "change_30d": -11.8
+  },
+  {
    "name": "Poro",
    "group": "hortalizas",
    "price": 5.0,
    "price_date": "2026-12-18",
    "change_7d": 0.0,
    "change_30d": -12.6
-  },
-  {
-   "name": "Huevo (mayorista)",
-   "group": "aves",
-   "price": 4.63,
-   "price_date": "2026-12-17",
-   "change_7d": -2.1,
-   "change_30d": -13.1
   },
   {
    "name": "Haba verde",

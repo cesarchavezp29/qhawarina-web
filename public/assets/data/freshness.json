@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-18T15:27:07",
+ "checked_at": "2026-12-18T15:27:55",
  "items": [
   {
    "name": "Inflación (IPC Lima)",
@@ -33,9 +33,9 @@
    "file": "gdp_nowcast.json",
    "frequency": "M",
    "published": "2026-10",
-   "available": null,
-   "status": "sin fuente",
-   "why": "no se pudo consultar la fuente: JSONDecodeError"
+   "available": "2026-10",
+   "status": "al día",
+   "why": null
   },
   {
    "name": "Empleo en Lima (EPE)",

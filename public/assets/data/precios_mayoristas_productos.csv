@@ -1,9 +1,9 @@
 ﻿producto,mercado,grupo,unidad,precio_soles,fecha_precio,cambio_7d_pct,cambio_30d_pct,cambio_1a_pct
-Gallina colorada (mayorista),AVES,aves,S/ por kg,6.2,2026-12-17,-5.6,3.3,5.1
-Huevo rosado (mayorista),AVES,aves,S/ por kg,4.63,2026-12-17,-2.1,-13.1,-5.5
-Pollo eviscerado (mercados minoristas),AVES,aves,S/ por kg,11.53,2026-12-17,3.4,18.1,7.3
-Pollo vivo (centros de acopio),AVES,aves,S/ por kg,7.4,2026-12-17,5.7,32.1,4.2
-Pollo vivo (granja),AVES,aves,S/ por kg,7.19,2026-12-17,5.6,33.9,4.8
+Gallina colorada (mayorista),AVES,aves,S/ por kg,6.2,2026-12-18,-5.6,3.3,5.1
+Huevo rosado (mayorista),AVES,aves,S/ por kg,4.7,2026-12-18,0.0,-11.8,0.0
+Pollo eviscerado (mercados minoristas),AVES,aves,S/ por kg,11.61,2026-12-18,1.2,12.2,8.0
+Pollo vivo (centros de acopio),AVES,aves,S/ por kg,7.4,2026-12-18,0.0,19.4,4.2
+Pollo vivo (granja),AVES,aves,S/ por kg,7.2,2026-12-18,-0.1,22.0,4.8
 Maíz marlo/coronta de maíz,GMML,cereales,S/ por kg,22.25,2026-12-18,-2.2,7.2,74.5
 Maíz morado,GMML,cereales,S/ por kg,6.65,2026-12-18,0.3,24.8,82.2
 Ají paprika,GMML,condimentos,S/ por kg,17.63,2026-12-18,1.4,0.7,23.7

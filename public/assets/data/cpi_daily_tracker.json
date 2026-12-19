@@ -9,7 +9,7 @@
   "record": "Cada día se calcula una sola vez y no se revisa. live = calculado ese mismo día; backfill = reconstruido después con los boletines fechados hasta ese día",
   "live_days": 8,
   "fallback_days": 0,
-  "generated_at": "2026-12-18T15:17:11"
+  "generated_at": "2026-12-18T23:36:20"
  },
  "daily": [
   {
@@ -2879,17 +2879,17 @@
     "name": "Pollo",
     "unit": "S/ por kg, en mercados",
     "source": "MIDAGRI",
-    "price": 11.53,
-    "price_date": "2026-12-17",
-    "change_pct": 14.7
+    "price": 11.61,
+    "price_date": "2026-12-18",
+    "change_pct": 14.9
    },
    {
     "name": "Huevo",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
-    "price": 4.63,
-    "price_date": "2026-12-17",
-    "change_pct": -12.8
+    "price": 4.7,
+    "price_date": "2026-12-18",
+    "change_pct": -12.9
    },
    {
     "name": "Balón de gas de 10 kg",

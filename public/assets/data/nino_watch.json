@@ -1,0 +1,32 @@
+{
+ "checked": "2026-12-18",
+ "last_month": "2026-11",
+ "last_week": "2026-12-09",
+ "nino12_weekly_sst": 29.0,
+ "nino12_weekly_anom": 6.4,
+ "weekly_record": {
+  "value": 29.0,
+  "week": "2026-12-09",
+  "previous_record": {
+   "value": 28.9,
+   "week": "2017-03-15"
+  }
+ },
+ "zones_now": {
+  "Tumbes y Piura": 6.74,
+  "Lambayeque, La Libertad y Áncash": 6.18,
+  "Lima e Ica": 5.0,
+  "Arequipa, Moquegua y Tacna": 3.43
+ },
+ "headline_holds": true,
+ "new_alerts": [
+  "El mar frente a Ecuador y al norte del Perú promedió 29,0 grados en la semana del 9 de diciembre: la semana más caliente desde 1981"
+ ],
+ "issued": {
+  "weekly_record_29.0": {
+   "date": "2026-12-18",
+   "text": "El mar frente a Ecuador y al norte del Perú promedió 29,0 grados en la semana del 9 de diciembre: la semana más caliente desde 1981",
+   "value": 29.0
+  }
+ }
+}
