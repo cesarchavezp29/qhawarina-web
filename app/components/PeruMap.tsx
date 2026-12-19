@@ -59,7 +59,7 @@ export default function PeruMap({ data, indicator, level = 'department', onDepar
 
   // Format value for display
   const formatValue = (value: number) => {
-    if (indicator === 'poverty') return `${value.toFixed(1)}%`;
+    if (indicator === 'poverty') return `${value.toFixed(2)}%`;
     if (indicator === 'gdp') return `${value > 0 ? '+' : ''}${value.toFixed(2)}%`;
     return `${value > 0 ? '+' : ''}${value.toFixed(3)}%`;
   };

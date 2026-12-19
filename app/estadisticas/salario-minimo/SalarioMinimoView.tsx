@@ -202,7 +202,7 @@ export default function SalarioMinimoView({ data, epen, en }: { data: Data; epen
               <span className="flex items-center gap-1.5"><span className="inline-block w-3.5 h-3.5 rounded-sm" style={{ background: GREY }} />{ev.pre} ({en ? 'before' : 'antes'})</span>
               <span className="flex items-center gap-1.5"><span className="inline-block w-3.5 h-3.5 rounded-sm" style={{ background: TERRA }} />{ev.post} ({en ? 'after' : 'después'})</span>
               <span style={{ color: SOFT, minHeight: 21 }}>{hb != null
-                ? <><b style={{ color: INK }}>{soles(ev.bins.edges[hb])} {en ? 'to under' : 'a menos de'} {soles(ev.bins.edges[hb] + ev.bins.width)}</b>: {num(en, ev.bins.pre[hb], 1)}% → {num(en, ev.bins.post[hb], 1)}%</>
+                ? <><b style={{ color: INK }}>{soles(ev.bins.edges[hb])} {en ? 'to under' : 'a menos de'} {soles(ev.bins.edges[hb] + ev.bins.width)}</b>: {num(en, ev.bins.pre[hb], 2)}% → {num(en, ev.bins.post[hb], 2)}%</>
                 : (en ? 'Move over the bars' : 'Pasa por las barras')}</span>
             </div>
             <svg viewBox={`0 0 ${HW} ${HH}`} className="w-full h-auto" style={{ maxWidth: HW }} role="img" aria-label={en ? 'Wage distribution before and after the rise' : 'Distribución de salarios antes y después del aumento'}
@@ -263,12 +263,12 @@ export default function SalarioMinimoView({ data, epen, en }: { data: Data; epen
             <p className="text-[15px] mb-4" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
               {anyUnder
                 ? (en ? `Share of employees earning from ${soles(epen.metadata.zone_above[0])} to under ${soles(epen.metadata.zone_above[1])}, quarter by quarter. Terracotta: quarters under the new minimum. It is a first look, not yet a result of the study.` : `Proporción de asalariados que gana entre ${soles(epen.metadata.zone_above[0])} y menos de ${soles(epen.metadata.zone_above[1])}, trimestre a trimestre. Terracota: trimestres con el nuevo mínimo. Es una primera mirada, todavía no un resultado del estudio.`)
-                : (en ? `The first whole quarter under ${soles(M.floor)} is the ${qName(epen.metadata.first_quarter_under_floor)}, which INEI has not published yet. This is the starting point: in the ${qName(qLast.quarter)}, ${num(en, qLast.zone_above, 1)}% of employees earned from ${soles(epen.metadata.zone_above[0])} to under ${soles(epen.metadata.zone_above[1])}. Earlier rises came with an increase in that share. What happened after the October rise is not known yet. The chart updates by itself when the new quarter comes out.` : `El primer trimestre completo con ${soles(M.floor)} es el ${qName(epen.metadata.first_quarter_under_floor)}, que el INEI todavía no publica. Este es el punto de partida: en el ${qName(qLast.quarter)}, ${num(en, qLast.zone_above, 1)}% de los asalariados ganaba entre ${soles(epen.metadata.zone_above[0])} y menos de ${soles(epen.metadata.zone_above[1])}. Los aumentos anteriores vinieron acompañados de un incremento de esa proporción. Todavía no se sabe qué ocurrió tras el aumento de octubre. El gráfico se actualiza solo cuando salga el nuevo trimestre.`)}
+                : (en ? `The first whole quarter under ${soles(M.floor)} is the ${qName(epen.metadata.first_quarter_under_floor)}, which INEI has not published yet. This is the starting point: in the ${qName(qLast.quarter)}, ${num(en, qLast.zone_above, 2)}% of employees earned from ${soles(epen.metadata.zone_above[0])} to under ${soles(epen.metadata.zone_above[1])}. Earlier rises came with an increase in that share. What happened after the October rise is not known yet. The chart updates by itself when the new quarter comes out.` : `El primer trimestre completo con ${soles(M.floor)} es el ${qName(epen.metadata.first_quarter_under_floor)}, que el INEI todavía no publica. Este es el punto de partida: en el ${qName(qLast.quarter)}, ${num(en, qLast.zone_above, 2)}% de los asalariados ganaba entre ${soles(epen.metadata.zone_above[0])} y menos de ${soles(epen.metadata.zone_above[1])}. Los aumentos anteriores vinieron acompañados de un incremento de esa proporción. Todavía no se sabe qué ocurrió tras el aumento de octubre. El gráfico se actualiza solo cuando salga el nuevo trimestre.`)}
             </p>
             {follow.map(q => (
               <div key={q.quarter} className="grid grid-cols-[92px,1fr] items-center gap-3 py-[5px]">
                 <span className="text-[14px]">{en ? 'Q' : 'T'}{q.quarter.slice(-1)} {q.quarter.slice(0, 4)}</span>
-                <span className="flex items-center gap-2"><span className="h-4 rounded-r" style={{ width: `${(q.zone_above / fmax) * 70}%`, background: q.under_new_floor ? TERRA : GREY }} /><span className="text-[14px] tabular-nums font-bold">{num(en, q.zone_above, 1)}%</span><span className="text-[13px]" style={{ color: SOFT }}>±{num(en, q.zone_above_margin, 1)}</span></span>
+                <span className="flex items-center gap-2"><span className="h-4 rounded-r" style={{ width: `${(q.zone_above / fmax) * 70}%`, background: q.under_new_floor ? TERRA : GREY }} /><span className="text-[14px] tabular-nums font-bold">{num(en, q.zone_above, 2)}%</span><span className="text-[13px]" style={{ color: SOFT }}>±{num(en, q.zone_above_margin, 1)}</span></span>
               </div>
             ))}
             <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'Quarterly employment survey (EPEN), all employees. The figure after ± is the margin of error.' : 'Encuesta trimestral de empleo (EPEN), todos los asalariados. La cifra después de ± es el margen de error.'}</p>
@@ -290,7 +290,7 @@ export default function SalarioMinimoView({ data, epen, en }: { data: Data; epen
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
               {[
-                { v: `${num(en, G.below, 1)}%`, es: `ganaba menos de ${soles(M.floor)} al mes`, en: `earned less than ${soles(M.floor)} a month` },
+                { v: `${num(en, G.below, 2)}%`, es: `ganaba menos de ${soles(M.floor)} al mes`, en: `earned less than ${soles(M.floor)} a month` },
                 { v: soles(G.median), es: 'salario típico: la mitad gana menos y la mitad gana más', en: 'typical wage: half earn less and half earn more' },
                 { v: `${num(en, G.floor_over_median, 0)}%`, es: 'lo que representa el mínimo frente al salario típico', en: 'the minimum as a share of the typical wage' },
               ].map(c => (
@@ -303,7 +303,7 @@ export default function SalarioMinimoView({ data, epen, en }: { data: Data; epen
             <p className="text-[14px] mb-8" style={{ color: SOFT }}>{en ? `${people(G.workers)} employees in this group. Pay converted to a month, main job.` : `${people(G.workers)} asalariados en este grupo. Pago llevado a un mes, ocupación principal.`}</p>
 
             <div className="mb-10">
-              <h3 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.5rem' }}>{en ? `Quarter by quarter: ${num(en, qLast.below[F], 1)}% in the ${qName(qLast.quarter)}` : `Trimestre a trimestre: ${num(en, qLast.below[F], 1)}% en el ${qName(qLast.quarter)}`}</h3>
+              <h3 className="mb-1" style={{ fontFamily: SERIF, fontSize: '1.5rem' }}>{en ? `Quarter by quarter: ${num(en, qLast.below[F], 2)}% in the ${qName(qLast.quarter)}` : `Trimestre a trimestre: ${num(en, qLast.below[F], 2)}% en el ${qName(qLast.quarter)}`}</h3>
               <p className="text-[15px] mb-3 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
                 {en
                   ? `Share of employees earning less than ${soles(M.floor)}, from the quarterly employment survey (EPEN), with a margin of ${num(en, qLast.below_margin[F], 1)} points either way. This survey gives somewhat lower figures than the annual one used on the rest of this page (about three points lower in 2025): they interview different samples and ask about pay in slightly different ways.`
@@ -433,14 +433,14 @@ export default function SalarioMinimoView({ data, epen, en }: { data: Data; epen
                 <p className="text-[15px] mt-2">{en ? `earned less than ${soles(x)} in all, counting those already under ${soles(M.floor)}` : `ganaban menos de ${soles(x)} en total, contando a quienes ya estaban bajo ${soles(M.floor)}`}</p>
               </div>
               <div className="pt-4" style={{ borderTop: `3px solid ${INK}` }}>
-                <p style={{ fontFamily: SERIF, fontSize: '2.6rem', lineHeight: 1 }}>+{num(en, (x / M.floor - 1) * 100, 1)}%</p>
+                <p style={{ fontFamily: SERIF, fontSize: '2.6rem', lineHeight: 1 }}>+{num(en, (x / M.floor - 1) * 100, 2)}%</p>
                 <p className="text-[15px] mt-2">{en ? `${soles(x - M.floor)} more a month than today's minimum` : `${soles(x - M.floor)} más al mes que el mínimo de hoy`}</p>
               </div>
             </div>
             <p className="text-[15px] mb-8 max-w-3xl" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
               {en
-                ? `These counts are approximate, more so for narrow bands. One in four employees is paid by the week and declares round amounts, so the answer depends on how a week is turned into a month. With 4.33 weeks per month, the convention of the study, ${num(en, T.groups.all.below, 1)}% earned less than ${soles(M.floor)}; with four weeks, ${num(en, T.weekly4.below, 1)}%.`
-                : `Estos conteos son aproximados, más aún en tramos angostos. Uno de cada cuatro asalariados cobra por semana y declara montos redondos, así que la respuesta depende de cómo se lleva una semana a un mes. Con 4,33 semanas por mes, la convención del estudio, ${num(en, T.groups.all.below, 1)}% ganaba menos de ${soles(M.floor)}; con cuatro semanas, ${num(en, T.weekly4.below, 1)}%.`}
+                ? `These counts are approximate, more so for narrow bands. One in four employees is paid by the week and declares round amounts, so the answer depends on how a week is turned into a month. With 4.33 weeks per month, the convention of the study, ${num(en, T.groups.all.below, 2)}% earned less than ${soles(M.floor)}; with four weeks, ${num(en, T.weekly4.below, 2)}%.`
+                : `Estos conteos son aproximados, más aún en tramos angostos. Uno de cada cuatro asalariados cobra por semana y declara montos redondos, así que la respuesta depende de cómo se lleva una semana a un mes. Con 4,33 semanas por mes, la convención del estudio, ${num(en, T.groups.all.below, 2)}% ganaba menos de ${soles(M.floor)}; con cuatro semanas, ${num(en, T.weekly4.below, 2)}%.`}
             </p>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
               <div>
@@ -459,7 +459,7 @@ export default function SalarioMinimoView({ data, epen, en }: { data: Data; epen
                   {depBetween.map(d => (
                     <div key={d.name} className="grid grid-cols-[minmax(0,118px),1fr] items-center gap-3 py-[3px]">
                       <span className="text-[14px] truncate">{nice(d.name)}</span>
-                      <span className="flex items-center gap-2"><span className="h-3.5 rounded-r" style={{ width: `${(d.share / depBmax) * 62}%`, minWidth: 2, background: TERRA }} /><span className="text-[14px] tabular-nums font-bold">{num(en, d.share, 1)}%</span><span className="text-[13px]" style={{ color: SOFT }}>{people(d.v)}</span></span>
+                      <span className="flex items-center gap-2"><span className="h-3.5 rounded-r" style={{ width: `${(d.share / depBmax) * 62}%`, minWidth: 2, background: TERRA }} /><span className="text-[14px] tabular-nums font-bold">{num(en, d.share, 2)}%</span><span className="text-[13px]" style={{ color: SOFT }}>{people(d.v)}</span></span>
                     </div>
                   ))}
                 </div>

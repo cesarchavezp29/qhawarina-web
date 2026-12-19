@@ -81,7 +81,7 @@ export default function MercadosView({ data, extra, last, en, view = 'dolar' }: 
   const month = (m: string) => `${(en ? MON : MES)[Number(m.slice(5, 7)) - 1]}${en ? ' ' : ' de '}${m.slice(0, 4)}`;
   const day = (d: string) => en ? `${MON[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}, ${d.slice(0, 4)}` : `${Number(d.slice(8, 10))} de ${MES[Number(d.slice(5, 7)) - 1]} de ${d.slice(0, 4)}`;
   const pct = (a: number, b: number) => ((a / b) - 1) * 100;
-  const moved = (p: number, up: [string, string], down: [string, string]) => `${p >= 0 ? (en ? up[1] : up[0]) : (en ? down[1] : down[0])} ${num(en, Math.abs(p), 1)}%`;
+  const moved = (p: number, up: [string, string], down: [string, string]) => `${p >= 0 ? (en ? up[1] : up[0]) : (en ? down[1] : down[0])} ${num(en, Math.abs(p), 2)}%`;
 
   const fxL = fx[fx.length - 1], fxA = ago(fx), fxP = pct(fxL.v, fxA.v);
   const bvL = bvl[bvl.length - 1], bvA = ago(bvl), bvP = pct(bvL.v, bvA.v);

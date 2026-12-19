@@ -31,7 +31,7 @@ export default function SectoresView({ data, en }: { data: Data; en: boolean }) 
   const q = quarters[idx], lastQ = quarters[quarters.length - 1];
   const at = (s: Sector, quarter: string) => { const j = s.dates.indexOf(quarter); return j < 0 ? null : s.values[j]; };
   const qLabel = (s: string) => en ? `quarter ${s.slice(-1)} of ${s.slice(0, 4)}` : `trimestre ${s.slice(-1)} de ${s.slice(0, 4)}`;
-  const signed = (v: number) => `${v < 0 ? '−' : '+'}${num(en, Math.abs(v), 1)}%`;
+  const signed = (v: number) => `${v < 0 ? '−' : '+'}${num(en, Math.abs(v), 2)}%`;
   const nm = (s: Sector) => (en ? s.name_en : s.name_es);
   const order = useMemo(() => data.sectors.filter(s => at(s, lastQ) != null).sort((a, b) => (at(b, lastQ) as number) - (at(a, lastQ) as number)), [data, lastQ]);
   const top = order[0], low = order[order.length - 1];
@@ -52,7 +52,7 @@ export default function SectoresView({ data, en }: { data: Data; en: boolean }) 
           {top && low && (en ? `${nm(top)} grew most (${signed(at(top, lastQ) as number)}), ${nm(low).toLowerCase()} fell most (${signed(at(low, lastQ) as number)})` : `${nm(top)} es lo que más creció (${signed(at(top, lastQ) as number)}) y ${nm(low).toLowerCase()} lo que más cayó (${signed(at(low, lastQ) as number)})`)}
         </h1>
         <p className="text-[17px] max-w-3xl mb-8" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
-          {total != null && (en ? `The whole economy grew ${num(en, total, 1)}% in the ${qLabel(lastQ)}, against the same quarter a year before. Official INEI figures.` : `Toda la economía creció ${num(en, total, 1)}% en el ${qLabel(lastQ)}, frente al mismo trimestre un año antes. Cifras oficiales del INEI.`)}
+          {total != null && (en ? `The whole economy grew ${num(en, total, 2)}% in the ${qLabel(lastQ)}, against the same quarter a year before. Official INEI figures.` : `Toda la economía creció ${num(en, total, 2)}% en el ${qLabel(lastQ)}, frente al mismo trimestre un año antes. Cifras oficiales del INEI.`)}
         </p>
 
         <section className="mb-12">

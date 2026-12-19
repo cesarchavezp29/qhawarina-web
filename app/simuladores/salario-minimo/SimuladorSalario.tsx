@@ -89,7 +89,7 @@ export default function SimuladorSalario({ data, en }: { data: Data; en: boolean
         <div className="rounded-2xl p-6 mb-10" style={{ background: 'white', border: `1px solid ${RULE}` }}>
           <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
             <p style={{ fontFamily: SERIF, fontSize: 'clamp(2.6rem, 6vw, 3.6rem)', lineHeight: 1, color: TERRA }}>{soles(x)}</p>
-            <p className="text-[17px]">{rise > 0 ? `+${num(en, rise, 1)}% ${en ? 'over today' : 'sobre el de hoy'}` : (en ? 'today’s minimum' : 'el mínimo de hoy')}</p>
+            <p className="text-[17px]">{rise > 0 ? `+${num(en, rise, 2)}% ${en ? 'over today' : 'sobre el de hoy'}` : (en ? 'today’s minimum' : 'el mínimo de hoy')}</p>
           </div>
           <input type="range" min={0} max={T.steps.length - 1} value={k} onChange={e => setK(Number(e.target.value))} aria-label={en ? 'New minimum wage in soles' : 'Nuevo salario mínimo en soles'} className="w-full" style={{ accentColor: TERRA, height: 28 }} />
           <div className="flex justify-between text-[13px] mb-4" style={{ color: SOFT }}><span>{soles(T.steps[0])}</span><span>{soles(T.steps[T.steps.length - 1])}</span></div>

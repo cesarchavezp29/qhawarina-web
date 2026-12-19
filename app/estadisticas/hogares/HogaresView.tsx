@@ -129,8 +129,8 @@ function Transitions({ rows, en }: { rows: Data['transitions']; en: boolean }) {
       </svg>
       <p className="text-[16px] mt-2" style={{ lineHeight: 1.5 }}>
         {en
-          ? <>Between <b>{r.from}</b> and <b>{r.to}</b>, <b style={{ color: TERRA }}>{num(en, r.entry, 1)}%</b> of people who were not poor fell into poverty, and <b style={{ color: TEAL }}>{num(en, r.exit, 1)}%</b> of those who were poor left it.</>
-          : <>Entre <b>{r.from}</b> y <b>{r.to}</b>, <b style={{ color: TERRA }}>{num(en, r.entry, 1)}%</b> de quienes no eran pobres cayó en la pobreza, y <b style={{ color: TEAL }}>{num(en, r.exit, 1)}%</b> de quienes eran pobres salió de ella.</>}
+          ? <>Between <b>{r.from}</b> and <b>{r.to}</b>, <b style={{ color: TERRA }}>{num(en, r.entry, 2)}%</b> of people who were not poor fell into poverty, and <b style={{ color: TEAL }}>{num(en, r.exit, 2)}%</b> of those who were poor left it.</>
+          : <>Entre <b>{r.from}</b> y <b>{r.to}</b>, <b style={{ color: TERRA }}>{num(en, r.entry, 2)}%</b> de quienes no eran pobres cayó en la pobreza, y <b style={{ color: TEAL }}>{num(en, r.exit, 2)}%</b> de quienes eran pobres salió de ella.</>}
       </p>
     </div>
   );
@@ -158,7 +158,7 @@ function Budget({ data, en }: { data: Data; en: boolean }) {
         <div key={g.code} className="grid grid-cols-[minmax(0,230px),1fr,56px] items-center gap-3 py-1.5 text-[16px]">
           <span className="truncate">{en ? g.name.en : g.name.es}</span>
           <span className="h-5 rounded-r" style={{ width: `${(g.share[i] / max) * 100}%`, background: g.code === 1 ? TERRA : '#D9A892', transition: 'width .55s ease' }} />
-          <span className="tabular-nums text-right font-semibold">{num(en, g.share[i], 1)}%</span>
+          <span className="tabular-nums text-right font-semibold">{num(en, g.share[i], 2)}%</span>
         </div>
       ))}
       <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'Share of household spending. The eight groups add up to 100%.' : 'Porcentaje del gasto del hogar. Los ocho grupos suman 100%.'}</p>
@@ -256,8 +256,8 @@ export default function HogaresView({ data, en, view = 'ingresos' }: { data: Dat
         </section>}
 
         {tab === 'pobreza' && <section className="mb-14">
-          <H2>{en ? `${num(en, pov, 1)}% of Peruvians are poor` : `El ${num(en, pov, 1)}% de los peruanos es pobre`}</H2>
-          <Sub>{en ? `Official monetary poverty. Before the pandemic, in 2019, it was ${num(en, data.poverty[data.years.indexOf(2019)], 1)}%.` : `Pobreza monetaria oficial. Antes de la pandemia, en 2019, era ${num(en, data.poverty[data.years.indexOf(2019)], 1)}%.`}</Sub>
+          <H2>{en ? `${num(en, pov, 2)}% of Peruvians are poor` : `El ${num(en, pov, 2)}% de los peruanos es pobre`}</H2>
+          <Sub>{en ? `Official monetary poverty. Before the pandemic, in 2019, it was ${num(en, data.poverty[data.years.indexOf(2019)], 2)}%.` : `Pobreza monetaria oficial. Antes de la pandemia, en 2019, era ${num(en, data.poverty[data.years.indexOf(2019)], 2)}%.`}</Sub>
           <Picker years={data.years} options={POVERTY} en={en} id="pov" />
         </section>}
 

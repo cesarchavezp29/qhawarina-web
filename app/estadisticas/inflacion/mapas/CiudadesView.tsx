@@ -111,7 +111,7 @@ export default function CiudadesView({ data, en }: { data: Data; en: boolean }) 
         </h1>
         <p className="text-[17px] max-w-3xl mb-8" style={{ color: '#3A3D4A', lineHeight: 1.55 }}>
           {en ? "Official INEI inflation in Peru's cities." : 'Inflación oficial del INEI en las ciudades del Perú.'}{' '}
-          <span style={{ color: SOFT }}>{en ? `Highest in the year: ${top.name}, ${num(en, top.twelve_months[lastM], 1)}%. Lowest: ${low.name}, ${num(en, low.twelve_months[lastM], 1)}%. ${label(lastM)}.` : `Mayor alza en el año: ${top.name}, ${num(en, top.twelve_months[lastM], 1)}%. Menor: ${low.name}, ${num(en, low.twelve_months[lastM], 1)}%. ${label(lastM).replace(/^./, c => c.toUpperCase())}.`}</span>
+          <span style={{ color: SOFT }}>{en ? `Highest in the year: ${top.name}, ${num(en, top.twelve_months[lastM], 2)}%. Lowest: ${low.name}, ${num(en, low.twelve_months[lastM], 2)}%. ${label(lastM)}.` : `Mayor alza en el año: ${top.name}, ${num(en, top.twelve_months[lastM], 2)}%. Menor: ${low.name}, ${num(en, low.twelve_months[lastM], 2)}%. ${label(lastM).replace(/^./, c => c.toUpperCase())}.`}</span>
         </p>
 
         <section className="mb-12" ref={box}>
@@ -157,7 +157,7 @@ export default function CiudadesView({ data, en }: { data: Data; en: boolean }) 
                 {SHADES.map((c, k) => (
                   <span key={c} className="flex items-center gap-1.5">
                     <span className="inline-block w-4 h-4 rounded-sm" style={{ background: c, border: `1px solid ${RULE}` }} />
-                    {k === 0 ? (en ? `under ${num(en, cuts[0], 1)}%` : `menos de ${num(en, cuts[0], 1)}%`) : k === SHADES.length - 1 ? (en ? `${num(en, cuts[k - 1], 1)}% or more` : `${num(en, cuts[k - 1], 1)}% o más`) : `${num(en, cuts[k - 1], 1)} ${en ? 'to' : 'a'} ${num(en, cuts[k], 1)}%`}
+                    {k === 0 ? (en ? `under ${num(en, cuts[0], 2)}%` : `menos de ${num(en, cuts[0], 2)}%`) : k === SHADES.length - 1 ? (en ? `${num(en, cuts[k - 1], 2)}% or more` : `${num(en, cuts[k - 1], 2)}% o más`) : `${num(en, cuts[k - 1], 1)} ${en ? 'to' : 'a'} ${num(en, cuts[k], 2)}%`}
                   </span>
                 ))}
               </div>

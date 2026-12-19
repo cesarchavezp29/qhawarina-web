@@ -1630,7 +1630,7 @@ export default function RiesgoPoliticoPage() {
                   name={isEn ? 'FX YoY (%)' : 'TC YoY (%)'}
                   tick={axisTickStyle}
                   stroke={CHART_DEFAULTS.axisStroke}
-                  tickFormatter={(v: number) => `${v.toFixed(1)}%`}
+                  tickFormatter={(v: number) => `${v.toFixed(2)}%`}
                   label={{
                     value: isEn ? 'FX YoY (%)' : 'Deprec. anual (%)',
                     angle: -90,

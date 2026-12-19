@@ -116,7 +116,7 @@ export default function PobrezaGraficosPage() {
         </div>
         <p className="text-base text-gray-600 mb-2">
           {isEn ? 'Annual nowcast' : 'Nowcast anual'} · {data.metadata.target_year}:{' '}
-          <strong style={{ color: AMBER }}>{data.national.poverty_rate.toFixed(1)}%</strong>
+          <strong style={{ color: AMBER }}>{data.national.poverty_rate.toFixed(2)}%</strong>
         </p>
         <div className="mb-6">
           <LastUpdate date={new Date(data.metadata.generated_at).toLocaleDateString(isEn ? 'en-US' : 'es-PE', { day: 'numeric', month: 'short', year: 'numeric' })} />
@@ -162,7 +162,7 @@ export default function PobrezaGraficosPage() {
                   />
                   <Tooltip
                     contentStyle={tooltipContentStyle}
-                    formatter={(v: any) => [v != null ? `${Number(v).toFixed(1)}%` : '—']}
+                    formatter={(v: any) => [v != null ? `${Number(v).toFixed(2)}%` : '—']}
                   />
                   <Legend wrapperStyle={{ fontSize: CHART_DEFAULTS.axisFontSize, fontFamily: CHART_DEFAULTS.axisFontFamily, paddingTop: 8 }} />
                   <Bar dataKey={officialKey} fill="#2D3142" fillOpacity={0.6} radius={[2, 2, 0, 0]}>
@@ -179,7 +179,7 @@ export default function PobrezaGraficosPage() {
                     x={String(data.metadata.target_year)}
                     stroke={AMBER}
                     strokeDasharray="4 2"
-                    label={{ value: `Nowcast ${data.metadata.target_year}: ${data.national.poverty_rate.toFixed(1)}%`, position: 'insideTopLeft', fontSize: 10, fill: AMBER }}
+                    label={{ value: `Nowcast ${data.metadata.target_year}: ${data.national.poverty_rate.toFixed(2)}%`, position: 'insideTopLeft', fontSize: 10, fill: AMBER }}
                   />
                 </ComposedChart>
               </ResponsiveContainer>
@@ -215,7 +215,7 @@ export default function PobrezaGraficosPage() {
                   />
                   <Tooltip
                     contentStyle={tooltipContentStyle}
-                    formatter={(v: any) => [v != null ? `${Number(v).toFixed(1)}%` : '—']}
+                    formatter={(v: any) => [v != null ? `${Number(v).toFixed(2)}%` : '—']}
                   />
                   <Legend wrapperStyle={{ fontSize: CHART_DEFAULTS.axisFontSize, fontFamily: CHART_DEFAULTS.axisFontFamily, paddingTop: 8 }} />
                   <Line type="monotone" dataKey={isEn ? 'Quarterly (Chow-Lin)' : 'Trimestral (Chow-Lin)'} stroke="#2A9D8F" strokeWidth={2} dot={false} connectNulls={false} />

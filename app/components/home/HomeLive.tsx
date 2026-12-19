@@ -186,7 +186,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
   const path = cut === 0 ? '' : cut > 0 ? seg(0, cut) : seg(0, pts.length);
   const estPath = cut === 0 ? seg(0, pts.length) : cut > 0 ? seg(cut - 1, pts.length) : '';
   const area = `${seg(0, pts.length)} L${x(pts.length - 1).toFixed(1)},${(H - B).toFixed(1)} L${x(0).toFixed(1)},${(H - B).toFixed(1)} Z`;
-  const fmt = (v: number) => `${pre}${num(en, v, dec)}${suf}`;
+  const fmt = (v: number) => `${pre}${num(en, v, suf.trim().startsWith('%') ? Math.max(dec, 2) : dec)}${suf}`;   // percentages always with two decimals (Carlos, 2026-12-18)
   // round graduations (2, 4, 6... or 0.25, 0.5...) instead of fractions of the range
   const rawStep = (vmax - lo) / 3 || 1;
   const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
@@ -562,14 +562,14 @@ export function Ticker({ items, en }: { items: Tick[]; en: boolean }) {
   useEffect(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setStill(true); }, []);
   if (!items.length) return null;
   const one = (k: string) => items.map((t, i) => {
-    const c = t.change, flat = c == null || Math.abs(c) < 0.05;
+    const c = t.change, flat = c == null || Math.abs(c) < 0.005;
     return (
       <Link key={k + i} href={t.href} className="inline-flex items-baseline gap-2 px-5 whitespace-nowrap hover:underline underline-offset-4" style={{ borderRight: `1px solid ${RULE}` }}>
         <span className="text-[13px]" style={{ color: SOFT }}>{en ? t.label.en : t.label.es}</span>
         <b className="text-[15px] tabular-nums" style={{ color: INK }}>{loc(en, t.value)}</b>
         {t.when && <span className="text-[12px]" style={{ color: SOFT }}>{en ? t.when.en : t.when.es}</span>}
         {c != null && <span className="text-[13px] font-semibold tabular-nums" style={{ color: flat ? SOFT : INK }}>
-          {flat ? '=' : `${c > 0 ? '▲' : '▼'} ${num(en, Math.abs(c), t.pct ? 1 : 2)}${t.pct ? '%' : (en ? ' pts' : ' pts')}`}</span>}
+          {flat ? '=' : `${c > 0 ? '▲' : '▼'} ${num(en, Math.abs(c), 2)}${t.pct ? '%' : (en ? ' pts' : ' pts')}`}</span>}
       </Link>
     );
   });
@@ -608,7 +608,7 @@ export function TypicalBasket({ data, basket, en }: { data: Typical; basket: Bas
             style={{ background: n === v ? INK : 'white', color: n === v ? 'white' : INK, border: `1px solid ${n === v ? INK : RULE}` }}>{v == null ? (en ? `Average (${num(en, avg, 1)})` : `Promedio (${num(en, avg, 1)})`) : v === 6 ? '6+' : v}</button>)}
         </div>
         {n != null && <p className="text-[13px] -mt-1 mb-3" style={{ color: SOFT }}>{en ? `Approximate: the average Lima household (${num(en, avg, 1)} people) scaled in proportion.` : `Aproximado: el hogar limeño promedio (${num(en, avg, 1)} personas) llevado en proporción.`}</p>}
-        {c != null && <p className="mb-5 text-[1.0625rem]">{en ? 'The same basket costs ' : 'La misma canasta cuesta '}<b style={{ color: up ? TERRA : TEAL }}>{num(en, Math.abs(c), 1)}% {up ? (en ? 'more' : 'más') : (en ? 'less' : 'menos')}</b>{en ? ' than a month ago.' : ' que hace un mes.'}</p>}
+        {c != null && <p className="mb-5 text-[1.0625rem]">{en ? 'The same basket costs ' : 'La misma canasta cuesta '}<b style={{ color: up ? TERRA : TEAL }}>{num(en, Math.abs(c), 2)}% {up ? (en ? 'more' : 'más') : (en ? 'less' : 'menos')}</b>{en ? ' than a month ago.' : ' que hace un mes.'}</p>}
         <p className="text-[15px] font-semibold mb-1">{en ? 'The cost of the basket, day by day' : 'El costo de la canasta, día a día'}</p>
         <LiveChart id="typical-basket" points={k === 1 ? data.points : data.points.map(p => ({ ...p, v: p.v * k }))} en={en} dec={2} pre="S/ " height={260} downloads={false}
           spans={[[30, en ? '1 month' : '1 mes'], [90, en ? '3 months' : '3 meses'], [0, en ? 'A year' : 'Un año']]} />
@@ -939,7 +939,7 @@ export function MoneyTool({ data, en }: { data: NonNullable<Tools['cpi']>; en: b
           {years.map(n => <option key={n} value={n}>{n}</option>)}</select></label>
       </div>
       <p style={{ fontFamily: SERIF, fontSize: '1.75rem', lineHeight: 1.25 }}>{en ? `S/ ${num(en, amt, 0)} of ${MONTHS_L[+mo - 1]} ${y} buy what ` : `S/ ${num(en, amt, 0)} de ${MESES_L[+mo - 1]} de ${y} compran lo que hoy cuesta `}<span style={{ color: TERRA }}>S/ {num(en, today, 2)}</span>{en ? ' costs today.' : '.'}</p>
-      <p className="text-[14px] mt-1">{en ? `Prices rose ${num(en, 100 * (today / amt - 1), 1)}% since then.` : `Los precios subieron ${num(en, 100 * (today / amt - 1), 1)}% desde entonces.`}</p>
+      <p className="text-[14px] mt-1">{en ? `Prices rose ${num(en, 100 * (today / amt - 1), 2)}% since then.` : `Los precios subieron ${num(en, 100 * (today / amt - 1), 2)}% desde entonces.`}</p>
       <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? `Lima consumer price index (INEI), up to ${lastLabel}.` : `Índice de precios al consumidor de Lima (INEI), hasta ${lastLabel}.`}</p>
     </div>
   );
@@ -991,8 +991,8 @@ export function RegionBar({ regions, en }: { regions: Record<string, RegionFacts
         </div>
         {f && <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-3 mt-4">
           {item(en ? 'Poverty 2026, estimate' : 'Pobreza 2026, estimación', f.poverty != null ? `${num(en, f.poverty, 0)}%` : null)}
-          {item(en ? 'Growth, estimate' : 'Crecimiento, estimación', f.gdp != null ? `${f.gdp > 0 ? '+' : ''}${num(en, f.gdp, 1)}%` : null, en ? 'this quarter' : 'este trimestre')}
-          {item(en ? 'Inflation, 12 months' : 'Inflación, 12 meses', f.cpi != null ? `${num(en, f.cpi, 1)}%` : null, f.cpi_city)}
+          {item(en ? 'Growth, estimate' : 'Crecimiento, estimación', f.gdp != null ? `${f.gdp > 0 ? '+' : ''}${num(en, f.gdp, 2)}%` : null, en ? 'this quarter' : 'este trimestre')}
+          {item(en ? 'Inflation, 12 months' : 'Inflación, 12 meses', f.cpi != null ? `${num(en, f.cpi, 2)}%` : null, f.cpi_city)}
           {item(en ? 'Dengue, 4 weeks' : 'Dengue, 4 semanas', f.dengue_recent != null ? num(en, f.dengue_recent, 0) : null, en ? 'cases per 100 thousand' : 'casos por 100 mil')}
           {item(en ? 'Power bill, 100 kWh' : 'Luz, 100 kWh', f.power != null ? `S/ ${num(en, f.power, 2)}` : null, en ? 'VAT included' : 'con IGV')}
           {item(en ? 'Rain against normal' : 'Lluvia frente a lo normal', f.rain != null ? `${f.rain > 0 ? '+' : ''}${num(en, f.rain, 0)} mm` : null, en ? 'last month' : 'último mes')}
@@ -1194,13 +1194,13 @@ export function GdpMonthsBox({ data, en }: { data: GdpMonths; en: boolean }) {
           <div key={m.month} className="rounded-xl px-4 py-3" style={{ background: m.kind === 'official' ? 'white' : 'transparent', border: `1.5px ${m.kind === 'official' ? 'solid' : 'dashed'} ${m.kind === 'official' ? INK : '#B9B2A6'}` }}>
             <p className="text-[13px] uppercase tracking-[0.1em] font-bold" style={{ color: SOFT }}>{MES[+m.month.slice(5) - 1]}</p>
             <p style={{ fontSize: '1.7rem', fontWeight: 650, lineHeight: 1.15, color: m.kind === 'official' ? INK : m.kind === 'pending' ? '#B9B2A6' : '#7D8392' }}>
-              {m.value == null ? '–' : `${m.value > 0 ? '+' : ''}${num(en, m.value, 1)}%`}</p>
+              {m.value == null ? '–' : `${m.value > 0 ? '+' : ''}${num(en, m.value, 2)}%`}</p>
             <p className="text-[12.5px] leading-tight" style={{ color: SOFT }}>{kind[m.kind]}</p>
           </div>))}
       </div>
       <p className="text-[15px] mt-4">{en
-        ? `The estimate of ${num(en, data.value, 1)}% for the quarter rests on ${n} official month${n === 1 ? '' : 's'}; the rest comes from indicators already released (electricity, cement, fishing, mining, taxes and others).`
-        : `La estimación de ${num(en, data.value, 1)}% para el trimestre se apoya en ${n === 1 ? 'un mes oficial' : `${n} meses oficiales`}. El resto sale de indicadores que ya se publicaron (electricidad, cemento, pesca, minería, impuestos y otros).`}
+        ? `The estimate of ${num(en, data.value, 2)}% for the quarter rests on ${n} official month${n === 1 ? '' : 's'}; the rest comes from indicators already released (electricity, cement, fishing, mining, taxes and others).`
+        : `La estimación de ${num(en, data.value, 2)}% para el trimestre se apoya en ${n === 1 ? 'un mes oficial' : `${n} meses oficiales`}. El resto sale de indicadores que ya se publicaron (electricidad, cemento, pesca, minería, impuestos y otros).`}
         {data.typical_miss != null && (en ? ` With ${n} official month${n === 1 ? '' : 's'} the estimate has missed INEI's figure by ${num(en, data.typical_miss, 1)} points on average.` : ` Con ${n === 1 ? 'un mes oficial' : `${n} meses oficiales`}, la estimación se ha alejado en promedio ${num(en, data.typical_miss, 1)} puntos de la cifra del INEI.`)}</p>
       <p className="text-[13px] mt-2" style={{ color: SOFT }}>{en ? 'Each month against the same month a year earlier. The quarter is the average of its three months.' + (data.months.some(m => m.kind === 'projection') ? ' The month without data shows what it would need to grow for the quarter to reach the estimate.' : '') : 'Cada mes frente al mismo mes del año anterior. El trimestre es el promedio de sus tres meses.' + (data.months.some(m => m.kind === 'projection') ? ' El mes sin datos muestra cuánto tendría que crecer para que el trimestre llegue a la estimación.' : '')}</p>
     </div>

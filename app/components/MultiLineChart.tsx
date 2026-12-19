@@ -32,7 +32,7 @@ export default function MultiLineChart({ x, series, en, dec = 0, pre = '', suf =
   const top = top0 > lo ? top0 : lo + Math.max(1, Math.abs(lo) * 0.1); // a flat series still gets a positive range
   const X = (i: number) => L + (i / (n - 1)) * (W - L - R);
   const Y = (v: number) => T + (1 - (v - lo) / (top - lo)) * (H - T - B);
-  const fmt = (v: number) => `${pre}${num(en, v, dec)}${suf}`;
+  const fmt = (v: number) => `${pre}${num(en, v, suf.trim().startsWith('%') ? Math.max(dec, 2) : dec)}${suf}`;   // percentages always with two decimals (Carlos, 2026-12-18)
   const rawStep = (vmax - lo) / 4 || 1, mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
   const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= rawStep) ?? rawStep;
   const grid: number[] = [];

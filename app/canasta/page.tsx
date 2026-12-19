@@ -137,7 +137,7 @@ export default function CanastaPage() {
                 {change != null && (
                   <p className="mb-6" style={{ fontSize: '1.25rem', lineHeight: 1.45 }}>
                     {en ? 'The same basket costs ' : 'La misma canasta cuesta '}
-                    <b style={{ color: Math.abs(change) < 0.05 ? INK : up ? TERRA : TEAL, fontSize: '1.6rem' }}>{Math.abs(change) < 0.05 ? (en ? 'the same' : 'lo mismo') : `${num(en, Math.abs(change), 1)}% ${up ? (en ? 'more' : 'más') : (en ? 'less' : 'menos')}`}</b>
+                    <b style={{ color: Math.abs(change) < 0.05 ? INK : up ? TERRA : TEAL, fontSize: '1.6rem' }}>{Math.abs(change) < 0.05 ? (en ? 'the same' : 'lo mismo') : `${num(en, Math.abs(change), 2)}% ${up ? (en ? 'more' : 'más') : (en ? 'less' : 'menos')}`}</b>
                     {Math.abs(change) >= 0.05 && then != null && <> ({up ? '+' : '−'}{soles(Math.abs(now - then))})</>}.
                   </p>
                 )}

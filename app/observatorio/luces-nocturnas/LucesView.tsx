@@ -58,7 +58,7 @@ export default function LucesView({ data, viewer, history, en }: { data: Data; v
   const month = (ym: string) => `${(en ? MON : MES)[Number(ym.slice(5)) - 1]}${en ? ' ' : ' de '}${ym.slice(0, 4)}`;
   const by = useMemo(() => Object.fromEntries(data.departments.map(d => [d.name, d])), [data]);
   const chip = (on: boolean) => ({ background: on ? NIGHT : 'white', color: on ? '#F5B041' : INK, border: `1px solid ${on ? NIGHT : RULE}`, fontWeight: on ? 700 : 400 });
-  const signed = (v: number) => `${Number(Math.abs(v).toFixed(1)) === 0 ? '' : v < 0 ? '−' : '+'}${num(en, Math.abs(v), 1)}%`;
+  const signed = (v: number) => `${Number(Math.abs(v).toFixed(1)) === 0 ? '' : v < 0 ? '−' : '+'}${num(en, Math.abs(v), 2)}%`;
   const cur = by[picked];
 
   /* where there is most light */
@@ -66,7 +66,7 @@ export default function LucesView({ data, viewer, history, en }: { data: Data; v
   const val = (d: Dep) => measure === 'per' ? d.per_thousand_people : (100 * (d.smooth[last] ?? 0)) / total;
   const ranked = [...data.departments].filter(d => val(d) != null).sort((a, b) => (val(b) as number) - (val(a) as number));
   const maxV = Math.max(...ranked.map(d => val(d) as number), 0.001);
-  const fmtV = (v: number) => measure === 'per' ? num(en, v, 1) : `${num(en, v, 1)}%`;
+  const fmtV = (v: number) => measure === 'per' ? num(en, v, 1) : `${num(en, v, 2)}%`;
   const lima = by.LIMA;
 
   /* where it rose and where it fell */

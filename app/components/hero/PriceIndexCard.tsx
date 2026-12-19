@@ -198,7 +198,7 @@ export default function PriceIndexCard({
                 <span key={m.category}>
                   <span style={{ color: m.var > 0 ? "#9B2226" : "#2A9D8F" }}>
                     {m.label_es} {m.var >= 0 ? "+" : ""}
-                    {m.var.toFixed(1)}%
+                    {m.var.toFixed(2)}%
                   </span>
                   {i < topMovers.length - 1 && (
                     <span style={{ color: "#8D99AE" }}> · </span>
