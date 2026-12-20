@@ -5,8 +5,8 @@
     "classification_version": "2026-12-13.v4",
     "base_date": "2026-02-10",
     "base_value": 100,
-    "last_date": "2026-12-18",
-    "n_days": 312,
+    "last_date": "2026-12-19",
+    "n_days": 313,
     "stores": [
       "Plaza Vea",
       "Metro",
@@ -9146,90 +9146,119 @@
       "index_cuidado_personal": 96.91440000000004,
       "index_alcohol_tabaco": 96.84009999999996,
       "index_other": 104.07660000000001
+    },
+    {
+      "date": "2026-12-19",
+      "index_all": 100.50180298507203,
+      "index_all_unweighted": null,
+      "index_food": 101.557619939059,
+      "index_nonfood": 97.19824176271086,
+      "var_all": -0.1174,
+      "var_food": -0.1879,
+      "cum_pct": 0.5018,
+      "yoy_inflation": null,
+      "mom_inflation": 0.5869,
+      "interpolated": false,
+      "n_matched": 40550,
+      "status": "observed",
+      "index_arroz_cereales": 98.14320000000001,
+      "index_pan_harinas": 99.15370000000004,
+      "index_carnes": 97.59620000000001,
+      "index_pescados_mariscos": 99.4605,
+      "index_lacteos": 103.32200000000002,
+      "index_frutas": 107.38970000000003,
+      "index_verduras": 108.76169999999998,
+      "index_aceites_grasas": 104.34800000000001,
+      "index_azucar_dulces": 100.20500000000001,
+      "index_bebidas": 99.93600000000005,
+      "index_limpieza": 97.94899999999998,
+      "index_cuidado_personal": 96.90050000000001,
+      "index_alcohol_tabaco": 97.32459999999998,
+      "index_other": 104.07700000000004
     }
   ],
   "latest": {
-    "date": "2026-12-18",
-    "index_all": 100.61990987950749,
-    "index_food": 101.74883103401025,
-    "cum_pct": 0.6199,
-    "var_all": -0.9225,
+    "date": "2026-12-19",
+    "index_all": 100.50180298507203,
+    "index_food": 101.557619939059,
+    "cum_pct": 0.5018,
+    "var_all": -0.1174,
     "yoy_inflation": null,
-    "mom_inflation": 0.6791,
-    "n_products_today": 40529,
+    "mom_inflation": 0.5869,
+    "n_products_today": 40550,
     "top_movers": [
+      {
+        "category": "frutas",
+        "label_es": "Frutas",
+        "label_en": "Fruits",
+        "var": -0.64
+      },
+      {
+        "category": "alcohol_tabaco",
+        "label_es": "Alcohol y Tabaco",
+        "label_en": "Alcohol & Tobacco",
+        "var": 0.5
+      },
       {
         "category": "carnes",
         "label_es": "Carnes",
         "label_en": "Meat",
-        "var": -1.75
+        "var": -0.48
       },
       {
-        "category": "arroz_cereales",
-        "label_es": "Arroz y Cereales",
-        "label_en": "Rice & Cereals",
-        "var": -1.3
-      },
-      {
-        "category": "cuidado_personal",
-        "label_es": "Cuidado Personal",
-        "label_en": "Personal Care",
-        "var": -1.25
-      },
-      {
-        "category": "limpieza",
-        "label_es": "Limpieza",
-        "label_en": "Cleaning",
-        "var": -1.09
+        "category": "verduras",
+        "label_es": "Verduras",
+        "label_en": "Vegetables",
+        "var": 0.17
       }
     ],
     "product_movers": [
       {
-        "name": "Tamales Wong de La Casa Relleno de Pollo",
-        "store": "wong",
-        "category": "other",
-        "var": 97.62
-      },
-      {
-        "name": "Tamales Wong de La Casa Relleno de Cerdo",
-        "store": "wong",
-        "category": "other",
-        "var": 97.62
-      },
-      {
-        "name": "Cebolla China x atado",
+        "name": "Pimiento Metro Kg",
         "store": "metro",
         "category": "verduras",
-        "var": 71.63
+        "var": 86.76
       },
       {
-        "name": "Papa Blanca Yungay Metro x kg",
+        "name": "Ensalada Clásica La Buena Pepa 380g",
         "store": "metro",
         "category": "verduras",
-        "var": 67.67
+        "var": 85.98
+      },
+      {
+        "name": "Ensalada Parmesana La Buena Pepa 200g",
+        "store": "metro",
+        "category": "verduras",
+        "var": 78.83
+      },
+      {
+        "name": "Ensalada La Parrillera La Buena Pepa ...",
+        "store": "metro",
+        "category": "verduras",
+        "var": 75.97
       }
     ],
     "stores_coverage": {
-      "makro": 6455,
-      "metro": 13053,
-      "plazavea": 10604,
-      "tottus": 4816,
-      "wong": 17235
+      "makro": 6464,
+      "metro": 13035,
+      "plazavea": 10523,
+      "tottus": 4779,
+      "wong": 17246
     },
     "categories_coverage": {
-      "aceites_grasas": 675,
-      "alcohol_tabaco": 6461,
-      "arroz_cereales": 1298,
-      "azucar_dulces": 4658,
-      "bebidas": 3866,
-      "carnes": 2983,
-      "cuidado_personal": 7963,
-      "frutas": 793,
-      "lacteos": 3426,
-      "limpieza": 4790,
-      "pan_harinas": 4585,
-      "pescados_mariscos": 756,
-      "verduras": 1668
+      "aceites_grasas": 678,
+      "alcohol_tabaco": 6436,
+      "arroz_cereales": 1288,
+      "azucar_dulces": 4634,
+      "bebidas": 3847,
+      "carnes": 2988,
+      "cuidado_personal": 7961,
+      "frutas": 788,
+      "lacteos": 3399,
+      "limpieza": 4792,
+      "pan_harinas": 4594,
+      "pescados_mariscos": 754,
+      "verduras": 1655
     }
   }
 }

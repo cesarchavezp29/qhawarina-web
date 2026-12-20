@@ -1,0 +1,263 @@
+{
+ "metadata": {
+  "month": "2026-11",
+  "persons": 4,
+  "base_year": 2025,
+  "method": "ENAHO poverty line by department (person weights) x city CPI of the month / mean CPI of the base year"
+ },
+ "national": 1960.0,
+ "lima_metropolitana": 2420.0,
+ "lima_metropolitana_food": 1309.0,
+ "departments": [
+  {
+   "code": "01",
+   "name": "Amazonas",
+   "person_2025": 372.99,
+   "food_person_2025": 233.68,
+   "price_factor": 1.0476,
+   "family": 1563.0,
+   "family_food": 979.0,
+   "households": 1204
+  },
+  {
+   "code": "02",
+   "name": "Áncash",
+   "person_2025": 410.4,
+   "food_person_2025": 236.22,
+   "price_factor": 1.0502,
+   "family": 1724.0,
+   "family_food": 992.0,
+   "households": 1372
+  },
+  {
+   "code": "03",
+   "name": "Apurímac",
+   "person_2025": 360.62,
+   "food_person_2025": 228.37,
+   "price_factor": 1.0678,
+   "family": 1540.0,
+   "family_food": 975.0,
+   "households": 911
+  },
+  {
+   "code": "04",
+   "name": "Arequipa",
+   "person_2025": 410.96,
+   "food_person_2025": 235.37,
+   "price_factor": 1.0632,
+   "family": 1748.0,
+   "family_food": 1001.0,
+   "households": 1523
+  },
+  {
+   "code": "05",
+   "name": "Ayacucho",
+   "person_2025": 391.52,
+   "food_person_2025": 230.76,
+   "price_factor": 1.0536,
+   "family": 1650.0,
+   "family_food": 972.0,
+   "households": 1165
+  },
+  {
+   "code": "06",
+   "name": "Cajamarca",
+   "person_2025": 358.72,
+   "food_person_2025": 228.27,
+   "price_factor": 1.0462,
+   "family": 1501.0,
+   "family_food": 955.0,
+   "households": 1464
+  },
+  {
+   "code": "07",
+   "name": "Callao",
+   "person_2025": 568.01,
+   "food_person_2025": 307.24,
+   "price_factor": 1.065,
+   "family": 2420.0,
+   "family_food": 1309.0,
+   "households": 1013
+  },
+  {
+   "code": "08",
+   "name": "Cusco",
+   "person_2025": 384.47,
+   "food_person_2025": 230.48,
+   "price_factor": 1.0665,
+   "family": 1640.0,
+   "family_food": 983.0,
+   "households": 1221
+  },
+  {
+   "code": "09",
+   "name": "Huancavelica",
+   "person_2025": 357.24,
+   "food_person_2025": 225.83,
+   "price_factor": 1.0688,
+   "family": 1527.0,
+   "family_food": 965.0,
+   "households": 1033
+  },
+  {
+   "code": "10",
+   "name": "Huánuco",
+   "person_2025": 375.06,
+   "food_person_2025": 228.35,
+   "price_factor": 1.0462,
+   "family": 1570.0,
+   "family_food": 956.0,
+   "households": 1229
+  },
+  {
+   "code": "11",
+   "name": "Ica",
+   "person_2025": 495.83,
+   "food_person_2025": 245.68,
+   "price_factor": 1.062,
+   "family": 2106.0,
+   "family_food": 1044.0,
+   "households": 1502
+  },
+  {
+   "code": "12",
+   "name": "Junín",
+   "person_2025": 386.44,
+   "food_person_2025": 231.78,
+   "price_factor": 1.0616,
+   "family": 1641.0,
+   "family_food": 984.0,
+   "households": 1502
+  },
+  {
+   "code": "13",
+   "name": "La Libertad",
+   "person_2025": 438.58,
+   "food_person_2025": 241.95,
+   "price_factor": 1.0413,
+   "family": 1827.0,
+   "family_food": 1008.0,
+   "households": 1556
+  },
+  {
+   "code": "14",
+   "name": "Lambayeque",
+   "person_2025": 448.44,
+   "food_person_2025": 242.53,
+   "price_factor": 1.0454,
+   "family": 1875.0,
+   "family_food": 1014.0,
+   "households": 1398
+  },
+  {
+   "code": "15",
+   "name": "Lima",
+   "person_2025": 556.32,
+   "food_person_2025": 301.55,
+   "price_factor": 1.065,
+   "family": 2370.0,
+   "family_food": 1285.0,
+   "households": 4576
+  },
+  {
+   "code": "16",
+   "name": "Loreto",
+   "person_2025": 399.36,
+   "food_person_2025": 241.01,
+   "price_factor": 1.0299,
+   "family": 1645.0,
+   "family_food": 993.0,
+   "households": 1379
+  },
+  {
+   "code": "17",
+   "name": "Madre de Dios",
+   "person_2025": 408.29,
+   "food_person_2025": 247.52,
+   "price_factor": 1.1062,
+   "family": 1807.0,
+   "family_food": 1095.0,
+   "households": 603
+  },
+  {
+   "code": "18",
+   "name": "Moquegua",
+   "person_2025": 439.76,
+   "food_person_2025": 241.82,
+   "price_factor": 1.067,
+   "family": 1877.0,
+   "family_food": 1032.0,
+   "households": 949
+  },
+  {
+   "code": "19",
+   "name": "Pasco",
+   "person_2025": 391.73,
+   "food_person_2025": 231.84,
+   "price_factor": 1.0756,
+   "family": 1685.0,
+   "family_food": 997.0,
+   "households": 850
+  },
+  {
+   "code": "20",
+   "name": "Piura",
+   "person_2025": 447.11,
+   "food_person_2025": 241.63,
+   "price_factor": 1.047,
+   "family": 1873.0,
+   "family_food": 1012.0,
+   "households": 1622
+  },
+  {
+   "code": "21",
+   "name": "Puno",
+   "person_2025": 386.96,
+   "food_person_2025": 230.31,
+   "price_factor": 1.0609,
+   "family": 1642.0,
+   "family_food": 977.0,
+   "households": 1079
+  },
+  {
+   "code": "22",
+   "name": "San Martín",
+   "person_2025": 386.86,
+   "food_person_2025": 240.98,
+   "price_factor": 1.0377,
+   "family": 1606.0,
+   "family_food": 1000.0,
+   "households": 1347
+  },
+  {
+   "code": "23",
+   "name": "Tacna",
+   "person_2025": 444.06,
+   "food_person_2025": 243.43,
+   "price_factor": 1.0458,
+   "family": 1858.0,
+   "family_food": 1018.0,
+   "households": 1258
+  },
+  {
+   "code": "24",
+   "name": "Tumbes",
+   "person_2025": 457.95,
+   "food_person_2025": 246.53,
+   "price_factor": 1.0232,
+   "family": 1874.0,
+   "family_food": 1009.0,
+   "households": 839
+  },
+  {
+   "code": "25",
+   "name": "Ucayali",
+   "person_2025": 414.15,
+   "food_person_2025": 246.41,
+   "price_factor": 1.0445,
+   "family": 1730.0,
+   "family_food": 1029.0,
+   "households": 1107
+  }
+ ]
+}

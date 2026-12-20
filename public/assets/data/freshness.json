@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-18T23:47:43",
+ "checked_at": "2026-12-19T15:34:18",
  "items": [
   {
    "name": "Inflación (IPC Lima)",
@@ -15,9 +15,9 @@
    "file": "inflation_cities.json",
    "frequency": "M",
    "published": "2026-11",
-   "available": "2026-11",
-   "status": "al día",
-   "why": null
+   "available": null,
+   "status": "sin fuente",
+   "why": "no se pudo consultar la fuente: JSONDecodeError"
   },
   {
    "name": "PBI oficial (trimestre completo)",
@@ -69,9 +69,9 @@
    "file": "rainfall_departments.json",
    "frequency": "M",
    "published": "2026-11",
-   "available": null,
-   "status": "sin fuente",
-   "why": "no se pudo consultar la fuente: ConnectTimeout"
+   "available": "2026-11",
+   "status": "al día",
+   "why": null
   },
   {
    "name": "Pobreza (ENAHO anual)",
@@ -106,7 +106,7 @@
    "frequency": "D",
    "published": "2026-12-18",
    "available": "hasta 2 días de antigüedad",
-   "age_days": 0,
+   "age_days": 1,
    "status": "al día",
    "why": null
   },
@@ -116,7 +116,7 @@
    "frequency": "D",
    "published": "2026-12-18",
    "available": "hasta 3 días de antigüedad",
-   "age_days": 0,
+   "age_days": 1,
    "status": "al día",
    "why": null
   },
@@ -124,7 +124,7 @@
    "name": "Tipo de cambio e intervenciones",
    "file": "fx_interventions.json",
    "frequency": "D",
-   "published": "2026-12-18",
+   "published": "2026-12-19",
    "available": "hasta 4 días de antigüedad",
    "age_days": 0,
    "status": "al día",
@@ -136,7 +136,7 @@
    "frequency": "D",
    "published": "2026-12-18",
    "available": "hasta 4 días de antigüedad",
-   "age_days": 0,
+   "age_days": 1,
    "status": "al día",
    "why": null
   },
@@ -144,7 +144,7 @@
    "name": "Inflación de este mes (diaria)",
    "file": "cpi_daily_tracker.json",
    "frequency": "D",
-   "published": "2026-12-18",
+   "published": "2026-12-19",
    "available": "hasta 2 días de antigüedad",
    "age_days": 0,
    "status": "al día",
@@ -154,7 +154,7 @@
    "name": "Mar frente al Perú (El Niño)",
    "file": "sst_anomaly_map.json",
    "frequency": "D",
-   "published": "2026-12-17",
+   "published": "2026-12-18",
    "available": "hasta 9 días de antigüedad",
    "age_days": 1,
    "status": "al día",
@@ -166,7 +166,7 @@
    "frequency": "D",
    "published": "2026-12-05",
    "available": "hasta 16 días de antigüedad",
-   "age_days": 13,
+   "age_days": 14,
    "status": "al día",
    "why": null
   },
@@ -174,7 +174,7 @@
    "name": "Indicador semanal del mercado laboral",
    "file": "isml.json",
    "frequency": "D",
-   "published": "2026-12-18",
+   "published": "2026-12-19",
    "available": "hasta 10 días de antigüedad",
    "age_days": 0,
    "status": "al día",
@@ -184,7 +184,7 @@
    "name": "Noticias (insumo del IRP y el IRE)",
    "file": null,
    "frequency": "D",
-   "published": "2026-12-17",
+   "published": "2026-12-18",
    "available": "hasta 2 días de antigüedad",
    "age_days": 1,
    "status": "al día",
@@ -196,7 +196,7 @@
    "frequency": "D",
    "published": "2026-12-19",
    "available": "hasta 1 días de antigüedad",
-   "age_days": -1,
+   "age_days": 0,
    "status": "al día",
    "why": null
   },
@@ -206,7 +206,7 @@
    "frequency": "D",
    "published": "2026-12-17",
    "available": "hasta 3 días de antigüedad",
-   "age_days": 1,
+   "age_days": 2,
    "status": "al día",
    "why": null
   },
@@ -216,7 +216,7 @@
    "frequency": "D",
    "published": "2026-12-18",
    "available": "hasta 1 días de antigüedad",
-   "age_days": 0,
+   "age_days": 1,
    "status": "al día",
    "why": null
   },
@@ -224,9 +224,9 @@
    "name": "Farmacias",
    "file": null,
    "frequency": "D",
-   "published": "2026-12-17",
+   "published": "2026-12-19",
    "available": "hasta 3 días de antigüedad",
-   "age_days": 1,
+   "age_days": 0,
    "status": "al día",
    "why": null
   },
@@ -234,7 +234,7 @@
    "name": "Avisos de empleo (nube)",
    "file": null,
    "frequency": "D",
-   "published": "2026-12-18",
+   "published": "2026-12-19",
    "available": "hasta 3 días de antigüedad",
    "age_days": 0,
    "status": "al día",
