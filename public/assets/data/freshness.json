@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-19T15:34:18",
+ "checked_at": "2026-12-19T22:42:26",
  "items": [
   {
    "name": "Inflación (IPC Lima)",
@@ -15,9 +15,9 @@
    "file": "inflation_cities.json",
    "frequency": "M",
    "published": "2026-11",
-   "available": null,
-   "status": "sin fuente",
-   "why": "no se pudo consultar la fuente: JSONDecodeError"
+   "available": "2026-11",
+   "status": "al día",
+   "why": null
   },
   {
    "name": "PBI oficial (trimestre completo)",
@@ -69,9 +69,9 @@
    "file": "rainfall_departments.json",
    "frequency": "M",
    "published": "2026-11",
-   "available": "2026-11",
-   "status": "al día",
-   "why": null
+   "available": null,
+   "status": "sin fuente",
+   "why": "no se pudo consultar la fuente: ConnectTimeout"
   },
   {
    "name": "Pobreza (ENAHO anual)",
@@ -104,9 +104,9 @@
    "name": "Precios en supermercados",
    "file": "supermarket_daily_index.json",
    "frequency": "D",
-   "published": "2026-12-18",
+   "published": "2026-12-19",
    "available": "hasta 2 días de antigüedad",
-   "age_days": 1,
+   "age_days": 0,
    "status": "al día",
    "why": null
   },
@@ -214,9 +214,9 @@
    "name": "Captura de supermercados",
    "file": null,
    "frequency": "D",
-   "published": "2026-12-18",
+   "published": "2026-12-19",
    "available": "hasta 1 días de antigüedad",
-   "age_days": 1,
+   "age_days": 0,
    "status": "al día",
    "why": null
   },
