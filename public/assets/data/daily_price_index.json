@@ -5,8 +5,8 @@
     "classification_version": "2026-12-13.v4",
     "base_date": "2026-02-10",
     "base_value": 100,
-    "last_date": "2026-12-19",
-    "n_days": 313,
+    "last_date": "2026-12-20",
+    "n_days": 314,
     "stores": [
       "Plaza Vea",
       "Metro",
@@ -16,7 +16,7 @@
     "ratio_filter": "0.5 < ratio < 2.0",
     "inflation_window": "30-day rolling average (yoy_inflation, mom_inflation)",
     "reference": "Cavallo & Rigobon (2016), Billion Prices Project, MIT",
-    "updated": "2026-12-19"
+    "updated": "2026-12-20"
   },
   "categories": {
     "arroz_cereales": {
@@ -9175,90 +9175,119 @@
       "index_cuidado_personal": 96.90050000000001,
       "index_alcohol_tabaco": 97.32459999999998,
       "index_other": 104.07700000000004
+    },
+    {
+      "date": "2026-12-20",
+      "index_all": 100.47750019080502,
+      "index_all_unweighted": null,
+      "index_food": 101.59194769190744,
+      "index_nonfood": 96.99471359247802,
+      "var_all": -0.0242,
+      "var_food": 0.0338,
+      "cum_pct": 0.4775,
+      "yoy_inflation": null,
+      "mom_inflation": 0.5006,
+      "interpolated": false,
+      "n_matched": 40654,
+      "status": "observed",
+      "index_arroz_cereales": 98.14320000000001,
+      "index_pan_harinas": 99.14809999999997,
+      "index_carnes": 97.6081,
+      "index_pescados_mariscos": 99.44819999999999,
+      "index_lacteos": 103.34360000000004,
+      "index_frutas": 107.33199999999998,
+      "index_verduras": 109.06450000000001,
+      "index_aceites_grasas": 104.34800000000001,
+      "index_azucar_dulces": 100.20020000000001,
+      "index_bebidas": 99.93,
+      "index_limpieza": 97.94899999999998,
+      "index_cuidado_personal": 96.89820000000003,
+      "index_alcohol_tabaco": 96.45620000000004,
+      "index_other": 104.08039999999995
     }
   ],
   "latest": {
-    "date": "2026-12-19",
-    "index_all": 100.50180298507203,
-    "index_food": 101.557619939059,
-    "cum_pct": 0.5018,
-    "var_all": -0.1174,
+    "date": "2026-12-20",
+    "index_all": 100.47750019080502,
+    "index_food": 101.59194769190744,
+    "cum_pct": 0.4775,
+    "var_all": -0.0242,
     "yoy_inflation": null,
-    "mom_inflation": 0.5869,
-    "n_products_today": 40550,
+    "mom_inflation": 0.5006,
+    "n_products_today": 40654,
     "top_movers": [
-      {
-        "category": "frutas",
-        "label_es": "Frutas",
-        "label_en": "Fruits",
-        "var": -0.64
-      },
       {
         "category": "alcohol_tabaco",
         "label_es": "Alcohol y Tabaco",
         "label_en": "Alcohol & Tobacco",
-        "var": 0.5
-      },
-      {
-        "category": "carnes",
-        "label_es": "Carnes",
-        "label_en": "Meat",
-        "var": -0.48
+        "var": -0.89
       },
       {
         "category": "verduras",
         "label_es": "Verduras",
         "label_en": "Vegetables",
-        "var": 0.17
+        "var": 0.28
+      },
+      {
+        "category": "frutas",
+        "label_es": "Frutas",
+        "label_en": "Fruits",
+        "var": -0.05
+      },
+      {
+        "category": "lacteos",
+        "label_es": "Lácteos y Huevos",
+        "label_en": "Dairy & Eggs",
+        "var": 0.02
       }
     ],
     "product_movers": [
       {
-        "name": "Pimiento Metro Kg",
+        "name": "Champiñones Picados Cuisine & Co 200g",
         "store": "metro",
         "category": "verduras",
-        "var": 86.76
+        "var": 97.14
       },
       {
-        "name": "Ensalada Clásica La Buena Pepa 380g",
+        "name": "Uvas Verdes Sin Pepa Cotton Candy Caj...",
         "store": "metro",
-        "category": "verduras",
-        "var": 85.98
+        "category": "frutas",
+        "var": 81.89
       },
       {
-        "name": "Ensalada Parmesana La Buena Pepa 200g",
-        "store": "metro",
-        "category": "verduras",
-        "var": 78.83
-      },
-      {
-        "name": "Ensalada La Parrillera La Buena Pepa ...",
+        "name": "Ensalada La Brava La Buena Pepa 200g",
         "store": "metro",
         "category": "verduras",
         "var": 75.97
+      },
+      {
+        "name": "Lasagna de Carne Wong Caja 250 g",
+        "store": "wong",
+        "category": "other",
+        "var": 73.97
       }
     ],
     "stores_coverage": {
-      "makro": 6464,
-      "metro": 13035,
-      "plazavea": 10523,
-      "tottus": 4779,
-      "wong": 17246
+      "makro": 6456,
+      "metro": 13053,
+      "plazavea": 10541,
+      "tottus": 4772,
+      "wong": 17237
     },
     "categories_coverage": {
-      "aceites_grasas": 678,
-      "alcohol_tabaco": 6436,
-      "arroz_cereales": 1288,
-      "azucar_dulces": 4634,
-      "bebidas": 3847,
+      "aceites_grasas": 676,
+      "alcohol_tabaco": 6448,
+      "arroz_cereales": 1293,
+      "azucar_dulces": 4666,
+      "bebidas": 3834,
       "carnes": 2988,
-      "cuidado_personal": 7961,
-      "frutas": 788,
-      "lacteos": 3399,
+      "cuidado_personal": 7983,
+      "frutas": 790,
+      "lacteos": 3395,
       "limpieza": 4792,
-      "pan_harinas": 4594,
-      "pescados_mariscos": 754,
-      "verduras": 1655
+      "pan_harinas": 4590,
+      "pescados_mariscos": 751,
+      "verduras": 1653
     }
   }
 }
