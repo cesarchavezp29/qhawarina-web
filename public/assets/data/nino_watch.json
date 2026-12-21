@@ -1,9 +1,9 @@
 {
- "checked": "2026-12-20",
+ "checked": "2026-12-21",
  "last_month": "2026-11",
- "last_week": "2026-12-09",
- "nino12_weekly_sst": 29.0,
- "nino12_weekly_anom": 6.4,
+ "last_week": "2026-12-16",
+ "nino12_weekly_sst": 28.8,
+ "nino12_weekly_anom": 6.0,
  "weekly_record": {
   "value": 29.0,
   "week": "2026-12-09",
