@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-20T17:11:01",
+ "checked_at": "2026-12-20T17:21:18",
  "items": [
   {
    "name": "Inflación (IPC Lima)",
@@ -69,9 +69,9 @@
    "file": "rainfall_departments.json",
    "frequency": "M",
    "published": "2026-11",
-   "available": "2026-11",
-   "status": "al día",
-   "why": null
+   "available": null,
+   "status": "sin fuente",
+   "why": "no se pudo consultar la fuente: ConnectTimeout"
   },
   {
    "name": "Pobreza (ENAHO anual)",
