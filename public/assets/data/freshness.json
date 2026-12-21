@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-20T17:21:18",
+ "checked_at": "2026-12-20T21:51:20",
  "items": [
   {
    "name": "Inflación (IPC Lima)",
@@ -15,9 +15,9 @@
    "file": "inflation_cities.json",
    "frequency": "M",
    "published": "2026-11",
-   "available": null,
-   "status": "sin fuente",
-   "why": "no se pudo consultar la fuente: JSONDecodeError"
+   "available": "2026-11",
+   "status": "al día",
+   "why": null
   },
   {
    "name": "PBI oficial (trimestre completo)",
@@ -194,9 +194,9 @@
    "name": "Noticias recogidas en la nube",
    "file": null,
    "frequency": "D",
-   "published": "2026-12-20",
+   "published": "2026-12-21",
    "available": "hasta 1 días de antigüedad",
-   "age_days": 0,
+   "age_days": -1,
    "status": "al día",
    "why": null
   },
