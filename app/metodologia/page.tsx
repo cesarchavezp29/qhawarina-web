@@ -13,7 +13,7 @@ import mw from '../../public/assets/data/minimum_wage.json';
 const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E', RULE = '#E4DED5', LINK = '#A9432B';
 const SERIF = 'var(--font-serif, Georgia, serif)';
 
-interface Card { id: string; kind: 'est' | 'calc' | 'off'; es: string; en: string; href: string; rows: { es: [string, string]; en: [string, string] }[] }
+interface Card { id: string; kind: 'est' | 'calc' | 'off'; es: string; en: string; href: string; pdf?: string; rows: { es: [string, string]; en: [string, string] }[] }
 
 export default async function MetodologiaPage() {
   const en = (await getLocale()) === 'en';
@@ -52,6 +52,11 @@ export default async function MetodologiaPage() {
     { id: 'empleo', kind: 'calc', es: 'Empleo, ingresos y hogares', en: 'Employment, income and households', href: '/estadisticas/empleo', rows: [
       { es: ['De dónde sale', 'El empleo en Lima viene de la Encuesta Permanente de Empleo del INEI. Los ingresos, el gasto de los hogares y los perfiles por departamento vienen de la ENAHO y la encuesta de salud ENDES, calculados con los archivos de cada encuesta.'], en: ['Where it comes from', 'Employment in Lima comes from INEI’s Permanent Employment Survey. Income, household spending and department profiles come from ENAHO and the ENDES health survey, computed from each survey’s files.'] },
       { es: ['Qué tener en cuenta', 'Son encuestas: en departamentos pequeños el margen de error es amplio.'], en: ['Keep in mind', 'These are surveys: in small departments the margin of error is wide.'] },
+    ] },
+    { id: 'riesgos', kind: 'calc', es: 'Índice de riesgos', en: 'Risk indices', href: '/estadisticas/riesgo-politico', pdf: '/assets/papers/risk_indices_peru.pdf', rows: [
+      { es: ['Qué es', 'Cuánto riesgo político y cuánto riesgo económico para el Perú describen cada día las noticias. 100 es el promedio de marzo a noviembre de 2026.'], en: ['What it is', 'How much political and how much economic risk for Peru the news describes each day. 100 is the average from March to November 2026.'] },
+      { es: ['Cómo se hace', 'Un modelo de inteligencia artificial lee las noticias de medios peruanos y pone a cada una dos notas de 0 a 100. El índice del día es el promedio de las notas, comparado con el de marzo a noviembre.'], en: ['How it is made', 'An artificial intelligence model reads the news of Peruvian outlets and gives each item two scores from 0 to 100. The index of the day is the average score, compared with that of March to November.'] },
+      { es: ['Qué no es', 'No es la probabilidad de una crisis. Es un indicador experimental y un hecho con poca cobertura puede casi no notarse.'], en: ['What it is not', 'It is not the probability of a crisis. It is an experimental indicator, and an event with little coverage may barely show.'] },
     ] },
     { id: 'mar', kind: 'off', es: 'Temperatura del mar y dengue', en: 'Sea temperature and dengue', href: '/estadisticas/el-nino', rows: [
       { es: ['Temperatura del mar', 'Mediciones diarias por satélite de la agencia NOAA de Estados Unidos. Se muestra cuánto más caliente o fría está el agua frente a lo normal para la fecha.'], en: ['Sea temperature', 'Daily satellite measurements from the US agency NOAA. The page shows how much warmer or colder the water is than normal for the date.'] },
@@ -112,6 +117,7 @@ export default async function MetodologiaPage() {
               );
             })}
             <Link href={c.href} className="inline-block mt-2 text-[15px] font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'See the page' : 'Ver la página'}</Link>
+            {c.pdf && <a href={c.pdf} target="_blank" rel="noopener" className="inline-block mt-2 ml-6 text-[15px] font-semibold underline underline-offset-4" style={{ color: LINK }}>{en ? 'Full paper (PDF)' : 'Paper completo (PDF, en inglés)'}</a>}
           </section>
         ))}
 

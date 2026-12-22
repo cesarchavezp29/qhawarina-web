@@ -233,6 +233,9 @@ export default function RiskPage({ index: k, data, en }: { index: Key; data: Dat
             {en ? 'This is an experimental indicator. The model can miss an important item or give a few points to one that carries no risk. ' : 'Es un indicador experimental. El modelo puede pasar por alto una noticia importante o dar unos puntos a una que no tiene riesgo. '}{C.caution[l]}
           </p>
           </div>
+          <a href="/assets/papers/risk_indices_peru.pdf" target="_blank" rel="noopener" className="inline-block mt-1 text-[16px] font-semibold underline underline-offset-4" style={{ color: '#A9432B' }}>
+            {en ? 'Read the paper with the method and the results (PDF)' : 'Leer el paper con el método y los resultados (PDF, en inglés)'}
+          </a>
         </section>
 
         <p className="text-[14px] max-w-3xl" style={{ color: SOFT, lineHeight: 1.6 }}>
