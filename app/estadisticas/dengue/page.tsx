@@ -5,7 +5,7 @@ import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import PageSkeleton from '../../components/PageSkeleton';
-import { DenguePlaces, PlaceSearch, usePlaces, type Level, type Pick } from './DenguePlaces';
+import { DenguePlaces, PlaceSearch, RankTitle, usePlaces, type Level, type Pick } from './DenguePlaces';
 
 interface Area {
   name: string; population: number; cases_year: number; incidence_year: number; cases_last_year_same_weeks: number;
@@ -129,14 +129,14 @@ export default function DenguePage() {
     }).catch(() => setShapes([]));
   }, []);
 
-  // The film: the map runs by itself through the last 52 weeks (cases of the four weeks up to each one), then rests on the present.
-  const [film, setFilm] = useState(true);
+  // The film, on request: the map runs once through the last 52 weeks (cases of the four weeks up to each one), then rests on the present.
+  const [film, setFilm] = useState(false);
   const [wk, setWk] = useState(0);
   const [held, setHeld] = useState(false);
   const FILM_WEEKS = 52;
   useEffect(() => {
     if (!film || held || !data) return;
-    const t = setTimeout(() => setWk(w => (w >= FILM_WEEKS - 1 ? 0 : w + 1)), wk >= FILM_WEEKS - 1 ? 4500 : 230);
+    const t = setTimeout(() => (wk >= FILM_WEEKS - 1 ? setFilm(false) : setWk(wk + 1)), wk >= FILM_WEEKS - 1 ? 3000 : 230);
     return () => clearTimeout(t);
   }, [film, held, data, wk]);
 
@@ -153,19 +153,22 @@ export default function DenguePage() {
   const M = data.metadata, N = data.national;
   const nf = (v: number, dec = 0) => v.toLocaleString(isEn ? 'en-US' : 'de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec });
   const cutDate = new Date(`${M.cut_date}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
-  const ratio = N.cases_last_year_same_weeks > 0 ? N.cases_year / N.cases_last_year_same_weeks : null;
-  const shown = picked ? byName[picked] : N;
-  // The ranking keeps one order (the latest four weeks) so that bars grow and shrink in place while the film runs.
+  const shown = byName[picked ?? ''] ?? [...data.departments].sort((a, b) => b.cases_recent - a.cases_recent)[0];
+  const last = data.weeks.length - 2;                      // the newest week is still being reported
+  const wkNow = N.weekly[last], wkPct = 100 * (wkNow / N.weekly[last - 1] - 1);
+  const dm = (d: Date) => d.toLocaleDateString(isEn ? 'en-US' : 'es-PE', { day: 'numeric', month: 'long' });
+  const wk0 = new Date(`${data.week_start[last]}T12:00:00`), wkSpan = `${dm(wk0)} ${isEn ? 'to' : 'al'} ${dm(new Date(wk0.getTime() + 6 * 864e5))}`;
+  // The ranking always shows the present, also while the film runs on the map.
   const filmIdx = data.weeks.length - FILM_WEEKS + wk;
   const cases4 = (a: Area) => a.weekly.slice(Math.max(filmIdx - 3, 0), filmIdx + 1).reduce((x, y) => x + y, 0);
   const valueOf = (a: Area) => film ? (a.population ? (cases4(a) / a.population) * 1e5 : 0) : a[metric];
   const colorOf = (name: string) => { const a = byName[name]; return a ? RAMP[classOf(valueOf(a), film ? BREAKS.incidence_recent : breaks)] : NO_DATA; };
   const filmDate = new Date(`${data.week_start[filmIdx]}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'short', year: 'numeric' });
-  const rows = [...data.departments].sort((a, b) => (film ? b.incidence_recent - a.incidence_recent : b[metric] - a[metric]));
-  const barMax = Math.max(...data.departments.map(d => (film ? Math.max(d.incidence_recent, valueOf(d)) : d[metric])), 1);
+  const rows = [...data.departments].sort((a, b) => b[metric] - a[metric]);
+  const barMax = Math.max(...data.departments.map(d => d[metric]), 1);
   const h = hover ? byName[hover.name] : null;
   const metricLabel = metric === 'incidence_recent'
-    ? (isEn ? `Cases per 100 thousand inhabitants, weeks ${M.recent_first_week} to ${M.recent_last_week}` : `Casos por 100 mil habitantes, semanas ${M.recent_first_week} a ${M.recent_last_week}`)
+    ? (isEn ? `Cases per 100 thousand inhabitants in the last ${M.recent_weeks} weeks, from ${dm(new Date(`${data.week_start[data.weeks.length - M.recent_weeks]}T12:00:00`))} to ${cutDate}. The most recent week is incomplete` : `Casos por 100 mil habitantes en las últimas ${M.recent_weeks} semanas, del ${dm(new Date(`${data.week_start[data.weeks.length - M.recent_weeks]}T12:00:00`))} al ${cutDate}. La semana más reciente está incompleta`)
     : (isEn ? `Cases per 100 thousand inhabitants, ${M.year} so far` : `Casos por 100 mil habitantes, en lo que va de ${M.year}`);
   const chip = (on: boolean) => ({ background: on ? INK : 'transparent', color: on ? 'white' : INK, border: `1px solid ${on ? INK : RULE}` });
 
@@ -184,19 +187,19 @@ export default function DenguePage() {
             {isEn ? 'Dengue in Peru, week by week' : 'El dengue en el Perú, semana a semana'}
           </h1>
           <div className="leading-none my-3" style={{ fontFamily: SERIF, fontSize: 'clamp(3.5rem, 12vw, 7rem)', color: TERRA, letterSpacing: '-0.02em' }}>
-            {nf(N.cases_year)}
+            {nf(wkNow)}
           </div>
-          <p className="text-base" style={{ color: '#4A4E5C' }}>
+          <p className="text-lg" style={{ color: '#4A4E5C' }}>
             {isEn
-              ? `Confirmed and probable dengue cases in ${M.year} up to epidemiological week ${M.cut_week} (${cutDate}). Preliminary figures.`
-              : `Casos confirmados y probables de dengue en ${M.year} hasta la semana epidemiológica ${M.cut_week} (${cutDate}). Cifras preliminares.`}
-            {ratio != null && (isEn
-              ? ` That is ${nf(ratio, 1)} times the cases of the same weeks of ${M.year - 1}.`
-              : ` Son ${nf(ratio, 1)} veces los casos de las mismas semanas de ${M.year - 1}.`)}
+              ? `dengue cases in the week from ${wkSpan}, ${nf(Math.abs(wkPct), 2)}% ${wkPct >= 0 ? 'more' : 'fewer'} than the week before.`
+              : `casos de dengue en la semana del ${wkSpan}, ${nf(Math.abs(wkPct), 2)}% ${wkPct >= 0 ? 'más' : 'menos'} que en la semana anterior.`}
+          </p>
+          <p className="text-sm mt-1" style={{ color: MUTED }}>
+            {isEn ? 'Confirmed and probable cases. The figure can still change because reports keep arriving. The following week is incomplete.' : 'Casos confirmados y probables. La cifra todavía puede cambiar porque siguen llegando reportes. La semana siguiente está incompleta.'}
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-px mt-6 rounded-2xl overflow-hidden" style={{ background: RULE, border: `1px solid ${RULE}` }}>
             {[
-              [isEn ? `Weeks ${M.recent_first_week} to ${M.recent_last_week}` : `Semanas ${M.recent_first_week} a ${M.recent_last_week}`, nf(N.cases_recent), isEn ? 'cases, still incomplete' : 'casos, todavía incompletas'],
+              [isEn ? `Cases in ${M.year}` : `Casos en ${M.year}`, nf(N.cases_year), isEn ? `up to ${cutDate}` : `hasta el ${cutDate}`],
               [isEn ? 'Per 100 thousand people' : 'Por 100 mil habitantes', nf(N.incidence_year, 1), isEn ? `${M.year} so far` : `en lo que va de ${M.year}`],
               [isEn ? 'Deaths from dengue' : 'Fallecidos por dengue', nf(N.deaths), isEn ? `and ${nf(N.deaths_under_investigation)} deaths under investigation` : `y ${nf(N.deaths_under_investigation)} fallecidos en investigación`],
               [isEn ? `Same weeks of ${M.year - 1}` : `Mismas semanas de ${M.year - 1}`, nf(N.cases_last_year_same_weeks), isEn ? 'cases' : 'casos'],
@@ -210,8 +213,14 @@ export default function DenguePage() {
           </div>
         </header>
 
+        <section className="mb-14">
+          <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'How many cases are there each week?' : '¿Cuántos casos hay cada semana?'}</h2>
+          <p className="text-sm mb-3" style={{ color: MUTED }}>{isEn ? `Whole country, since 2021. The last ${M.recent_weeks} weeks, in a lighter colour, are still incomplete.` : `Todo el país, desde 2021. Las últimas ${M.recent_weeks} semanas, en color más claro, todavía están incompletas.`}</p>
+          <WeeklyChart area={N} data={data} loc={loc} isEn={isEn} />
+        </section>
+
         <section className="mb-10">
-          <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'Where it is' : 'Dónde está'}</h2>
+          <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'Where are the cases?' : '¿Dónde están los casos?'}</h2>
           <p className="text-sm mb-4" style={{ color: MUTED }}>{level === 'dep' ? <>{film ? (isEn ? 'Cases per 100 thousand inhabitants in the four weeks up to each date. The map stops while the cursor is on it' : 'Casos por 100 mil habitantes en las cuatro semanas hasta cada fecha. El mapa se detiene mientras el cursor está encima') : metricLabel}. {isEn ? 'Click a department to see its weeks.' : 'Haz clic en un departamento para ver sus semanas.'}</>
             : (isEn ? `Confirmed and probable cases of ${M.year} up to the report of ${cutDate}. The Ministry publishes only the total of the year for provinces and districts, so the weekly change is what each report adds, and it can include cases of earlier weeks.`
               : `Casos confirmados y probables de ${M.year} hasta el reporte del ${cutDate}. Para provincias y distritos el Ministerio publica solo el acumulado del año, así que el cambio semanal es lo que agrega cada reporte, y puede incluir casos de semanas anteriores.`)}</p>
@@ -226,21 +235,21 @@ export default function DenguePage() {
             </div>}
             {level === 'dep' && (
             <div className="flex gap-1.5">
-              <button onClick={() => { setFilm(true); setMetric('incidence_recent'); setWk(0); }} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(film)}>
-                {isEn ? 'The last year, week by week' : 'El último año, semana a semana'}
-              </button>
               <button onClick={() => { setFilm(false); setMetric('incidence_recent'); }} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(!film && metric === 'incidence_recent')}>
                 {isEn ? `Last ${M.recent_weeks} weeks` : `Últimas ${M.recent_weeks} semanas`}
               </button>
               <button onClick={() => { setFilm(false); setMetric('incidence_year'); }} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(!film && metric === 'incidence_year')}>
                 {isEn ? `All of ${M.year}` : `Todo ${M.year}`}
               </button>
+              <button onClick={() => { setFilm(true); setMetric('incidence_recent'); setWk(0); }} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(film)}>
+                {isEn ? '▶ See how it spread this year' : '▶ Ver cómo avanzó en el año'}
+              </button>
             </div>
             )}
           </div>
           {level !== 'dep' && places && <DenguePlaces level={level} data={places} pick={spot} setPick={setSpot} isEn={isEn} depName={nice} nf={nf} />}
           {level === 'dep' && (
-          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,26rem),1fr] gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.1fr),minmax(0,1fr)] gap-8 items-center">
             <div className="py-4 relative"  onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
               {film && (
                 <div className="absolute top-4 right-4 text-right pointer-events-none">
@@ -254,12 +263,12 @@ export default function DenguePage() {
               <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="w-full h-auto" role="img" aria-label={isEn ? 'Map of dengue by department' : 'Mapa del dengue por departamento'}
                 onMouseLeave={() => setHover(null)}>
                 {shapes.map(s => (
-                  <path key={s.name} d={s.d} fill={colorOf(s.name)} stroke={picked === s.name ? INK : PAPER} strokeWidth={picked === s.name ? 2 : 1} strokeLinejoin="round"
+                  <path key={s.name} d={s.d} fill={colorOf(s.name)} stroke={shown.name === s.name ? INK : PAPER} strokeWidth={shown.name === s.name ? 2 : 1} strokeLinejoin="round"
                     style={{ cursor: 'pointer', transition: 'fill .2s linear' }} onClick={() => setPicked(picked === s.name ? null : s.name)}
                     onMouseMove={e => { const b = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect(); setHover({ name: s.name, x: ((e.clientX - b.left) / b.width) * 100, y: ((e.clientY - b.top) / b.height) * 100 }); }} />
                 ))}
                 <text x={MAP_W - 6} y={MAP_H - 10} fontSize="12.5" fontWeight="700" fill={TERRA} opacity="0.75" textAnchor="end">qhawarina.pe</text>
-                {picked && shapes.filter(s => s.name === picked).map(s => <path key="sel" d={s.d} fill="none" stroke={INK} strokeWidth="2" pointerEvents="none" />)}
+                {shapes.filter(s => s.name === shown.name).map(s => <path key="sel" d={s.d} fill="none" stroke={INK} strokeWidth="2" pointerEvents="none" />)}
               </svg>
               {hover && h && (
                 <div className="absolute pointer-events-none rounded-lg px-3 py-2 text-xs shadow-md"
@@ -278,51 +287,45 @@ export default function DenguePage() {
                 ))}
               </div>
             </div>
-            <div className="border-y border-stone-300 overflow-hidden self-start" >
-              <p className="px-5 pt-4 pb-2 text-sm font-semibold">{isEn ? 'Cases per 100 thousand inhabitants, by department' : 'Casos por 100 mil habitantes, por departamento'}{film ? ` · ${filmDate}` : ''}</p>
-              <div style={{ maxHeight: '34rem', overflowY: 'auto' }}>
+            <div>
+              <div className="rounded-2xl px-6 py-5" style={{ background: PAPER, border: `1px solid ${RULE}` }}>
+                <p className="text-xs" style={{ color: MUTED }}>{isEn ? 'Department' : 'Departamento'}</p>
+                <p className="text-3xl mb-4" style={{ fontFamily: SERIF }}>{nice(shown.name)}</p>
+                <div className="grid grid-cols-2 gap-5">
+                  {[
+                    [nf(shown.weekly[last]), isEn ? `cases in the week from ${wkSpan}` : `casos en la semana del ${wkSpan}`],
+                    [nf(shown.weekly[last - 1]), isEn ? 'the week before' : 'la semana anterior'],
+                    [nf(shown.cases_year), isEn ? `cases in ${M.year}` : `casos en ${M.year}`],
+                    [nf(shown.deaths), isEn ? `deaths in ${M.year}` : `muertes en ${M.year}`],
+                  ].map(([v, l]) => <div key={l}><div className="text-3xl font-bold tabular-nums">{v}</div><div className="text-sm" style={{ color: MUTED }}>{l}</div></div>)}
+                </div>
+                <p className="text-sm font-semibold mt-5 mb-1">{isEn ? `Cases per week in ${nice(shown.name)}` : `Casos por semana en ${nice(shown.name)}`}</p>
+                <WeeklyChart area={shown} data={data} loc={loc} isEn={isEn} />
+              </div>
+              <p className="text-sm mt-3" style={{ color: MUTED }}>{isEn ? 'Click the map to see another department.' : 'Haz clic en el mapa para ver otro departamento.'}</p>
+            </div>
+          </div>
+          )}
+          {level === 'dep' && (
+          <div>
+            <RankTitle what={isEn ? 'Which departments have more cases for their population?' : '¿Qué departamentos tienen más casos para su población?'}
+              how={`${metricLabel}.`} />
                 {rows.map(d => {
-                  const v = valueOf(d);
+                  const v = d[metric];
                   return (
                     <button key={d.name} onClick={() => setPicked(picked === d.name ? null : d.name)}
-                      className="w-full grid grid-cols-[7.5rem,1fr,3.5rem] items-center gap-3 px-5 py-1.5 text-left text-sm hover:bg-[#FBF6EE]"
+                      className="w-full grid grid-cols-[7.5rem,1fr,3.5rem] items-center gap-3 py-1.5 text-left text-sm hover:bg-[#FBF6EE]"
                       style={{ background: picked === d.name ? '#FBF6EE' : undefined }}>
                       <span className="truncate" style={{ fontWeight: picked === d.name ? 700 : 500 }}>{nice(d.name)}</span>
-                      <span className="h-3.5 rounded-r" style={{ width: `${Math.max((v / barMax) * 100, 0.8)}%`, background: RAMP[classOf(v, film ? BREAKS.incidence_recent : breaks)], border: `1px solid ${RULE}`, transition: 'width .2s linear, background .2s linear' }} />
+                      <span className="h-3.5 rounded-r" style={{ width: `${Math.max((v / barMax) * 100, 0.8)}%`, background: RAMP[classOf(v, breaks)], border: `1px solid ${RULE}`, transition: 'width .2s linear, background .2s linear' }} />
                       <span className="text-right tabular-nums font-bold">{nf(v, 0)}</span>
                     </button>
                   );
                 })}
-              </div>
-            </div>
           </div>
           )}
         </section>
 
-        <section className="mb-10">
-          <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
-            <div>
-              <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>
-                {isEn ? `Cases per week: ${nice(shown.name)}` : `Casos por semana: ${nice(shown.name)}`}
-              </h2>
-              <p className="text-sm" style={{ color: MUTED }}>
-                {isEn
-                  ? `Since 2021. The last ${M.recent_weeks} weeks, in a lighter colour, are still incomplete.`
-                  : `Desde 2021. Las últimas ${M.recent_weeks} semanas, en color más claro, todavía están incompletas.`}
-              </p>
-            </div>
-            {picked && <button onClick={() => setPicked(null)} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(false)}>{isEn ? 'Back to the whole country' : 'Volver a todo el país'}</button>}
-          </div>
-          <div className="py-4" >
-            <WeeklyChart area={shown} data={data} loc={loc} isEn={isEn} />
-            <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs mt-3" style={{ color: MUTED }}>
-              <span>{M.year}: <b style={{ color: INK }}>{nf(shown.cases_year)}</b> {isEn ? 'cases' : 'casos'}</span>
-              <span>{isEn ? `Same weeks of ${M.year - 1}` : `Mismas semanas de ${M.year - 1}`}: <b style={{ color: INK }}>{nf(shown.cases_last_year_same_weeks)}</b></span>
-              <span>{isEn ? `Weeks ${M.recent_first_week} to ${M.recent_last_week}` : `Semanas ${M.recent_first_week} a ${M.recent_last_week}`}: <b style={{ color: INK }}>{nf(shown.cases_recent)}</b></span>
-              <span>{isEn ? 'Deaths from dengue' : 'Fallecidos por dengue'}: <b style={{ color: INK }}>{nf(shown.deaths)}</b>{shown.deaths_under_investigation > 0 ? (isEn ? ` (+${nf(shown.deaths_under_investigation)} under investigation)` : ` (+${nf(shown.deaths_under_investigation)} en investigación)`) : ''}</span>
-            </div>
-          </div>
-        </section>
 
         <section className="pt-8" style={{ borderTop: `1px solid ${RULE}` }}>
           <h2 className="text-2xl mb-3" style={{ fontFamily: SERIF }}>{isEn ? 'How to read these figures' : 'Cómo leer estas cifras'}</h2>
