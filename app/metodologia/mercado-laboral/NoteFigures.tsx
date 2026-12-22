@@ -104,8 +104,8 @@ export function InputsFigure({ f, en = false }: { en?: boolean; f: { months: str
       <div className={GRID}>
         <Panel {...p} values={f.series.payroll} title={en ? 'Formal private employment' : 'Empleo formal privado'} unit={en ? 'Change in one year, %' : 'Variación en un año, %'} refV={0} />
         <Panel {...p} values={f.series.hiring} title={en ? 'Hiring plans of firms' : 'Planes de contratación de las empresas'} unit={en ? 'Index. Above 50, more firms expect to hire' : 'Índice. Por encima de 50, más empresas esperan contratar'} refV={50} refLabel="50" />
-        <Panel {...p} values={f.series.unemp} title={en ? 'Unemployment in Lima' : 'Desempleo en Lima'} unit={en ? '% of the labour force, average of three months' : '% de quienes trabajan o buscan trabajo, promedio de tres meses'} />
-        <Panel {...p} values={f.series.adequate} title={en ? 'Adequate employment in Lima' : 'Empleo adecuado en Lima'} unit={en ? 'Change in one year, %, average of three months' : 'Variación en un año, %, promedio de tres meses'} refV={0} />
+        <Panel {...p} values={f.series.unemp} title={en ? 'Unemployment in Lima' : 'Desempleo en Lima'} unit={en ? '% of the labour force, three months together' : '% de quienes trabajan o buscan trabajo, tres meses juntos'} />
+        <Panel {...p} values={f.series.adequate} title={en ? 'Adequate employment in Lima' : 'Empleo adecuado en Lima'} unit={en ? 'Change in one year, %, three months together' : 'Variación en un año, %, tres meses juntos'} refV={0} />
       </div>
       <p className={NOTE} style={{ color: SOFT }}>{en ? 'Source: BCRP, with data from INEI and the electronic payroll. Each chart has its own scale.' : 'Fuente: BCRP, con datos del INEI y de la planilla electrónica. Cada gráfico tiene su propia escala.'}</p>
     </div>

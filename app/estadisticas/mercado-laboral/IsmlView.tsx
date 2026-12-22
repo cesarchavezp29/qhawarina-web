@@ -8,7 +8,7 @@ import { InputsFigure, RevisionsFigure, ValidationFigure } from '../../metodolog
 interface Data {
   metadata: { version: string; vintage: string; information_date: string };
   weeks: string[]; values: number[];
-  latest: { week_start: string; week_end: string; value: number; last_official: Record<string, string> };
+  latest: { week_start: string; week_end: string; value: number; margin90?: [number, number]; last_official: Record<string, string> };
 }
 const INK = '#2D3142', SOFT = '#5F605B', TERRA = '#C65D3E';
 const SERIF = 'var(--font-serif, Georgia, serif)';
@@ -52,6 +52,12 @@ export default function IsmlView({ data, figures, en }: { data: Data; figures: a
               : `puntos. El promedio 2023–2025 es 100: por encima de 100, las condiciones son mejores que en ese periodo.`}
           </span>
         </div>
+        {L.margin90 && <p className="text-[16px] mb-1" style={{ color: INK, ...TEXT }}>
+          {en ? `The margin of this reading goes from ${num(en, L.margin90[0], 1)} to ${num(en, L.margin90[1], 1)} points. `
+            : `El margen de esta lectura va de ${num(en, L.margin90[0], 1)} a ${num(en, L.margin90[1], 1)} puntos. `}
+          {L.margin90[0] <= 100 && L.margin90[1] >= 100 && (en ? 'It includes 100, so it is not certain that conditions are better or worse than the average.'
+            : 'Incluye el 100, así que no se puede asegurar que las condiciones sean mejores o peores que el promedio.')}
+        </p>}
         <p className="text-[14px] mb-10" style={{ color: SOFT }}>{week}. {en ? `Information available on ${day(data.metadata.information_date, en)}.` : `Información disponible al ${day(data.metadata.information_date, en)}.`}</p>
 
         <section className="mb-12">
@@ -85,8 +91,8 @@ export default function IsmlView({ data, figures, en }: { data: Data; figures: a
         <section className="mb-12">
           <h2 className="mb-2" style={H2}>{en ? 'The four official figures behind it' : 'Las cuatro cifras oficiales que usa'}</h2>
           <p className="text-[16px]" style={TEXT}>
-            {en ? 'The indicator moves mainly with formal private employment. Without that figure its path would be different, while without any one of the other three it would be almost the same. The other three are published earlier and help to follow the most recent months.'
-              : 'El indicador se mueve sobre todo con el empleo formal privado. Sin esa cifra su recorrido sería distinto, y sin cualquiera de las otras tres sería casi igual. Las otras tres se publican antes y ayudan a seguir los meses más recientes.'}
+            {en ? 'The indicator moves mainly with formal private employment. With that figure alone its history would be almost the same. The two figures of Lima are published earlier. In 2023, when the indicator was falling, they brought the first readings closer to the final ones, and since then they have made little difference.'
+              : 'El indicador se mueve sobre todo con el empleo formal privado. Con esa cifra sola, su historia sería casi la misma. Las dos cifras de Lima se publican antes. En 2023, cuando el indicador caía, acercaron las primeras lecturas a las definitivas, y desde entonces han cambiado poco el resultado.'}
           </p>
           <InputsFigure f={figures.inputs} en={en} />
         </section>
@@ -94,8 +100,8 @@ export default function IsmlView({ data, figures, en }: { data: Data; figures: a
         <section className="mb-12">
           <h2 className="mb-2" style={H2}>{en ? 'Does it match what happens to jobs in the whole country?' : '¿Coincide con lo que pasa con el empleo en todo el país?'}</h2>
           <p className="text-[16px]" style={TEXT}>
-            {en ? 'In quarters when the indicator is higher, employment outside Lima tends to grow more and unemployment tends to fall. There are only 15 quarters, so this shows the general direction over the years and does not prove that each weekly change is right.'
-              : 'En los trimestres en que el indicador está más alto, el empleo fuera de Lima suele crecer más y el desempleo suele bajar. Son solo 15 trimestres, así que esto muestra la dirección general a lo largo de los años y no prueba que cada cambio semanal sea correcto.'}
+            {en ? 'In quarters when the indicator is higher, employment outside Lima tends to do better and unemployment tends to fall. There are only 15 quarters, so this shows the general direction over the years and does not prove that each weekly change is right.'
+              : 'En los trimestres en que el indicador está más alto, al empleo fuera de Lima le suele ir mejor y el desempleo suele bajar. Son solo 15 trimestres, así que esto muestra la dirección general a lo largo de los años y no prueba que cada cambio semanal sea correcto.'}
           </p>
           <ValidationFigure f={figures.validation} en={en} />
         </section>
@@ -103,8 +109,8 @@ export default function IsmlView({ data, figures, en }: { data: Data; figures: a
         <section className="mb-12">
           <h2 className="mb-2" style={H2}>{en ? 'How much a reading changes after it is published' : 'Cuánto cambia una lectura después de publicarse'}</h2>
           <p className="text-[16px]" style={TEXT}>
-            {en ? 'The first reading of a week is made before most of the official figures about it exist. It typically changes by almost four points over the following months. After about eleven weeks it barely moves.'
-              : 'La primera lectura de una semana se hace antes de que existan casi todas las cifras oficiales sobre ella. Lo típico es que cambie casi cuatro puntos en los meses siguientes. Después de unas once semanas casi no se mueve.'}
+            {en ? 'The first reading of a week is made before most of the official figures about it exist. It typically changes by around four points over the following months. After about eleven weeks it barely moves.'
+              : 'La primera lectura de una semana se hace antes de que existan casi todas las cifras oficiales sobre ella. Lo típico es que cambie unos cuatro puntos en los meses siguientes. Después de unas once semanas casi no se mueve.'}
           </p>
           <RevisionsFigure f={figures.revisions} en={en} />
           <p className="text-[16px]" style={TEXT}>
