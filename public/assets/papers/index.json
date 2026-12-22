@@ -1,5 +1,14 @@
 [
  {
+  "file": "/assets/papers/isml_peru.pdf",
+  "title": "Measuring Labor Market Conditions in a Highly Informal Economy: A Weekly Indicator for Peru",
+  "author": "Carlos Chavez",
+  "date": "2026-12",
+  "summary_es": "Construye un indicador semanal del mercado laboral con cuatro cifras oficiales y estudia qué dice sobre el empleo. Fuera de Lima, cuando el indicador es más alto, al empleo informal le va mejor que cuando es bajo. En Lima ocurre lo contrario. También mide cuántas semanas pasan hasta que se nota un cambio del mercado laboral. En inglés.",
+  "summary_en": "Builds a weekly indicator of the labor market from four official figures and studies what it says about employment. Outside Lima, informal employment does better when the indicator is higher. In Lima it is the other way around. It also measures how many weeks pass until a change in the labor market can be seen.",
+  "page": "/estadisticas/mercado-laboral"
+ },
+ {
   "file": "/assets/papers/risk_indices_peru.pdf",
   "title": "Separating Political from Economic Risk: A Daily News-Based Index for Peru",
   "author": "Carlos Chavez",
