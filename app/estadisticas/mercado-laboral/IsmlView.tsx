@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { LiveChart } from '../../components/home/HomeLive';
 import { num } from '../../lib/fmt';
+import { InputsFigure, RevisionsFigure, ValidationFigure } from '../../metodologia/mercado-laboral/NoteFigures';
 
 interface Data {
   metadata: { version: string; vintage: string; information_date: string };
@@ -23,7 +24,9 @@ const month = (ym: string, en: boolean) => {
   return en ? `${MEN[m - 1]} ${y}` : `${MES[m - 1]} de ${y}`;
 };
 
-export default function IsmlView({ data, en }: { data: Data; en: boolean }) {
+const H2 = { fontFamily: SERIF, fontSize: '1.6rem' }, TEXT = { lineHeight: 1.6, maxWidth: 1200 };
+
+export default function IsmlView({ data, figures, en }: { data: Data; figures: any; en: boolean }) {
   const L = data.latest;
   const points = data.weeks.map((d, i) => ({ d, v: data.values[i] })).filter(p => p.d >= '2023-01-01');
   const sameYear = L.week_start.slice(0, 4) === L.week_end.slice(0, 4);
@@ -32,13 +35,13 @@ export default function IsmlView({ data, en }: { data: Data; en: boolean }) {
   const lo = L.last_official;
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
-      <div className="max-w-[1600px] mx-auto px-6 pt-10 pb-16">
+      <div className="max-w-[1600px] mx-auto px-6 pt-10 pb-16 [&_p]:!max-w-[1200px]">
         <nav className="text-sm mb-8" style={{ color: SOFT }}><Link href="/estadisticas" className="hover:underline">{en ? 'Statistics' : 'Estadísticas'}</Link></nav>
         <p className="text-[13px] tracking-[0.14em] uppercase font-bold mb-3" style={{ color: TERRA }}>{en ? 'Employment · Peru' : 'Empleo · Perú'}</p>
         <h1 className="text-balance mb-3" style={{ fontFamily: SERIF, fontSize: 'clamp(2.1rem, 4.6vw, 3.1rem)', lineHeight: 1.1 }}>
           {en ? 'Weekly Labour Market Indicator' : 'Indicador Semanal del Mercado Laboral'}
         </h1>
-        <p className="text-[17px] mb-6 max-w-2xl" style={{ color: '#3A3D4A', lineHeight: 1.5 }}>
+        <p className="text-[17px] mb-6" style={{ color: '#3A3D4A', lineHeight: 1.5, maxWidth: 1200 }}>
           {en ? 'It sums up the conditions of the Peruvian labour market in a weekly reading built from official statistics.'
             : 'Resume las condiciones del mercado laboral peruano en una lectura semanal construida a partir de estadísticas oficiales.'}
         </p>
@@ -58,16 +61,16 @@ export default function IsmlView({ data, en }: { data: Data; en: boolean }) {
               : 'Cada punto es una semana, con la fecha del domingo en que empieza. Pasa el cursor por el gráfico para ver cada semana.'}
           </p>
           <LiveChart id="isml" points={points} en={en} dec={1} height={340}
-            cite={{ what: en ? 'Labour market indicator of Qhawarina (2023–2025 average = 100)' : 'Indicador semanal del mercado laboral de Qhawarina (promedio 2023–2025 = 100)', source: en ? 'Qhawarina, with online job postings' : 'Qhawarina, con avisos de empleo en línea', period: 'week' }}
+            cite={{ what: en ? 'Labour market indicator of Qhawarina (2023–2025 average = 100)' : 'Indicador semanal del mercado laboral de Qhawarina (promedio 2023–2025 = 100)', source: en ? 'Qhawarina, with data from BCRP and INEI' : 'Qhawarina, con datos del BCRP y el INEI', period: 'week' }}
             refLine={{ v: 100, label: en ? '2023–2025 average = 100' : 'Promedio 2023–2025 = 100' }}
             spans={[[52, en ? '1 year' : '1 año'], [156, en ? '3 years' : '3 años'], [0, en ? 'Since 2023' : 'Desde 2023']]} />
-          <p className="text-[14px] mt-3 max-w-3xl" style={{ color: INK, lineHeight: 1.6 }}>
+          <p className="text-[16px] mt-3" style={{ color: INK, ...TEXT }}>
             {en ? 'The values of the latest weeks can change when new official data are published.'
               : 'Los valores de las últimas semanas pueden cambiar cuando se publiquen nuevos datos oficiales.'}
           </p>
         </section>
 
-        <section className="mb-12 max-w-3xl">
+        <section className="mb-12" style={{ maxWidth: 1200 }}>
           <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.6rem' }}>{en ? 'How to read it' : 'Cómo leerlo'}</h2>
           <p className="text-[16px] mb-3" style={{ lineHeight: 1.6 }}>
             {en ? 'The indicator combines four official monthly series: hiring expectations of firms, formal private employment on payroll, unemployment in Lima and adequate employment in Lima. A statistical model turns them into one weekly reading. A value above 100 means that conditions are better than the 2023–2025 average, not necessarily that the labour market is improving right now. To see whether it is improving, compare the latest weeks with the previous ones.'
@@ -79,7 +82,37 @@ export default function IsmlView({ data, en }: { data: Data; en: boolean }) {
           </p>
         </section>
 
-        <p className="text-[14px] max-w-3xl" style={{ color: SOFT, lineHeight: 1.6 }}>
+        <section className="mb-12">
+          <h2 className="mb-2" style={H2}>{en ? 'The four official figures behind it' : 'Las cuatro cifras oficiales que usa'}</h2>
+          <p className="text-[16px]" style={TEXT}>
+            {en ? 'The indicator moves mainly with formal private employment. Without that figure its path would be different, while without any one of the other three it would be almost the same. The other three are published earlier and help to follow the most recent months.'
+              : 'El indicador se mueve sobre todo con el empleo formal privado. Sin esa cifra su recorrido sería distinto, y sin cualquiera de las otras tres sería casi igual. Las otras tres se publican antes y ayudan a seguir los meses más recientes.'}
+          </p>
+          <InputsFigure f={figures.inputs} en={en} />
+        </section>
+
+        <section className="mb-12">
+          <h2 className="mb-2" style={H2}>{en ? 'Does it match what happens to jobs in the whole country?' : '¿Coincide con lo que pasa con el empleo en todo el país?'}</h2>
+          <p className="text-[16px]" style={TEXT}>
+            {en ? 'In quarters when the indicator is higher, employment outside Lima tends to grow more and unemployment tends to fall. There are only 15 quarters, so this shows the general direction over the years and does not prove that each weekly change is right.'
+              : 'En los trimestres en que el indicador está más alto, el empleo fuera de Lima suele crecer más y el desempleo suele bajar. Son solo 15 trimestres, así que esto muestra la dirección general a lo largo de los años y no prueba que cada cambio semanal sea correcto.'}
+          </p>
+          <ValidationFigure f={figures.validation} en={en} />
+        </section>
+
+        <section className="mb-12">
+          <h2 className="mb-2" style={H2}>{en ? 'How much a reading changes after it is published' : 'Cuánto cambia una lectura después de publicarse'}</h2>
+          <p className="text-[16px]" style={TEXT}>
+            {en ? 'The first reading of a week is made before most of the official figures about it exist. It typically changes by almost four points over the following months. After about eleven weeks it barely moves.'
+              : 'La primera lectura de una semana se hace antes de que existan casi todas las cifras oficiales sobre ella. Lo típico es que cambie casi cuatro puntos en los meses siguientes. Después de unas once semanas casi no se mueve.'}
+          </p>
+          <RevisionsFigure f={figures.revisions} en={en} />
+          <p className="text-[16px]" style={TEXT}>
+            <a href="/assets/papers/isml_peru.pdf" target="_blank" rel="noopener" className="font-semibold underline underline-offset-4" style={{ color: '#A9432B' }}>{en ? 'Read the paper with the model, the tables and the results (PDF)' : 'Leer el paper con el modelo, las tablas y los resultados (PDF, en inglés)'}</a>
+          </p>
+        </section>
+
+        <p className="text-[14px]" style={{ color: SOFT, ...TEXT }}>
           {en ? 'Sources: BCRP and INEI. Prepared by Qhawarina. Model version ' : 'Fuentes: BCRP e INEI. Elaboración: Qhawarina. Versión del modelo '}{data.metadata.version}.{' '}
           <Link href="/metodologia/mercado-laboral" className="font-semibold underline underline-offset-4" style={{ color: TERRA }}>{en ? 'Methodological note' : 'Nota metodológica'}</Link>
           {' · '}
