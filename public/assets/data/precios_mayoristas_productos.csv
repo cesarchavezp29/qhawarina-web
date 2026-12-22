@@ -1,163 +1,163 @@
 ﻿producto,mercado,grupo,unidad,precio_soles,fecha_precio,cambio_7d_pct,cambio_30d_pct,cambio_1a_pct
-Gallina colorada (mayorista),AVES,aves,S/ por kg,6.2,2026-12-18,-5.6,3.3,5.1
-Huevo rosado (mayorista),AVES,aves,S/ por kg,4.7,2026-12-18,0.0,-11.8,0.0
-Pollo eviscerado (mercados minoristas),AVES,aves,S/ por kg,11.61,2026-12-18,1.2,12.2,8.0
-Pollo vivo (centros de acopio),AVES,aves,S/ por kg,7.4,2026-12-18,0.0,19.4,4.2
-Pollo vivo (granja),AVES,aves,S/ por kg,7.2,2026-12-18,-0.1,22.0,4.8
-Maíz marlo/coronta de maíz,GMML,cereales,S/ por kg,22.25,2026-12-18,-2.2,7.2,74.5
-Maíz morado,GMML,cereales,S/ por kg,6.65,2026-12-18,0.3,24.8,82.2
-Ají paprika,GMML,condimentos,S/ por kg,17.63,2026-12-18,1.4,0.7,23.7
-Ají seco panca,GMML,condimentos,S/ por kg,16.5,2026-12-18,-0.8,-0.8,6.5
-Albahaca (criolla/serrana),GMML,condimentos,S/ por kg,4.62,2026-12-18,-11.2,-17.2,-35.1
-Culantro (criollo/serrano),GMML,condimentos,S/ por kg,5.0,2026-12-18,1.6,61.8,275.9
-Hierba buena (criolla/serrana),GMML,condimentos,S/ por kg,3.09,2026-12-18,20.7,47.8,102.0
-Huacatay (criollo/serrano),GMML,condimentos,S/ por kg,4.63,2026-12-18,-28.8,27.5,85.2
-Kion (costa/selva),GMML,condimentos,S/ por kg,3.93,2026-12-18,-1.7,0.8,1.3
-Aguaje,MMF2,frutas,S/ por kg,3.65,2026-12-18,0.0,-8.8,69.8
-Albaricoque,MMF2,frutas,S/ por kg,4.38,2026-12-18,5.5,5.5,8.1
-Camu camu,MMF2,frutas,S/ por kg,6.2,2026-12-18,0.0,-26.6,47.6
-Carambola (selva/costa),MMF2,frutas,S/ por kg,2.75,2026-12-18,3.8,17.0,3.8
-Chirimoya criolla o huayco,MMF2,frutas,S/ por kg,4.95,2026-12-18,4.2,-0.6,5.8
-Chirimoya cumbe,MMF2,frutas,S/ por kg,5.33,2026-12-18,1.5,6.6,12.7
+Gallina colorada (mayorista),AVES,aves,S/ por kg,6.2,2026-12-21,0.0,3.3,5.1
+Huevo rosado (mayorista),AVES,aves,S/ por kg,4.65,2026-12-21,0.0,-10.6,2.6
+Pollo eviscerado (mercados minoristas),AVES,aves,S/ por kg,11.6,2026-12-21,0.3,12.2,7.9
+Pollo vivo (centros de acopio),AVES,aves,S/ por kg,7.4,2026-12-21,0.0,21.3,4.2
+Pollo vivo (granja),AVES,aves,S/ por kg,7.2,2026-12-21,0.1,22.4,4.8
+Maíz marlo/coronta de maíz,GMML,cereales,S/ por kg,22.75,2026-12-21,2.2,3.4,71.7
+Maíz morado,GMML,cereales,S/ por kg,7.05,2026-12-21,11.4,5.2,91.6
+Ají paprika,GMML,condimentos,S/ por kg,17.75,2026-12-21,1.4,2.1,24.6
+Ají seco panca,GMML,condimentos,S/ por kg,16.63,2026-12-21,1.5,-0.7,7.3
+Albahaca (criolla/serrana),GMML,condimentos,S/ por kg,4.62,2026-12-21,-11.2,4.3,-36.8
+Culantro (criollo/serrano),GMML,condimentos,S/ por kg,5.09,2026-12-21,3.5,74.3,220.1
+Hierba buena (criolla/serrana),GMML,condimentos,S/ por kg,3.39,2026-12-21,27.9,57.7,121.6
+Huacatay (criollo/serrano),GMML,condimentos,S/ por kg,4.38,2026-12-21,-33.9,20.7,84.0
+Kion (costa/selva),GMML,condimentos,S/ por kg,3.93,2026-12-21,-1.7,-0.5,0.8
+Aguaje,MMF2,frutas,S/ por kg,3.73,2026-12-21,-0.5,-5.1,71.1
+Albaricoque,MMF2,frutas,S/ por kg,4.43,2026-12-21,1.1,7.3,6.7
+Camu camu,MMF2,frutas,S/ por kg,6.38,2026-12-21,3.7,-12.4,46.7
+Carambola (selva/costa),MMF2,frutas,S/ por kg,2.75,2026-12-21,3.8,23.3,4.6
+Chirimoya criolla o huayco,MMF2,frutas,S/ por kg,5.13,2026-12-21,5.8,6.2,8.5
+Chirimoya cumbe,MMF2,frutas,S/ por kg,5.43,2026-12-21,3.8,14.8,14.3
 Ciruela nectarina (importada),MMF2,frutas,S/ por kg,9.5,2026-04-30,3.8,8.6,-0.5
-Ciruela roja/criolla,MMF2,frutas,S/ por kg,3.57,2026-12-18,0.6,-2.7,60.1
+Ciruela roja/criolla,MMF2,frutas,S/ por kg,3.57,2026-12-21,0.0,0.0,60.8
 Ciruela santa rosa/nacional,MMF2,frutas,S/ por kg,4.75,2026-09-22,6.0,9.2,-16.4
-Coco (costa/selva),MMF2,frutas,S/ por kg,2.23,2026-12-18,4.7,4.7,6.2
-Cocona (selva),MMF2,frutas,S/ por kg,2.17,2026-12-18,1.9,-4.8,57.2
-Fresa san andreas,MMF2,frutas,S/ por kg,8.38,2026-12-18,5.4,9.8,134.1
-Granada (costa),MMF2,frutas,S/ por kg,9.06,2026-12-18,1.0,2.5,9.8
+Coco (costa/selva),MMF2,frutas,S/ por kg,2.19,2026-12-21,2.8,4.3,1.9
+Cocona (selva),MMF2,frutas,S/ por kg,2.12,2026-12-21,-2.3,-0.5,48.3
+Fresa san andreas,MMF2,frutas,S/ por kg,8.75,2026-12-21,12.9,11.0,143.1
+Granada (costa),MMF2,frutas,S/ por kg,9.11,2026-12-21,1.6,0.9,10.2
 Granadilla costa (norte),MMF2,frutas,S/ por kg,2.75,2026-11-25,3.4,2.2,-1.1
-Granadilla selva,MMF2,frutas,S/ por kg,4.88,2026-12-18,11.4,39.4,81.4
-Guanábana de la selva,MMF2,frutas,S/ por kg,7.15,2026-12-18,1.4,1.0,-0.7
-Higo maduro o brevas,MMF2,frutas,S/ por kg,6.36,2026-12-18,0.6,4.8,25.4
-Kiwi importado chileno,MMF2,frutas,S/ por kg,13.18,2026-12-18,1.2,5.9,-7.3
-Lima dulce (costa),MMF2,frutas,S/ por kg,4.0,2026-12-18,-4.8,0.0,3.9
-Limón dulce - selva,MMF2,frutas,S/ por kg,2.18,2026-12-18,2.3,-4.4,-4.4
-Limón sutil bolsa,GMML,frutas,S/ por kg,1.5,2026-12-18,5.6,23.0,26.1
-Limón sutil cajon,GMML,frutas,S/ por kg,2.07,2026-12-18,8.9,8.9,40.8
-Lúcuma de seda (costa/selva),MMF2,frutas,S/ por kg,6.08,2026-12-18,-1.9,-17.1,-1.9
-Mamey (costa),MMF2,frutas,S/ por kg,5.15,2026-12-18,6.2,24.1,11.2
-Mandarina malvacea,MMF2,frutas,S/ por kg,2.85,2026-12-18,0.7,11.8,3.6
-Mandarina satsuma (costa),MMF2,frutas,S/ por kg,2.83,2026-12-18,2.9,-10.2,-27.1
-Mandarina tangerina,MMF2,frutas,S/ por kg,1.08,2026-12-18,-0.9,4.9,-0.9
+Granadilla selva,MMF2,frutas,S/ por kg,4.96,2026-12-21,12.7,44.2,77.8
+Guanábana de la selva,MMF2,frutas,S/ por kg,7.15,2026-12-21,0.0,0.3,-1.1
+Higo maduro o brevas,MMF2,frutas,S/ por kg,6.36,2026-12-21,0.6,4.1,22.8
+Kiwi importado chileno,MMF2,frutas,S/ por kg,13.52,2026-12-21,4.2,7.6,-4.7
+Lima dulce (costa),MMF2,frutas,S/ por kg,3.95,2026-12-21,-3.2,8.8,3.1
+Limón dulce - selva,MMF2,frutas,S/ por kg,2.21,2026-12-21,0.9,-0.9,-2.2
+Limón sutil bolsa,GMML,frutas,S/ por kg,1.5,2026-12-21,4.2,35.1,17.2
+Limón sutil cajon,GMML,frutas,S/ por kg,2.07,2026-12-21,5.6,31.0,27.0
+Lúcuma de seda (costa/selva),MMF2,frutas,S/ por kg,6.08,2026-12-21,-1.1,-15.6,-2.4
+Mamey (costa),MMF2,frutas,S/ por kg,5.15,2026-12-21,8.4,22.6,10.8
+Mandarina malvacea,MMF2,frutas,S/ por kg,2.85,2026-12-21,2.5,8.4,0.0
+Mandarina satsuma (costa),MMF2,frutas,S/ por kg,2.75,2026-12-21,-4.5,-13.5,-30.4
+Mandarina tangerina,MMF2,frutas,S/ por kg,1.08,2026-12-21,0.0,0.0,-0.9
 Mango criollo planta (costa ),MMF2,frutas,S/ por kg,4.0,2025-05-04,12.7,38.9,-18.9
-Mango edward planta,MMF2,frutas,S/ por kg,4.35,2026-12-18,8.7,0.0,155.9
-Mango haden/hayde (planta),MMF2,frutas,S/ por kg,4.7,2026-12-18,14.6,5.6,168.6
-Mango kafro/jafro (costa),MMF2,frutas,S/ por kg,3.85,2026-12-18,3.2,-7.2,58.4
-Mango kent (costa),MMF2,frutas,S/ por kg,3.78,2026-12-18,1.3,-0.5,32.6
+Mango edward planta,MMF2,frutas,S/ por kg,4.28,2026-12-21,8.4,0.0,144.6
+Mango haden/hayde (planta),MMF2,frutas,S/ por kg,4.73,2026-12-21,9.2,11.3,178.2
+Mango kafro/jafro (costa),MMF2,frutas,S/ por kg,3.73,2026-12-21,-1.3,-3.1,58.7
+Mango kent (costa),MMF2,frutas,S/ por kg,3.65,2026-12-21,-5.2,0.6,33.7
 Mango rosado/planta (costa),MMF2,frutas,S/ por kg,1.83,2026-03-18,15.8,-1.1,2.8
-Manzana cte/para agua,GMML,frutas,S/ por kg,3.2,2026-12-18,0.0,-24.7,17.2
-Manzana cte/para agua,MMF2,frutas,S/ por kg,2.06,2026-12-18,6.2,8.4,24.8
-Manzana delicia,MMF2,frutas,S/ por kg,3.2,2026-12-18,8.8,17.6,18.5
-Manzana golden,MMF2,frutas,S/ por kg,4.2,2026-12-18,-7.7,-17.3,37.7
-Manzana importada (chilena),MMF2,frutas,S/ por kg,7.38,2026-12-18,-5.7,-4.0,-5.7
-Manzana israel,MMF2,frutas,S/ por kg,3.35,2026-12-18,-9.5,29.8,83.1
-Manzana winter,MMF2,frutas,S/ por kg,3.3,2026-12-18,4.8,15.8,27.4
-Maracuyá costa,MMF2,frutas,S/ por kg,2.98,2026-12-18,-6.9,-32.0,-43.6
-Maracuyá costa,GMML,frutas,S/ por kg,2.75,2026-12-18,0.0,-36.5,-55.6
-Melocotón blanquillo,MMF2,frutas,S/ por kg,4.71,2026-12-18,5.6,7.0,0.0
-Melocotón durazno huayco,MMF2,frutas,S/ por kg,5.31,2026-12-18,9.9,7.5,-5.2
-Membrillo criollo,MMF2,frutas,S/ por kg,2.73,2026-12-18,-20.9,-34.2,-13.3
-Membrillo serrano,MMF2,frutas,S/ por kg,3.15,2026-12-18,-6.0,-9.5,0.0
-Naranja primavera (costa),MMF2,frutas,S/ por kg,3.0,2026-12-18,9.1,5.3,36.4
-Naranja tangelo selva,MMF2,frutas,S/ por kg,3.07,2026-12-18,3.0,0.3,32.3
-Naranja valencia,MMF2,frutas,S/ por kg,1.55,2026-12-18,4.0,43.5,70.3
-Naranja washington naval(costa),MMF2,frutas,S/ por kg,4.8,2026-12-18,-1.0,-2.0,-2.0
+Manzana cte/para agua,GMML,frutas,S/ por kg,3.25,2026-12-21,-5.2,-24.4,-11.0
+Manzana cte/para agua,MMF2,frutas,S/ por kg,2.08,2026-12-21,6.1,12.4,27.6
+Manzana delicia,MMF2,frutas,S/ por kg,3.15,2026-12-21,2.6,17.1,15.0
+Manzana golden,MMF2,frutas,S/ por kg,4.2,2026-12-21,-9.3,-13.4,34.2
+Manzana importada (chilena),MMF2,frutas,S/ por kg,7.8,2026-12-21,4.0,-0.1,-0.4
+Manzana israel,MMF2,frutas,S/ por kg,3.25,2026-12-21,-9.7,23.6,75.7
+Manzana winter,MMF2,frutas,S/ por kg,3.27,2026-12-21,1.6,12.8,28.2
+Maracuyá costa,MMF2,frutas,S/ por kg,2.85,2026-12-21,-10.9,-39.7,-50.3
+Maracuyá costa,GMML,frutas,S/ por kg,2.7,2026-12-21,-4.6,-36.5,-56.8
+Melocotón blanquillo,MMF2,frutas,S/ por kg,4.71,2026-12-21,5.1,3.7,-1.3
+Melocotón durazno huayco,MMF2,frutas,S/ por kg,5.44,2026-12-21,9.7,6.7,-1.8
+Membrillo criollo,MMF2,frutas,S/ por kg,2.68,2026-12-21,-10.7,-36.2,-17.0
+Membrillo serrano,MMF2,frutas,S/ por kg,3.1,2026-12-21,-4.0,-12.9,-1.3
+Naranja primavera (costa),MMF2,frutas,S/ por kg,3.03,2026-12-21,6.3,5.2,35.9
+Naranja tangelo selva,MMF2,frutas,S/ por kg,3.1,2026-12-21,3.7,3.7,29.7
+Naranja valencia,MMF2,frutas,S/ por kg,1.59,2026-12-21,2.6,44.5,71.0
+Naranja washington naval(costa),MMF2,frutas,S/ por kg,4.9,2026-12-21,2.1,-2.6,-1.0
 Pacae criollo,MMF2,frutas,S/ por kg,6.85,2026-08-21,3.0,12.7,3.3
-Palta criolla selva,MMF2,frutas,S/ por kg,2.35,2026-12-18,15.2,1.7,54.6
-Palta fuerte costa,MMF2,frutas,S/ por kg,5.88,2026-12-18,-7.8,-32.4,3.5
-Palta hall (selva),MMF2,frutas,S/ por kg,1.96,2026-12-18,-1.0,-17.6,34.2
-Palta linda (costa/selva),MMF2,frutas,S/ por kg,2.96,2026-12-18,-4.5,-16.4,8.4
-Papaya selva,MMF2,frutas,S/ por kg,1.44,2026-12-18,-6.5,-6.5,-28.7
-Pepino rayado o melón,MMF2,frutas,S/ por kg,6.05,2026-12-18,2.0,28.7,75.4
+Palta criolla selva,MMF2,frutas,S/ por kg,2.29,2026-12-21,13.4,-0.9,50.7
+Palta fuerte costa,MMF2,frutas,S/ por kg,5.8,2026-12-21,-7.2,-31.0,3.0
+Palta hall (selva),MMF2,frutas,S/ por kg,1.94,2026-12-21,-2.0,-15.3,34.7
+Palta linda (costa/selva),MMF2,frutas,S/ por kg,2.94,2026-12-21,0.0,-15.0,5.4
+Papaya selva,MMF2,frutas,S/ por kg,1.44,2026-12-21,-2.7,-5.3,-27.3
+Pepino rayado o melón,MMF2,frutas,S/ por kg,6.13,2026-12-21,5.7,24.3,71.2
 Pera agua criolla/corriente,MMF2,frutas,S/ por kg,4.06,2026-03-11,0.5,0.5,42.5
-Pera agua italiana,MMF2,frutas,S/ por kg,5.06,2026-12-18,7.4,12.9,23.4
-Pera agua packam importado,MMF2,frutas,S/ por kg,7.08,2026-12-18,-2.9,-1.1,7.3
-Piña criolla de selva,MMF2,frutas,S/ por kg,2.38,2026-12-18,7.7,52.6,70.0
-Piña golden,MMF2,frutas,S/ por kg,2.15,2026-12-18,16.2,26.5,55.8
-Piña hawaiana,MMF2,frutas,S/ por kg,3.65,2026-12-18,14.1,52.1,94.1
-Plátano bellaco (selva),MMF2,frutas,S/ por kg,2.37,2026-12-18,0.4,-4.0,1.7
-Plátano bizcocho (selva),MMF2,frutas,S/ por kg,1.36,2026-12-18,-4.2,-9.3,2.3
-Plátano isla (selva),MMF2,frutas,S/ por kg,2.78,2026-12-18,3.0,-3.8,23.0
-Plátano manzano (selva),MMF2,frutas,S/ por kg,1.7,2026-12-18,1.8,-1.7,3.7
-Plátano morado (selva),MMF2,frutas,S/ por kg,3.04,2026-12-18,-2.9,-4.7,0.0
-Plátano palillo/selva,MMF2,frutas,S/ por kg,2.4,2026-12-18,-0.8,-9.1,3.9
-Plátano seda (selva),MMF2,frutas,S/ por kg,2.14,2026-12-18,0.0,0.0,3.9
-Plátano seda congo,MMF2,frutas,S/ por kg,2.79,2026-12-18,0.4,2.2,-0.7
-Tamarindo (con cascara) costa,MMF2,frutas,S/ por kg,6.77,2026-12-18,0.3,0.3,-6.6
-Tamarindo (sin cascara) costa,MMF2,frutas,S/ por kg,7.75,2026-12-18,0.0,0.0,-11.4
-Toronja costa con pepa,MMF2,frutas,S/ por kg,5.85,2026-12-18,-0.8,18.7,105.3
-Toronja selva con pepa,MMF2,frutas,S/ por kg,3.1,2026-12-18,2.0,5.4,27.0
-Tuna amarilla,MMF2,frutas,S/ por kg,3.15,2026-12-18,0.0,0.6,29.6
-Tuna blanca (costa/sierra),MMF2,frutas,S/ por kg,3.85,2026-12-18,-4.9,-4.9,17.4
-Tuna morada/rosada,MMF2,frutas,S/ por kg,2.55,2026-12-18,2.0,-1.2,4.1
-Uva alfonso lavalett (negra),MMF2,frutas,S/ por kg,3.35,2026-12-18,-3.7,-13.0,-4.3
-Uva borgoña,MMF2,frutas,S/ por kg,3.33,2026-12-18,0.0,-13.5,15.6
-Uva italia/americana-nacional,MMF2,frutas,S/ por kg,2.8,2026-12-18,-6.0,-32.5,20.2
-Uva palestina,MMF2,frutas,S/ por kg,3.23,2026-12-18,-6.4,-22.2,2.5
+Pera agua italiana,MMF2,frutas,S/ por kg,5.13,2026-12-21,13.0,7.5,30.2
+Pera agua packam importado,MMF2,frutas,S/ por kg,7.14,2026-12-21,-1.5,0.0,8.0
+Piña criolla de selva,MMF2,frutas,S/ por kg,2.38,2026-12-21,0.0,46.0,65.3
+Piña golden,MMF2,frutas,S/ por kg,2.17,2026-12-21,7.4,33.1,49.7
+Piña hawaiana,MMF2,frutas,S/ por kg,3.73,2026-12-21,0.8,56.7,91.3
+Plátano bellaco (selva),MMF2,frutas,S/ por kg,2.33,2026-12-21,-2.9,-4.1,1.3
+Plátano bizcocho (selva),MMF2,frutas,S/ por kg,1.38,2026-12-21,-1.4,-2.8,5.3
+Plátano isla (selva),MMF2,frutas,S/ por kg,2.83,2026-12-21,4.8,-0.7,26.3
+Plátano manzano (selva),MMF2,frutas,S/ por kg,1.66,2026-12-21,1.2,0.0,4.4
+Plátano morado (selva),MMF2,frutas,S/ por kg,3.04,2026-12-21,0.0,0.0,0.0
+Plátano palillo/selva,MMF2,frutas,S/ por kg,2.39,2026-12-21,-1.6,-5.9,2.6
+Plátano seda (selva),MMF2,frutas,S/ por kg,2.15,2026-12-21,-1.4,-0.9,4.4
+Plátano seda congo,MMF2,frutas,S/ por kg,2.78,2026-12-21,-5.1,-1.1,-1.8
+Tamarindo (con cascara) costa,MMF2,frutas,S/ por kg,6.73,2026-12-21,3.5,0.0,-6.9
+Tamarindo (sin cascara) costa,MMF2,frutas,S/ por kg,7.73,2026-12-21,3.1,0.0,-11.5
+Toronja costa con pepa,MMF2,frutas,S/ por kg,5.93,2026-12-21,4.0,15.1,108.1
+Toronja selva con pepa,MMF2,frutas,S/ por kg,3.04,2026-12-21,0.0,5.6,27.7
+Tuna amarilla,MMF2,frutas,S/ por kg,3.15,2026-12-21,-1.6,0.6,29.6
+Tuna blanca (costa/sierra),MMF2,frutas,S/ por kg,3.85,2026-12-21,-2.5,-7.2,15.6
+Tuna morada/rosada,MMF2,frutas,S/ por kg,2.5,2026-12-21,-3.1,-8.4,2.9
+Uva alfonso lavalett (negra),MMF2,frutas,S/ por kg,3.35,2026-12-21,-2.9,-19.3,-8.2
+Uva borgoña,MMF2,frutas,S/ por kg,3.53,2026-12-21,5.4,-10.2,23.9
+Uva italia/americana-nacional,MMF2,frutas,S/ por kg,3.0,2026-12-21,0.7,-27.4,21.0
+Uva palestina,MMF2,frutas,S/ por kg,3.23,2026-12-21,-5.8,-20.2,2.5
 Uva quebranta/moscatel,MMF2,frutas,S/ por kg,3.55,2026-04-10,-2.7,11.6,2.9
-Uva red glove nacional,MMF2,frutas,S/ por kg,2.9,2026-12-18,-13.4,-20.5,-20.5
-Uva rosada sin pepa,MMF2,frutas,S/ por kg,4.28,2026-12-18,0.7,-8.0,14.1
+Uva red glove nacional,MMF2,frutas,S/ por kg,2.93,2026-12-21,-9.3,-21.9,-21.9
+Uva rosada sin pepa,MMF2,frutas,S/ por kg,4.28,2026-12-21,-1.6,-5.9,17.3
 Zapote (montaña),MMF2,frutas,S/ por kg,3.93,2025-05-05,0.0,20.9,
-Acelga (criolla/serrana),GMML,hortalizas,S/ por kg,6.5,2026-12-18,15.5,30.0,52.9
-Ajo criollo o napuri,GMML,hortalizas,S/ por kg,7.25,2026-12-18,-1.8,28.8,70.6
-Ajo morado/barran/legit/aricota/otros,GMML,hortalizas,S/ por kg,9.25,2026-12-18,0.0,21.2,45.0
-Ají amarillo seco,GMML,hortalizas,S/ por kg,14.63,2026-12-18,0.9,1.7,6.8
-Ají escabeche fresco/zanahor/liso,GMML,hortalizas,S/ por kg,5.25,2026-12-18,21.2,11.7,-35.4
-Ají montaña/chanchamayo(costa/selva),GMML,hortalizas,S/ por kg,3.0,2026-12-18,-14.3,-33.3,-17.4
-Ají rocoto (costa/sierra/selva),GMML,hortalizas,S/ por kg,1.94,2026-12-18,3.2,-36.6,3.2
-Alcachofa serrana/valle/quebrada/helada,GMML,hortalizas,S/ por kg,5.81,2026-12-18,1.0,-2.2,-1.2
-Apio criollo/serrano,GMML,hortalizas,S/ por kg,7.33,2026-12-18,0.0,7.3,184.1
-Arveja verde americana/(criolla/serrana),GMML,hortalizas,S/ por kg,5.88,2026-12-18,-13.5,-19.5,107.8
-Arveja verde blanca serrana,GMML,hortalizas,S/ por kg,3.88,2026-12-18,16.5,-43.6,94.0
-Berenjena (criolla/serrana),GMML,hortalizas,S/ por kg,9.0,2026-12-18,9.8,-6.2,23.3
-Beterraga (criolla/serrana),GMML,hortalizas,S/ por kg,4.27,2026-12-18,-22.5,-14.6,166.9
-Brócoli,GMML,hortalizas,S/ por kg,4.0,2026-12-18,-3.1,0.0,87.8
-Caigua (selva),GMML,hortalizas,S/ por kg,4.9,2026-12-18,27.3,27.3,42.4
-Cebolla cabeza blanca nacional,GMML,hortalizas,S/ por kg,3.25,2026-12-18,7.3,21.3,160.0
-Cebolla cabeza roja,GMML,hortalizas,S/ por kg,3.48,2026-12-18,3.0,52.6,161.7
-Cebolla china (criolla/serrana),GMML,hortalizas,S/ por kg,7.38,2026-12-18,-1.6,59.4,13.5
-Choclo tipo cusco,GMML,hortalizas,S/ por kg,3.63,2026-12-18,-29.9,-54.2,-12.9
-Col china/longapa,GMML,hortalizas,S/ por kg,8.85,2026-12-18,10.3,41.6,80.6
-Col corazon (criolla/serrana),GMML,hortalizas,S/ por kg,1.43,2026-12-18,0.0,21.2,74.4
-Coliflor (criolla/serrana),GMML,hortalizas,S/ por kg,1.43,2026-12-18,10.9,21.2,53.8
-Espinaca (criolla/serrana),GMML,hortalizas,S/ por kg,3.0,2026-12-18,20.0,0.0,40.8
-Espárrago fresco,GMML,hortalizas,S/ por kg,7.0,2026-12-18,3.6,-3.6,-3.6
-Frejolito chino,GMML,hortalizas,S/ por kg,2.5,2026-12-18,0.0,0.0,0.0
-Frijol verde canario,GMML,hortalizas,S/ por kg,7.88,2026-12-18,-4.5,15.4,238.2
-Haba verde serrana,GMML,hortalizas,S/ por kg,2.78,2026-12-18,21.9,-14.5,50.3
-Holantau/horganica,GMML,hortalizas,S/ por kg,9.0,2026-12-18,2.9,-24.2,16.1
-Lechuga americana (criolla/serrana),GMML,hortalizas,S/ por kg,3.21,2026-12-18,1.3,-6.1,174.4
-Lechuga criolla seda,GMML,hortalizas,S/ por kg,6.33,2026-12-18,0.0,10.1,130.2
-Lechuga romana hidroponica/b/r/o,GMML,hortalizas,S/ por kg,2.88,2026-12-18,1.8,15.2,146.2
-Melón coquito,MMF2,hortalizas,S/ por kg,1.44,2026-12-18,4.3,0.0,-1.4
-Nabo (criollo/serrano),GMML,hortalizas,S/ por kg,5.5,2026-12-18,-25.5,18.8,100.0
-Pacchoy,GMML,hortalizas,S/ por kg,9.38,2026-12-18,12.6,57.4,15.4
-Pallar verde serrucho,GMML,hortalizas,S/ por kg,3.83,2026-12-18,2.7,11.7,51.4
-Pepinillo,GMML,hortalizas,S/ por kg,2.08,2026-12-18,27.6,116.7,92.6
-Perejil (criollo/serrano),GMML,hortalizas,S/ por kg,3.88,2026-12-18,3.5,72.4,72.4
-Pimiento morron/inje/papr/lar/pal/sed/pi,GMML,hortalizas,S/ por kg,2.5,2026-12-18,2.9,-5.3,-16.4
-Poro (criollo/serrano),GMML,hortalizas,S/ por kg,5.0,2026-12-18,0.0,-12.6,70.6
-Rabanito (criollo/serrano),GMML,hortalizas,S/ por kg,7.33,2026-12-18,-13.9,18.8,18.8
-Sandía var.,MMF2,hortalizas,S/ por kg,1.0,2026-12-18,-2.9,11.1,28.2
-Tomate katia,GMML,hortalizas,S/ por kg,3.61,2026-12-18,11.4,1.4,53.0
-Vainita americana/seda/pito/corrient/mad,GMML,hortalizas,S/ por kg,4.88,2026-12-18,-2.4,25.8,50.2
-Zanahoria,GMML,hortalizas,S/ por kg,1.19,2026-12-18,-46.6,-60.3,5.3
-Zapallo italiano,GMML,hortalizas,S/ por kg,1.71,2026-12-18,2.4,14.0,39.0
-Zapallo loche,GMML,hortalizas,S/ por kg,12.0,2026-12-18,-2.7,-1.4,35.9
-Zapallo macre(costa/sierra/selva),GMML,hortalizas,S/ por kg,3.08,2026-12-18,-3.7,-3.1,73.0
-Camote amarillo,GMML,tuberculos,S/ por kg,1.08,2026-12-18,-10.0,0.0,1.9
-Camote morado/leg/mila/mej/pepin/paramon,GMML,tuberculos,S/ por kg,2.45,2026-12-18,-5.8,26.9,17.8
-Olluco largo (sin lavar/lavado),GMML,tuberculos,S/ por kg,4.03,2026-12-18,-1.2,-6.3,120.2
-Papa amarilla/tumbay/tornillo/otros,GMML,tuberculos,S/ por kg,4.4,2026-12-18,-19.0,12.0,51.7
-Papa blanca/valle/otros,GMML,tuberculos,S/ por kg,2.7,2026-12-18,-22.4,35.0,321.9
-Papa canchan,GMML,tuberculos,S/ por kg,4.93,2026-12-18,-17.1,70.0,300.8
-Papa color/valle/otros,GMML,tuberculos,S/ por kg,4.94,2026-12-18,-9.2,95.3,409.3
-Papa huamantanga,GMML,tuberculos,S/ por kg,2.93,2026-12-18,-14.6,24.7,55.9
-Papa huayro (rojo-moro-negro)runt/marh/u,GMML,tuberculos,S/ por kg,3.45,2026-12-18,-12.2,6.8,13.1
-Papa negra andina,GMML,tuberculos,S/ por kg,2.73,2026-12-18,-22.0,39.3,152.8
-Papa peruanita,GMML,tuberculos,S/ por kg,3.43,2026-12-18,-22.6,7.2,31.4
-Papa yungay,GMML,tuberculos,S/ por kg,2.7,2026-12-18,-22.4,35.0,321.9
-Papa única,GMML,tuberculos,S/ por kg,4.95,2026-12-18,0.4,130.2,597.2
-Yacon (llacon),MMF2,tuberculos,S/ por kg,3.55,2026-12-18,-7.8,-18.0,23.3
-Yuca amarilla/legitim/injerta(cos/sel),GMML,tuberculos,S/ por kg,1.68,2026-12-18,1.8,-1.8,-26.3
+Acelga (criolla/serrana),GMML,hortalizas,S/ por kg,6.63,2026-12-21,17.8,65.8,60.5
+Ajo criollo o napuri,GMML,hortalizas,S/ por kg,7.75,2026-12-21,0.0,44.1,72.2
+Ajo morado/barran/legit/aricota/otros,GMML,hortalizas,S/ por kg,9.5,2026-12-21,-2.6,28.7,43.3
+Ají amarillo seco,GMML,hortalizas,S/ por kg,14.75,2026-12-21,1.7,1.7,7.7
+Ají escabeche fresco/zanahor/liso,GMML,hortalizas,S/ por kg,5.4,2026-12-21,8.0,1.3,-36.1
+Ají montaña/chanchamayo(costa/selva),GMML,hortalizas,S/ por kg,3.13,2026-12-21,-13.8,-50.9,-26.4
+Ají rocoto (costa/sierra/selva),GMML,hortalizas,S/ por kg,2.08,2026-12-21,0.0,-37.5,-6.3
+Alcachofa serrana/valle/quebrada/helada,GMML,hortalizas,S/ por kg,5.88,2026-12-21,1.2,-2.0,-1.0
+Apio criollo/serrano,GMML,hortalizas,S/ por kg,7.58,2026-12-21,2.2,11.0,203.2
+Arveja verde americana/(criolla/serrana),GMML,hortalizas,S/ por kg,5.93,2026-12-21,-13.2,0.9,59.0
+Arveja verde blanca serrana,GMML,hortalizas,S/ por kg,3.88,2026-12-21,-10.4,-28.5,135.2
+Berenjena (criolla/serrana),GMML,hortalizas,S/ por kg,9.1,2026-12-21,13.7,-10.8,28.2
+Beterraga (criolla/serrana),GMML,hortalizas,S/ por kg,4.44,2026-12-21,-11.2,-24.0,165.9
+Brócoli,GMML,hortalizas,S/ por kg,4.13,2026-12-21,3.2,22.2,119.7
+Caigua (selva),GMML,hortalizas,S/ por kg,5.0,2026-12-21,41.2,9.2,41.2
+Cebolla cabeza blanca nacional,GMML,hortalizas,S/ por kg,3.2,2026-12-21,6.7,19.4,160.2
+Cebolla cabeza roja,GMML,hortalizas,S/ por kg,3.48,2026-12-21,4.5,49.4,152.2
+Cebolla china (criolla/serrana),GMML,hortalizas,S/ por kg,7.5,2026-12-21,1.6,121.9,11.1
+Choclo tipo cusco,GMML,hortalizas,S/ por kg,3.93,2026-12-21,-7.1,-51.8,-4.4
+Col china/longapa,GMML,hortalizas,S/ por kg,9.58,2026-12-21,22.7,46.0,76.8
+Col corazon (criolla/serrana),GMML,hortalizas,S/ por kg,1.46,2026-12-21,5.0,29.2,73.8
+Coliflor (criolla/serrana),GMML,hortalizas,S/ por kg,1.46,2026-12-21,10.6,28.1,53.7
+Espinaca (criolla/serrana),GMML,hortalizas,S/ por kg,3.13,2026-12-21,19.0,31.5,56.5
+Espárrago fresco,GMML,hortalizas,S/ por kg,6.76,2026-12-21,0.0,-3.4,-3.4
+Frejolito chino,GMML,hortalizas,S/ por kg,2.5,2026-12-21,0.0,0.0,0.0
+Frijol verde canario,GMML,hortalizas,S/ por kg,7.88,2026-12-21,14.5,7.5,203.1
+Haba verde serrana,GMML,hortalizas,S/ por kg,2.38,2026-12-21,0.0,-22.7,83.1
+Holantau/horganica,GMML,hortalizas,S/ por kg,9.13,2026-12-21,-1.3,-22.3,21.7
+Lechuga americana (criolla/serrana),GMML,hortalizas,S/ por kg,3.67,2026-12-21,14.3,-7.3,213.7
+Lechuga criolla seda,GMML,hortalizas,S/ por kg,6.33,2026-12-21,-2.6,8.6,130.2
+Lechuga romana hidroponica/b/r/o,GMML,hortalizas,S/ por kg,3.21,2026-12-21,9.9,20.2,184.1
+Melón coquito,MMF2,hortalizas,S/ por kg,1.44,2026-12-21,-1.4,0.0,4.3
+Nabo (criollo/serrano),GMML,hortalizas,S/ por kg,5.5,2026-12-21,-25.5,18.8,91.0
+Pacchoy,GMML,hortalizas,S/ por kg,9.79,2026-12-21,17.5,62.1,6.8
+Pallar verde serrucho,GMML,hortalizas,S/ por kg,3.83,2026-12-21,0.8,17.8,48.4
+Pepinillo,GMML,hortalizas,S/ por kg,2.04,2026-12-21,25.2,80.5,104.0
+Perejil (criollo/serrano),GMML,hortalizas,S/ por kg,3.7,2026-12-21,-3.4,73.7,73.7
+Pimiento morron/inje/papr/lar/pal/sed/pi,GMML,hortalizas,S/ por kg,2.64,2026-12-21,8.6,-9.6,-5.0
+Poro (criollo/serrano),GMML,hortalizas,S/ por kg,5.1,2026-12-21,0.0,-11.6,71.1
+Rabanito (criollo/serrano),GMML,hortalizas,S/ por kg,7.33,2026-12-21,-13.9,41.8,15.8
+Sandía var.,MMF2,hortalizas,S/ por kg,1.05,2026-12-21,5.0,16.7,34.6
+Tomate katia,GMML,hortalizas,S/ por kg,3.61,2026-12-21,13.2,6.8,77.0
+Vainita americana/seda/pito/corrient/mad,GMML,hortalizas,S/ por kg,5.03,2026-12-21,-14.7,14.8,76.5
+Zanahoria,GMML,hortalizas,S/ por kg,1.77,2026-12-21,-22.0,-35.2,53.9
+Zapallo italiano,GMML,hortalizas,S/ por kg,1.73,2026-12-21,3.6,18.5,40.7
+Zapallo loche,GMML,hortalizas,S/ por kg,12.17,2026-12-21,1.4,-1.3,35.2
+Zapallo macre(costa/sierra/selva),GMML,hortalizas,S/ por kg,3.18,2026-12-21,-0.6,1.6,69.1
+Camote amarillo,GMML,tuberculos,S/ por kg,1.15,2026-12-21,0.0,4.5,4.5
+Camote morado/leg/mila/mej/pepin/paramon,GMML,tuberculos,S/ por kg,2.68,2026-12-21,20.2,21.8,22.9
+Olluco largo (sin lavar/lavado),GMML,tuberculos,S/ por kg,4.08,2026-12-21,0.0,-5.8,123.0
+Papa amarilla/tumbay/tornillo/otros,GMML,tuberculos,S/ por kg,4.95,2026-12-21,-8.8,25.3,67.8
+Papa blanca/valle/otros,GMML,tuberculos,S/ por kg,3.78,2026-12-21,45.4,95.9,432.4
+Papa canchan,GMML,tuberculos,S/ por kg,4.98,2026-12-21,0.6,60.6,283.1
+Papa color/valle/otros,GMML,tuberculos,S/ por kg,4.95,2026-12-21,-4.6,67.8,380.6
+Papa huamantanga,GMML,tuberculos,S/ por kg,3.43,2026-12-21,0.9,42.9,77.7
+Papa huayro (rojo-moro-negro)runt/marh/u,GMML,tuberculos,S/ por kg,3.93,2026-12-21,9.8,14.6,51.2
+Papa negra andina,GMML,tuberculos,S/ por kg,3.73,2026-12-21,13.0,83.7,245.4
+Papa peruanita,GMML,tuberculos,S/ por kg,3.95,2026-12-21,0.5,15.2,66.0
+Papa yungay,GMML,tuberculos,S/ por kg,3.78,2026-12-21,45.4,95.9,432.4
+Papa única,GMML,tuberculos,S/ por kg,4.93,2026-12-21,-9.2,76.1,548.7
+Yacon (llacon),MMF2,tuberculos,S/ por kg,3.65,2026-12-21,-2.7,-5.2,28.1
+Yuca amarilla/legitim/injerta(cos/sel),GMML,tuberculos,S/ por kg,1.68,2026-12-21,0.0,-3.4,-27.0

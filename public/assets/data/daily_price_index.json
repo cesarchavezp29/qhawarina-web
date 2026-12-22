@@ -5,8 +5,8 @@
     "classification_version": "2026-12-13.v4",
     "base_date": "2026-02-10",
     "base_value": 100,
-    "last_date": "2026-12-20",
-    "n_days": 314,
+    "last_date": "2026-12-22",
+    "n_days": 316,
     "stores": [
       "Plaza Vea",
       "Metro",
@@ -16,7 +16,7 @@
     "ratio_filter": "0.5 < ratio < 2.0",
     "inflation_window": "30-day rolling average (yoy_inflation, mom_inflation)",
     "reference": "Cavallo & Rigobon (2016), Billion Prices Project, MIT",
-    "updated": "2026-12-21"
+    "updated": "2026-12-22"
   },
   "categories": {
     "arroz_cereales": {
@@ -9204,90 +9204,148 @@
       "index_cuidado_personal": 96.89820000000003,
       "index_alcohol_tabaco": 96.45620000000004,
       "index_other": 104.08039999999995
+    },
+    {
+      "date": "2026-12-21",
+      "index_all": 100.7045750970857,
+      "index_all_unweighted": null,
+      "index_food": 101.80923380389729,
+      "index_nonfood": 97.2515071551807,
+      "var_all": 0.226,
+      "var_food": 0.2139,
+      "cum_pct": 0.7046,
+      "yoy_inflation": null,
+      "mom_inflation": 0.4273,
+      "interpolated": false,
+      "n_matched": 40306,
+      "status": "observed",
+      "index_arroz_cereales": 98.6956,
+      "index_pan_harinas": 99.2507,
+      "index_carnes": 97.32559999999998,
+      "index_pescados_mariscos": 99.99330000000002,
+      "index_lacteos": 103.84420000000004,
+      "index_frutas": 108.19329999999997,
+      "index_verduras": 109.18369999999999,
+      "index_aceites_grasas": 104.99180000000001,
+      "index_azucar_dulces": 100.06200000000003,
+      "index_bebidas": 100.03369999999997,
+      "index_limpieza": 98.27779999999998,
+      "index_cuidado_personal": 97.34909999999996,
+      "index_alcohol_tabaco": 96.17669999999998,
+      "index_other": 103.99129999999998
+    },
+    {
+      "date": "2026-12-22",
+      "index_all": 100.89094992909664,
+      "index_all_unweighted": null,
+      "index_food": 102.04217062742764,
+      "index_nonfood": 97.29561447538848,
+      "var_all": 0.1851,
+      "var_food": 0.2288,
+      "cum_pct": 0.8909,
+      "yoy_inflation": null,
+      "mom_inflation": 0.3739,
+      "interpolated": false,
+      "n_matched": 40350,
+      "status": "observed",
+      "index_arroz_cereales": 99.06399999999995,
+      "index_pan_harinas": 99.13390000000003,
+      "index_carnes": 97.69789999999998,
+      "index_pescados_mariscos": 100.32250000000005,
+      "index_lacteos": 104.04020000000004,
+      "index_frutas": 108.28049999999996,
+      "index_verduras": 109.21849999999998,
+      "index_aceites_grasas": 105.40030000000004,
+      "index_azucar_dulces": 100.3486,
+      "index_bebidas": 100.40600000000003,
+      "index_limpieza": 98.2791,
+      "index_cuidado_personal": 97.4531,
+      "index_alcohol_tabaco": 96.10849999999998,
+      "index_other": 104.05559999999998
     }
   ],
   "latest": {
-    "date": "2026-12-20",
-    "index_all": 100.47750019080502,
-    "index_food": 101.59194769190744,
-    "cum_pct": 0.4775,
-    "var_all": -0.0242,
+    "date": "2026-12-22",
+    "index_all": 100.89094992909664,
+    "index_food": 102.04217062742764,
+    "cum_pct": 0.8909,
+    "var_all": 0.1851,
     "yoy_inflation": null,
-    "mom_inflation": 0.5006,
-    "n_products_today": 40654,
+    "mom_inflation": 0.3739,
+    "n_products_today": 40350,
     "top_movers": [
       {
-        "category": "alcohol_tabaco",
-        "label_es": "Alcohol y Tabaco",
-        "label_en": "Alcohol & Tobacco",
-        "var": -0.89
+        "category": "aceites_grasas",
+        "label_es": "Aceites y Grasas",
+        "label_en": "Oils & Fats",
+        "var": 0.39
       },
       {
-        "category": "verduras",
-        "label_es": "Verduras",
-        "label_en": "Vegetables",
-        "var": 0.28
+        "category": "carnes",
+        "label_es": "Carnes",
+        "label_en": "Meat",
+        "var": 0.38
       },
       {
-        "category": "frutas",
-        "label_es": "Frutas",
-        "label_en": "Fruits",
-        "var": -0.05
+        "category": "arroz_cereales",
+        "label_es": "Arroz y Cereales",
+        "label_en": "Rice & Cereals",
+        "var": 0.37
       },
       {
-        "category": "lacteos",
-        "label_es": "Lácteos y Huevos",
-        "label_en": "Dairy & Eggs",
-        "var": 0.02
+        "category": "bebidas",
+        "label_es": "Bebidas",
+        "label_en": "Beverages",
+        "var": 0.37
       }
     ],
     "product_movers": [
       {
-        "name": "Champiñones Picados Cuisine & Co 200g",
-        "store": "metro",
-        "category": "verduras",
-        "var": 97.14
+        "name": "Palitos de Turrón El Almendro Caramel...",
+        "store": "wong",
+        "category": "azucar_dulces",
+        "var": 85.62
       },
       {
-        "name": "Uvas Verdes Sin Pepa Cotton Candy Caj...",
-        "store": "metro",
-        "category": "frutas",
-        "var": 81.89
+        "name": "Palitos de Turrón El Almendro Caramel...",
+        "store": "wong",
+        "category": "azucar_dulces",
+        "var": 85.62
       },
       {
-        "name": "Ensalada La Brava La Buena Pepa 200g",
-        "store": "metro",
-        "category": "verduras",
-        "var": 75.97
+        "name": "Palitos de Turrón El Almendro 50g",
+        "store": "wong",
+        "category": "azucar_dulces",
+        "var": 85.0
       },
       {
-        "name": "Lasagna de Carne Wong Caja 250 g",
+        "name": "Mezcla Láctea Cremosa Bella Holandesa...",
         "store": "wong",
         "category": "other",
-        "var": 73.97
+        "var": 57.14
       }
     ],
     "stores_coverage": {
-      "makro": 6456,
-      "metro": 13053,
-      "plazavea": 10541,
-      "tottus": 4772,
-      "wong": 17237
+      "makro": 6434,
+      "metro": 12976,
+      "plazavea": 10306,
+      "tottus": 4746,
+      "wong": 17183
     },
     "categories_coverage": {
-      "aceites_grasas": 676,
-      "alcohol_tabaco": 6448,
-      "arroz_cereales": 1293,
-      "azucar_dulces": 4666,
-      "bebidas": 3834,
-      "carnes": 2988,
-      "cuidado_personal": 7983,
-      "frutas": 790,
-      "lacteos": 3395,
-      "limpieza": 4792,
-      "pan_harinas": 4590,
-      "pescados_mariscos": 751,
-      "verduras": 1653
+      "aceites_grasas": 674,
+      "alcohol_tabaco": 6404,
+      "arroz_cereales": 1274,
+      "azucar_dulces": 4625,
+      "bebidas": 3746,
+      "carnes": 2974,
+      "cuidado_personal": 7997,
+      "frutas": 776,
+      "lacteos": 3355,
+      "limpieza": 4791,
+      "pan_harinas": 4515,
+      "pescados_mariscos": 734,
+      "verduras": 1612
     }
   }
 }
