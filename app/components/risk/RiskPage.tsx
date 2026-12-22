@@ -129,12 +129,12 @@ function Months({ rows, color, en }: { rows: { d: string; v: number }[]; color: 
   return (
     <section className="mb-12">
       <h2 className="mb-1" style={H2}>{en ? 'Month by month' : 'Mes a mes'}</h2>
-      <p className="text-[16px] mb-6 max-w-3xl" style={{ lineHeight: 1.6 }}>
+      <p className="text-[16px] mb-6" style={{ lineHeight: 1.6, maxWidth: 1200 }}>
         {en ? `The highest month was ${name(hi.m)}, with an average of ${n(hi.v)}, and the lowest was ${name(lo.m)}, with ${n(lo.v)}.` : `El mes más alto fue ${name(hi.m)}, con un promedio de ${n(hi.v)}, y el más bajo fue ${name(lo.m)}, con ${n(lo.v)}.`}
         {running && (en ? ` So far in ${name(running.m)}, up to the ${d}th, the average is ${n(running.v)}.`.replace(/(\d)th,/, (_, q) => q + (d % 100 > 10 && d % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][d % 10] ?? 'th') + ',')
           : ` En lo que va de ${name(running.m)}, hasta el día ${d}, el promedio es ${n(running.v)}.`)}
       </p>
-      <div className="relative max-w-[820px]" role="img" aria-label={all.map(a => `${name(a.m)} ${n(a.v)}`).join(', ')}>
+      <div className="relative max-w-[1200px]" role="img" aria-label={all.map(a => `${name(a.m)} ${n(a.v)}`).join(', ')}>
         <div className="flex items-end gap-1.5 sm:gap-4" style={{ height: H + 24, borderBottom: `1px solid ${INK}` }}>
           {all.map(a => (
             <div key={a.m} className="flex-1 text-center">
@@ -147,7 +147,7 @@ function Months({ rows, color, en }: { rows: { d: string; v: number }[]; color: 
           {all.map(a => <span key={a.m} className="flex-1 text-center text-[13px]" style={{ color: SOFT }}>{name(a.m).slice(0, 3)}</span>)}
         </div>
       </div>
-      <p className="text-[14px] mt-3" style={{ color: SOFT }}>{en ? 'Average of the days of each month. March to November 2026 = 100.' : 'Promedio de los días de cada mes. Marzo a noviembre de 2026 = 100.'}{running && (en ? ' The lighter bar is the month still running.' : ' La barra más clara es el mes que todavía no termina.')}</p>
+      <p className="text-[14px] mt-3" style={{ color: SOFT, maxWidth: 1200 }}>{en ? 'Average of the days of each month. March to November 2026 = 100.' : 'Promedio de los días de cada mes. Marzo a noviembre de 2026 = 100.'}{running && (en ? ' The lighter bar is the month still running.' : ' La barra más clara es el mes que todavía no termina.')}</p>
     </section>
   );
 }
@@ -159,7 +159,7 @@ export default function RiskPage({ index: k, data, en }: { index: Key; data: Dat
   const events = MARKS[k].map((m, i) => ({ ...m, n: i + 1, v: rows.find(r => r.d === m.d)?.v })).filter(m => m.v != null);
   const move = Math.abs(b - a) < 10 ? (en ? `A week earlier it was at ${num(en, a)}, almost the same.` : `Una semana antes estaba en ${num(en, a)}, casi igual.`)
     : (en ? `It ${b > a ? 'rose' : 'fell'} from ${num(en, a)} a week earlier.` : `${b > a ? 'Subió' : 'Bajó'} desde ${num(en, a)}, donde estaba una semana antes.`);
-  const P = 'text-[16px] mb-3', LH = { lineHeight: 1.6 };
+  const P = 'text-[16px] mb-3', LH = { lineHeight: 1.6, maxWidth: 'none' };
   return (
     <div style={{ background: '#FAF8F4', color: INK }}>
       <div className="max-w-[1600px] mx-auto px-6 pt-10 pb-16">
@@ -197,12 +197,13 @@ export default function RiskPage({ index: k, data, en }: { index: Key; data: Dat
 
         <Months rows={rows} color={C.color} en={en} />
 
-        <section className="mb-10 max-w-3xl">
+        <div className="grid md:grid-cols-2 gap-x-14 max-w-[1200px]">
+        <section className="mb-10">
           <h2 className="mb-2" style={H2}>{en ? 'Which news counts' : 'Qué noticias cuentan'}</h2>
           {C.counts[l].map(t => <p key={t} className={P} style={LH}>{t}</p>)}
         </section>
 
-        <section className="mb-10 max-w-3xl">
+        <section className="mb-10">
           <h2 className="mb-2" style={H2}>{en ? 'How to read it' : 'Cómo leerlo'}</h2>
           <p className={P} style={LH}>
             {en ? 'The index measures what the news reports, not the probability that something will happen. A reading of 200 means that the news describes twice as much risk as on average, not that a crisis is twice as likely. Small changes from one day to the next say little. What matters is whether the seven-day average is clearly above or below 100, and whether it has been rising or falling.'
@@ -215,8 +216,11 @@ export default function RiskPage({ index: k, data, en }: { index: Key; data: Dat
           </p>
         </section>
 
-        <section id="metodo" className="mb-10 max-w-3xl">
+        </div>
+
+        <section id="metodo" className="mb-10 max-w-[1200px]">
           <h2 className="mb-2" style={H2}>{en ? 'How it is calculated' : 'Cómo se calcula'}</h2>
+          <div className="md:columns-2 gap-14 [&>p]:break-inside-avoid">
           <p className={P} style={LH}>
             {en ? `Every day Qhawarina gathers the news of up to ${data.metadata.outlets} Peruvian outlets, ${num(en, data.metadata.news)} items since March 2026. An artificial intelligence model (Claude) reads each one and gives it a score from 0 to 100 for this risk, always with the same written criteria. An item with no risk gets 0. The index of the day is the average score of all the items, divided by the average from March to November 2026 and multiplied by 100.`
               : `Cada día Qhawarina reúne las noticias de hasta ${data.metadata.outlets} medios peruanos, ${num(en, data.metadata.news)} desde marzo de 2026. Un modelo de inteligencia artificial (Claude) lee cada una y le pone una nota de 0 a 100 por este riesgo, siempre con los mismos criterios escritos. Una noticia sin riesgo recibe 0. El índice del día es el promedio de las notas de todas las noticias, dividido entre el promedio de marzo a noviembre de 2026 y multiplicado por 100.`}
@@ -228,6 +232,7 @@ export default function RiskPage({ index: k, data, en }: { index: Key; data: Dat
           <p className={P} style={LH}>
             {en ? 'This is an experimental indicator. The model can miss an important item or give a few points to one that carries no risk. ' : 'Es un indicador experimental. El modelo puede pasar por alto una noticia importante o dar unos puntos a una que no tiene riesgo. '}{C.caution[l]}
           </p>
+          </div>
         </section>
 
         <p className="text-[14px] max-w-3xl" style={{ color: SOFT, lineHeight: 1.6 }}>
