@@ -1,5 +1,53 @@
 [
  {
+  "slug": "indices-de-riesgo",
+  "title": "Índices de Riesgo Económico y Político para el Perú en tiempo real",
+  "date": "2026-12-22",
+  "status_id": "2135376917335265394",
+  "posts": [
+   {
+    "text": "¿Se puede medir el riesgo en el Perú? Desde marzo hasta la fecha Qhawarina ha recopilado las noticias de los principales medios del país, a partir de ello construimos dos índices: Índice de Riesgo Económico e Índice de Riesgo Político.",
+    "media": "/assets/media/hilos/indices-de-riesgo/2026-12-22_1.png"
+   },
+   {
+    "text": "La construcción de estos índices se basa en que una IA fija puntajes a cada noticia emitida por los medios, estos puntajes van de 0 a 100, relacionados al riesgo político y al económico. Luego comparamos el promedio del día con el promedio histórico de la muestra recopilada.",
+    "media": "/assets/media/hilos/indices-de-riesgo/2026-12-22_2.png"
+   },
+   {
+    "text": "Este promedio histórico se fija en 100, que se interpreta como lo normal. Si el puntaje del día resulta por encima de 100, decimos que las noticias cuentan más riesgo de lo normal, y si está por debajo, que cuentan menos riesgo de lo normal.",
+    "media": "/assets/media/hilos/indices-de-riesgo/2026-12-22_3.png"
+   },
+   {
+    "text": "Ahora bien, ¿qué entiende la IA por riesgo político o riesgo económico? La definición que usamos es que el riesgo político es lo que amenaza la estabilidad del Gobierno y de las instituciones, y el económico es lo que golpea la actividad económica o amenaza con hacerlo.",
+    "media": "/assets/media/hilos/indices-de-riesgo/2026-12-22_4.png"
+   },
+   {
+    "text": "Por ejemplo, las colas por falta de combustible son riesgo económico pero no político, y la renuncia de la premier Miralles es riesgo político pero no económico. Sin embargo, hay situaciones donde una misma noticia puede estar relacionada a ambos, como los bloqueos mineros.",
+    "media": "/assets/media/hilos/indices-de-riesgo/2026-12-22_5.png"
+   },
+   {
+    "text": "La construcción de estos índices nos permite separar ambos riesgos, la correlación entre ambos es 0,11, es decir, casi no se mueven juntos. Por ejemplo, el 9 de marzo, durante la crisis del gas, el económico llegó a 781 y el político a 140.",
+    "media": "/assets/media/hilos/indices-de-riesgo/2026-12-22_6.png"
+   },
+   {
+    "text": "¿Qué tienen de distinto estos índices comparados con los que ya existen en la literatura? Los más conocidos cuentan las noticias que tienen ciertas palabras. En cambio, aquí la IA lee cada noticia y mide qué tan grave es lo que cuenta, por separado para cada riesgo.",
+    "media": "/assets/media/hilos/indices-de-riesgo/2026-12-22_7.png"
+   },
+   {
+    "text": "Se han clasificado más de 120 mil noticias desde que empezó este proyecto, lo que nos permite compararlo con otros indicadores. Por ejemplo, en las semanas con más protestas, las noticias sobre protestas suelen sumar más puntos, y con los sismos más fuertes pasa algo parecido.",
+    "media": "/assets/media/hilos/indices-de-riesgo/2026-12-22_8.png"
+   },
+   {
+    "text": "En cambio, el riesgo político tiene poca relación con la bolsa y el riesgo país, y con el dólar solo la encontramos en abril, durante la crisis electoral. Sin esas semanas, la correlación con el dólar baja de 0,27 a 0,01.",
+    "media": "/assets/media/hilos/indices-de-riesgo/2026-12-22_9.png"
+   },
+   {
+    "text": "El documento de trabajo explica estos índices a profundidad, cómo se construyen, cómo los comparamos con fechas y datos oficiales y qué límites tienen. Desde ahora publicaremos todos los días cómo van y qué noticias pesaron más. Visita https://qhawarina.pe/assets/papers/risk_indices_peru.pdf",
+    "media": "/assets/media/hilos/indices-de-riesgo/2026-12-22_10.png"
+   }
+  ]
+ },
+ {
   "slug": "conflictos-sociales-octubre-2026",
   "title": "Conflictos sociales en el Perú: cuántos son, dónde están y qué pide la gente",
   "date": "2026-12-22",
