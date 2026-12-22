@@ -5,6 +5,7 @@ import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import PageSkeleton from '../../components/PageSkeleton';
+import { DenguePlaces, PlaceSearch, usePlaces, type Level, type Pick } from './DenguePlaces';
 
 interface Area {
   name: string; population: number; cases_year: number; incidence_year: number; cases_last_year_same_weeks: number;
@@ -109,6 +110,9 @@ export default function DenguePage() {
   const [shapes, setShapes] = useState<Shape[]>([]);
   const [metric, setMetric] = useState<Metric>('incidence_recent');
   const [picked, setPicked] = useState<string | null>(null);
+  const places = usePlaces();
+  const [level, setLevel] = useState<Level>('dep');
+  const [spot, setSpot] = useState<Pick | null>(null);
   const [hover, setHover] = useState<{ name: string; x: number; y: number } | null>(null);
 
   useEffect(() => {
@@ -182,7 +186,7 @@ export default function DenguePage() {
           <div className="leading-none my-3" style={{ fontFamily: SERIF, fontSize: 'clamp(3.5rem, 12vw, 7rem)', color: TERRA, letterSpacing: '-0.02em' }}>
             {nf(N.cases_year)}
           </div>
-          <p className="text-base max-w-2xl" style={{ color: '#4A4E5C' }}>
+          <p className="text-base" style={{ color: '#4A4E5C' }}>
             {isEn
               ? `Confirmed and probable dengue cases in ${M.year} up to epidemiological week ${M.cut_week} (${cutDate}). Preliminary figures.`
               : `Casos confirmados y probables de dengue en ${M.year} hasta la semana epidemiológica ${M.cut_week} (${cutDate}). Cifras preliminares.`}
@@ -207,11 +211,20 @@ export default function DenguePage() {
         </header>
 
         <section className="mb-10">
-          <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
-            <div>
-              <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'Where it is' : 'Dónde está'}</h2>
-              <p className="text-sm" style={{ color: MUTED }}>{film ? (isEn ? 'Cases per 100 thousand inhabitants in the four weeks up to each date. The map stops while the cursor is on it' : 'Casos por 100 mil habitantes en las cuatro semanas hasta cada fecha. El mapa se detiene mientras el cursor está encima') : metricLabel}. {isEn ? 'Click a department to see its weeks.' : 'Haz clic en un departamento para ver sus semanas.'}</p>
-            </div>
+          <h2 className="text-2xl mb-1" style={{ fontFamily: SERIF }}>{isEn ? 'Where it is' : 'Dónde está'}</h2>
+          <p className="text-sm mb-4" style={{ color: MUTED }}>{level === 'dep' ? <>{film ? (isEn ? 'Cases per 100 thousand inhabitants in the four weeks up to each date. The map stops while the cursor is on it' : 'Casos por 100 mil habitantes en las cuatro semanas hasta cada fecha. El mapa se detiene mientras el cursor está encima') : metricLabel}. {isEn ? 'Click a department to see its weeks.' : 'Haz clic en un departamento para ver sus semanas.'}</>
+            : (isEn ? `Confirmed and probable cases of ${M.year} up to the report of ${cutDate}. The Ministry publishes only the total of the year for provinces and districts, so the weekly change is what each report adds, and it can include cases of earlier weeks.`
+              : `Casos confirmados y probables de ${M.year} hasta el reporte del ${cutDate}. Para provincias y distritos el Ministerio publica solo el acumulado del año, así que el cambio semanal es lo que agrega cada reporte, y puede incluir casos de semanas anteriores.`)}</p>
+          {places && <PlaceSearch places={places.places} isEn={isEn} depName={nice} onPick={p => { setLevel(p.level); setSpot(p); if (p.level === 'dep') { setPicked(p.dep); setFilm(false); } }} />}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-4">
+            {places && <div className="flex gap-1.5">
+              {(['dep', 'prov', 'dist'] as Level[]).map(l => (
+                <button key={l} onClick={() => setLevel(l)} aria-pressed={level === l} className="px-4 py-2 rounded-full text-sm font-semibold"
+                  style={{ background: level === l ? TERRA : 'transparent', color: level === l ? 'white' : INK, border: `1px solid ${level === l ? TERRA : INK}` }}>
+                  {l === 'dep' ? (isEn ? 'Department' : 'Departamento') : l === 'prov' ? (isEn ? 'Province' : 'Provincia') : (isEn ? 'District' : 'Distrito')}
+                </button>))}
+            </div>}
+            {level === 'dep' && (
             <div className="flex gap-1.5">
               <button onClick={() => { setFilm(true); setMetric('incidence_recent'); setWk(0); }} className="px-3 py-1.5 rounded-full text-xs font-semibold" style={chip(film)}>
                 {isEn ? 'The last year, week by week' : 'El último año, semana a semana'}
@@ -223,7 +236,10 @@ export default function DenguePage() {
                 {isEn ? `All of ${M.year}` : `Todo ${M.year}`}
               </button>
             </div>
+            )}
           </div>
+          {level !== 'dep' && places && <DenguePlaces level={level} data={places} pick={spot} setPick={setSpot} isEn={isEn} depName={nice} nf={nf} />}
+          {level === 'dep' && (
           <div className="grid grid-cols-1 md:grid-cols-[minmax(0,26rem),1fr] gap-4">
             <div className="py-4 relative"  onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
               {film && (
@@ -280,6 +296,7 @@ export default function DenguePage() {
               </div>
             </div>
           </div>
+          )}
         </section>
 
         <section className="mb-10">
@@ -309,12 +326,12 @@ export default function DenguePage() {
 
         <section className="pt-8" style={{ borderTop: `1px solid ${RULE}` }}>
           <h2 className="text-2xl mb-3" style={{ fontFamily: SERIF }}>{isEn ? 'How to read these figures' : 'Cómo leer estas cifras'}</h2>
-          <p className="leading-relaxed max-w-2xl mb-3" style={{ color: '#4A4E5C' }}>
+          <p className="leading-relaxed mb-3" style={{ color: '#4A4E5C' }}>
             {isEn
               ? 'They are the confirmed and probable cases that health facilities report to the Ministry of Health, counted in the week in which symptoms began. The source is the situation room of the National Centre for Epidemiology, Prevention and Disease Control (CDC-MINSA), which publishes them once a week.'
               : 'Son los casos confirmados y probables que los establecimientos de salud notifican al Ministerio de Salud, contados en la semana en que empezaron los síntomas. La fuente es la sala situacional del Centro Nacional de Epidemiología, Prevención y Control de Enfermedades (CDC-MINSA), que los publica una vez por semana.'}
           </p>
-          <p className="leading-relaxed max-w-2xl mb-5" style={{ color: '#4A4E5C' }}>
+          <p className="leading-relaxed mb-5" style={{ color: '#4A4E5C' }}>
             {isEn
               ? `Notifications keep arriving for several weeks, so the most recent weeks always look lower than they will end up, and a fall at the right edge of the chart is not yet a fall in the outbreak. Separately, ${nf(100 * M.probable_share_recent)}% of the cases of the last ${M.recent_weeks} weeks are still probable, waiting for a laboratory result. The colours of the map use fixed cuts chosen by Qhawarina to describe the data: they are not official alert levels.`
               : `Las notificaciones siguen llegando durante varias semanas, así que las semanas más recientes siempre se ven más bajas de lo que terminarán siendo, y una caída en el borde derecho del gráfico todavía no es una caída del brote. Aparte, ${nf(100 * M.probable_share_recent)}% de los casos de las últimas ${M.recent_weeks} semanas todavía son probables, a la espera de resultado de laboratorio. Los colores del mapa usan cortes fijos elegidos por Qhawarina para describir los datos: no son niveles oficiales de alerta.`}

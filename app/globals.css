@@ -79,4 +79,5 @@
 }
 
 /* Pages are wide (1600px); running text keeps a readable line length */
-main p:not(.uppercase) { max-width: 80ch; }
+/* Text is as wide as the charts and maps of its page (Carlos): no paragraph is narrower than its column. */
+main p:is(.max-w-xl, .max-w-2xl, .max-w-3xl, .max-w-4xl, .max-w-prose):not(.mx-auto) { max-width: none; }
