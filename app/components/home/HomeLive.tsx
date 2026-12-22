@@ -152,8 +152,8 @@ export function downloadPng(svg: SVGSVGElement, id: string, W: number, H: number
 }
 
 /* ── A chart that answers the cursor ───────────────────────────────────────── */
-export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans, estimateFrom, estimateColor = TERRA, downloads = true, refLine, interval, cite, vLine }:
-  { cite?: { what: string; source: string; sourceEst?: string; period?: CitePeriod }; points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][]; estimateFrom?: string; estimateColor?: string; downloads?: boolean; interval?: [number,number]; refLine?: { v: number; label: string }; vLine?: { d: string; label: string } }) {
+export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', height = 300, color = TERRA, id, ranges = true, spans, estimateFrom, estimateColor = TERRA, downloads = true, refLine, interval, cite, vLine, marks }:
+  { marks?: { d: string; label: string; dx?: number; dy?: number }[]; cite?: { what: string; source: string; sourceEst?: string; period?: CitePeriod }; points: Point[]; bars?: boolean; en: boolean; dec?: number; pre?: string; suf?: string; height?: number; color?: string; id: string; ranges?: boolean; spans?: [number, string][]; estimateFrom?: string; estimateColor?: string; downloads?: boolean; interval?: [number,number]; refLine?: { v: number; label: string; margin?: boolean }; vLine?: { d: string; label: string } }) {
   const [span, setSpan] = useState(spans?.[0]?.[0]===31 ? 31 : 0);                       // 0 = everything
   const [hi, setHi] = useState<number | null>(null);
   const ref = useRef<SVGSVGElement>(null);
@@ -223,7 +223,7 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
             <line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke={INK} strokeOpacity="0.09" />
             {/* axis figures share the right margin with the latest value: the one that would touch it is left out */}
             {bars ? <text x={L + 2} y={y(g) - 5} fontSize="13" fill={SOFT} stroke={PAPER} strokeWidth="3" paintOrder="stroke">{num(en, g, Math.min(dec, stepDec))}</text>
-            : Math.abs(y(g) - y(pts[pts.length - 1].v)) > 15 && <text x={W - R + 10} y={y(g) + 4} fontSize="13" fill={SOFT}>{num(en, g, Math.min(dec, stepDec))}</text>}
+            : Math.abs(y(g) - y(pts[pts.length - 1].v)) > 15 && !(refLine?.margin && Math.abs(y(g) - y(refLine.v)) < 15) && <text x={W - R + 10} y={y(g) + 4} fontSize="13" fill={SOFT}>{num(en, g, Math.min(dec, stepDec))}</text>}
           </g>
         ))}
         {vLine && (() => {             // a thin vertical mark on a date (the line itself stays continuous)
@@ -237,7 +237,8 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
         })()}
         {refLine && <g>
           <line x1={L} x2={W - R} y1={y(refLine.v)} y2={y(refLine.v)} stroke={INK} strokeOpacity="0.55" strokeDasharray="5 5" />
-          <text x={L + 4} y={y(refLine.v) - 6} fontSize="13" fill={SOFT} stroke={PAPER} strokeWidth="3" paintOrder="stroke">{refLine.label}</text>
+          {!refLine.margin ? <text x={L + 4} y={y(refLine.v) - 6} fontSize="13" fill={SOFT} stroke={PAPER} strokeWidth="3" paintOrder="stroke">{refLine.label}</text>
+            : Math.abs(y(refLine.v) - y(pts[pts.length - 1].v)) > 15 && <text x={W - R + 10} y={y(refLine.v) + 4} fontSize="13" fill={SOFT}>{refLine.label}</text>}
         </g>}
         <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={INK} strokeOpacity="0.45" />
         {hi === null && <text x={L} y={16} fontSize="13" fontWeight="700" fill={TERRA} opacity="0.8" style={{ letterSpacing: '0.02em' }}>qhawarina.pe</text>}
@@ -249,6 +250,14 @@ export function LiveChart({ points, bars, en, dec = 2, pre = '', suf = '', heigh
                 initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: 'easeOut' }} />
               {estPath && <path d={estPath} fill="none" stroke={estimateColor} strokeWidth="3" strokeLinejoin="round" />}
             </>}
+        {marks?.map(m => {             // days worth a name: a dot on the line, and the name where there is room for it
+          const k = pts.findIndex(p => p.d === m.d);
+          if (k < 0) return null;
+          return <g key={m.d}>
+            <circle cx={x(k)} cy={y(pts[k].v)} r="4" fill={color} stroke={PAPER} strokeWidth="1.5" />
+            {W >= 860 && hi === null && <text x={x(k) + (m.dx ?? 0)} y={y(pts[k].v) - 12 + (m.dy ?? 0)} fontSize="13" fill={INK} textAnchor="middle" stroke={PAPER} strokeWidth="4" paintOrder="stroke">{m.label}</text>}
+          </g>;
+        })}
         {hi !== null && <line x1={x(cur)} x2={x(cur)} y1={T - 4} y2={H - B} stroke={INK} strokeOpacity="0.35" strokeDasharray="3 3" />}
         {interval && <g transform={'translate('+x(pts.length-1)+' 0)'} stroke={estimateColor} strokeWidth="2">
           <line y1={y(interval[0])} y2={y(interval[1])}/>

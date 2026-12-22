@@ -8,13 +8,13 @@ const nextConfig = {
   reactStrictMode: true,
   transpilePackages: ['plotly.js'],
   async redirects() {
-    // IRP/IRE publication suspended 2026-12-10
+    // the two old risk pages are now one
     return [
       { source: '/estadisticas/inflacion/precios-alta-frecuencia', destination: '/estadisticas/precios-diarios', permanent: true },
-      { source: '/estadisticas/riesgo-politico', destination: '/estadisticas', permanent: false },
-      { source: '/estadisticas/riesgo-politico/:path*', destination: '/estadisticas', permanent: false },
-      { source: '/estadisticas/riesgo-economico', destination: '/estadisticas', permanent: false },
-      { source: '/estadisticas/riesgo-economico/:path*', destination: '/estadisticas', permanent: false },
+      { source: '/estadisticas/riesgo-politico', destination: '/estadisticas/riesgo', permanent: false },
+      { source: '/estadisticas/riesgo-politico/:path*', destination: '/estadisticas/riesgo', permanent: false },
+      { source: '/estadisticas/riesgo-economico', destination: '/estadisticas/riesgo', permanent: false },
+      { source: '/estadisticas/riesgo-economico/:path*', destination: '/estadisticas/riesgo', permanent: false },
       // Paid plans and institutional offers were announced but do not exist as services (2026-12-12)
       { source: '/pricing', destination: '/sobre-nosotros', permanent: false },
       { source: '/institucional', destination: '/sobre-nosotros', permanent: false },

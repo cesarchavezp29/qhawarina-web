@@ -56,7 +56,9 @@ const MENUS: Menu[] = [
       { href: "/estadisticas/expectativas", es: "Expectativas económicas", en: "Economic expectations",
         noteEs: "Inflación, crecimiento y dólar esperados", noteEn: "Expected inflation, growth and dollar" },
     ] },
-    { es: "Agenda", en: "Agenda", items: [
+    { es: "Coyuntura", en: "Current affairs", items: [
+      { href: "/estadisticas/riesgo", es: "Riesgo político y económico", en: "Political and economic risk",
+        noteEs: "Cuánto riesgo describen las noticias", noteEn: "How much risk the news describes" },
       { href: "/estadisticas/calendario", es: "Calendario económico", en: "Economic calendar",
         noteEs: "Fechas de publicación de las cifras", noteEn: "Release dates of the figures" },
     ] },

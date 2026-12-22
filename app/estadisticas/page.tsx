@@ -12,19 +12,19 @@ const SERIF = "var(--font-serif, Georgia, serif)";
 const MONO = "var(--font-mono, ui-monospace, monospace)";
 
 type Json = Record<string, any> | null;
-interface Hub { gdp: Json; inflation: Json; tracker: Json; poverty: Json; prices: Json; wholesale: Json; sst: Json; fx: Json; jobs: Json; isml: Json; homes: Json; edition: Json }
+interface Hub { gdp: Json; inflation: Json; tracker: Json; poverty: Json; prices: Json; wholesale: Json; sst: Json; fx: Json; jobs: Json; isml: Json; risk: Json; homes: Json; edition: Json }
 interface Card { href: string; title: string; value: string; caption: string; note?: string; color?: string }
 
 const FILES: Record<keyof Hub, string> = {
   gdp: "gdp_nowcast", inflation: "inflation_nowcast", tracker: "cpi_daily_tracker", poverty: "poverty_quarterly",
   prices: "daily_price_index", wholesale: "midagri_daily_index", sst: "sst_anomaly_map", fx: "fx_interventions",
-  jobs: "lima_employment", isml: "isml", homes: "peru_households", edition: "home_edition",
+  jobs: "lima_employment", isml: "isml", risk: "risk", homes: "peru_households", edition: "home_edition",
 };
 
 export default function EstadisticasPage() {
   const locale = useLocale();
   const isEn = locale === "en";
-  const [d, setD] = useState<Hub>({ gdp: null, inflation: null, tracker: null, poverty: null, prices: null, wholesale: null, sst: null, fx: null, jobs: null, isml: null, homes: null, edition: null });
+  const [d, setD] = useState<Hub>({ gdp: null, inflation: null, tracker: null, poverty: null, prices: null, wholesale: null, sst: null, fx: null, jobs: null, isml: null, risk: null, homes: null, edition: null });
 
   useEffect(() => {
     const v = new Date().toISOString().slice(0, 13);
@@ -103,6 +103,10 @@ export default function EstadisticasPage() {
           value: d.fx?.latest?.fx == null ? "—" : `S/ ${num(d.fx.latest.fx, 3)}`, color: INK,
           caption: isEn ? "Soles per US dollar" : "Soles por dólar",
           note: d.fx?.latest?.date ? `BCRP · ${day(d.fx.latest.date)}` : undefined },
+        { href: "/estadisticas/riesgo", title: isEn ? "Risk in the news" : "Riesgo en las noticias",
+          value: d.risk?.latest?.ire == null ? "—" : num(d.risk.latest.ire, 0), color: INK,
+          caption: isEn ? `Economic risk, March–November average = 100. Political risk is at ${num(d.risk?.latest?.irp, 0)}` : `Riesgo económico, promedio de marzo a noviembre = 100. El político está en ${num(d.risk?.latest?.irp, 0)}`,
+          note: d.risk?.latest?.date ? (isEn ? `Seven-day average · ${day(d.risk.latest.date)}` : `Promedio de siete días · ${day(d.risk.latest.date)}`) : undefined },
         { href: "/estadisticas/calendario", title: isEn ? "Economic calendar" : "Calendario económico",
           value: "→", color: MUTED,
           caption: isEn ? "Upcoming official releases" : "Próximas publicaciones oficiales" },
