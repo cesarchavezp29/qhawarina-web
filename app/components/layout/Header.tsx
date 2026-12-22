@@ -56,11 +56,7 @@ const MENUS: Menu[] = [
       { href: "/estadisticas/expectativas", es: "Expectativas económicas", en: "Economic expectations",
         noteEs: "Inflación, crecimiento y dólar esperados", noteEn: "Expected inflation, growth and dollar" },
     ] },
-    { es: "Coyuntura", en: "Current affairs", items: [
-      { href: "/estadisticas/riesgo-politico", es: "Riesgo político", en: "Political risk",
-        noteEs: "Crisis de gabinete, paros y elecciones en las noticias", noteEn: "Cabinet crises, strikes and elections in the news" },
-      { href: "/estadisticas/riesgo-economico", es: "Riesgo económico", en: "Economic risk",
-        noteEs: "Desastres, bloqueos y alzas de precios en las noticias", noteEn: "Disasters, blockades and price rises in the news" },
+    { es: "Agenda", en: "Agenda", items: [
       { href: "/estadisticas/calendario", es: "Calendario económico", en: "Economic calendar",
         noteEs: "Fechas de publicación de las cifras", noteEn: "Release dates of the figures" },
     ] },
@@ -95,6 +91,14 @@ const MENUS: Menu[] = [
         noteEs: "Precios diarios por alimento", noteEn: "Daily prices by food" },
       { href: "/canasta", es: "Calculadora de canasta", en: "Basket calculator",
         noteEs: "Personaliza y compara tu canasta", noteEn: "Build and compare your basket" },
+    ] },
+  ] },
+  { key: "riesgos", es: "Índice de riesgos", en: "Risk indices", groups: [
+    { es: "Índice de riesgos", en: "Risk indices", items: [
+      { href: "/estadisticas/riesgo-politico", es: "Riesgo político", en: "Political risk",
+        noteEs: "Crisis de gabinete, paros y elecciones en las noticias", noteEn: "Cabinet crises, strikes and elections in the news" },
+      { href: "/estadisticas/riesgo-economico", es: "Riesgo económico", en: "Economic risk",
+        noteEs: "Desastres, bloqueos y alzas de precios en las noticias", noteEn: "Disasters, blockades and price rises in the news" },
     ] },
   ] },
   { key: "sociedad", es: "Sociedad", en: "Society", groups: [
@@ -179,7 +183,7 @@ export default function Header() {
   const closeMobile = () => { setIsMobileOpen(false); setMobileOpen(null); setOpen(null); };
 
   const navBtn =
-    "text-sm font-medium transition-colors px-3 py-2 rounded-sm hover:bg-[#fdf3f0] flex items-center gap-1";
+    "text-sm font-medium transition-colors px-3 py-2 rounded-sm hover:bg-[#fdf3f0] flex items-center gap-1 whitespace-nowrap";
   const ink = { color: "#2D3142" };
   const active = { color: "#C65D3E", fontWeight: 600 };
 
@@ -207,7 +211,7 @@ export default function Header() {
           </div>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center space-x-1">
+          <nav className="hidden xl:flex items-center space-x-1">
             {MENUS.map(menu => {
               const isOpen = open === menu.key;
               const inMenu = itemsOf(menu).some(i => i.href === current);
@@ -252,7 +256,7 @@ export default function Header() {
           </nav>
 
           {/* Mobile: language + hamburger */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
             <LanguageSwitcher />
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}

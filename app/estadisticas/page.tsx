@@ -103,6 +103,16 @@ export default function EstadisticasPage() {
           value: d.fx?.latest?.fx == null ? "—" : `S/ ${num(d.fx.latest.fx, 3)}`, color: INK,
           caption: isEn ? "Soles per US dollar" : "Soles por dólar",
           note: d.fx?.latest?.date ? `BCRP · ${day(d.fx.latest.date)}` : undefined },
+        { href: "/estadisticas/calendario", title: isEn ? "Economic calendar" : "Calendario económico",
+          value: "→", color: MUTED,
+          caption: isEn ? "Upcoming official releases" : "Próximas publicaciones oficiales" },
+      ],
+    },
+    {
+      key: "riesgos",
+      title: isEn ? "Risk indices" : "Índice de riesgos",
+      lead: isEn ? "How much political and economic risk the news describes each day." : "Cuánto riesgo político y económico describen las noticias cada día.",
+      cards: [
         { href: "/estadisticas/riesgo-politico", title: isEn ? "Political risk" : "Riesgo político",
           value: d.risk?.latest?.irp == null ? "—" : num(d.risk.latest.irp, 0), color: INK,
           caption: isEn ? "In the news, March–November average = 100" : "En las noticias, promedio de marzo a noviembre = 100",
@@ -111,9 +121,6 @@ export default function EstadisticasPage() {
           value: d.risk?.latest?.ire == null ? "—" : num(d.risk.latest.ire, 0), color: INK,
           caption: isEn ? "In the news, March–November average = 100" : "En las noticias, promedio de marzo a noviembre = 100",
           note: d.risk?.latest?.date ? (isEn ? `Seven-day average · ${day(d.risk.latest.date)}` : `Promedio de siete días · ${day(d.risk.latest.date)}`) : undefined },
-        { href: "/estadisticas/calendario", title: isEn ? "Economic calendar" : "Calendario económico",
-          value: "→", color: MUTED,
-          caption: isEn ? "Upcoming official releases" : "Próximas publicaciones oficiales" },
       ],
     },
     {

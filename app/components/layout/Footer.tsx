@@ -14,6 +14,8 @@ export default function Footer() {
     ["/estadisticas/intervenciones",    "Dollar and exchange rate"],
     ["/estadisticas/pobreza",           "Poverty in Peru"],
     ["/estadisticas/departamentos",     "Peru by department"],
+    ["/estadisticas/riesgo-politico",   "Political risk index"],
+    ["/estadisticas/riesgo-economico",  "Economic risk index"],
     ["/estadisticas/calendario",        "Economic calendar"],
   ] : [
     ["/estadisticas/pbi",               "Crecimiento económico"],
@@ -21,6 +23,8 @@ export default function Footer() {
     ["/estadisticas/intervenciones",    "Dólar y tipo de cambio"],
     ["/estadisticas/pobreza",           "Pobreza en el Perú"],
     ["/estadisticas/departamentos",     "Perú por departamentos"],
+    ["/estadisticas/riesgo-politico",   "Índice de riesgo político"],
+    ["/estadisticas/riesgo-economico",  "Índice de riesgo económico"],
     ["/estadisticas/calendario",        "Calendario económico"],
   ];
 
