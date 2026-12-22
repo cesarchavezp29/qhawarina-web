@@ -48,8 +48,8 @@ export default function IsmlView({ data, figures, en }: { data: Data; figures: a
         <div className="flex flex-wrap items-baseline gap-x-4 mb-1">
           <span style={{ fontFamily: SERIF, fontSize: 'clamp(3.5rem, 10vw, 6rem)', lineHeight: 1 }}>{num(en, L.value, 1)}</span>
           <span className="text-[17px]" style={{ color: '#3A3D4A' }}>
-            {en ? `points. The 2023–2025 average is 100: above 100, conditions are better than in that period.`
-              : `puntos. El promedio 2023–2025 es 100: por encima de 100, las condiciones son mejores que en ese periodo.`}
+            {en ? `points. The average of the indicator between 2023 and 2025 is 100.`
+              : `puntos. El promedio del indicador entre 2023 y 2025 es 100.`}
           </span>
         </div>
         {L.margin90 && <p className="text-[16px] mb-1" style={{ color: INK, ...TEXT }}>
@@ -79,8 +79,8 @@ export default function IsmlView({ data, figures, en }: { data: Data; figures: a
         <section className="mb-12" style={{ maxWidth: 1200 }}>
           <h2 className="mb-2" style={{ fontFamily: SERIF, fontSize: '1.6rem' }}>{en ? 'How to read it' : 'Cómo leerlo'}</h2>
           <p className="text-[16px] mb-3" style={{ lineHeight: 1.6 }}>
-            {en ? 'The indicator combines four official monthly series: hiring expectations of firms, formal private employment on payroll, unemployment in Lima and adequate employment in Lima. A statistical model turns them into one weekly reading. A value above 100 means that conditions are better than the 2023–2025 average, not necessarily that the labour market is improving right now. To see whether it is improving, compare the latest weeks with the previous ones.'
-              : 'El indicador combina cuatro series oficiales mensuales: las expectativas de contratación de las empresas, el empleo formal privado en planilla, el desempleo en Lima y el empleo adecuado en Lima. Un modelo estadístico las convierte en una sola lectura semanal. Un valor por encima de 100 significa que las condiciones son mejores que el promedio 2023–2025, no necesariamente que el mercado laboral esté mejorando ahora. Para saber si mejora, compara las últimas semanas con las anteriores.'}
+            {en ? 'The indicator combines four official monthly series: hiring expectations of firms, formal private employment on payroll, unemployment in Lima and adequate employment in Lima. A statistical model turns them into one weekly reading. The higher the indicator, the more favourable the job conditions it estimates. To know whether the difference from the average is clear, look at the margin too. A reading of 103 does not mean that employment grew by 3%.'
+              : 'El indicador combina cuatro series oficiales mensuales: las expectativas de contratación de las empresas, el empleo formal privado en planilla, el desempleo en Lima y el empleo adecuado en Lima. Un modelo estadístico las convierte en una sola lectura semanal. Cuanto más alto es el indicador, más favorables son las condiciones laborales que estima. Para saber si la diferencia con el promedio es clara, hay que mirar también el margen. Una lectura de 103 no significa que el empleo haya crecido 3%.'}
           </p>
           <p className="text-[16px]" style={{ lineHeight: 1.6 }}>
             {en ? `The official figures arrive with a delay. In this edition, the latest data are hiring expectations for ${month(lo.hiring, en)}, formal employment for ${month(lo.payroll, en)}, and unemployment and adequate employment in Lima for ${month(lo.unemp, en)}. For the weeks after them, the reading comes from the model, so it moves slowly towards its average and is revised when each new figure arrives. It is updated every Friday.`
@@ -91,8 +91,8 @@ export default function IsmlView({ data, figures, en }: { data: Data; figures: a
         <section className="mb-12">
           <h2 className="mb-2" style={H2}>{en ? 'The four official figures behind it' : 'Las cuatro cifras oficiales que usa'}</h2>
           <p className="text-[16px]" style={TEXT}>
-            {en ? 'The indicator moves mainly with formal private employment. With that figure alone its history would be almost the same. The two figures of Lima are published earlier. In 2023, when the indicator was falling, they brought the first readings closer to the final ones, and since then they have made little difference.'
-              : 'El indicador se mueve sobre todo con el empleo formal privado. Con esa cifra sola, su historia sería casi la misma. Las dos cifras de Lima se publican antes. En 2023, cuando el indicador caía, acercaron las primeras lecturas a las definitivas, y desde entonces han cambiado poco el resultado.'}
+            {en ? 'The indicator moves mainly with formal private employment. With that figure alone its history would be almost the same. The two figures of Lima are published earlier, and they helped to estimate the latest weeks better during the fall of 2023 and the recovery of 2024. In 2025 and 2026 they helped less.'
+              : 'El indicador se mueve sobre todo con el empleo formal privado. Con esa cifra sola, su historia sería casi la misma. Las dos cifras de Lima se publican antes y ayudaron a estimar mejor las últimas semanas durante la caída de 2023 y la recuperación de 2024. En 2025 y 2026 su aporte fue menor.'}
           </p>
           <InputsFigure f={figures.inputs} en={en} />
         </section>

@@ -157,7 +157,7 @@ export function RevisionsFigure({ f, en = false }: { en?: boolean; f: Rev }) {
         <span><i className="inline-block align-middle mr-2" style={{ width: 22, height: 3, background: TERRA }} />{en ? 'Typical change' : 'Cambio típico'}</span>
         <span><i className="inline-block align-middle mr-2" style={{ width: 22, height: 3, background: INK }} />{en ? 'Nine of every ten readings change less than this' : 'Nueve de cada diez lecturas cambian menos que esto'}</span>
       </div>
-      <p className={NOTE} style={{ color: SOFT }}>{en ? 'Points of the indicator. Weekly readings from July 2023, calculated again with what had been published on each date and compared with the reading 26 weeks later.' : 'Puntos del indicador. Lecturas semanales desde julio de 2023, calculadas otra vez con lo que se había publicado en cada fecha y comparadas con la lectura de 26 semanas después.'}</p>
+      <p className={NOTE} style={{ color: SOFT }}>{en ? 'Points of the indicator. Weekly readings from January 2024, calculated again with what had been published on each date and compared with the reading 26 weeks later.' : 'Puntos del indicador. Lecturas semanales desde enero de 2024, calculadas otra vez con lo que se había publicado en cada fecha y comparadas con la lectura de 26 semanas después.'}</p>
     </div>
   );
 }
