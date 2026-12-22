@@ -155,6 +155,8 @@ const MENUS: Menu[] = [
     ] },
     { es: "Publicaciones", en: "Publications", items: [
       { href: "/publicaciones", es: "Notas e investigaciones", en: "Notes and research" },
+      { href: "/publicaciones#hilos", es: "Hilos", en: "Threads" },
+      { href: "/publicaciones#documentos-de-trabajo", es: "Documentos de trabajo", en: "Working papers" },
     ] },
     { es: "Datos", en: "Data", items: [
       { href: "/datos", es: "Descargar datos", en: "Download data" },
