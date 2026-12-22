@@ -57,8 +57,10 @@ const MENUS: Menu[] = [
         noteEs: "Inflación, crecimiento y dólar esperados", noteEn: "Expected inflation, growth and dollar" },
     ] },
     { es: "Coyuntura", en: "Current affairs", items: [
-      { href: "/estadisticas/riesgo", es: "Riesgo político y económico", en: "Political and economic risk",
-        noteEs: "Cuánto riesgo describen las noticias", noteEn: "How much risk the news describes" },
+      { href: "/estadisticas/riesgo-politico", es: "Riesgo político", en: "Political risk",
+        noteEs: "Crisis de gabinete, paros y elecciones en las noticias", noteEn: "Cabinet crises, strikes and elections in the news" },
+      { href: "/estadisticas/riesgo-economico", es: "Riesgo económico", en: "Economic risk",
+        noteEs: "Desastres, bloqueos y alzas de precios en las noticias", noteEn: "Disasters, blockades and price rises in the news" },
       { href: "/estadisticas/calendario", es: "Calendario económico", en: "Economic calendar",
         noteEs: "Fechas de publicación de las cifras", noteEn: "Release dates of the figures" },
     ] },

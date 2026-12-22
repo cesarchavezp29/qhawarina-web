@@ -1,13 +1,8 @@
 import type { Metadata } from 'next';
 export const metadata: Metadata = {
-  title: 'Political Risk / Riesgo Político | Qhawarina',
-  description: 'Daily political instability index for Peru. Claude Haiku · 11 RSS feeds · 6 sources, updated daily. / Índice diario de riesgo político para Perú. Claude Haiku · 11 feeds RSS · 6 fuentes.',
-  openGraph: {
-    images: [{ url: '/og-riesgo-politico.png', width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    images: ['/og-riesgo-politico.png'],
-  },
+  title: 'Riesgo político en las noticias | Qhawarina',
+  description: 'Cuánto riesgo político describen cada día las noticias del Perú: crisis de gabinete, mociones de censura, paros y elecciones cuestionadas. / Political risk in Peruvian news, day by day.',
+  openGraph: { images: [{ url: '/og-default.png', width: 1200, height: 630 }] },
+  twitter: { card: 'summary_large_image', images: ['/og-default.png'] },
 };
 export default function Layout({ children }: { children: React.ReactNode }) { return <>{children}</>; }
