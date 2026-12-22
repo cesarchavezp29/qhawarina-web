@@ -48,6 +48,42 @@
   ]
  },
  {
+  "slug": "dengue-semanal",
+  "title": "Dengue en el Perú, actualización semanal",
+  "date": "2026-12-22",
+  "status_id": "2135418107011404096",
+  "posts": [
+   {
+    "text": "Esta es la actualización semanal del dengue en el Perú. En la semana del 29 de noviembre al 5 de diciembre se registraron 17.739 casos, 1.262 más que en la semana anterior, es decir, subieron 7,66%. La cifra todavía puede cambiar porque siguen llegando reportes.",
+    "media": "/assets/media/hilos/dengue-semanal/2026-12-22_1.png"
+   },
+   {
+    "text": "¿De dónde viene el aumento? Sobre todo de Lima, que pasó de 2.953 a 4.251 casos en una semana, es decir, subieron 43,96%. A mediados de octubre Lima tenía 336 casos por semana.",
+    "media": "/assets/media/hilos/dengue-semanal/2026-12-22_2.png"
+   },
+   {
+    "text": "En cambio, en La Libertad los casos bajaron de 3.249 a 2.778 en la semana. Sin embargo, sigue siendo el departamento con más casos en lo que va del año, con 34.621.",
+    "media": "/assets/media/hilos/dengue-semanal/2026-12-22_3.png"
+   },
+   {
+    "text": "Ahora veamos los distritos. Chiclayo es el que más casos agregó desde el reporte de la semana anterior, con 788. Le siguen Trujillo con 553 y Florencia de Mora con 532. Pueden corresponder a semanas anteriores.",
+    "media": "/assets/media/hilos/dengue-semanal/2026-12-22_4.png"
+   },
+   {
+    "text": "En la provincia de Lima, Comas es el que más casos agregó, con 484. Le siguen Villa El Salvador con 342 y San Juan de Miraflores con 335. En Villa El Salvador el acumulado del año pasó de 693 a 1.035 casos entre un reporte y otro.",
+    "media": "/assets/media/hilos/dengue-semanal/2026-12-22_5.png"
+   },
+   {
+    "text": "Si contamos por habitante, el primero es Florencia de Mora, que agregó 85 casos por cada 10 mil habitantes. En Chiclayo fueron 27. Aquí comparamos distritos con 30 mil habitantes o más, porque en los más pequeños pocos casos mueven mucho la cifra.",
+    "media": "/assets/media/hilos/dengue-semanal/2026-12-22_6.png"
+   },
+   {
+    "text": "Las muertes por dengue en el año pasaron de 193 a 222, son 29 más que en el reporte de la semana anterior, de ellas 15 en Lambayeque y 7 en La Libertad. Pueden corresponder a semanas anteriores. Para ver más https://qhawarina.pe/estadisticas/dengue",
+    "media": "/assets/media/hilos/dengue-semanal/2026-12-22_7.png"
+   }
+  ]
+ },
+ {
   "slug": "conflictos-sociales-octubre-2026",
   "title": "Conflictos sociales en el Perú: cuántos son, dónde están y qué pide la gente",
   "date": "2026-12-22",
