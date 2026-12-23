@@ -6,7 +6,7 @@ import { useLocale } from 'next-intl';
 import { num } from '../../../lib/fmt';
 
 /* Built by scripts/build_district_poverty.py in the data repository: one row per district.
-   u = ubigeo, n = district, p = province, d = department code, r = poverty rate (%), pop = people (2020). */
+   u = ubigeo, n = district, p = province, d = department code, r = poverty rate (%), pop = people that year (INEI projection). */
 interface Row { u: string; n: string; p: string; d: string; r: number; pop: number | null }
 interface Next { metadata: { year: number; base_year: number; inside_95: number; cases: number }; districts: Record<string, [number, number, number]> }
 interface Data {
