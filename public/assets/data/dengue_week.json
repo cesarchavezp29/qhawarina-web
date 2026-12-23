@@ -1,0 +1,118 @@
+{
+ "note": "Lo que cambió entre los dos últimos reportes semanales del Ministerio de Salud",
+ "previous_report": "2026-12-05",
+ "last_report": "2026-12-12",
+ "deaths_previous": 193,
+ "deaths": 222,
+ "deaths_added": 29,
+ "deaths_added_by_department": {
+  "LAMBAYEQUE": 15,
+  "LA LIBERTAD": 7,
+  "PASCO": 2,
+  "ANCASH": 1,
+  "CALLAO": 1,
+  "LIMA": 1,
+  "MADRE DE DIOS": 1,
+  "PIURA": 1,
+  "SAN MARTIN": 1,
+  "HUANUCO": -1
+ },
+ "districts_added": [
+  {
+   "dep": "LAMBAYEQUE",
+   "prov": "CHICLAYO",
+   "dist": "CHICLAYO",
+   "cases": 7619,
+   "pop": 294814.0,
+   "add": 788
+  },
+  {
+   "dep": "LA LIBERTAD",
+   "prov": "TRUJILLO",
+   "dist": "TRUJILLO",
+   "cases": 5071,
+   "pop": 362852.0,
+   "add": 553
+  },
+  {
+   "dep": "LA LIBERTAD",
+   "prov": "TRUJILLO",
+   "dist": "FLORENCIA DE MORA",
+   "cases": 4102,
+   "pop": 62458.0,
+   "add": 532
+  },
+  {
+   "dep": "LIMA",
+   "prov": "LIMA",
+   "dist": "COMAS",
+   "cases": 2095,
+   "pop": 617075.0,
+   "add": 484
+  },
+  {
+   "dep": "LAMBAYEQUE",
+   "prov": "CHICLAYO",
+   "dist": "JOSE LEONARDO ORTIZ",
+   "cases": 4314,
+   "pop": 167691.0,
+   "add": 441
+  },
+  {
+   "dep": "ANCASH",
+   "prov": "SANTA",
+   "dist": "CHIMBOTE",
+   "cases": 2474,
+   "pop": 222673.0,
+   "add": 433
+  },
+  {
+   "dep": "LA LIBERTAD",
+   "prov": "TRUJILLO",
+   "dist": "LA ESPERANZA",
+   "cases": 5095,
+   "pop": 237359.0,
+   "add": 366
+  },
+  {
+   "dep": "LIMA",
+   "prov": "LIMA",
+   "dist": "VILLA EL SALVADOR",
+   "cases": 1035,
+   "pop": 454396.0,
+   "add": 342
+  },
+  {
+   "dep": "LIMA",
+   "prov": "LIMA",
+   "dist": "SAN JUAN DE MIRAFLORES",
+   "cases": 1456,
+   "pop": 440587.0,
+   "add": 335
+  },
+  {
+   "dep": "LIMA",
+   "prov": "LIMA",
+   "dist": "SAN MARTIN DE PORRES",
+   "cases": 1300,
+   "pop": 820274.0,
+   "add": 327
+  },
+  {
+   "dep": "LIMA",
+   "prov": "LIMA",
+   "dist": "PUENTE PIEDRA",
+   "cases": 2470,
+   "pop": 424136.0,
+   "add": 298
+  },
+  {
+   "dep": "LIMA",
+   "prov": "LIMA",
+   "dist": "CARABAYLLO",
+   "cases": 1852,
+   "pop": 435620.0,
+   "add": 280
+  }
+ ]
+}

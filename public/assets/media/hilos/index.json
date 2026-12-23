@@ -116,6 +116,26 @@
   ]
  },
  {
+  "slug": "combustibles",
+  "title": "Cuánto cuestan la gasolina y el gas",
+  "date": "2026-12-22",
+  "status_id": "2135535005954904572",
+  "posts": [
+   {
+    "text": "El galón de gasolina regular cuesta en promedio S/ 19,29 en los grifos de Lima, 5,61% menos que hace un mes. La mitad de los grifos cobra menos de S/ 18,90. El balón de gas de 10 kilos cuesta S/ 58,00, casi igual que hace una semana. Fuente: Osinergmin. https://qhawarina.pe/estadisticas/precios-diarios",
+    "media": "/assets/media/hilos/combustibles/2026-12-22_1.png"
+   },
+   {
+    "text": "La gasolina regular cuesta en promedio S/ 23,34 el galón en Madre de Dios y S/ 17,46 en Ucayali. En Lima Metropolitana y Callao el promedio es S/ 19,29. Fuente: Osinergmin.",
+    "media": "/assets/media/hilos/combustibles/2026-12-22_2.png"
+   },
+   {
+    "text": "Entre el grifo más barato y el más caro de Lima hay S/ 10,42 de diferencia por galón de gasolina regular: S/ 16,50 en Ate y S/ 26,92 en La Molina. Cada punto es uno de los 827 grifos de Lima y Callao. Fuente: Osinergmin.",
+    "media": "/assets/media/hilos/combustibles/2026-12-22_3.png"
+   }
+  ]
+ },
+ {
   "slug": "canasta-basica",
   "title": "Cuánto cuesta la canasta básica de una familia de cuatro",
   "date": "2026-12-20",

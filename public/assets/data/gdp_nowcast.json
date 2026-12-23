@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-22T10:33:49.924388",
+    "generated_at": "2026-12-22T21:24:47.403828",
     "methodology": "Monthly bridge. Quarterly GDP growth is the mean of INEI monthly GDP growth; months not yet published are predicted from the released indicators: with none or one official month of the quarter, as the mean of the last three official months plus a predicted change; with two official months, by a regression in levels",
     "model": "MonthlyGDPBridge",
     "model_used": "monthly_bridge_plus_sectoral",
