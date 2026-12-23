@@ -1,5 +1,21 @@
 [
  {
+  "slug": "mercados-mayoristas",
+  "title": "Qué subió y qué bajó en los mercados mayoristas de Lima",
+  "date": "2026-12-23",
+  "status_id": "2135769035661095250",
+  "posts": [
+   {
+    "text": "Del 21 al 22 de diciembre, en los mercados mayoristas de Lima, el kilo de vainita americana pasó de S/ 5,03 a S/ 7,20 (+43,14%) y el de zanahoria pasó de S/ 1,77 a S/ 2,08 (+17,51%). Lo que más bajó fue nabo (−15,82%). Fuente: MIDAGRI. https://qhawarina.pe/estadisticas/precios-diarios/mayoristas/productos",
+    "media": "/assets/media/hilos/mercados-mayoristas/2026-12-23_1.png"
+   },
+   {
+    "text": "¿La subida viene de antes? El kilo de vainita americana costaba S/ 6,43 hace una semana, es decir, ahora cuesta 11,98% más y es su precio más alto del último mes. El kilo de zanahoria costaba S/ 1,92 hace una semana, es decir, ahora cuesta 8,33% más.",
+    "media": "/assets/media/hilos/mercados-mayoristas/2026-12-23_2.png"
+   }
+  ]
+ },
+ {
   "slug": "riesgo-politico",
   "title": "Riesgo político en las noticias, cada día",
   "date": "2026-12-22",
