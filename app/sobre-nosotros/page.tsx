@@ -97,8 +97,13 @@ export default function SobreQhawarinaPage() {
           <a href="mailto:cchavezp@qhawarina.pe" className="font-semibold underline underline-offset-4" style={{ color: TERRA }}>cchavezp@qhawarina.pe</a>.
         </P>
         <p className="text-[14px] mt-10" style={{ color: SOFT }}>
-          {en ? 'Qhawarina is also on X as ' : 'Qhawarina también está en X como '}
-          <a href="https://x.com/qhawarinape" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">@qhawarinape</a>.
+          {en ? 'Qhawarina is also on ' : 'Qhawarina también está en '}
+          <a href="https://x.com/qhawarinape" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">X</a>
+          {en ? ' and ' : ' y '}
+          <a href="https://www.instagram.com/qhawarinape/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Instagram</a>
+          {en ? ' as @qhawarinape, and on ' : ' como @qhawarinape, y en '}
+          <a href="https://www.tiktok.com/@qhawarina" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">TikTok</a>
+          {en ? ' as @qhawarina.' : ' como @qhawarina.'}
         </p>
       </article>
     </div>

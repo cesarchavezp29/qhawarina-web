@@ -80,7 +80,7 @@ const jsonLd = {
   "foundingDate": "2026",
   "areaServed": "Peru",
   "knowsAbout": ["GDP nowcasting", "inflation tracking", "poverty estimation", "political risk"],
-  "sameAs": ["https://github.com/cesarchavezp29/qhawarina", "https://x.com/qhawarinape"],
+  "sameAs": ["https://github.com/cesarchavezp29/qhawarina", "https://x.com/qhawarinape", "https://www.instagram.com/qhawarinape/", "https://www.tiktok.com/@qhawarina"],
 };
 
 export default async function RootLayout({
