@@ -91,8 +91,8 @@ export default function IsmlView({ data, figures, en }: { data: Data; figures: a
         <section className="mb-12">
           <h2 className="mb-2" style={H2}>{en ? 'The four official figures behind it' : 'Las cuatro cifras oficiales que usa'}</h2>
           <p className="text-[16px]" style={TEXT}>
-            {en ? 'The indicator moves mainly with formal private employment. With that figure alone its history would be almost the same. The two figures of Lima are published earlier, and they helped to estimate the latest weeks better during the fall of 2023 and the recovery of 2024. In 2025 and 2026 they helped less.'
-              : 'El indicador se mueve sobre todo con el empleo formal privado. Con esa cifra sola, su historia sería casi la misma. Las dos cifras de Lima se publican antes y ayudaron a estimar mejor las últimas semanas durante la caída de 2023 y la recuperación de 2024. En 2025 y 2026 su aporte fue menor.'}
+            {en ? 'The indicator moves mainly with formal private employment. With that figure alone its history would be almost the same. The two figures of Lima are published earlier. In 2023 and 2024, the first estimate of each week changed less afterwards when we used the four figures than when we used formal employment alone. Since 2025 there is almost no difference.'
+              : 'El indicador se mueve sobre todo con el empleo formal privado. Con esa cifra sola, su historia sería casi la misma. Las dos cifras de Lima se publican antes. En 2023 y 2024, la primera estimación de cada semana cambió menos después cuando usamos las cuatro cifras que cuando usamos solo el empleo formal. Desde 2025 casi no hay diferencia.'}
           </p>
           <InputsFigure f={figures.inputs} en={en} />
         </section>

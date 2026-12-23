@@ -82,8 +82,8 @@ export default function Footer() {
             </Link>
             <p className="text-sm leading-relaxed mb-3" style={{ color: "#C9CEDA" }}>
               {isEn
-                ? "An independent project by Carlos César Chávez Padilla about Peru's economy, day by day."
-                : "Un proyecto independiente de Carlos César Chávez Padilla sobre la economía peruana, día a día."}
+                ? "Independent centre for economic studies, founded by Carlos César Chávez Padilla."
+                : "Centro de estudios económicos independiente, fundado por Carlos César Chávez Padilla."}
             </p>
             <p className="text-xs mb-4" style={{ color: "#9AA1B4" }}>
               {isEn ? "Qhawarina's own indicators are under CC BY 4.0. Third-party data belong to their sources." : "Los indicadores propios de Qhawarina se publican bajo CC BY 4.0. Los datos de terceros pertenecen a sus fuentes."}

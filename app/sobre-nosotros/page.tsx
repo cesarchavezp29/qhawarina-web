@@ -51,8 +51,8 @@ export default function SobreQhawarinaPage() {
         </P>
         <P>
           {en
-            ? 'I made this site so that economic information about Peru is easier to find, to understand and to use. It is a personal and independent project: it does not belong to any institution I work or have worked for.'
-            : 'Hice esta página para que la información económica del Perú sea más fácil de encontrar, de entender y de usar. Es un proyecto personal e independiente: no pertenece a ninguna institución en la que trabajo o he trabajado.'}
+            ? 'I made this site so that economic information about Peru is easier to find, to understand and to use. It is an independent centre for economic studies: it does not belong to any institution I work or have worked for.'
+            : 'Hice esta página para que la información económica del Perú sea más fácil de encontrar, de entender y de usar. Es un centro de estudios económicos independiente: no pertenece a ninguna institución en la que trabajo o he trabajado.'}
         </P>
 
         <h2 className="mt-12 mb-4 pt-6" style={{ fontFamily: SERIF, fontSize: '1.75rem', borderTop: `1px solid ${RULE}` }}>
