@@ -1,5 +1,41 @@
 [
  {
+  "slug": "riesgo-politico",
+  "title": "Riesgo político en las noticias, cada día",
+  "date": "2026-12-22",
+  "status_id": "2135572886672871901",
+  "posts": [
+   {
+    "text": "El índice de riesgo político en las noticias marcó 50 el lunes 21 de diciembre, muy por debajo de su promedio, que es 100. También viene bajando, porque el promedio de siete días pasó de 170 el 14 de diciembre a 61 el 21. https://qhawarina.pe/estadisticas/riesgo-politico",
+    "media": "/assets/media/hilos/riesgo-politico/2026-12-22_1.png"
+   },
+   {
+    "text": "La noticia que más pesó fue la suspensión por 120 días de un diputado detenido por manejar ebrio. Además, la alcaldesa electa de Lima pidió declarar catástrofe nacional por El Niño, y Cuarto Poder reportó presuntas irregularidades en informes de cuatro diputados.",
+    "media": "/assets/media/hilos/riesgo-politico/2026-12-22_2.png"
+   }
+  ]
+ },
+ {
+  "slug": "riesgo-economico",
+  "title": "Riesgo económico en las noticias, cada día",
+  "date": "2026-12-22",
+  "status_id": "2135580774481227841",
+  "posts": [
+   {
+    "text": "El índice de riesgo económico en las noticias marcó 168 el lunes 21 de diciembre, por encima de su promedio, que es 100. Subió desde los 151 del día anterior, pero la última semana promedió 166, menos que los 269 de la semana previa. https://qhawarina.pe/estadisticas/riesgo-economico",
+    "media": "/assets/media/hilos/riesgo-economico/2026-12-22_1.png"
+   },
+   {
+    "text": "Lo que más pesó fue la caída de los servicios de Interbank el domingo 20, que el banco atribuye a una medida preventiva. También pesaron las inundaciones en Piura, con familias sin agua potable, y el aviso del BCP de que El Niño pone en riesgo crecer 3% en 2027.",
+    "media": "/assets/media/hilos/riesgo-economico/2026-12-22_2.png"
+   },
+   {
+    "text": "Para más detalles, ver https://qhawarina.pe/estadisticas/riesgo-economico",
+    "media": null
+   }
+  ]
+ },
+ {
   "slug": "indices-de-riesgo",
   "title": "Índices de Riesgo Económico y Político para el Perú en tiempo real",
   "date": "2026-12-22",

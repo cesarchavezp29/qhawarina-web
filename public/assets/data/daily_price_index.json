@@ -5,8 +5,8 @@
     "classification_version": "2026-12-13.v4",
     "base_date": "2026-02-10",
     "base_value": 100,
-    "last_date": "2026-12-22",
-    "n_days": 316,
+    "last_date": "2026-12-23",
+    "n_days": 317,
     "stores": [
       "Plaza Vea",
       "Metro",
@@ -16,7 +16,7 @@
     "ratio_filter": "0.5 < ratio < 2.0",
     "inflation_window": "30-day rolling average (yoy_inflation, mom_inflation)",
     "reference": "Cavallo & Rigobon (2016), Billion Prices Project, MIT",
-    "updated": "2026-12-22"
+    "updated": "2026-12-23"
   },
   "categories": {
     "arroz_cereales": {
@@ -9262,90 +9262,119 @@
       "index_cuidado_personal": 97.4531,
       "index_alcohol_tabaco": 96.10849999999998,
       "index_other": 104.05559999999998
+    },
+    {
+      "date": "2026-12-23",
+      "index_all": 100.96131609460592,
+      "index_all_unweighted": null,
+      "index_food": 102.15523081954564,
+      "index_nonfood": 97.23583974920336,
+      "var_all": 0.0697,
+      "var_food": 0.1108,
+      "cum_pct": 0.9613,
+      "yoy_inflation": null,
+      "mom_inflation": 0.2907,
+      "interpolated": false,
+      "n_matched": 40060,
+      "status": "observed",
+      "index_arroz_cereales": 99.15930000000004,
+      "index_pan_harinas": 98.91749999999998,
+      "index_carnes": 97.509,
+      "index_pescados_mariscos": 100.58569999999996,
+      "index_lacteos": 104.32880000000002,
+      "index_frutas": 108.5732,
+      "index_verduras": 109.38920000000005,
+      "index_aceites_grasas": 106.51079999999997,
+      "index_azucar_dulces": 100.56090000000003,
+      "index_bebidas": 100.75860000000003,
+      "index_limpieza": 98.26840000000003,
+      "index_cuidado_personal": 97.41869999999997,
+      "index_alcohol_tabaco": 95.94719999999995,
+      "index_other": 104.0547
     }
   ],
   "latest": {
-    "date": "2026-12-22",
-    "index_all": 100.89094992909664,
-    "index_food": 102.04217062742764,
-    "cum_pct": 0.8909,
-    "var_all": 0.1851,
+    "date": "2026-12-23",
+    "index_all": 100.96131609460592,
+    "index_food": 102.15523081954564,
+    "cum_pct": 0.9613,
+    "var_all": 0.0697,
     "yoy_inflation": null,
-    "mom_inflation": 0.3739,
-    "n_products_today": 40350,
+    "mom_inflation": 0.2907,
+    "n_products_today": 40060,
     "top_movers": [
       {
         "category": "aceites_grasas",
         "label_es": "Aceites y Grasas",
         "label_en": "Oils & Fats",
-        "var": 0.39
-      },
-      {
-        "category": "carnes",
-        "label_es": "Carnes",
-        "label_en": "Meat",
-        "var": 0.38
-      },
-      {
-        "category": "arroz_cereales",
-        "label_es": "Arroz y Cereales",
-        "label_en": "Rice & Cereals",
-        "var": 0.37
+        "var": 1.05
       },
       {
         "category": "bebidas",
         "label_es": "Bebidas",
         "label_en": "Beverages",
-        "var": 0.37
+        "var": 0.35
+      },
+      {
+        "category": "lacteos",
+        "label_es": "Lácteos y Huevos",
+        "label_en": "Dairy & Eggs",
+        "var": 0.28
+      },
+      {
+        "category": "frutas",
+        "label_es": "Frutas",
+        "label_en": "Fruits",
+        "var": 0.27
       }
     ],
     "product_movers": [
       {
-        "name": "Palitos de Turrón El Almendro Caramel...",
-        "store": "wong",
-        "category": "azucar_dulces",
-        "var": 85.62
+        "name": "Chicharron de Prensa Cuisine & Co 200g",
+        "store": "metro",
+        "category": "carnes",
+        "var": 63.45
       },
       {
-        "name": "Palitos de Turrón El Almendro Caramel...",
-        "store": "wong",
-        "category": "azucar_dulces",
-        "var": 85.62
-      },
-      {
-        "name": "Palitos de Turrón El Almendro 50g",
-        "store": "wong",
-        "category": "azucar_dulces",
-        "var": 85.0
+        "name": "Papas Fritas Onduladas Saladas Cuisin...",
+        "store": "metro",
+        "category": "other",
+        "var": 61.82
       },
       {
         "name": "Mezcla Láctea Cremosa Bella Holandesa...",
-        "store": "wong",
+        "store": "metro",
         "category": "other",
         "var": 57.14
+      },
+      {
+        "name": "Relleno Criollo Cuisine & Co 280g",
+        "store": "wong",
+        "category": "carnes",
+        "var": 51.76
       }
     ],
     "stores_coverage": {
-      "makro": 6434,
-      "metro": 12976,
-      "plazavea": 10306,
-      "tottus": 4746,
-      "wong": 17183
+      "makro": 6427,
+      "metro": 12978,
+      "plazavea": 10224,
+      "tottus": 4765,
+      "wong": 17200
     },
     "categories_coverage": {
-      "aceites_grasas": 674,
-      "alcohol_tabaco": 6404,
-      "arroz_cereales": 1274,
-      "azucar_dulces": 4625,
-      "bebidas": 3746,
-      "carnes": 2974,
-      "cuidado_personal": 7997,
-      "frutas": 776,
-      "lacteos": 3355,
-      "limpieza": 4791,
+      "aceites_grasas": 673,
+      "alcohol_tabaco": 6428,
+      "arroz_cereales": 1306,
+      "azucar_dulces": 4640,
+      "bebidas": 3697,
+      "carnes": 2956,
+      "cuidado_personal": 7911,
+      "frutas": 771,
+      "lacteos": 3386,
+      "limpieza": 4802,
       "pan_harinas": 4515,
-      "pescados_mariscos": 734,
-      "verduras": 1612
+      "pescados_mariscos": 732,
+      "verduras": 1626
     }
   }
 }
