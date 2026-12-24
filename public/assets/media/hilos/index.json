@@ -116,6 +116,22 @@
   ]
  },
  {
+  "slug": "dolar-casas-de-cambio",
+  "title": "A cuánto está el dólar, casa por casa",
+  "date": "2026-12-24",
+  "status_id": "2136131459610284101",
+  "posts": [
+   {
+    "text": "Hoy el dólar se vende a S/ 3,500 y se compra a S/ 3,473 en las casas de cambio en línea, igual que el día anterior. El BCRP registró S/ 3,496 entre bancos al cierre del miércoles 23 de diciembre. Fuente: BCRP y casas de cambio en línea. https://qhawarina.pe/estadisticas/intervenciones",
+    "media": "/assets/media/hilos/dolar-casas-de-cambio/2026-12-24_1.png"
+   },
+   {
+    "text": "El dólar más barato hoy está en Dollar House, a S/ 3,491. Inticambio es la que más paga por un dólar, S/ 3,488. Compra y venta en cada casa de cambio en línea. Fuente: cuantoestaeldolar.pe. https://qhawarina.pe/estadisticas/intervenciones",
+    "media": "/assets/media/hilos/dolar-casas-de-cambio/2026-12-24_2.png"
+   }
+  ]
+ },
+ {
   "slug": "riesgo-politico",
   "title": "Riesgo político en las noticias, cada día",
   "date": "2026-12-23",
@@ -180,22 +196,6 @@
    {
     "text": "¿Y en 2026? Todavía no hay cifra oficial, pero estimamos que son 26 de cada 100 en todo el país, casi igual que en 2025. En nuestro mapa puedes buscar cuánto estimamos para tu distrito. https://qhawarina.pe/estadisticas/pobreza/distritos",
     "media": "/assets/media/hilos/pobreza-distritos-2025/2026-12-23_5.png"
-   }
-  ]
- },
- {
-  "slug": "dolar-casas-de-cambio",
-  "title": "A cuánto está el dólar, casa por casa",
-  "date": "2026-12-23",
-  "status_id": "2135784074450968988",
-  "posts": [
-   {
-    "text": "Hoy el dólar se vende a S/ 3,504 y se compra a S/ 3,487 en las casas de cambio en línea, más caro que el día anterior (+0,30%). El BCRP registró S/ 3,477 entre bancos al cierre del lunes 21 de diciembre. Fuente: BCRP y casas de cambio en línea. https://qhawarina.pe/estadisticas/intervenciones",
-    "media": "/assets/media/hilos/dolar-casas-de-cambio/2026-12-23_1.png"
-   },
-   {
-    "text": "El dólar más barato hoy está en Cambio Mundial, a S/ 3,498. Inticambio es la que más paga por un dólar, S/ 3,494. Compra y venta en cada casa de cambio en línea. Fuente: cuantoestaeldolar.pe. https://qhawarina.pe/estadisticas/intervenciones",
-    "media": "/assets/media/hilos/dolar-casas-de-cambio/2026-12-23_2.png"
    }
   ]
  },
