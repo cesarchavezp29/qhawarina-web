@@ -1,5 +1,145 @@
 [
  {
+  "slug": "para-que-sirven-los-indices-de-riesgo",
+  "title": "¿Para qué sirven los índices de riesgo político y económico?",
+  "date": "2026-12-24",
+  "status_id": "2136111557193203863",
+  "posts": [
+   {
+    "text": "¿Para qué construir índices de riesgo político y económico? Porque no reflejan lo mismo. El 22 de abril dejaron el cargo 2 ministros y el político marcó 447 y el económico 79, y el 9 de marzo, sin gas de Camisea, el económico marcó 781 y el político 140, cuando lo normal es 100.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_1.png"
+   },
+   {
+    "text": "De hecho, casi no se explican entre sí. Si usamos el mismo día y la semana anterior, el económico solo explica 4,80% de las variaciones del político, y el político 3,24% de las del económico, mientras que la semana anterior de cada uno explica más de la mitad de las suyas.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_2.png"
+   },
+   {
+    "text": "Esto ocurre porque cada índice responde a sus propias noticias. Un salto inesperado típico del político es de 39 puntos, de los cuales quedan 19 a los 2 días y 11 a la semana, pero el económico casi no cambia, y cuando salta el económico, el político tampoco cambia mucho.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_3.png"
+   },
+   {
+    "text": "Primero, el riesgo político. ¿Para qué construirlo si existe el riesgo país y el tipo de cambio? Para ponerlo en sencillo, el 22 de abril de este año dejaron el cargo 2 ministros y el índice de riesgo político marcó 447. Es su pico histórico, cuando lo normal es que esté en 100.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_4.png"
+   },
+   {
+    "text": "Sin embargo, ese día el riesgo país pasó de 124 a 122 y el tipo de cambio subió días después, es decir, reaccionando con rezago.",
+    "media": null
+   },
+   {
+    "text": "Además, el riesgo país es el interés extra que paga el Perú por su deuda frente a Estados Unidos. Sus cambios diarios están muy correlacionados con los de los países de la región, por lo que avisa poco acerca de lo que sucede intrínsecamente o idiosincráticamente en Perú.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_6.png"
+   },
+   {
+    "text": "Con el riesgo país, el dólar y la bolsa de Lima, las correlaciones del índice de riesgo político van de −0,18 a 0,12, es decir, que no están tan correlacionados.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_7.png"
+   },
+   {
+    "text": "¿Y por qué abril tendría que ser el pico? No solo por los 2 ministros. Ese mes hubo mesas que no abrieron, denuncias de fraude, marchas y un gerente de la ONPE detenido. De los 27 días con hechos de riesgo político en Wikipedia desde marzo, 8 son de abril.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_8.png"
+   },
+   {
+    "text": "Sin embargo, en abril el índice de incertidumbre económica del Banco de España marcó 71, su valor más bajo desde marzo, y el geopolítico del Perú también bajó, porque el primero cuenta artículos sobre incertidumbre en la política económica y el segundo sobre guerras y amenazas.",
+    "media": null
+   },
+   {
+    "text": "Para comprobarlo usamos esos 27 días. Un índice que no detecta nada estaría en el puesto 50 de 100. El nuestro está en el 71, mientras que el riesgo país está en 51, el geopolítico mundial en 50 y el VIX en 47. Sin la crisis de abril el nuestro baja a 61.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_10.png"
+   },
+   {
+    "text": "También cambia el método, porque los de prensa cuentan palabras y el nuestro lee cada noticia. Con las mismas noticias, el día del hecho leer distingue si hay riesgo en 75% de los casos y nuestro conteo en 52%, casi como al azar, aunque con 2 días más la ventaja ya no es clara.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_11.png"
+   },
+   {
+    "text": "También hicimos un event study con los 16 saltos más grandes del riesgo político, y a los 10 días hábiles el dólar está 0,80% más alto. Si movemos las fechas de 158 formas, ninguna da tanto, aunque fuera de abril el dólar venía bajando antes y una parte puede ser rebote.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_12.png"
+   },
+   {
+    "text": "Usando todos los días, con un salto típico del político el dólar sube 0,31%, y con el económico, el geopolítico mundial o el VIX de Wall Street el cambio no se distingue de cero. Sin embargo, si quitamos abril ese 0,31% baja a 0,12%, por lo que todavía es una pista.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_13.png"
+   },
+   {
+    "text": "Segundo, el riesgo económico. El 9 de marzo marcó 781, su pico histórico, porque el gasoducto de Camisea estaba roto desde el día 1 y faltaba gas. Ese día el riesgo país pasó de 136 a 139 y al siguiente bajó a 130, mientras que el dólar subió del 2 al 9 y bajó el 10.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_14.png"
+   },
+   {
+    "text": "¿Y por qué marzo tendría que ser el más alto? Porque según el ministro de Energía fue la crisis energética más grave en 20 años. Sin embargo, el índice del Banco de España marcó 112, casi igual que los 116 de julio, y el nuestro promedió 218 desde el 8 de marzo y 86 en julio.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_15.png"
+   },
+   {
+    "text": "También lo comprobamos con los 25 días con hechos económicos de Wikipedia. El índice económico está en el puesto 69 de 100, mientras que el riesgo país está en 54, el VIX en 50 y el político en 48, por lo que cada índice sube con sus propios problemas y no con los del otro.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_16.png"
+   },
+   {
+    "text": "Por otro lado, el índice de riesgo económico sí está correlacionado con el riesgo país en 0,53 y con menos de 10 meses de datos es poco firme. Los índices no son una copia de los mercados.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_17.png"
+   },
+   {
+    "text": "También hicimos el event study con sus 16 saltos más grandes, y a los 10 días hábiles ni el dólar, ni el riesgo país, ni la bolsa de Lima cambian de forma clara. Esto no quiere decir que no haya un efecto, porque con 16 casos no se puede descartar.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_18.png"
+   },
+   {
+    "text": "Entonces, ¿por qué no juntarlos en un solo índice? Porque no sabríamos de dónde viene el problema. Con los dos juntos el dólar está 0,51% más alto a los 10 días hábiles, que es menos preciso que el 0,80% del político, y no se sabría si fue por la política o por la economía.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_19.png"
+   },
+   {
+    "text": "Esto le importa a quien decide políticas públicas, porque una salida de ministros y una falta de gas no se atienden igual. Además, como cerca de la mitad de un salto se va en 2 días, si el índice sigue alto después de una semana ya no es solo la noticia de un día.",
+    "media": null
+   },
+   {
+    "text": "A un periodista le sirve para saber qué noticias movieron el índice. Por ejemplo, de los 447 puntos del 22 de abril, 324 vienen de noticias sobre los ministros, el gabinete y la compra de los aviones F-16, y 91 de noticias sobre la elección.",
+    "media": "/assets/media/hilos/para-que-sirven-los-indices-de-riesgo/2026-12-24_21.png"
+   },
+   {
+    "text": "También le puede servir a un empresario o al público en general para formar sus expectativas. Por ejemplo, quien compra en dólares o piensa invertir puede ver antes si el riesgo sube y de dónde viene, aunque el índice resume las noticias de cada día y no es un pronóstico.",
+    "media": null
+   },
+   {
+    "text": "Y a un investigador o a un estudiante, para cruzar el riesgo de cada día con el dólar, la bolsa o los precios, aunque todavía son menos de 10 meses de datos y las relaciones pueden cambiar. El método está en https://qhawarina.pe/estadisticas/riesgo-politico",
+    "media": null
+   }
+  ]
+ },
+ {
+  "slug": "riesgo-politico",
+  "title": "Riesgo político en las noticias, cada día",
+  "date": "2026-12-23",
+  "status_id": "2135935198877348262",
+  "posts": [
+   {
+    "text": "El índice de riesgo político en las noticias marcó 50 el martes 22 de diciembre, igual que el día anterior y por debajo de su promedio de 100. El promedio de los últimos siete días fue 58, mientras que el de la semana previa fue 156. https://qhawarina.pe/estadisticas/riesgo-politico",
+    "media": "/assets/media/hilos/riesgo-politico/2026-12-23_1.png"
+   },
+   {
+    "text": "El Gobierno prorrogó por 60 días el estado de emergencia en Lima y Callao por la inseguridad. También pesó que damnificados de Piura y Huancavelica rechazaran a dos ministros, mientras que Renovación Popular pidió declarar catástrofe nacional por El Niño.",
+    "media": "/assets/media/hilos/riesgo-politico/2026-12-23_2.png"
+   },
+   {
+    "text": "Para más detalles, ver https://qhawarina.pe/estadisticas/riesgo-politico",
+    "media": null
+   }
+  ]
+ },
+ {
+  "slug": "riesgo-economico",
+  "title": "Riesgo económico en las noticias, cada día",
+  "date": "2026-12-23",
+  "status_id": "2135942825481269489",
+  "posts": [
+   {
+    "text": "El índice de riesgo económico en las noticias llegó a 343 el martes 22 de diciembre, muy por encima de su promedio, que es 100. Subió desde 168 el día anterior, aunque el promedio de siete días bajó a 191, desde 263 una semana antes. https://qhawarina.pe/estadisticas/riesgo-economico",
+    "media": "/assets/media/hilos/riesgo-economico/2026-12-23_1.png"
+   },
+   {
+    "text": "El Ministerio de Economía estimó que El Niño restará 2,7 puntos al PBI entre 2026 y 2027, y el Gobierno anunció que declarará en emergencia el sistema eléctrico porque el calor elevó la demanda. Además, un huaico en Puno dejó 23 muertos y cortó la Interoceánica.",
+    "media": "/assets/media/hilos/riesgo-economico/2026-12-23_2.png"
+   },
+   {
+    "text": "Para más detalles, ver https://qhawarina.pe/estadisticas/riesgo-economico",
+    "media": null
+   }
+  ]
+ },
+ {
   "slug": "pobreza-distritos-2025",
   "title": "Cuánta pobreza hay en cada distrito, 2025",
   "date": "2026-12-23",
@@ -132,42 +272,6 @@
    {
     "text": "¿Y lo que viene? El verano recién empieza. Desde 2018, lo más alto de febrero o marzo siempre superó al diciembre anterior. El Gobierno anunció que declarará en emergencia el sistema eléctrico desde el 1 de enero. El decreto aún no se publica. https://qhawarina.pe",
     "media": "/assets/media/hilos/apagones-diciembre-2026/2026-12-23_8.png"
-   }
-  ]
- },
- {
-  "slug": "riesgo-politico",
-  "title": "Riesgo político en las noticias, cada día",
-  "date": "2026-12-22",
-  "status_id": "2135572886672871901",
-  "posts": [
-   {
-    "text": "El índice de riesgo político en las noticias marcó 50 el lunes 21 de diciembre, muy por debajo de su promedio, que es 100. También viene bajando, porque el promedio de siete días pasó de 170 el 14 de diciembre a 61 el 21. https://qhawarina.pe/estadisticas/riesgo-politico",
-    "media": "/assets/media/hilos/riesgo-politico/2026-12-22_1.png"
-   },
-   {
-    "text": "La noticia que más pesó fue la suspensión por 120 días de un diputado detenido por manejar ebrio. Además, la alcaldesa electa de Lima pidió declarar catástrofe nacional por El Niño, y Cuarto Poder reportó presuntas irregularidades en informes de cuatro diputados.",
-    "media": "/assets/media/hilos/riesgo-politico/2026-12-22_2.png"
-   }
-  ]
- },
- {
-  "slug": "riesgo-economico",
-  "title": "Riesgo económico en las noticias, cada día",
-  "date": "2026-12-22",
-  "status_id": "2135580774481227841",
-  "posts": [
-   {
-    "text": "El índice de riesgo económico en las noticias marcó 168 el lunes 21 de diciembre, por encima de su promedio, que es 100. Subió desde los 151 del día anterior, pero la última semana promedió 166, menos que los 269 de la semana previa. https://qhawarina.pe/estadisticas/riesgo-economico",
-    "media": "/assets/media/hilos/riesgo-economico/2026-12-22_1.png"
-   },
-   {
-    "text": "Lo que más pesó fue la caída de los servicios de Interbank el domingo 20, que el banco atribuye a una medida preventiva. También pesaron las inundaciones en Piura, con familias sin agua potable, y el aviso del BCP de que El Niño pone en riesgo crecer 3% en 2027.",
-    "media": "/assets/media/hilos/riesgo-economico/2026-12-22_2.png"
-   },
-   {
-    "text": "Para más detalles, ver https://qhawarina.pe/estadisticas/riesgo-economico",
-    "media": null
    }
   ]
  },
