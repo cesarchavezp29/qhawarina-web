@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-23T10:39:03.217568",
+    "generated_at": "2026-12-23T21:40:21.036021",
     "model": "ClassBottomUpCPI",
     "model_used": "class_bottom_up",
     "methodology": "Sum of Lima CPI classes with official INEI weights; daily proxies for fresh food, poultry, fish, fuels, gas and electricity; remaining classes repeat their latest or seasonal change",
@@ -17,7 +17,7 @@
   },
   "nowcast": {
     "target_period": "2026-12",
-    "value": 0.862,
+    "value": 0.87,
     "unit": "percent_monthly_var",
     "bridge_r2": 0.808,
     "gnv_shock_active": false,

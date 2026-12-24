@@ -1,5 +1,33 @@
 [
  {
+  "slug": "pobreza-distritos-2025",
+  "title": "Cuánta pobreza hay en cada distrito, 2025",
+  "date": "2026-12-23",
+  "status_id": "2135889946364018861",
+  "posts": [
+   {
+    "text": "¿Cuánta pobreza hay en tu distrito? En 2025, 26 de cada 100 peruanos eran pobres, pero cambia mucho de un distrito a otro. Por ejemplo, en San Isidro son 2 de cada 100 y en Nauta, en Loreto, son 60. Es nuestra estimación para 1.891 distritos.",
+    "media": "/assets/media/hilos/pobreza-distritos-2025/2026-12-23_1.png"
+   },
+   {
+    "text": "Los distritos más pobres no son los que tienen más personas pobres. En Lagunas, en Loreto, 67 de cada 100 personas son pobres, unas 9 mil. En San Juan de Lurigancho son 37 de cada 100, pero como ahí vive más de un millón de personas, los pobres son cerca de 480 mil.",
+    "media": "/assets/media/hilos/pobreza-distritos-2025/2026-12-23_2.png"
+   },
+   {
+    "text": "¿Y cómo ha cambiado? En 2004, 59 de cada 100 peruanos eran pobres, y en 2019 ya eran 20. Con la pandemia subieron a 30 en 2020. En 2025 son 26, es decir, todavía hay más pobreza que antes de la pandemia.",
+    "media": "/assets/media/hilos/pobreza-distritos-2025/2026-12-23_3.png"
+   },
+   {
+    "text": "No pasó lo mismo en todo el país. Entre 2019 y 2025, Callao pasó de 14 a 32 pobres de cada 100 personas y Tumbes pasó de 14 a 28. En cambio, en otros departamentos la pobreza bajó, por ejemplo, Amazonas pasó de 31 a 20 y Apurímac pasó de 29 a 21.",
+    "media": "/assets/media/hilos/pobreza-distritos-2025/2026-12-23_4.png"
+   },
+   {
+    "text": "¿Y en 2026? Todavía no hay cifra oficial, pero estimamos que son 26 de cada 100 en todo el país, casi igual que en 2025. En nuestro mapa puedes buscar cuánto estimamos para tu distrito. https://qhawarina.pe/estadisticas/pobreza/distritos",
+    "media": "/assets/media/hilos/pobreza-distritos-2025/2026-12-23_5.png"
+   }
+  ]
+ },
+ {
   "slug": "mercados-mayoristas",
   "title": "Qué subió y qué bajó en los mercados mayoristas de Lima",
   "date": "2026-12-23",
@@ -12,6 +40,98 @@
    {
     "text": "¿La subida viene de antes? El kilo de vainita americana costaba S/ 6,43 hace una semana, es decir, ahora cuesta 11,98% más y es su precio más alto del último mes. El kilo de zanahoria costaba S/ 1,92 hace una semana, es decir, ahora cuesta 8,33% más.",
     "media": "/assets/media/hilos/mercados-mayoristas/2026-12-23_2.png"
+   }
+  ]
+ },
+ {
+  "slug": "dolar-casas-de-cambio",
+  "title": "A cuánto está el dólar, casa por casa",
+  "date": "2026-12-23",
+  "status_id": "2135784074450968988",
+  "posts": [
+   {
+    "text": "Hoy el dólar se vende a S/ 3,504 y se compra a S/ 3,487 en las casas de cambio en línea, más caro que el día anterior (+0,30%). El BCRP registró S/ 3,477 entre bancos al cierre del lunes 21 de diciembre. Fuente: BCRP y casas de cambio en línea. https://qhawarina.pe/estadisticas/intervenciones",
+    "media": "/assets/media/hilos/dolar-casas-de-cambio/2026-12-23_1.png"
+   },
+   {
+    "text": "El dólar más barato hoy está en Cambio Mundial, a S/ 3,498. Inticambio es la que más paga por un dólar, S/ 3,494. Compra y venta en cada casa de cambio en línea. Fuente: cuantoestaeldolar.pe. https://qhawarina.pe/estadisticas/intervenciones",
+    "media": "/assets/media/hilos/dolar-casas-de-cambio/2026-12-23_2.png"
+   }
+  ]
+ },
+ {
+  "slug": "calor-lima-diciembre-2026",
+  "title": "El calor en Lima y en el Perú, 23 de diciembre de 2026",
+  "date": "2026-12-23",
+  "status_id": "2135847846532223240",
+  "posts": [
+   {
+    "text": "Hoy en Lima se sintió el calor más alto de la última década. En el aeropuerto, en el Callao, la sensación térmica llegó a 35,5 grados, cuando lo máximo desde 2016 había sido 34,9. En algunos distritos se sintieron casi 40.",
+    "media": "/assets/media/hilos/calor-lima-diciembre-2026/2026-12-23_1.png"
+   },
+   {
+    "text": "¿En qué distritos se sintió más? En La Molina, con 39,9 grados a mediodía. Le siguen Carabayllo con 39,5, Jesús María con 38,9 y Puente Piedra con 38,1. En gris están los distritos donde el SENAMHI no tiene una estación con este dato.",
+    "media": "/assets/media/hilos/calor-lima-diciembre-2026/2026-12-23_2.png"
+   },
+   {
+    "text": "Y en el norte y en la selva fue mucho más. En Chulucanas, en Piura, el termómetro marcaba 34,1 grados, pero se sentían 46,6. En Inambari, en Madre de Dios, se sintieron 46,0 y en Callería, en Ucayali, 44,9. Lo calculamos con los datos de las estaciones del SENAMHI.",
+    "media": "/assets/media/hilos/calor-lima-diciembre-2026/2026-12-23_3.png"
+   },
+   {
+    "text": "¿Por qué se siente más calor del que marca el termómetro? Por la humedad. El cuerpo se enfría cuando el sudor se seca, y con el aire tan húmedo demora más en secarse. A la una de la tarde el termómetro del aeropuerto marcaba 31 grados, pero se sentían 35,5.",
+    "media": "/assets/media/hilos/calor-lima-diciembre-2026/2026-12-23_4.png"
+   },
+   {
+    "text": "Y no es solo hoy. Del 1 al 23 de diciembre la temperatura máxima en el aeropuerto promedió 30,0 grados, cuando lo normal es 23,6. Es el diciembre más caluroso al menos desde 1973, incluso más que los de El Niño de 1982 (27,8) y 1997 (27,7).",
+    "media": "/assets/media/hilos/calor-lima-diciembre-2026/2026-12-23_5.png"
+   },
+   {
+    "text": "Tampoco refresca de noche. Este mes la temperatura más baja del día promedió 25,9 grados, cuando lo normal es 18,5. Es decir, las madrugadas de ahora son más calurosas que las tardes de un diciembre normal, que llegan a 23,6.",
+    "media": "/assets/media/hilos/calor-lima-diciembre-2026/2026-12-23_6.png"
+   },
+   {
+    "text": "¿Ya pasó lo peor? En los dos El Niño más fuertes, los meses más calurosos llegaron después de diciembre, en marzo de 1983 y en febrero de 1998. El SENAMHI dice que Lima podría pasar los 36 grados entre enero y febrero. Para ver cómo va El Niño https://qhawarina.pe/estadisticas/el-nino",
+    "media": "/assets/media/hilos/calor-lima-diciembre-2026/2026-12-23_7.png"
+   }
+  ]
+ },
+ {
+  "slug": "apagones-diciembre-2026",
+  "title": "Los apagones en el Perú y por qué se va la luz, 23 de diciembre de 2026",
+  "date": "2026-12-23",
+  "status_id": "2135926142141907443",
+  "posts": [
+   {
+    "text": "Hoy, 23 de diciembre, hubo reportes de que se fue la luz en Piura, en Barranca y en San Isidro, Chorrillos, Surco, La Victoria y San Martín de Porres, en Lima. Las empresas no los han confirmado. El video muestra el mapa desde el 14 de diciembre.",
+    "media": "/assets/media/hilos/apagones-diciembre-2026/2026-12-23_1.mp4"
+   },
+   {
+    "text": "¿Por qué se va la luz? En Lima, según las empresas, con el calor se prenden muchos aparatos a la vez y la red del barrio se sobrecarga. También hay cortes por obras, choques contra postes y cables rotos. En Piura fue por las lluvias, según Gestión.",
+    "media": "/assets/media/hilos/apagones-diciembre-2026/2026-12-23_2.png"
+   },
+   {
+    "text": "Ahora bien, no falta electricidad. Las centrales del país pueden producir más de 14.000 megavatios y lo máximo que se usó fue 9.090. El problema está en los transformadores y los cables que la llevan a cada barrio, según las empresas.",
+    "media": "/assets/media/hilos/apagones-diciembre-2026/2026-12-23_3.png"
+   },
+   {
+    "text": "Y es que nunca se usó tanta electricidad. El jueves 17 de diciembre a las 3 de la tarde el país llegó a 9.090 megavatios. Lo más alto de diciembre del año pasado fue 8.505, es decir, subió 6,88%.",
+    "media": "/assets/media/hilos/apagones-diciembre-2026/2026-12-23_4.png"
+   },
+   {
+    "text": "La hora apunta al calor. A las 4 de la madrugada se usa 4,61% más electricidad que en diciembre de 2025, pero a las 4:30 de la tarde se usa 11,56% más. Es la hora de los ventiladores y el aire acondicionado.",
+    "media": "/assets/media/hilos/apagones-diciembre-2026/2026-12-23_5.png"
+   },
+   {
+    "text": "Las empresas de Lima dicen que su demanda máxima creció más. Luz del Sur habla de 24% más que en diciembre de 2025 y Pluz de cerca de 17%. Son cifras de cada empresa y no se miden igual que la del país, que según el COES subió 6,88%.",
+    "media": "/assets/media/hilos/apagones-diciembre-2026/2026-12-23_6.png"
+   },
+   {
+    "text": "Además están los cortes programados. En los últimos diez días se anunciaron en Cusco, Arequipa, Ica, Trujillo y Piura, entre otros. En Lima, Pluz los programó siete días en Comas y cinco en Puente Piedra, en algunas calles y no en todo el distrito.",
+    "media": "/assets/media/hilos/apagones-diciembre-2026/2026-12-23_7.png"
+   },
+   {
+    "text": "¿Y lo que viene? El verano recién empieza. Desde 2018, lo más alto de febrero o marzo siempre superó al diciembre anterior. El Gobierno anunció que declarará en emergencia el sistema eléctrico desde el 1 de enero. El decreto aún no se publica. https://qhawarina.pe",
+    "media": "/assets/media/hilos/apagones-diciembre-2026/2026-12-23_8.png"
    }
   ]
  },

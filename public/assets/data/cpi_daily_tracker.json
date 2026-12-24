@@ -15,7 +15,7 @@
   "record": "Cada día se calcula una sola vez y no se revisa. live = calculado ese mismo día; backfill = reconstruido después con los boletines fechados hasta ese día",
   "live_days": 13,
   "fallback_days": 0,
-  "generated_at": "2026-12-23T10:35:01"
+  "generated_at": "2026-12-23T21:36:09"
  },
  "daily": [
   {
@@ -2878,48 +2878,48 @@
     "name": "Papa blanca",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
-    "price": 4.43,
-    "price_date": "2026-12-22",
-    "change_pct": 69.8
+    "price": 4.13,
+    "price_date": "2026-12-23",
+    "change_pct": 72.4
    },
    {
     "name": "Papa amarilla",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
-    "price": 5.1,
-    "price_date": "2026-12-22",
+    "price": 4.73,
+    "price_date": "2026-12-23",
     "change_pct": 7.4
    },
    {
     "name": "Cebolla roja",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
-    "price": 3.43,
-    "price_date": "2026-12-22",
-    "change_pct": 36.1
+    "price": 2.83,
+    "price_date": "2026-12-23",
+    "change_pct": 35.4
    },
    {
     "name": "Tomate",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
-    "price": 3.61,
-    "price_date": "2026-12-22",
-    "change_pct": 5.9
+    "price": 3.8,
+    "price_date": "2026-12-23",
+    "change_pct": 6.3
    },
    {
     "name": "Limón",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
     "price": 1.74,
-    "price_date": "2026-12-22",
+    "price_date": "2026-12-23",
     "change_pct": 13.3
    },
    {
     "name": "Zanahoria",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
-    "price": 2.08,
-    "price_date": "2026-12-22",
+    "price": 2.23,
+    "price_date": "2026-12-23",
     "change_pct": -24.6
    },
    {
@@ -2927,16 +2927,16 @@
     "unit": "S/ por kg, en mercados",
     "source": "MIDAGRI",
     "price": 11.6,
-    "price_date": "2026-12-22",
-    "change_pct": 14.0
+    "price_date": "2026-12-23",
+    "change_pct": 14.1
    },
    {
     "name": "Huevo",
     "unit": "S/ por kg, mayorista",
     "source": "MIDAGRI",
     "price": 4.65,
-    "price_date": "2026-12-22",
-    "change_pct": -12.3
+    "price_date": "2026-12-23",
+    "change_pct": -12.4
    },
    {
     "name": "Balón de gas de 10 kg",
