@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "generated_at": "2026-12-23T21:40:21.036021",
+    "generated_at": "2026-12-24T10:44:28.717899",
     "model": "ClassBottomUpCPI",
     "model_used": "class_bottom_up",
     "methodology": "Sum of Lima CPI classes with official INEI weights; daily proxies for fresh food, poultry, fish, fuels, gas and electricity; remaining classes repeat their latest or seasonal change",
-    "legacy_ensemble_nowcast": 0.4404168636420681,
+    "legacy_ensemble_nowcast": 0.44289757606385294,
     "model_params": {
       "primary": "BottomUpInflationNowcaster (Ridge, block-structured features)",
       "secondary": "NowcastDFM + MLNowcaster (lasso, enet, gbm)",
@@ -24,7 +24,7 @@
     "gnv_scarcity_score": 0.656
   },
   "model_breakdown": {
-    "bottom_up": 0.44,
+    "bottom_up": 0.443,
     "ar1_nowcast": 0.508,
     "phillips_nowcast": 1.249,
     "fuel_shock_zscore": 0.925
@@ -1721,7 +1721,7 @@
     {
       "month": "2026-12",
       "official": null,
-      "nowcast": 0.862,
+      "nowcast": 0.87,
       "error": null,
       "model": "class_bottom_up"
     }
@@ -2143,7 +2143,7 @@
     {
       "month": "2026-12",
       "official": null,
-      "nowcast": 0.862,
+      "nowcast": 0.87,
       "error": null,
       "model": "class_bottom_up"
     }

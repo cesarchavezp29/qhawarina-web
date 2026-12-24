@@ -100,6 +100,22 @@
   ]
  },
  {
+  "slug": "mercados-mayoristas",
+  "title": "Qué subió y qué bajó en los mercados mayoristas de Lima",
+  "date": "2026-12-24",
+  "status_id": "2136116368235708823",
+  "posts": [
+   {
+    "text": "Del 22 al 23 de diciembre, en los mercados mayoristas de Lima, el kilo de pimiento morron pasó de S/ 2,50 a S/ 4,65 (+86,00%). Lo que más bajó fue choclo tipo cusco (−29,82%). Fuente: MIDAGRI. https://qhawarina.pe/estadisticas/precios-diarios/mayoristas/productos",
+    "media": "/assets/media/hilos/mercados-mayoristas/2026-12-24_1.png"
+   },
+   {
+    "text": "¿La subida viene de antes? El kilo de pimiento morron costaba S/ 2,50 hace una semana, es decir, ahora cuesta 86,00% más. El kilo de arveja verde blanca serrana costaba S/ 4,10 hace una semana, es decir, ahora cuesta 41,46% más y es su precio más alto del último mes.",
+    "media": "/assets/media/hilos/mercados-mayoristas/2026-12-24_2.png"
+   }
+  ]
+ },
+ {
   "slug": "riesgo-politico",
   "title": "Riesgo político en las noticias, cada día",
   "date": "2026-12-23",
@@ -164,22 +180,6 @@
    {
     "text": "¿Y en 2026? Todavía no hay cifra oficial, pero estimamos que son 26 de cada 100 en todo el país, casi igual que en 2025. En nuestro mapa puedes buscar cuánto estimamos para tu distrito. https://qhawarina.pe/estadisticas/pobreza/distritos",
     "media": "/assets/media/hilos/pobreza-distritos-2025/2026-12-23_5.png"
-   }
-  ]
- },
- {
-  "slug": "mercados-mayoristas",
-  "title": "Qué subió y qué bajó en los mercados mayoristas de Lima",
-  "date": "2026-12-23",
-  "status_id": "2135769035661095250",
-  "posts": [
-   {
-    "text": "Del 21 al 22 de diciembre, en los mercados mayoristas de Lima, el kilo de vainita americana pasó de S/ 5,03 a S/ 7,20 (+43,14%) y el de zanahoria pasó de S/ 1,77 a S/ 2,08 (+17,51%). Lo que más bajó fue nabo (−15,82%). Fuente: MIDAGRI. https://qhawarina.pe/estadisticas/precios-diarios/mayoristas/productos",
-    "media": "/assets/media/hilos/mercados-mayoristas/2026-12-23_1.png"
-   },
-   {
-    "text": "¿La subida viene de antes? El kilo de vainita americana costaba S/ 6,43 hace una semana, es decir, ahora cuesta 11,98% más y es su precio más alto del último mes. El kilo de zanahoria costaba S/ 1,92 hace una semana, es decir, ahora cuesta 8,33% más.",
-    "media": "/assets/media/hilos/mercados-mayoristas/2026-12-23_2.png"
    }
   ]
  },
