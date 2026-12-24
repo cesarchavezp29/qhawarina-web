@@ -101,9 +101,10 @@ export default function SobreQhawarinaPage() {
           <a href="https://x.com/qhawarinape" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">X</a>
           {en ? ' and ' : ' y '}
           <a href="https://www.instagram.com/qhawarinape/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Instagram</a>
-          {en ? ' as @qhawarinape, and on ' : ' como @qhawarinape, y en '}
+          {en ? ' as @qhawarinape, on ' : ' como @qhawarinape, en '}
           <a href="https://www.tiktok.com/@qhawarina" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">TikTok</a>
-          {en ? ' as @qhawarina.' : ' como @qhawarina.'}
+          {en ? ' as @qhawarina, and on ' : ' como @qhawarina, y en '}
+          <a href="https://www.facebook.com/profile.php?id=61597679744093" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Facebook</a>.
         </p>
       </article>
     </div>
