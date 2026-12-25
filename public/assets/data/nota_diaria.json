@@ -1,24 +1,24 @@
 {
-  "date": "2026-12-24",
-  "headline_es": "Precios supermercado +0.74% desde febrero · Nowcast PBI +2.28%",
-  "headline_en": "Supermarket prices +0.74% since February · GDP nowcast +2.28%",
+  "date": "2026-12-25",
+  "headline_es": "Precios supermercado +0.94% desde febrero · Nowcast PBI +2.28%",
+  "headline_en": "Supermarket prices +0.94% since February · GDP nowcast +2.28%",
   "body_es": "Datos de alta frecuencia actualizados. Revisa las páginas de estadísticas para el detalle completo.",
   "body_en": "High-frequency data updated. Visit the statistics pages for full detail.",
   "highlights": [
     {
       "icon": "🛒",
-      "text_es": "Precios de supermercado subió 0.74% desde febrero.",
-      "text_en": "Supermarket prices rose 0.74% since February."
+      "text_es": "Precios de supermercado subió 0.94% desde febrero.",
+      "text_en": "Supermarket prices rose 0.94% since February."
+    },
+    {
+      "icon": "📈",
+      "text_es": "Alcohol y Tabaco: +1.9% hoy.",
+      "text_en": "Alcohol & Tobacco: +1.9% today."
     },
     {
       "icon": "📉",
-      "text_es": "Aceites y Grasas: -0.7% hoy.",
-      "text_en": "Oils & Fats: -0.7% today."
-    },
-    {
-      "icon": "📉",
-      "text_es": "Azúcar y Dulces: -0.6% hoy.",
-      "text_en": "Sugar & Sweets: -0.6% today."
+      "text_es": "Aceites y Grasas: -0.8% hoy.",
+      "text_en": "Oils & Fats: -0.8% today."
     },
     {
       "icon": "📊",
@@ -31,5 +31,5 @@
       "text_en": "Monthly inflation nowcast: +0.87% (estimated monthly CPI)."
     }
   ],
-  "updated_at": "2026-12-25T03:08:39.241946+00:00"
+  "updated_at": "2026-12-25T15:44:25.972083+00:00"
 }

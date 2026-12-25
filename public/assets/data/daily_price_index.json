@@ -5,8 +5,8 @@
     "classification_version": "2026-12-13.v4",
     "base_date": "2026-02-10",
     "base_value": 100,
-    "last_date": "2026-12-24",
-    "n_days": 318,
+    "last_date": "2026-12-25",
+    "n_days": 319,
     "stores": [
       "Plaza Vea",
       "Metro",
@@ -16,7 +16,7 @@
     "ratio_filter": "0.5 < ratio < 2.0",
     "inflation_window": "30-day rolling average (yoy_inflation, mom_inflation)",
     "reference": "Cavallo & Rigobon (2016), Billion Prices Project, MIT",
-    "updated": "2026-12-24"
+    "updated": "2026-12-25"
   },
   "categories": {
     "arroz_cereales": {
@@ -9320,90 +9320,119 @@
       "index_cuidado_personal": 97.04010000000001,
       "index_alcohol_tabaco": 95.88450000000005,
       "index_other": 103.91280000000002
+    },
+    {
+      "date": "2026-12-25",
+      "index_all": 100.93765810492435,
+      "index_all_unweighted": null,
+      "index_food": 102.08355498108014,
+      "index_nonfood": 97.35852007621274,
+      "var_all": 0.1912,
+      "var_food": 0.1313,
+      "cum_pct": 0.9377,
+      "yoy_inflation": null,
+      "mom_inflation": 0.3151,
+      "interpolated": false,
+      "n_matched": 40053,
+      "status": "observed",
+      "index_arroz_cereales": 99.22400000000002,
+      "index_pan_harinas": 98.69919999999996,
+      "index_carnes": 97.03620000000001,
+      "index_pescados_mariscos": 100.73219999999996,
+      "index_lacteos": 104.31660000000004,
+      "index_frutas": 108.78080000000003,
+      "index_verduras": 110.19969999999996,
+      "index_aceites_grasas": 104.9208,
+      "index_azucar_dulces": 99.89889999999997,
+      "index_bebidas": 100.70609999999998,
+      "index_limpieza": 98.12970000000004,
+      "index_cuidado_personal": 96.9572,
+      "index_alcohol_tabaco": 97.72700000000005,
+      "index_other": 104.06040000000004
     }
   ],
   "latest": {
-    "date": "2026-12-24",
-    "index_all": 100.74498575191298,
-    "index_food": 101.94974361013857,
-    "cum_pct": 0.745,
-    "var_all": -0.2143,
+    "date": "2026-12-25",
+    "index_all": 100.93765810492435,
+    "index_food": 102.08355498108014,
+    "cum_pct": 0.9377,
+    "var_all": 0.1912,
     "yoy_inflation": null,
-    "mom_inflation": 0.2706,
-    "n_products_today": 40060,
+    "mom_inflation": 0.3151,
+    "n_products_today": 40053,
     "top_movers": [
+      {
+        "category": "alcohol_tabaco",
+        "label_es": "Alcohol y Tabaco",
+        "label_en": "Alcohol & Tobacco",
+        "var": 1.92
+      },
       {
         "category": "aceites_grasas",
         "label_es": "Aceites y Grasas",
         "label_en": "Oils & Fats",
-        "var": -0.68
-      },
-      {
-        "category": "azucar_dulces",
-        "label_es": "Azúcar y Dulces",
-        "label_en": "Sugar & Sweets",
-        "var": -0.64
+        "var": -0.82
       },
       {
         "category": "frutas",
         "label_es": "Frutas",
         "label_en": "Fruits",
-        "var": -0.48
+        "var": 0.68
       },
       {
-        "category": "cuidado_personal",
-        "label_es": "Cuidado Personal",
-        "label_en": "Personal Care",
-        "var": -0.39
+        "category": "verduras",
+        "label_es": "Verduras",
+        "label_en": "Vegetables",
+        "var": 0.59
       }
     ],
     "product_movers": [
       {
-        "name": "Galletas ARCOR Surtiditas Feliz Navid...",
-        "store": "plazavea",
-        "category": "pan_harinas",
-        "var": 100.0
-      },
-      {
-        "name": "Bombones de Chocolate BON O BON Mini ...",
-        "store": "plazavea",
-        "category": "azucar_dulces",
-        "var": 98.89
-      },
-      {
-        "name": "Chicharron de Prensa Cuisine & Co 200g",
+        "name": "Choclo Serrano x unid",
         "store": "wong",
-        "category": "carnes",
-        "var": 72.73
+        "category": "verduras",
+        "var": 86.96
       },
       {
-        "name": "Pimiento Metro Kg",
+        "name": "Mini Cachito con Chocochips Wong 10un",
+        "store": "wong",
+        "category": "pan_harinas",
+        "var": 84.75
+      },
+      {
+        "name": "Turrón Doña Pepa Metro 250g",
         "store": "metro",
-        "category": "verduras",
-        "var": 69.77
+        "category": "pan_harinas",
+        "var": 67.92
+      },
+      {
+        "name": "Turrón Doña Pepa Metro 500g",
+        "store": "metro",
+        "category": "pan_harinas",
+        "var": 67.42
       }
     ],
     "stores_coverage": {
-      "makro": 6456,
-      "metro": 12965,
-      "plazavea": 10298,
-      "tottus": 4745,
-      "wong": 17207
+      "makro": 6458,
+      "metro": 12936,
+      "plazavea": 10148,
+      "tottus": 4694,
+      "wong": 17189
     },
     "categories_coverage": {
-      "aceites_grasas": 673,
-      "alcohol_tabaco": 6625,
-      "arroz_cereales": 1302,
-      "azucar_dulces": 4577,
-      "bebidas": 3697,
-      "carnes": 2931,
-      "cuidado_personal": 7969,
-      "frutas": 769,
-      "lacteos": 3369,
-      "limpieza": 4781,
-      "pan_harinas": 4543,
-      "pescados_mariscos": 727,
-      "verduras": 1584
+      "aceites_grasas": 670,
+      "alcohol_tabaco": 6561,
+      "arroz_cereales": 1293,
+      "azucar_dulces": 4574,
+      "bebidas": 3635,
+      "carnes": 2922,
+      "cuidado_personal": 7996,
+      "frutas": 766,
+      "lacteos": 3339,
+      "limpieza": 4784,
+      "pan_harinas": 4513,
+      "pescados_mariscos": 724,
+      "verduras": 1602
     }
   }
 }

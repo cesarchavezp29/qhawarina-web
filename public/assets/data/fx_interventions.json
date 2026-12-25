@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-24T10:46:12.547968",
+    "generated_at": "2026-12-25T10:43:42.040651",
     "sources": {
       "spot": "PD04659MD — Compras netas spot BCRP (Mill. USD)",
       "swaps": "PD04660MD — Swaps cambiarios netos BCRP (Mill. USD)",
@@ -20,7 +20,7 @@
       "bvl": "Puntos del índice",
       "reference_rate": "Tasa de política monetaria anual (%)"
     },
-    "coverage": "2020-01-01 a 2026-12-24",
+    "coverage": "2020-01-01 a 2026-12-25",
     "n_days_daily": 493,
     "n_months_monthly": 84
   },
@@ -30,8 +30,8 @@
     "spot_net_purchases": 0.0,
     "swaps_net": 0.0,
     "reference_rate": 4.5,
-    "bond_sol_10y": null,
-    "bond_usd_10y": null,
+    "bond_sol_10y": 6.846,
+    "bond_usd_10y": 6.272,
     "bvl": 49813.0
   },
   "daily_series": [
@@ -5432,8 +5432,8 @@
       "total_intervention": 0.0,
       "fx": 3.4767,
       "reference_rate": 4.5,
-      "bond_sol_10y": null,
-      "bond_usd_10y": null,
+      "bond_sol_10y": 6.883,
+      "bond_usd_10y": 6.254,
       "bvl": 49236.0
     },
     {
@@ -5443,8 +5443,8 @@
       "total_intervention": 0.0,
       "fx": 3.4901,
       "reference_rate": 4.5,
-      "bond_sol_10y": null,
-      "bond_usd_10y": null,
+      "bond_sol_10y": 6.866,
+      "bond_usd_10y": 6.263,
       "bvl": 49105.0
     },
     {
@@ -5454,8 +5454,8 @@
       "total_intervention": 0.0,
       "fx": 3.4956,
       "reference_rate": 4.5,
-      "bond_sol_10y": null,
-      "bond_usd_10y": null,
+      "bond_sol_10y": 6.846,
+      "bond_usd_10y": 6.272,
       "bvl": 49813.0
     }
   ],
@@ -6462,8 +6462,8 @@
       "swaps_net": 0.0,
       "total_intervention": 0.0,
       "fx_avg": 3.4761,
-      "bond_sol_avg": 6.997,
-      "bond_usd_avg": 6.229,
+      "bond_sol_avg": 6.971,
+      "bond_usd_avg": 6.235,
       "bvl_end": 49813.0,
       "reference_rate": 4.5,
       "n_days": 15
