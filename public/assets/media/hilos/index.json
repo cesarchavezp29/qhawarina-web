@@ -1,5 +1,25 @@
 [
  {
+  "slug": "riesgo-economico",
+  "title": "Riesgo económico en las noticias, cada día",
+  "date": "2026-12-24",
+  "status_id": "2136305327205204311",
+  "posts": [
+   {
+    "text": "El índice de riesgo económico en las noticias, que elabora Qhawarina, marcó 286 el miércoles 23 de diciembre, muy por encima de su promedio, que es 100. En los siete días hasta esa fecha promedió 212, menos que los 247 de la semana previa. https://qhawarina.pe/estadisticas/riesgo-economico",
+    "media": "/assets/media/hilos/riesgo-economico/2026-12-24_1.png"
+   },
+   {
+    "text": "En el índice del 23 de diciembre pesó más el huaico de San Gabán, Puno, con 56 fallecidos según la Fiscalía y la Interoceánica cortada. Siguieron las lluvias que inundaron Piura y la emergencia eléctrica que el Gobierno anunció porque el calor elevó la demanda.",
+    "media": "/assets/media/hilos/riesgo-economico/2026-12-24_2.png"
+   },
+   {
+    "text": "Para más detalles, ver https://qhawarina.pe/estadisticas/riesgo-economico",
+    "media": null
+   }
+  ]
+ },
+ {
   "slug": "para-que-sirven-los-indices-de-riesgo",
   "title": "¿Para qué sirven los índices de riesgo político y económico?",
   "date": "2026-12-24",
@@ -147,26 +167,6 @@
    },
    {
     "text": "Para más detalles, ver https://qhawarina.pe/estadisticas/riesgo-politico",
-    "media": null
-   }
-  ]
- },
- {
-  "slug": "riesgo-economico",
-  "title": "Riesgo económico en las noticias, cada día",
-  "date": "2026-12-23",
-  "status_id": "2135942825481269489",
-  "posts": [
-   {
-    "text": "El índice de riesgo económico en las noticias llegó a 343 el martes 22 de diciembre, muy por encima de su promedio, que es 100. Subió desde 168 el día anterior, aunque el promedio de siete días bajó a 191, desde 263 una semana antes. https://qhawarina.pe/estadisticas/riesgo-economico",
-    "media": "/assets/media/hilos/riesgo-economico/2026-12-23_1.png"
-   },
-   {
-    "text": "El Ministerio de Economía estimó que El Niño restará 2,7 puntos al PBI entre 2026 y 2027, y el Gobierno anunció que declarará en emergencia el sistema eléctrico porque el calor elevó la demanda. Además, un huaico en Puno dejó 23 muertos y cortó la Interoceánica.",
-    "media": "/assets/media/hilos/riesgo-economico/2026-12-23_2.png"
-   },
-   {
-    "text": "Para más detalles, ver https://qhawarina.pe/estadisticas/riesgo-economico",
     "media": null
    }
   ]
