@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-24T10:44:28.717899",
+    "generated_at": "2026-12-24T22:05:07.665179",
     "model": "ClassBottomUpCPI",
     "model_used": "class_bottom_up",
     "methodology": "Sum of Lima CPI classes with official INEI weights; daily proxies for fresh food, poultry, fish, fuels, gas and electricity; remaining classes repeat their latest or seasonal change",
@@ -17,7 +17,7 @@
   },
   "nowcast": {
     "target_period": "2026-12",
-    "value": 0.87,
+    "value": 0.869,
     "unit": "percent_monthly_var",
     "bridge_r2": 0.808,
     "gnv_shock_active": false,
@@ -32,39 +32,39 @@
   "forecasts": [
     {
       "month": "2026-12",
-      "value": 0.409,
-      "lower": -0.203,
-      "upper": 1.021
+      "value": 0.415,
+      "lower": -0.204,
+      "upper": 1.034
     },
     {
       "month": "2027-01",
-      "value": 0.36,
-      "lower": -0.252,
+      "value": 0.352,
+      "lower": -0.267,
       "upper": 0.971
     },
     {
       "month": "2027-02",
-      "value": 0.355,
-      "lower": -0.257,
-      "upper": 0.967
+      "value": 0.345,
+      "lower": -0.274,
+      "upper": 0.964
     },
     {
       "month": "2027-03",
-      "value": 0.353,
-      "lower": -0.258,
-      "upper": 0.965
+      "value": 0.342,
+      "lower": -0.277,
+      "upper": 0.961
     },
     {
       "month": "2027-04",
-      "value": 0.351,
-      "lower": -0.26,
-      "upper": 0.963
+      "value": 0.34,
+      "lower": -0.279,
+      "upper": 0.959
     },
     {
       "month": "2027-05",
-      "value": 0.349,
-      "lower": -0.263,
-      "upper": 0.96
+      "value": 0.337,
+      "lower": -0.282,
+      "upper": 0.956
     }
   ],
   "monthly_series": [

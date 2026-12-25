@@ -1,32 +1,32 @@
 {
   "metadata": {
-    "generated_at": "2026-12-24T10:44:27.138375",
+    "generated_at": "2026-12-24T22:05:04.924573",
     "methodology": "Monthly bridge. Quarterly GDP growth is the mean of INEI monthly GDP growth; months not yet published are predicted from the released indicators: with none or one official month of the quarter, as the mean of the last three official months plus a predicted change; with two official months, by a regression in levels",
     "model": "MonthlyGDPBridge",
     "model_used": "monthly_bridge_plus_sectoral",
     "official_months_in_quarter": 1,
     "bridge_months": {
       "2026-10": 1.583,
-      "2026-11": 2.22,
+      "2026-11": 2.189,
       "2026-12": 2.443
     },
-    "alternative_dfm_nowcast": 2.854317716238595,
-    "bridge_only": 1.7357345696009088,
+    "alternative_dfm_nowcast": 2.8620354745741623,
+    "bridge_only": 1.9138555101715025,
     "last_official_quarter": 3.134439185328523,
     "bridge_spec": "changes",
-    "bridge_aggregate": 2.0819036541926366,
-    "sector_bridge": 2.515318034775138,
+    "bridge_aggregate": 2.071733025832654,
+    "sector_bridge": 2.489158729814256,
     "sector_weight": 0.5,
     "sector_growth": {
       "2026-11|agro": -3.03,
       "2026-11|pesca": -59.93,
       "2026-11|mineria": -2.97,
-      "2026-11|manufactura": -0.42,
+      "2026-11|manufactura": -0.62,
       "2026-11|electricidad": 8.31,
       "2026-11|construccion": 9.39,
-      "2026-11|comercio": 5.94,
-      "2026-11|servicios": 3.42,
-      "2026-11|impuestos": 6.37,
+      "2026-11|comercio": 6.02,
+      "2026-11|servicios": 3.13,
+      "2026-11|impuestos": 7.02,
       "2026-12|agro": 2.96,
       "2026-12|pesca": -14.4,
       "2026-12|mineria": -2.97,
@@ -37,8 +37,8 @@
       "2026-12|servicios": 3.42,
       "2026-12|impuestos": 6.37
     },
-    "bridge_levels": 1.7357345696009088,
-    "bridge_changes": 2.0819036541926366,
+    "bridge_levels": 1.9138555101715025,
+    "bridge_changes": 2.071733025832654,
     "model_params": {
       "k_factors": 3,
       "factor_order": 1,
@@ -62,28 +62,28 @@
   },
   "nowcast": {
     "target_period": "2026-Q4",
-    "value": 2.3,
+    "value": 2.28,
     "unit": "percent_yoy",
-    "bridge_r2": 0.35
+    "bridge_r2": 0.363
   },
   "forecasts": [
     {
       "quarter": "2026-Q4",
-      "value": 2.87,
-      "lower": 0.11,
-      "upper": 5.63
-    },
-    {
-      "quarter": "2027-Q1",
       "value": 2.89,
       "lower": 0.13,
       "upper": 5.65
     },
     {
-      "quarter": "2027-Q2",
+      "quarter": "2027-Q1",
       "value": 2.9,
       "lower": 0.14,
       "upper": 5.66
+    },
+    {
+      "quarter": "2027-Q2",
+      "value": 2.91,
+      "lower": 0.15,
+      "upper": 5.67
     }
   ],
   "quarterly_series": [
@@ -1103,7 +1103,7 @@
     {
       "quarter": "2026-Q4",
       "official": null,
-      "nowcast": 2.3,
+      "nowcast": 2.28,
       "error": null,
       "is_forecast": true
     }
@@ -1261,7 +1261,7 @@
     "estimates": [
       {
         "month": "2026-11",
-        "value": 2.51,
+        "value": 2.43,
         "days_after": 24,
         "typical_miss": 0.81,
         "sector_weight": 1.0,

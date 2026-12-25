@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
-  "headline_es": "Precios supermercado +0.74% desde febrero · Nowcast PBI +2.30%",
-  "headline_en": "Supermarket prices +0.74% since February · GDP nowcast +2.30%",
+  "headline_es": "Precios supermercado +0.74% desde febrero · Nowcast PBI +2.28%",
+  "headline_en": "Supermarket prices +0.74% since February · GDP nowcast +2.28%",
   "body_es": "Datos de alta frecuencia actualizados. Revisa las páginas de estadísticas para el detalle completo.",
   "body_en": "High-frequency data updated. Visit the statistics pages for full detail.",
   "highlights": [
@@ -22,8 +22,8 @@
     },
     {
       "icon": "📊",
-      "text_es": "Nowcast PBI 2026-Q4: +2.30% (variación anual estimada).",
-      "text_en": "GDP nowcast 2026-Q4: +2.30% (estimated year-on-year)."
+      "text_es": "Nowcast PBI 2026-Q4: +2.28% (variación anual estimada).",
+      "text_en": "GDP nowcast 2026-Q4: +2.28% (estimated year-on-year)."
     },
     {
       "icon": "💹",
@@ -31,5 +31,5 @@
       "text_en": "Monthly inflation nowcast: +0.87% (estimated monthly CPI)."
     }
   ],
-  "updated_at": "2026-12-24T15:46:48.719955+00:00"
+  "updated_at": "2026-12-25T03:07:25.546473+00:00"
 }

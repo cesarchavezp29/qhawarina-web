@@ -15,7 +15,7 @@
   "record": "Cada día se calcula una sola vez y no se revisa. live = calculado ese mismo día; backfill = reconstruido después con los boletines fechados hasta ese día",
   "live_days": 14,
   "fallback_days": 0,
-  "generated_at": "2026-12-24T10:40:30"
+  "generated_at": "2026-12-24T21:50:06"
  },
  "daily": [
   {
@@ -2960,7 +2960,7 @@
     "unit": "S/ por galón",
     "source": "Osinergmin",
     "price": 18.99,
-    "price_date": "2026-12-22",
+    "price_date": "2026-12-23",
     "change_pct": -8.2
    },
    {
@@ -2968,8 +2968,8 @@
     "unit": "S/ por galón",
     "source": "Osinergmin",
     "price": 21.99,
-    "price_date": "2026-12-22",
-    "change_pct": -7.7
+    "price_date": "2026-12-23",
+    "change_pct": -7.8
    }
   ]
  }
