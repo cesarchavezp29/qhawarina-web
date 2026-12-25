@@ -1,32 +1,32 @@
 {
- "checked_at": "2026-12-24T22:09:22",
+ "checked_at": "2026-12-25T10:45:31",
  "items": [
   {
    "name": "Inflación (IPC Lima)",
    "file": "inflation_divisions.json",
    "frequency": "M",
    "published": "2026-11",
-   "available": null,
-   "status": "sin fuente",
-   "why": "no se pudo consultar la fuente: JSONDecodeError"
+   "available": "2026-11",
+   "status": "al día",
+   "why": null
   },
   {
    "name": "Inflación por ciudades",
    "file": "inflation_cities.json",
    "frequency": "M",
    "published": "2026-11",
-   "available": null,
-   "status": "sin fuente",
-   "why": "no se pudo consultar la fuente: JSONDecodeError"
+   "available": "2026-11",
+   "status": "al día",
+   "why": null
   },
   {
    "name": "PBI oficial (trimestre completo)",
    "file": "gdp_nowcast.json",
    "frequency": "Q",
    "published": "2026-T3",
-   "available": null,
-   "status": "sin fuente",
-   "why": "no se pudo consultar la fuente: JSONDecodeError"
+   "available": "2026-T3",
+   "status": "al día",
+   "why": null
   },
   {
    "name": "PBI mensual en la estimación",
@@ -42,18 +42,18 @@
    "file": "lima_employment.json",
    "frequency": "M",
    "published": "2026-11",
-   "available": null,
-   "status": "sin fuente",
-   "why": "no se pudo consultar la fuente: JSONDecodeError"
+   "available": "2026-11",
+   "status": "al día",
+   "why": null
   },
   {
    "name": "Actividad por departamentos",
    "file": "department_activity.json",
    "frequency": "M",
    "published": "2026-08",
-   "available": null,
-   "status": "sin fuente",
-   "why": "no se pudo consultar la fuente: JSONDecodeError"
+   "available": "2026-08",
+   "status": "al día",
+   "why": null
   },
   {
    "name": "Luces nocturnas",
@@ -104,7 +104,7 @@
    "name": "Precios en supermercados",
    "file": "supermarket_daily_index.json",
    "frequency": "D",
-   "published": "2026-12-24",
+   "published": "2026-12-25",
    "available": "hasta 2 días de antigüedad",
    "age_days": 0,
    "status": "al día",
@@ -116,7 +116,7 @@
    "frequency": "D",
    "published": "2026-12-23",
    "available": "hasta 3 días de antigüedad",
-   "age_days": 1,
+   "age_days": 2,
    "status": "al día",
    "why": null
   },
@@ -124,7 +124,7 @@
    "name": "Tipo de cambio e intervenciones",
    "file": "fx_interventions.json",
    "frequency": "D",
-   "published": "2026-12-24",
+   "published": "2026-12-25",
    "available": "hasta 4 días de antigüedad",
    "age_days": 0,
    "status": "al día",
@@ -136,7 +136,7 @@
    "frequency": "D",
    "published": "2026-12-24",
    "available": "hasta 4 días de antigüedad",
-   "age_days": 0,
+   "age_days": 1,
    "status": "al día",
    "why": null
   },
@@ -144,7 +144,7 @@
    "name": "Inflación de este mes (diaria)",
    "file": "cpi_daily_tracker.json",
    "frequency": "D",
-   "published": "2026-12-24",
+   "published": "2026-12-25",
    "available": "hasta 2 días de antigüedad",
    "age_days": 0,
    "status": "al día",
@@ -156,7 +156,7 @@
    "frequency": "D",
    "published": "2026-12-23",
    "available": "hasta 9 días de antigüedad",
-   "age_days": 1,
+   "age_days": 2,
    "status": "al día",
    "why": null
   },
@@ -164,9 +164,9 @@
    "name": "Dengue",
    "file": "dengue_map.json",
    "frequency": "D",
-   "published": "2026-12-12",
+   "published": "2026-12-19",
    "available": "hasta 16 días de antigüedad",
-   "age_days": 12,
+   "age_days": 6,
    "status": "al día",
    "why": null
   },
@@ -176,7 +176,7 @@
    "frequency": "D",
    "published": "2026-12-22",
    "available": "hasta 10 días de antigüedad",
-   "age_days": 2,
+   "age_days": 3,
    "status": "al día",
    "why": null
   },
@@ -184,7 +184,7 @@
    "name": "Riesgo político y económico (IRP e IRE)",
    "file": "risk.json",
    "frequency": "D",
-   "published": "2026-12-23",
+   "published": "2026-12-24",
    "available": "hasta 4 días de antigüedad",
    "age_days": 1,
    "status": "al día",
@@ -194,7 +194,7 @@
    "name": "Noticias (insumo del IRP y el IRE)",
    "file": null,
    "frequency": "D",
-   "published": "2026-12-23",
+   "published": "2026-12-24",
    "available": "hasta 2 días de antigüedad",
    "age_days": 1,
    "status": "al día",
@@ -206,7 +206,7 @@
    "frequency": "D",
    "published": "2026-12-25",
    "available": "hasta 1 días de antigüedad",
-   "age_days": -1,
+   "age_days": 0,
    "status": "al día",
    "why": null
   },
@@ -214,7 +214,7 @@
    "name": "Noticias clasificadas (IRP y IRE)",
    "file": null,
    "frequency": "D",
-   "published": "2026-12-23",
+   "published": "2026-12-24",
    "available": "hasta 3 días de antigüedad",
    "age_days": 1,
    "status": "al día",
@@ -224,7 +224,7 @@
    "name": "Captura de supermercados",
    "file": null,
    "frequency": "D",
-   "published": "2026-12-24",
+   "published": "2026-12-25",
    "available": "hasta 1 días de antigüedad",
    "age_days": 0,
    "status": "al día",
@@ -234,7 +234,7 @@
    "name": "Farmacias",
    "file": null,
    "frequency": "D",
-   "published": "2026-12-24",
+   "published": "2026-12-25",
    "available": "hasta 3 días de antigüedad",
    "age_days": 0,
    "status": "al día",
@@ -246,7 +246,7 @@
    "frequency": "D",
    "published": "2026-12-24",
    "available": "hasta 3 días de antigüedad",
-   "age_days": 0,
+   "age_days": 1,
    "status": "al día",
    "why": null
   }
