@@ -1,5 +1,41 @@
 [
  {
+  "slug": "dolar-casas-de-cambio",
+  "title": "A cuánto está el dólar, casa por casa",
+  "date": "2026-12-25",
+  "status_id": "2136493884326768854",
+  "posts": [
+   {
+    "text": "Hoy el dólar se vende a S/ 3,510 y se compra a S/ 3,470 en las casas de cambio en línea, igual que el día anterior. El BCRP registró S/ 3,496 entre bancos al cierre del miércoles 23 de diciembre. Fuente: BCRP y casas de cambio en línea. https://qhawarina.pe/estadisticas/intervenciones",
+    "media": "/assets/media/hilos/dolar-casas-de-cambio/2026-12-25_1.png"
+   },
+   {
+    "text": "El dólar más barato hoy está en Dollar House, a S/ 3,490. Inticambio es la que más paga por un dólar, S/ 3,486. Compra y venta en cada casa de cambio en línea. Fuente: cuantoestaeldolar.pe. https://qhawarina.pe/estadisticas/intervenciones",
+    "media": "/assets/media/hilos/dolar-casas-de-cambio/2026-12-25_2.png"
+   }
+  ]
+ },
+ {
+  "slug": "combustibles",
+  "title": "Cuánto cuestan la gasolina y el gas",
+  "date": "2026-12-25",
+  "status_id": "2136584472023716070",
+  "posts": [
+   {
+    "text": "El galón de gasolina regular cuesta en promedio S/ 19,28 en los grifos de Lima, 4,36% menos que hace un mes. La mitad de los grifos cobra S/ 18,97 o menos. El balón de gas de 10 kilos cuesta S/ 58,00, casi igual que hace una semana. Fuente: Osinergmin. https://qhawarina.pe/estadisticas/precios-diarios",
+    "media": "/assets/media/hilos/combustibles/2026-12-25_1.png"
+   },
+   {
+    "text": "La gasolina regular cuesta en promedio S/ 23,19 el galón en Madre de Dios y S/ 17,35 en Ucayali. En Lima Metropolitana y Callao el promedio es S/ 19,28. Fuente: Osinergmin.",
+    "media": "/assets/media/hilos/combustibles/2026-12-25_2.png"
+   },
+   {
+    "text": "Entre el grifo más barato y el más caro de Lima hay S/ 10,48 de diferencia por galón de gasolina regular: S/ 16,44 en Ate y S/ 26,92 en La Molina. Cada punto es uno de los 827 grifos de Lima y Callao. Fuente: Osinergmin.",
+    "media": "/assets/media/hilos/combustibles/2026-12-25_3.png"
+   }
+  ]
+ },
+ {
   "slug": "riesgo-economico",
   "title": "Riesgo económico en las noticias, cada día",
   "date": "2026-12-24",
@@ -132,22 +168,6 @@
    {
     "text": "¿La subida viene de antes? El kilo de pimiento morron costaba S/ 2,50 hace una semana, es decir, ahora cuesta 86,00% más. El kilo de arveja verde blanca serrana costaba S/ 4,10 hace una semana, es decir, ahora cuesta 41,46% más y es su precio más alto del último mes.",
     "media": "/assets/media/hilos/mercados-mayoristas/2026-12-24_2.png"
-   }
-  ]
- },
- {
-  "slug": "dolar-casas-de-cambio",
-  "title": "A cuánto está el dólar, casa por casa",
-  "date": "2026-12-24",
-  "status_id": "2136131459610284101",
-  "posts": [
-   {
-    "text": "Hoy el dólar se vende a S/ 3,500 y se compra a S/ 3,473 en las casas de cambio en línea, igual que el día anterior. El BCRP registró S/ 3,496 entre bancos al cierre del miércoles 23 de diciembre. Fuente: BCRP y casas de cambio en línea. https://qhawarina.pe/estadisticas/intervenciones",
-    "media": "/assets/media/hilos/dolar-casas-de-cambio/2026-12-24_1.png"
-   },
-   {
-    "text": "El dólar más barato hoy está en Dollar House, a S/ 3,491. Inticambio es la que más paga por un dólar, S/ 3,488. Compra y venta en cada casa de cambio en línea. Fuente: cuantoestaeldolar.pe. https://qhawarina.pe/estadisticas/intervenciones",
-    "media": "/assets/media/hilos/dolar-casas-de-cambio/2026-12-24_2.png"
    }
   ]
  },
@@ -388,26 +408,6 @@
    {
     "text": "De enero a octubre, los conflictos sociales dejaron 2 muertos y 24 heridos. Ninguno fue en octubre. En 76 de los 150 conflictos activos hay un proceso de diálogo. Los datos llegan hasta octubre, el último reporte de la Defensoría del Pueblo. https://qhawarina.pe",
     "media": "/assets/media/hilos/conflictos-sociales-octubre-2026/2026-12-22_6.png"
-   }
-  ]
- },
- {
-  "slug": "combustibles",
-  "title": "Cuánto cuestan la gasolina y el gas",
-  "date": "2026-12-22",
-  "status_id": "2135535005954904572",
-  "posts": [
-   {
-    "text": "El galón de gasolina regular cuesta en promedio S/ 19,29 en los grifos de Lima, 5,61% menos que hace un mes. La mitad de los grifos cobra menos de S/ 18,90. El balón de gas de 10 kilos cuesta S/ 58,00, casi igual que hace una semana. Fuente: Osinergmin. https://qhawarina.pe/estadisticas/precios-diarios",
-    "media": "/assets/media/hilos/combustibles/2026-12-22_1.png"
-   },
-   {
-    "text": "La gasolina regular cuesta en promedio S/ 23,34 el galón en Madre de Dios y S/ 17,46 en Ucayali. En Lima Metropolitana y Callao el promedio es S/ 19,29. Fuente: Osinergmin.",
-    "media": "/assets/media/hilos/combustibles/2026-12-22_2.png"
-   },
-   {
-    "text": "Entre el grifo más barato y el más caro de Lima hay S/ 10,42 de diferencia por galón de gasolina regular: S/ 16,50 en Ate y S/ 26,92 en La Molina. Cada punto es uno de los 827 grifos de Lima y Callao. Fuente: Osinergmin.",
-    "media": "/assets/media/hilos/combustibles/2026-12-22_3.png"
    }
   ]
  },

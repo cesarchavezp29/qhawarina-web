@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-12-25T10:41:51.734955",
+    "generated_at": "2026-12-25T21:22:37.447549",
     "model": "ClassBottomUpCPI",
     "model_used": "class_bottom_up",
     "methodology": "Sum of Lima CPI classes with official INEI weights; daily proxies for fresh food, poultry, fish, fuels, gas and electricity; remaining classes repeat their latest or seasonal change",
