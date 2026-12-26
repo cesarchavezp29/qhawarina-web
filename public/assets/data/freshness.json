@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-25T10:45:31",
+ "checked_at": "2026-12-25T21:23:26",
  "items": [
   {
    "name": "Inflación (IPC Lima)",
@@ -33,9 +33,9 @@
    "file": "gdp_nowcast.json",
    "frequency": "M",
    "published": "2026-10",
-   "available": null,
-   "status": "sin fuente",
-   "why": "no se pudo consultar la fuente: JSONDecodeError"
+   "available": "2026-10",
+   "status": "al día",
+   "why": null
   },
   {
    "name": "Empleo en Lima (EPE)",
@@ -154,9 +154,9 @@
    "name": "Mar frente al Perú (El Niño)",
    "file": "sst_anomaly_map.json",
    "frequency": "D",
-   "published": "2026-12-23",
+   "published": "2026-12-24",
    "available": "hasta 9 días de antigüedad",
-   "age_days": 2,
+   "age_days": 1,
    "status": "al día",
    "why": null
   },
@@ -204,9 +204,9 @@
    "name": "Noticias recogidas en la nube",
    "file": null,
    "frequency": "D",
-   "published": "2026-12-25",
+   "published": "2026-12-26",
    "available": "hasta 1 días de antigüedad",
-   "age_days": 0,
+   "age_days": -1,
    "status": "al día",
    "why": null
   },
